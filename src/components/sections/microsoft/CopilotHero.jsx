@@ -1,192 +1,241 @@
 // @ts-nocheck
 "use client";
-import { Button } from "@/components/ui/Button";
-import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, Sparkles } from "lucide-react";
-import Image from "next/image";
-import Link from "next/link";
 
-export function CopilotHero() {
-  const reduceMotion = useReducedMotion();
+/* Microsoft Copilot — hero, feature band and benefit previews.
+   The visual is a Copilot answer inside Teams that respects permissions,
+   taken from the page's field-service case study. */
 
+import {
+  Bot,
+  FileText,
+  GraduationCap,
+  Lock,
+  MessageSquare,
+  Shield,
+  ShieldCheck,
+  Sparkles,
+  Users,
+  Workflow,
+  Zap,
+} from "lucide-react";
+import {
+  FloatChip,
+  ProductBand,
+  ProductHero,
+  VisualCard,
+  withVisuals,
+} from "./ProductHero";
+
+function CopilotVisual() {
   return (
-    <section className="relative flex min-h-[100dvh] items-center overflow-hidden bg-background pt-28 pb-10 text-foreground">
-      {/* Animated Cinematic Background Accents */}
-      <motion.div
-        animate={
-          reduceMotion
-            ? { scale: 1, opacity: 0.65 }
-            : { scale: [1, 1.05, 1], opacity: [0.5, 0.8, 0.5] }
+    <div className="relative" aria-hidden="true">
+      <VisualCard
+        icon={MessageSquare}
+        title="Teams · #project-riverside"
+        sub="Copilot with your SharePoint and project system"
+        badge={
+          <span className="rounded-md border border-blue-100 bg-blue-50 px-2 py-1 text-[11px] font-semibold text-[#0067B8]">
+            Copilot
+          </span>
         }
-        transition={
-          reduceMotion
-            ? { duration: 0 }
-            : { duration: 10, repeat: Infinity, ease: "easeInOut" }
-        }
-        className="pointer-events-none absolute right-0 top-0 h-[600px] w-[600px] rounded-full bg-forest/5 blur-[150px]"
-      />
-      <motion.div
-        animate={
-          reduceMotion
-            ? { scale: 1, opacity: 0.55 }
-            : { scale: [1, 1.1, 1], opacity: [0.4, 0.7, 0.4] }
-        }
-        transition={
-          reduceMotion
-            ? { duration: 0 }
-            : { duration: 12, repeat: Infinity, ease: "easeInOut", delay: 2 }
-        }
-        className="pointer-events-none absolute bottom-0 left-0 h-[600px] w-[600px] rounded-full bg-forest/5 blur-[150px]"
-      />
-
-      <div className="container relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
-          {/* Left content */}
-          <div className="space-y-6">
-            <motion.h1
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-              className="text-balance text-3xl font-bold leading-tight tracking-tight text-foreground antialiased md:text-4xl lg:text-5xl xl:text-6xl"
-            >
-              <span className="mb-4 block text-sm font-semibold uppercase tracking-widest text-forest">
-                Generative AI
-              </span>
-              Microsoft Copilot
-            </motion.h1>
-
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 }}
-              className="max-w-2xl text-balance py-2 text-base font-normal leading-relaxed text-muted-foreground/90 antialiased md:text-lg"
-            >
-              AI that knows your business. Deploy it right, and people use it.
-              Deploy it wrong, and it becomes expensive shelfware.
-            </motion.p>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4 }}
-              className="flex flex-col gap-4 pt-4 sm:flex-row"
-            >
-              <Button
-                asChild
-                className="group w-full rounded-full bg-forest px-6 py-4 text-sm font-bold text-white shadow-lg shadow-forest/20 transition-all hover:bg-forest/90 sm:w-auto"
-              >
-                <Link href="/contact?service=copilot-assessment">
-                  Get Readiness Assessment
-                  <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
-                </Link>
-              </Button>
-            </motion.div>
+      >
+        <div className="space-y-3 lg-short:space-y-2.5">
+          <div className="ml-auto max-w-[80%] rounded-2xl rounded-tr-sm bg-[#0067B8] px-4 py-2.5 text-[13px] text-white">
+            What&apos;s the status of the Riverside job, and is anything
+            blocked?
           </div>
-
-          {/* Right visualization - Copilot UI */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95, x: 20 }}
-            animate={{ opacity: 1, scale: 1, x: 0 }}
-            transition={{ delay: 0.3, duration: 0.8 }}
-            className="relative hidden aspect-square max-h-[480px] w-full items-center justify-center p-8 md:aspect-[4/3] lg:flex"
-          >
-            {/* Rich Glassmorphic Ambient Backing */}
-            <div className="absolute inset-4 z-0 transform overflow-hidden rounded-[3rem] border border-white/80 bg-white/40 shadow-[0_20px_80px_-20px_rgba(46,163,169,0.15)] backdrop-blur-3xl transition-transform duration-700 hover:scale-[1.01] lg:inset-8">
-              {/* Inner Architectural Grid */}
-              <div className="absolute inset-0 bg-[linear-gradient(to_right,#2ea3a90A_1px,transparent_1px),linear-gradient(to_bottom,#2ea3a90A_1px,transparent_1px)] bg-[size:20px_20px] [mask-image:radial-gradient(ellipse_70%_70%_at_50%_50%,#000_20%,transparent_100%)]" />
-
-              {/* Soft Internal Glowing Orbs */}
-              <motion.div
-                animate={{ scale: [1, 1.2, 1], opacity: [0.3, 0.5, 0.3] }}
-                transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-                className="pointer-events-none absolute -right-32 -top-32 h-80 w-80 rounded-full bg-[#2EA3A9]/20 blur-[80px]"
-              />
-              <motion.div
-                animate={{ scale: [1, 1.3, 1], opacity: [0.2, 0.4, 0.2] }}
-                transition={{ duration: 10, repeat: Infinity, ease: "easeInOut", delay: 2 }}
-                className="pointer-events-none absolute -bottom-32 -left-32 h-80 w-80 rounded-full bg-[#2EA3A9]/20 blur-[80px]"
-              />
-            </div>
-
-            <div className="relative h-full w-full flex items-center justify-center z-10">
-              <div className="absolute inset-0 bg-gradient-to-t from-[#2EA3A9]/5 to-transparent blur-2xl" />
-
-              {/* Central Copilot Node */}
-              <motion.div
-                initial={{ scale: 0.9, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                transition={{ duration: 1 }}
-                className="relative z-20 flex h-36 w-36 items-center justify-center rounded-[2rem] border border-[#2EA3A9]/20 bg-white shadow-2xl overflow-hidden group"
-              >
-                <div className="absolute inset-0 bg-gradient-to-b from-[#2EA3A9]/5 to-transparent" />
-                <Image src="/svg/copilot-icon.svg" alt="Copilot" width={64} height={64} className="relative z-10 transition-transform duration-500 group-hover:scale-110" />
-                
-                {/* AI Pulse */}
-                <motion.div
-                  animate={{ scale: [1, 1.4, 1], opacity: [0.4, 0, 0.4] }}
-                  transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-                  className="absolute inset-0 rounded-[2rem] border border-[#2EA3A9]"
-                />
-              </motion.div>
-
-              {/* Floating Chat Bubbles */}
+          <div className="max-w-[92%] rounded-2xl rounded-tl-sm border border-slate-200 bg-white px-4 py-3 text-[13px] leading-relaxed text-slate-700 shadow-sm">
+            <p className="mb-2 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-[#0067B8]">
+              <Sparkles className="h-3.5 w-3.5" /> Project status agent
+            </p>
+            Riverside is{" "}
+            <strong className="text-slate-900">78% complete</strong>. Sprinkler
+            rough-in passed inspection Tuesday. One blocker: the fire pump
+            delivery moved to Friday.
+            <div className="mt-2 flex flex-wrap gap-1.5">
               {[
-                { text: "Summarize the Q3 report", x: -140, y: -100, delay: 0 },
-                { text: "Draft an email to the client", x: 120, y: -70, delay: 1 },
-                { text: "Analyze this dataset", x: -110, y: 110, delay: 2 },
-                { text: "Create presentation slides", x: 130, y: 80, delay: 3 },
-              ].map((bubble, i) => (
-                <motion.div
-                  key={i}
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  animate={{
-                    opacity: [0, 1, 1, 0],
-                    scale: [0.8, 1, 1, 0.8],
-                    y: [
-                      bubble.y + 20,
-                      bubble.y,
-                      bubble.y - 10,
-                      bubble.y - 30,
-                    ],
-                  }}
-                  transition={{
-                    duration: 6,
-                    delay: bubble.delay,
-                    repeat: Infinity,
-                    times: [0, 0.1, 0.8, 1],
-                  }}
-                  className="absolute z-30 max-w-[200px] whitespace-nowrap rounded-2xl rounded-bl-sm border border-[#2EA3A9]/20 bg-white px-5 py-3 text-sm font-medium text-foreground/80 shadow-[0_10px_30px_-10px_rgba(46,163,169,0.2)]"
-                  style={{
-                    left: `calc(50% + ${bubble.x}px)`,
-                    top: `calc(50% + ${bubble.y}px)`,
-                  }}
+                "Project system · Riverside",
+                "SharePoint · Inspection log",
+              ].map((s) => (
+                <span
+                  key={s}
+                  className="flex items-center gap-1 rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-medium text-slate-600"
                 >
-                  <div className="flex items-center gap-2">
-                    <div className="h-2 w-2 rounded-full bg-[#2EA3A9]/60" />
-                    {bubble.text}
-                  </div>
-                </motion.div>
+                  <FileText className="h-3 w-3" /> {s}
+                </span>
               ))}
-
-              {/* Connecting Data Lineage Lines */}
-              <svg className="pointer-events-none absolute inset-0 z-0 h-full w-full opacity-20">
-                <motion.circle
-                  cx="50%"
-                  cy="50%"
-                  r="140"
-                  fill="none"
-                  stroke="#2EA3A9"
-                  strokeWidth="1.5"
-                  strokeDasharray="4 8"
-                  animate={{ rotate: 360 }}
-                  transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-                  style={{ transformOrigin: "center" }}
-                />
-              </svg>
             </div>
-          </motion.div>
+          </div>
+          <div className="flex items-center justify-between rounded-lg bg-slate-50 px-4 py-2.5">
+            <span className="flex items-center gap-2 text-[12px] font-semibold text-slate-700">
+              <Lock className="h-3.5 w-3.5 text-[#0067B8]" /> Answer limited to
+              what this user can open
+            </span>
+            <span className="text-[11px] font-semibold text-emerald-700">
+              Permissions respected
+            </span>
+          </div>
         </div>
-      </div>
-    </section>
+      </VisualCard>
+      <FloatChip className="-right-4 -top-5">
+        <Users className="h-4 w-4 text-[#0067B8]" />
+        Subcontractors: <span className="text-slate-500">bid data hidden</span>
+      </FloatChip>
+      <FloatChip className="-bottom-6 -left-6" delay={1.25}>
+        <Zap className="h-4 w-4 text-[#0067B8]" />
+        Status report drafted{" "}
+        <span className="text-slate-500">· 2+ hrs saved weekly</span>
+      </FloatChip>
+    </div>
   );
 }
+
+export function CopilotHero({ stack } = {}) {
+  return (
+    <ProductHero
+      stack={stack}
+      logo="/svg/copilot-icon.svg"
+      eyebrow="Microsoft Copilot · Deployment & Custom Agents"
+      srPrefix="Microsoft Copilot deployment"
+      title={["AI that knows", "your business."]}
+      lead="Deploy it right, and people use it. Deploy it wrong, and it becomes expensive shelfware. We prepare your data, permissions and people so Copilot sticks."
+      cta={{
+        label: "Get a Copilot Readiness Assessment",
+        href: "/contact?service=copilot-assessment",
+      }}
+      secondary={{ label: "Explore Copilot", href: "#why-copilot" }}
+      trust={[
+        [Shield, "Respects your existing permissions"],
+        [Bot, "Custom agents for your workflows"],
+        [GraduationCap, "Adoption program — not shelfware"],
+      ]}
+      visual={<CopilotVisual />}
+    />
+  );
+}
+
+export function CopilotBand() {
+  return (
+    <ProductBand
+      id="copilot-band"
+      label="Copilot, end to end"
+      items={[
+        [Sparkles, "Microsoft 365 Copilot"],
+        [Bot, "Copilot Studio Agents"],
+        [MessageSquare, "Teams & Outlook"],
+        [FileText, "SharePoint Knowledge"],
+        [ShieldCheck, "Permission Boundaries"],
+        [GraduationCap, "Adoption Program"],
+      ]}
+    />
+  );
+}
+
+export const CopilotBenefits = withVisuals([
+  {
+    kind: "tiles",
+    icon: MessageSquare,
+    title: "Where Copilot shows up",
+    tiles: [
+      {
+        label: "Teams",
+        value: "Meeting recaps",
+        sub: "Action items, decisions",
+      },
+      { label: "Outlook", value: "Email drafts", sub: "From thread context" },
+      { label: "Word", value: "Reports", sub: "From your documents" },
+      { label: "Excel", value: "Analysis", sub: "Plain-language questions" },
+    ],
+  },
+  {
+    kind: "chat",
+    icon: FileText,
+    title: "Grounded in your content",
+    q: "What's our policy for working on live sprinkler systems?",
+    a: "Live work requires a signed impairment form and a fire watch. The full procedure is in section 4 of the safety handbook.",
+    sources: ["SharePoint · Safety handbook", "Policy library"],
+  },
+  {
+    kind: "rows",
+    icon: Lock,
+    title: "Permission check",
+    tag: "Before rollout",
+    rows: [
+      {
+        label: "Bid pricing library",
+        sub: "Shared with 'Everyone'",
+        value: "Fixed",
+        state: "ok",
+      },
+      {
+        label: "HR records site",
+        sub: "Broken inheritance",
+        value: "Fixed",
+        state: "ok",
+      },
+      {
+        label: "Subcontractor portal",
+        sub: "External guests",
+        value: "Scoped",
+        state: "ok",
+      },
+      {
+        label: "Finance team drive",
+        sub: "Review pending",
+        value: "In review",
+        state: "warn",
+      },
+    ],
+  },
+  {
+    kind: "flow",
+    icon: Bot,
+    title: "Custom agent",
+    tag: "Copilot Studio",
+    steps: [
+      { label: "Question in Teams" },
+      { label: "Project status agent", state: "ok" },
+      { label: "Project system" },
+      { label: "Answer + source", state: "ok" },
+    ],
+    note: "Built for one workflow — project status lookup",
+  },
+  {
+    kind: "rows",
+    icon: Workflow,
+    title: "Automations",
+    tag: "Power Automate",
+    rows: [
+      {
+        label: "Weekly status report",
+        sub: "Drafted every Friday from project data",
+        value: "On",
+        state: "ok",
+      },
+      {
+        label: "Inspection follow-ups",
+        sub: "Tasks created from meeting recaps",
+        value: "On",
+        state: "ok",
+      },
+      {
+        label: "Invoice reminders",
+        sub: "Pilot with finance team",
+        value: "Pilot",
+        state: "warn",
+      },
+    ],
+  },
+  {
+    kind: "rows",
+    icon: ShieldCheck,
+    title: "Enterprise controls",
+    tag: "Microsoft 365",
+    rows: [
+      { label: "Data stays in your tenant", value: "Yes", state: "ok" },
+      { label: "Prompts not used to train models", value: "Yes", state: "ok" },
+      { label: "Sensitivity labels honored", value: "Yes", state: "ok" },
+      { label: "Audit log of Copilot activity", value: "Enabled", state: "ok" },
+    ],
+  },
+]);

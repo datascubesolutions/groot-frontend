@@ -5,7 +5,7 @@ import { SideParticles } from "@/components/animations/SideParticles";
 import { Button } from "@/components/ui/Button";
 import { createMulberry32 } from "@/lib/prng";
 import { domAnimation, LazyMotion, m } from "framer-motion";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -88,7 +88,7 @@ export function HeroSection({ content }) {
 
   return (
     <LazyMotion features={domAnimation} strict>
-      <section className="relative flex h-screen min-h-[100dvh] flex-col overflow-hidden pt-28 md:pt-20">
+      <section className="relative flex min-h-[100dvh] flex-col overflow-hidden pt-28 md:pt-20">
         {/* Background Elements */}
         <div className="absolute inset-0 bg-background">
           {/* Particles deferred until assembly completes to free main thread */}
@@ -136,6 +136,8 @@ export function HeroSection({ content }) {
             >
               <svg
                 ref={svgRef}
+                aria-hidden="true"
+                focusable="false"
                 viewBox="95 45 240 140"
                 className="h-full w-full"
                 style={
@@ -208,7 +210,10 @@ export function HeroSection({ content }) {
               </svg>
 
               {/* Analytics Text - Animates after logo assembly */}
-              <div className="z-20 -ml-[7%] -mt-[25%] flex justify-center gap-[0.02em] sm:-mt-[18%] md:-ml-[50px] md:-mt-[85px] md:gap-[0.04em] lg:-ml-[88px] lg:-mt-[170px]">
+              <div
+                aria-hidden="true"
+                className="z-20 -ml-[7%] -mt-[25%] flex justify-center gap-[0.02em] sm:-mt-[18%] md:-ml-[50px] md:-mt-[85px] md:gap-[0.04em] lg:-ml-[88px] lg:-mt-[170px]"
+              >
                 {"Analytics".split("").map((char, index) => (
                   <m.span
                     key={index}
@@ -239,7 +244,9 @@ export function HeroSection({ content }) {
             transition={{ duration: 0.8, delay: 0.6 }}
             style={{ transform: textAnimationDone ? "none" : undefined }}
             onAnimationComplete={() => setTextAnimationDone(true)}
-            className="-mt-4 w-full pb-6 pt-0 md:pb-8"
+            // On short desktop viewports, reclaim the empty space at the bottom
+            // of the logo box so the CTA + tech strip fit above the fold.
+            className="-mt-4 w-full pb-6 pt-0 md:pb-8 [@media(min-width:1024px)_and_(max-height:950px)]:-mt-[5.5rem]"
           >
             <div className="container mx-auto max-w-5xl">
               <div className="relative space-y-3 text-center md:space-y-4">
@@ -254,11 +261,11 @@ export function HeroSection({ content }) {
                     initial={{ opacity: 0, y: 15 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.7, duration: 0.6, ease: "easeOut" }}
-                    className="group relative mb-6 inline-flex cursor-pointer overflow-hidden rounded-full border border-forest/15 bg-white/60 px-4 py-1.5 shadow-sm backdrop-blur-md transition-all duration-300 hover:scale-[1.02] hover:border-forest/25 hover:bg-white/90 hover:shadow-md sm:px-5 sm:py-2 md:mb-8 md:px-6 md:py-2.5"
+                    className="group relative mb-6 inline-flex overflow-hidden rounded-full border border-forest/15 bg-white/60 px-4 py-1.5 shadow-sm backdrop-blur-md transition-all duration-300 hover:scale-[1.02] hover:border-forest/25 hover:bg-white/90 hover:shadow-md sm:px-5 sm:py-2 md:mb-8 md:px-6 md:py-2.5"
                   >
                     {/* Hover Shine Effect */}
                     <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/80 to-transparent transition-transform duration-[1.5s] ease-in-out group-hover:translate-x-full" />
-                    
+
                     {/* Pure Typography */}
                     <span className="relative whitespace-nowrap bg-gradient-to-r from-forest to-forest/80 bg-clip-text text-[8.5px] font-extrabold uppercase tracking-[0.1em] text-transparent drop-shadow-sm xs:text-[9px] xs:tracking-[0.15em] sm:text-[10px] sm:tracking-[0.2em] md:text-xs md:tracking-[0.25em]">
                       {heroContent.badgeText}
@@ -283,19 +290,17 @@ export function HeroSection({ content }) {
                     transition={{ delay: 0.8 }}
                     className="flex flex-col items-center justify-center gap-3 pt-2 md:gap-4"
                   >
-                    <Link
-                      href={heroContent.primaryButtonLink}
-                      className="w-full sm:w-auto"
+                    <Button
+                      asChild
+                      variant="hero"
+                      size="xl"
+                      className="group flex w-full items-center justify-center gap-1.5 px-3 py-4 text-sm shadow-lg shadow-mint/20 xs:px-4 sm:w-auto sm:gap-2 sm:px-6 sm:text-base md:px-8 md:text-lg"
                     >
-                      <Button
-                        variant="hero"
-                        size="xl"
-                        className="group flex w-full items-center justify-center gap-1.5 px-3 py-4 text-sm shadow-lg shadow-mint/20 xs:px-4 sm:w-auto sm:gap-2 sm:px-6 sm:text-base md:px-8 md:text-lg"
-                      >
+                      <Link href={heroContent.primaryButtonLink}>
                         {heroContent.primaryButtonText}
                         <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1 sm:h-5 sm:w-5" />
-                      </Button>
-                    </Link>
+                      </Link>
+                    </Button>
 
                     {/* Tech Strip - Logos + Text (fixed wrapping for mobile) */}
                     <div className="mx-auto mt-4 inline-flex w-full max-w-sm flex-wrap items-center justify-center gap-x-5 gap-y-3 rounded-2xl border border-border/60 bg-muted/50 px-4 py-4 text-sm font-medium text-foreground/75 md:max-w-none md:gap-8 md:rounded-full md:px-6 md:py-3 md:text-base">

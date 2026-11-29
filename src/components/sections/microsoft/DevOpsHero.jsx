@@ -1,159 +1,269 @@
 // @ts-nocheck
 "use client";
-import { Button } from "@/components/ui/Button";
-import { motion } from "framer-motion";
-import { ArrowRight, CheckCircle } from "lucide-react";
-import Image from "next/image";
-import Link from "next/link";
 
-export function DevOpsHero() {
+/* Azure DevOps (DataOps) — hero, feature band and benefit previews.
+   The visual is a pull request moving through a CI/CD pipeline (taken from
+   the page's retail case study: PR policies, dbt tests, minutes-long deploys). */
+
+import {
+  Boxes,
+  CheckCircle2,
+  Clock,
+  FlaskConical,
+  GitBranch,
+  GitPullRequest,
+  Layers,
+  Rocket,
+  ShieldCheck,
+  Workflow,
+} from "lucide-react";
+import {
+  FloatChip,
+  ProductBand,
+  ProductHero,
+  VisualCard,
+  withVisuals,
+} from "./ProductHero";
+
+const STAGES = [
+  { name: "Build", detail: "ADF · Databricks · SQL", time: "1m 12s" },
+  { name: "dbt tests", detail: "48 passed", time: "1m 40s" },
+  { name: "Deploy to Test", detail: "Automated", time: "0m 51s" },
+  { name: "Deploy to Prod", detail: "Approved by data lead", time: "0m 55s" },
+];
+
+function PipelineVisual() {
   return (
-    <section className="bg-grid-slate-50/50 relative flex min-h-[100dvh] items-center overflow-hidden pt-28 pb-10">
-      <div className="absolute inset-0 bg-background/90" />
-
-      <div className="container relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
-          {/* Left content */}
-          <div className="space-y-6">
-            <motion.h1
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-              className="text-3xl font-bold leading-tight text-foreground md:text-4xl lg:text-5xl"
+    <div className="relative" aria-hidden="true">
+      <VisualCard
+        icon={GitPullRequest}
+        title="PR #142 · Add order-level revenue model"
+        sub="feature/order-revenue → main"
+        badge={
+          <span className="rounded-md border border-emerald-200 bg-emerald-50 px-2 py-1 text-[11px] font-semibold text-emerald-700">
+            1 of 1 approvals
+          </span>
+        }
+      >
+        <ol className="space-y-2">
+          {STAGES.map((s, i) => (
+            <li
+              key={s.name}
+              className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 lg-short:py-2"
             >
-              Azure DevOps (DataOps)
-            </motion.h1>
-
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 }}
-              className="text-base leading-relaxed text-muted-foreground md:text-lg"
-            >
-              Engineering discipline for analytics. Version control, CI/CD, and
-              testing — because &apos;I&apos;ll just update production&apos;
-              isn&apos;t a deployment strategy.
-            </motion.p>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4 }}
-              className="flex flex-col gap-4 pt-4 sm:flex-row"
-            >
-              <Link href="/contact?service=devops-assessment">
-                <Button className="group w-full rounded-full bg-brand-red px-6 py-4 text-sm font-bold text-white shadow-lg shadow-brand-red/20 transition-all hover:bg-brand-red/90 sm:w-auto">
-                  Assess DataOps Maturity
-                  <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
-                </Button>
-              </Link>
-            </motion.div>
-          </div>
-
-          {/* Right visualization - Azure DevOps Pipeline */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95, x: 20 }}
-            animate={{ opacity: 1, scale: 1, x: 0 }}
-            transition={{ delay: 0.3, duration: 0.8 }}
-            className="relative hidden aspect-square max-h-[480px] w-full items-center justify-center p-8 md:aspect-[4/3] lg:flex"
-          >
-            {/* Rich Glassmorphic Ambient Backing */}
-            <div className="absolute inset-4 z-0 transform overflow-hidden rounded-[3rem] border border-white/80 bg-white/40 shadow-[0_20px_80px_-20px_rgba(0,116,204,0.15)] backdrop-blur-3xl transition-transform duration-700 hover:scale-[1.01] lg:inset-8">
-              {/* Inner Architectural Grid */}
-              <div className="absolute inset-0 bg-[linear-gradient(to_right,#0074cc0A_1px,transparent_1px),linear-gradient(to_bottom,#0074cc0A_1px,transparent_1px)] bg-[size:20px_20px] [mask-image:radial-gradient(ellipse_70%_70%_at_50%_50%,#000_20%,transparent_100%)]" />
-
-              {/* Soft Internal Glowing Orbs */}
-              <motion.div
-                animate={{ scale: [1, 1.2, 1], opacity: [0.3, 0.5, 0.3] }}
-                transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-                className="pointer-events-none absolute -right-32 -top-32 h-80 w-80 rounded-full bg-[#0074CC]/20 blur-[80px]"
-              />
-              <motion.div
-                animate={{ scale: [1, 1.3, 1], opacity: [0.2, 0.4, 0.2] }}
-                transition={{ duration: 10, repeat: Infinity, ease: "easeInOut", delay: 2 }}
-                className="pointer-events-none absolute -bottom-32 -left-32 h-80 w-80 rounded-full bg-[#0074CC]/20 blur-[80px]"
-              />
-            </div>
-
-            <div className="relative h-full w-full flex flex-col items-center justify-center z-10 p-6">
-              <div className="absolute inset-0 bg-gradient-to-br from-[#0074CC]/5 to-transparent blur-3xl" />
-
-              {/* DevOps Core */}
-              <div className="relative z-20 flex w-full max-w-sm flex-col gap-6">
-                
-                {/* Header with Azure Icon */}
-                <div className="flex items-center gap-4 rounded-2xl border border-border bg-white/80 p-4 shadow-sm backdrop-blur-sm">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#0074CC]/10">
-                    <Image src="/svg/azure-2.svg" alt="Azure DevOps" width={24} height={24} />
-                  </div>
-                  <div>
-                    <h3 className="text-sm font-bold text-foreground">Azure DevOps</h3>
-                    <p className="text-xs font-medium text-muted-foreground">Continuous Integration</p>
-                  </div>
-                  <motion.div
-                    animate={{ opacity: [0.4, 1, 0.4] }}
-                    transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-                    className="ml-auto h-2 w-2 rounded-full bg-emerald-500"
-                  />
-                </div>
-
-                {/* Pipeline Steps */}
-                <div className="relative flex flex-col gap-4 pl-6">
-                  {/* Vertical Line */}
-                  <div className="absolute bottom-6 left-[2.2rem] top-6 w-0.5 bg-border">
-                    <motion.div
-                      animate={{ height: ["0%", "100%", "0%"], top: ["0%", "0%", "100%"] }}
-                      transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-                      className="absolute left-0 w-full bg-[#0074CC]"
-                    />
-                  </div>
-
-                  {[
-                    { name: "Source Control", status: "sync", delay: 0 },
-                    { name: "Build Pipeline", status: "run", delay: 0.5 },
-                    { name: "Data Validation", status: "check", delay: 1 },
-                    { name: "Deploy to Prod", status: "done", delay: 1.5 },
-                  ].map((step, i) => (
-                    <motion.div
-                      key={i}
-                      initial={{ opacity: 0, x: -20 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: 0.5 + i * 0.1 }}
-                      className="relative z-10 flex items-center gap-4 pl-8"
-                    >
-                      {/* Node Indicator */}
-                      <motion.div
-                        animate={{
-                          borderColor: ["#e5e7eb", "#0074CC", "#e5e7eb"],
-                          backgroundColor: ["#ffffff", "rgba(0,116,204,0.1)", "#ffffff"],
-                        }}
-                        transition={{ duration: 3, delay: step.delay, repeat: Infinity }}
-                        className="absolute left-[-1.15rem] flex h-5 w-5 items-center justify-center rounded-full border-2 border-border bg-white"
-                      >
-                        <div className="h-2 w-2 rounded-full bg-[#0074CC]" />
-                      </motion.div>
-
-                      {/* Step Card */}
-                      <div className="flex w-full items-center justify-between rounded-xl border border-border bg-white px-4 py-3 shadow-sm transition-colors hover:border-[#0074CC]/50">
-                        <span className="text-sm font-semibold text-foreground">{step.name}</span>
-                        {step.status === "done" ? (
-                          <CheckCircle className="h-4 w-4 text-emerald-500" />
-                        ) : (
-                          <motion.div
-                            animate={{ rotate: 360 }}
-                            transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
-                            className="h-4 w-4 rounded-full border-2 border-muted-foreground/30 border-t-[#0074CC]"
-                          />
-                        )}
-                      </div>
-                    </motion.div>
-                  ))}
-                </div>
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-emerald-700">
+                <CheckCircle2 className="h-4 w-4" />
+              </span>
+              <div className="min-w-0 flex-1">
+                <p className="text-[13px] font-semibold text-slate-900">
+                  <span className="mr-1.5 font-mono text-[11px] text-slate-400">
+                    0{i + 1}
+                  </span>
+                  {s.name}
+                </p>
+                <p className="text-[11px] text-slate-500">{s.detail}</p>
               </div>
-            </div>
-          </motion.div>
+              <span className="font-mono text-[11px] font-semibold text-slate-500">
+                {s.time}
+              </span>
+            </li>
+          ))}
+        </ol>
+        <div className="mt-4 flex items-center justify-between rounded-lg bg-slate-50 px-4 py-2.5 lg-short:mt-3">
+          <span className="flex items-center gap-2 text-[12px] font-semibold text-slate-700">
+            <Rocket className="h-3.5 w-3.5 text-[#0067B8]" /> Deployed Tuesday
+            2:14 PM
+          </span>
+          <span className="font-mono text-[11px] font-semibold text-emerald-700">
+            Total 4m 38s
+          </span>
         </div>
-      </div>
-    </section>
+      </VisualCard>
+      <FloatChip className="-right-4 -top-5">
+        <ShieldCheck className="h-4 w-4 text-[#0067B8]" />
+        Branch policy:{" "}
+        <span className="text-slate-500">no direct pushes to main</span>
+      </FloatChip>
+      <FloatChip className="-bottom-6 -left-6" delay={1.25}>
+        <Clock className="h-4 w-4 text-[#0067B8]" />
+        No more deployment weekends
+      </FloatChip>
+    </div>
   );
 }
+
+export function DevOpsHero({ stack } = {}) {
+  return (
+    <ProductHero
+      stack={stack}
+      logo="/svg/azure-devops.svg"
+      eyebrow="Azure DevOps · DataOps"
+      srPrefix="DataOps and Azure DevOps implementation"
+      title={["Ship data changes", "with confidence."]}
+      lead="Version control, CI/CD, and testing — because “I'll just update production” isn't a deployment strategy."
+      cta={{
+        label: "Assess Your DataOps Maturity",
+        href: "/contact?service=devops-assessment",
+      }}
+      secondary={{ label: "Explore DataOps", href: "#why-devops" }}
+      trust={[
+        [GitBranch, "Every change version-controlled"],
+        [FlaskConical, "Automated tests before production"],
+        [Rocket, "Deploys in minutes, during business hours"],
+      ]}
+      visual={<PipelineVisual />}
+    />
+  );
+}
+
+export function DevOpsBand() {
+  return (
+    <ProductBand
+      id="devops-band"
+      label="DataOps, end to end"
+      items={[
+        [GitBranch, "Git Repositories"],
+        [Workflow, "YAML Pipelines"],
+        [GitPullRequest, "Pull Requests"],
+        [FlaskConical, "Automated Tests"],
+        [Layers, "Dev / Test / Prod"],
+        [Boxes, "Terraform"],
+      ]}
+    />
+  );
+}
+
+export const DevOpsBenefits = withVisuals([
+  {
+    kind: "rows",
+    icon: GitBranch,
+    title: "Repository",
+    tag: "main",
+    rows: [
+      {
+        label: "/adf",
+        sub: "Data Factory pipelines",
+        value: "Versioned",
+        state: "ok",
+      },
+      {
+        label: "/databricks",
+        sub: "Notebooks",
+        value: "Versioned",
+        state: "ok",
+      },
+      {
+        label: "/sql",
+        sub: "Warehouse schema",
+        value: "Versioned",
+        state: "ok",
+      },
+      {
+        label: "/powerbi",
+        sub: "Semantic models & reports",
+        value: "Versioned",
+        state: "ok",
+      },
+    ],
+  },
+  {
+    kind: "flow",
+    icon: Workflow,
+    title: "CI/CD pipeline",
+    tag: "YAML",
+    steps: [
+      { label: "Commit" },
+      { label: "Build", state: "ok" },
+      { label: "Test", state: "ok" },
+      { label: "Dev → Test", state: "ok" },
+      { label: "Prod (approval)", state: "warn" },
+    ],
+    note: "Same steps every time — no manual copying",
+  },
+  {
+    kind: "rows",
+    icon: GitPullRequest,
+    title: "Pull request policy",
+    tag: "main",
+    rows: [
+      { label: "Minimum reviewers", value: "1 approval", state: "ok" },
+      { label: "Build must pass", value: "Required", state: "ok" },
+      { label: "Linked work item", value: "Required", state: "ok" },
+      { label: "Direct pushes to main", value: "Blocked", state: "bad" },
+    ],
+  },
+  {
+    kind: "rows",
+    icon: FlaskConical,
+    title: "Data tests",
+    tag: "dbt",
+    rows: [
+      {
+        label: "orders.order_id",
+        sub: "unique · not_null",
+        value: "Pass",
+        state: "ok",
+      },
+      {
+        label: "orders.amount",
+        sub: "accepted range",
+        value: "Pass",
+        state: "ok",
+      },
+      {
+        label: "customers → orders",
+        sub: "relationships",
+        value: "Pass",
+        state: "ok",
+      },
+      {
+        label: "fx_rates freshness",
+        sub: "< 24 hours",
+        value: "Warn",
+        state: "warn",
+      },
+    ],
+  },
+  {
+    kind: "tiles",
+    icon: Layers,
+    title: "Environments",
+    tiles: [
+      { label: "Dev", value: "Feature work", sub: "Each engineer isolated" },
+      { label: "Test", value: "Integration", sub: "Prod-like data" },
+      { label: "Prod", value: "Locked", sub: "Pipeline deploys only" },
+      {
+        label: "Config",
+        value: "Per environment",
+        sub: "No hard-coded values",
+      },
+    ],
+  },
+  {
+    kind: "rows",
+    icon: Rocket,
+    title: "Recent deployments",
+    tag: "Prod",
+    rows: [
+      {
+        label: "Order-level revenue model",
+        sub: "Tue 2:14 PM",
+        value: "4m 38s",
+        state: "ok",
+      },
+      {
+        label: "Store hierarchy fix",
+        sub: "Mon 11:02 AM",
+        value: "3m 51s",
+        state: "ok",
+      },
+      {
+        label: "Inventory snapshot pipeline",
+        sub: "Fri 3:40 PM",
+        value: "4m 12s",
+        state: "ok",
+      },
+    ],
+    note: "Small changes, shipped daily",
+  },
+]);

@@ -1,10 +1,30 @@
 // @ts-nocheck
+import { generateBreadcrumbSchema, generateRouteMetadata } from "@/lib/seo";
+
+// Sets canonical, Open Graph and Twitter tags for this route
+// (otherwise the root layout's canonical "/" is inherited).
 export const metadata = {
-  title: "Data Maturity Assessment | Microsoft Fabric & Azure Analytics | Groot Analytics",
-  description: "Evaluate your data maturity across six dimensions. Groot Analytics delivers assessments that reveal gaps in your Microsoft Fabric, Power BI, and Azure analytics capabilities.",
-  keywords: "data maturity assessment, Microsoft Fabric assessment, Azure analytics maturity, Power BI governance assessment, Fabric readiness",
+  ...generateRouteMetadata("maturityAssessment"),
 };
 
+const breadcrumbSchema = generateBreadcrumbSchema([
+  { name: "Home", path: "/" },
+  { name: "Services", path: "/services" },
+  { name: "Define Your Roadmap", path: "/services/define-your-roadmap" },
+  {
+    name: "Maturity Assessment",
+    path: "/services/define-your-roadmap/maturity-assessment",
+  },
+]);
+
 export default function Layout({ children }) {
-  return <>{children}</>;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      {children}
+    </>
+  );
 }

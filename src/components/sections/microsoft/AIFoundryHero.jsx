@@ -1,183 +1,248 @@
 // @ts-nocheck
 "use client";
-import { createMulberry32 } from "@/lib/prng";
-import { Button } from "@/components/ui/Button";
-import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
-import Image from "next/image";
-import Link from "next/link";
 
-export function AIFoundryHero() {
-  const reduceMotion = useReducedMotion();
+/* Azure AI Foundry — hero, feature band and benefit previews.
+   The visual is a grounded RAG answer with citations and evaluation scores
+   (taken from the page's service-technician case study). */
 
+import {
+  Activity,
+  Bot,
+  Boxes,
+  Cpu,
+  Database,
+  Eye,
+  FileText,
+  Gauge,
+  Search,
+  ShieldCheck,
+  Wrench,
+} from "lucide-react";
+import {
+  FloatChip,
+  ProductBand,
+  ProductHero,
+  VisualCard,
+  withVisuals,
+} from "./ProductHero";
+
+function RagVisual() {
   return (
-    <section className="relative flex min-h-[100dvh] items-center overflow-hidden bg-background pt-28 pb-10 text-foreground">
-      {/* Animated Cinematic Background Accents */}
-      <motion.div
-        animate={
-          reduceMotion
-            ? { scale: 1, opacity: 0.65 }
-            : { scale: [1, 1.05, 1], opacity: [0.5, 0.8, 0.5] }
+    <div className="relative" aria-hidden="true">
+      <VisualCard
+        icon={Wrench}
+        iconClass="bg-violet-50 text-violet-700 ring-violet-100"
+        title="Service technician assistant"
+        sub="Azure AI Foundry · grounded in 10,000+ documents"
+        badge={
+          <span className="rounded-md border border-emerald-200 bg-emerald-50 px-2 py-1 text-[11px] font-semibold text-emerald-700">
+            Answered in 2.1s
+          </span>
         }
-        transition={
-          reduceMotion
-            ? { duration: 0 }
-            : { duration: 10, repeat: Infinity, ease: "easeInOut" }
-        }
-        className="pointer-events-none absolute right-0 top-0 h-[600px] w-[600px] rounded-full bg-forest/5 blur-[150px]"
-      />
-      <motion.div
-        animate={
-          reduceMotion
-            ? { scale: 1, opacity: 0.55 }
-            : { scale: [1, 1.1, 1], opacity: [0.4, 0.7, 0.4] }
-        }
-        transition={
-          reduceMotion
-            ? { duration: 0 }
-            : { duration: 12, repeat: Infinity, ease: "easeInOut", delay: 2 }
-        }
-        className="pointer-events-none absolute bottom-0 left-0 h-[600px] w-[600px] rounded-full bg-forest/5 blur-[150px]"
-      />
-
-      <div className="container relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
-          {/* Left content */}
-          <div className="space-y-6">
-            <motion.h1
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-              className="text-balance text-3xl font-bold leading-tight tracking-tight text-foreground antialiased md:text-4xl lg:text-5xl xl:text-6xl"
-            >
-              <span className="mb-4 block text-sm font-semibold uppercase tracking-widest text-forest">
-                Azure AI
-              </span>
-              Azure AI Foundry
-            </motion.h1>
-
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 }}
-              className="max-w-2xl text-balance py-2 text-base font-normal leading-relaxed text-muted-foreground/90 antialiased md:text-lg"
-            >
-              From prototype to production. The platform for building AI
-              applications that actually ship.
-            </motion.p>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4 }}
-              className="flex flex-col gap-4 pt-4 sm:flex-row"
-            >
-              <Button
-                asChild
-                className="group w-full rounded-full bg-forest px-6 py-4 text-sm font-bold text-white shadow-lg shadow-forest/20 transition-all hover:bg-forest/90 sm:w-auto"
-              >
-                <Link href="/contact?service=ai-foundry">
-                  Discuss Your AI Project
-                  <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
-                </Link>
-              </Button>
-            </motion.div>
+      >
+        <div className="space-y-3 lg-short:space-y-2.5">
+          <div className="ml-auto max-w-[82%] rounded-2xl rounded-tr-sm bg-[#0067B8] px-4 py-2.5 text-[13px] text-white">
+            Error E-214 on the infusion pump after install. What&apos;s the fix?
           </div>
-
-          {/* Right visualization - Azure AI Studio */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95, x: 20 }}
-            animate={{ opacity: 1, scale: 1, x: 0 }}
-            transition={{ delay: 0.3, duration: 0.8 }}
-            className="relative hidden aspect-square max-h-[480px] w-full items-center justify-center p-8 md:aspect-[4/3] lg:flex"
-          >
-            {/* Rich Glassmorphic Ambient Backing */}
-            <div className="absolute inset-4 z-0 transform overflow-hidden rounded-[3rem] border border-white/80 bg-white/40 shadow-[0_20px_80px_-20px_rgba(0,120,212,0.15)] backdrop-blur-3xl transition-transform duration-700 hover:scale-[1.01] lg:inset-8">
-              {/* Inner Architectural Grid */}
-              <div className="absolute inset-0 bg-[linear-gradient(to_right,#0078d40A_1px,transparent_1px),linear-gradient(to_bottom,#0078d40A_1px,transparent_1px)] bg-[size:20px_20px] [mask-image:radial-gradient(ellipse_70%_70%_at_50%_50%,#000_20%,transparent_100%)]" />
-
-              {/* Soft Internal Glowing Orbs */}
-              <motion.div
-                animate={{ scale: [1, 1.2, 1], opacity: [0.2, 0.4, 0.2] }}
-                transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-                className="pointer-events-none absolute -right-32 -top-32 h-80 w-80 rounded-full bg-[#0078D4]/20 blur-[80px]"
-              />
-              <motion.div
-                animate={{ scale: [1, 1.3, 1], opacity: [0.1, 0.3, 0.1] }}
-                transition={{ duration: 10, repeat: Infinity, ease: "easeInOut", delay: 2 }}
-                className="pointer-events-none absolute -bottom-32 -left-32 h-80 w-80 rounded-full bg-[#0078D4]/20 blur-[80px]"
-              />
+          <div className="max-w-[94%] rounded-2xl rounded-tl-sm border border-slate-200 bg-white px-4 py-3 text-[13px] leading-relaxed text-slate-700 shadow-sm">
+            E-214 means the pressure sensor isn&apos;t calibrated. Run
+            calibration from Service Menu 3, then re-seat the sensor cable{" "}
+            <sup className="font-semibold text-[#0067B8]">[1]</sup>. If it
+            repeats, replace the sensor (part 44-210){" "}
+            <sup className="font-semibold text-[#0067B8]">[2]</sup>.
+            <div className="mt-2 space-y-1">
+              {[
+                "[1] Service manual · p. 42",
+                "[2] Parts catalog · sensors",
+              ].map((s) => (
+                <p
+                  key={s}
+                  className="flex items-center gap-1.5 text-[11px] font-medium text-slate-500"
+                >
+                  <FileText className="h-3 w-3" /> {s}
+                </p>
+              ))}
             </div>
-
-            <div className="relative h-full w-full flex flex-col items-center justify-center font-sans z-10">
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0078D4]/5 to-transparent blur-2xl" />
-
-              {/* Central AI Node */}
-              <motion.div
-                initial={{ y: 0 }}
-                animate={{ y: [-10, 10, -10] }}
-                transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute z-20 flex h-32 w-32 items-center justify-center rounded-[2rem] border border-[#0078D4]/20 bg-white shadow-2xl overflow-hidden group"
-              >
-                <div className="absolute inset-0 bg-gradient-to-b from-[#0078D4]/5 to-transparent" />
-                <Image src="/svg/azureai-color.svg" alt="Azure AI" width={64} height={64} className="relative z-10 transition-transform duration-500 group-hover:scale-110" />
-                
-                {/* AI Pulse */}
-                <motion.div
-                  animate={{ scale: [1, 1.5, 1], opacity: [0.5, 0, 0.5] }}
-                  transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-                  className="absolute inset-0 rounded-[2rem] border border-[#0078D4]"
-                />
-              </motion.div>
-
-              {/* Neural Network Nodes */}
-              <div className="absolute inset-0 z-10">
-                {[
-                  { angle: 0, delay: 0 },
-                  { angle: 72, delay: 0.2 },
-                  { angle: 144, delay: 0.4 },
-                  { angle: 216, delay: 0.6 },
-                  { angle: 288, delay: 0.8 },
-                ].map((node, i) => {
-                  const radius = 120;
-                  const x = Math.cos((node.angle * Math.PI) / 180) * radius;
-                  const y = Math.sin((node.angle * Math.PI) / 180) * radius;
-
-                  return (
-                    <motion.div
-                      key={i}
-                      animate={{
-                        x: [x, x + (Math.random() * 10 - 5), x],
-                        y: [y, y + (Math.random() * 10 - 5), y],
-                      }}
-                      transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", delay: node.delay }}
-                      className="absolute left-1/2 top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-xl border border-border bg-white shadow-lg"
-                      style={{ transform: `translate(calc(-50% + ${x}px), calc(-50% + ${y}px))` }}
-                    >
-                      <div className="h-3 w-3 rounded-full bg-[#0078D4]/50" />
-                      {/* Connection Line to Center */}
-                      <svg className="absolute inset-0 h-[240px] w-[240px] overflow-visible" style={{ transform: `translate(${-x}px, ${-y}px)` }}>
-                        <motion.line
-                          x1={120 + x}
-                          y1={120 + y}
-                          x2="120"
-                          y2="120"
-                          stroke="#0078D4"
-                          strokeWidth="1.5"
-                          strokeDasharray="4 4"
-                          animate={{ strokeDashoffset: [0, -10] }}
-                          transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
-                          className="opacity-30"
-                        />
-                      </svg>
-                    </motion.div>
-                  );
-                })}
+          </div>
+          <div className="grid grid-cols-3 gap-2">
+            {[
+              ["Groundedness", "4.8 / 5"],
+              ["Relevance", "4.6 / 5"],
+              ["Safety", "Passed"],
+            ].map(([k, v]) => (
+              <div key={k} className="rounded-lg bg-slate-50 px-3 py-2">
+                <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-500">
+                  {k}
+                </p>
+                <p className="text-[13px] font-semibold text-slate-900">{v}</p>
               </div>
-            </div>
-          </motion.div>
+            ))}
+          </div>
         </div>
-      </div>
-    </section>
+      </VisualCard>
+      <FloatChip className="-right-4 -top-5">
+        <Search className="h-4 w-4 text-[#0067B8]" />
+        Azure AI Search{" "}
+        <span className="text-slate-500">· hybrid retrieval</span>
+      </FloatChip>
+      <FloatChip className="-bottom-6 -left-6" delay={1.25}>
+        <Gauge className="h-4 w-4 text-[#0067B8]" />
+        15+ min → seconds <span className="text-slate-500">per answer</span>
+      </FloatChip>
+    </div>
   );
 }
+
+export function AIFoundryHero({ stack } = {}) {
+  return (
+    <ProductHero
+      stack={stack}
+      logo="/svg/azureai-color.svg"
+      eyebrow="Azure AI Foundry · Production AI"
+      srPrefix="Azure AI Foundry development"
+      title={["From prototype", "to production."]}
+      lead="The platform for building AI applications that actually ship — grounded in your data, observable, and governed from day one."
+      cta={{
+        label: "Discuss Your AI Project",
+        href: "/contact?service=ai-foundry",
+      }}
+      secondary={{ label: "Explore AI Foundry", href: "#why-ai-foundry" }}
+      trust={[
+        [Database, "Grounded in your own data (RAG)"],
+        [Activity, "Evaluation and tracing built in"],
+        [ShieldCheck, "Responsible AI controls"],
+      ]}
+      visual={<RagVisual />}
+      glow="bg-violet-100/50"
+    />
+  );
+}
+
+export function AIFoundryBand() {
+  return (
+    <ProductBand
+      id="ai-foundry-band"
+      label="Azure AI Foundry, end to end"
+      items={[
+        [Boxes, "Model Catalog"],
+        [Bot, "Agent Service"],
+        [Search, "RAG & AI Search"],
+        [Gauge, "Evaluations"],
+        [ShieldCheck, "Content Safety"],
+        [Database, "Fabric Integration"],
+      ]}
+    />
+  );
+}
+
+export const AIFoundryBenefits = withVisuals([
+  {
+    kind: "rows",
+    icon: Boxes,
+    title: "Model catalog",
+    tag: "One platform",
+    rows: [
+      {
+        label: "GPT-4o",
+        sub: "Azure OpenAI · chat & reasoning",
+        value: "Deployed",
+        state: "ok",
+      },
+      {
+        label: "text-embedding-3-large",
+        sub: "Azure OpenAI · embeddings",
+        value: "Deployed",
+        state: "ok",
+      },
+      {
+        label: "Llama 3.1 70B",
+        sub: "Open model · evaluation",
+        value: "Testing",
+        state: "warn",
+      },
+      {
+        label: "Phi-3 mini",
+        sub: "Small model · edge use",
+        value: "Available",
+        state: "off",
+      },
+    ],
+  },
+  {
+    kind: "flow",
+    icon: Bot,
+    title: "Agent workflow",
+    tag: "Agent Service",
+    steps: [
+      { label: "Ticket opened" },
+      { label: "Agent reads ticket", state: "ok" },
+      { label: "Searches docs", state: "ok" },
+      { label: "Drafts fix + parts", state: "ok" },
+      { label: "Tech approves", state: "warn" },
+    ],
+  },
+  {
+    kind: "chat",
+    icon: Database,
+    title: "Grounded answers",
+    q: "What torque spec for the pump mounting bolts?",
+    a: "12 N·m for the four M6 mounting bolts, tightened in a cross pattern.",
+    sources: ["Install guide · p. 18", "Spec sheet · rev C"],
+  },
+  {
+    kind: "tiles",
+    icon: Eye,
+    title: "Observability",
+    tag: "Last 7 days",
+    tiles: [
+      { label: "Requests", value: "18,420", sub: "Traced end to end" },
+      { label: "p95 latency", value: "2.4s", sub: "Retrieval + generation" },
+      { label: "Groundedness", value: "4.7 / 5", sub: "Automated evaluation" },
+      { label: "Cost", value: "Per request", sub: "Tracked by use case" },
+    ],
+  },
+  {
+    kind: "rows",
+    icon: ShieldCheck,
+    title: "Responsible AI",
+    tag: "Content safety",
+    rows: [
+      { label: "Harmful content filters", value: "On", state: "ok" },
+      { label: "Prompt-injection shield", value: "On", state: "ok" },
+      { label: "Answers without citations", value: "Blocked", state: "bad" },
+      { label: "Human review queue", value: "Low-confidence", state: "warn" },
+    ],
+  },
+  {
+    kind: "rows",
+    icon: Cpu,
+    title: "Enterprise deployment",
+    tag: "Your tenant",
+    rows: [
+      {
+        label: "Private networking",
+        sub: "No public endpoints",
+        value: "Enabled",
+        state: "ok",
+      },
+      {
+        label: "Managed identity",
+        sub: "No keys in code",
+        value: "Enabled",
+        state: "ok",
+      },
+      {
+        label: "Data residency",
+        sub: "Region-pinned",
+        value: "Configured",
+        state: "ok",
+      },
+      {
+        label: "Autoscale",
+        sub: "Provisioned throughput",
+        value: "Configured",
+        state: "ok",
+      },
+    ],
+  },
+]);

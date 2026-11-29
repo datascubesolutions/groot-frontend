@@ -4,20 +4,20 @@
 import { siteConfig } from "@/config/site.config";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { FOOTER_LINKS } from "@/lib/constants/navigation";
-import { 
-  Linkedin, 
-  Mail, 
+import {
+  Linkedin,
+  Mail,
   Twitter,
-  TrendingUp, 
-  Database, 
-  BarChart, 
+  TrendingUp,
+  Database,
+  BarChart,
   Brain,
-  Users, 
-  Briefcase, 
+  Users,
+  Briefcase,
   Globe,
-  Building2, 
-  Lightbulb, 
-  FileText
+  Building2,
+  Lightbulb,
+  FileText,
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -28,11 +28,11 @@ const FOOTER_ICONS = {
   "Decision Intelligence": BarChart,
   "AI That Ships": Brain,
   "About Us": Users,
-  "Careers": Briefcase,
+  Careers: Briefcase,
   "Contact Us": Globe,
-  "Industries": Building2,
-  "Solutions": Lightbulb,
-  "Blog": FileText,
+  Industries: Building2,
+  Solutions: Lightbulb,
+  Blog: FileText,
 };
 
 export function Footer() {
@@ -88,16 +88,22 @@ export function Footer() {
                 {FOOTER_LINKS.services.map((link) => {
                   const Icon = FOOTER_ICONS[link.label];
                   return (
-                  <li key={link.label}>
-                    <Link
-                      href={link.href}
-                      className="group flex items-center gap-2 text-birch/70 transition-all hover:translate-x-1 hover:text-primary"
-                    >
-                      {Icon && <Icon size={16} className="text-primary/70 transition-colors group-hover:text-primary" />}
-                      <span>{link.label}</span>
-                    </Link>
-                  </li>
-                )})}
+                    <li key={link.label}>
+                      <Link
+                        href={link.href}
+                        className="group flex items-center gap-2 text-birch/70 transition-all hover:translate-x-1 hover:text-primary-bright"
+                      >
+                        {Icon && (
+                          <Icon
+                            size={16}
+                            className="text-primary-bright/70 transition-colors group-hover:text-primary-bright"
+                          />
+                        )}
+                        <span>{link.label}</span>
+                      </Link>
+                    </li>
+                  );
+                })}
               </ul>
             </ScrollReveal>
           </div>
@@ -109,16 +115,22 @@ export function Footer() {
                 {FOOTER_LINKS.company.map((link) => {
                   const Icon = FOOTER_ICONS[link.label];
                   return (
-                  <li key={link.label}>
-                    <Link
-                      href={link.href}
-                      className="group flex items-center gap-2 text-birch/70 transition-all hover:translate-x-1 hover:text-primary"
-                    >
-                      {Icon && <Icon size={16} className="text-primary/70 transition-colors group-hover:text-primary" />}
-                      <span>{link.label}</span>
-                    </Link>
-                  </li>
-                )})}
+                    <li key={link.label}>
+                      <Link
+                        href={link.href}
+                        className="group flex items-center gap-2 text-birch/70 transition-all hover:translate-x-1 hover:text-primary-bright"
+                      >
+                        {Icon && (
+                          <Icon
+                            size={16}
+                            className="text-primary-bright/70 transition-colors group-hover:text-primary-bright"
+                          />
+                        )}
+                        <span>{link.label}</span>
+                      </Link>
+                    </li>
+                  );
+                })}
               </ul>
             </ScrollReveal>
           </div>
@@ -130,16 +142,22 @@ export function Footer() {
                 {FOOTER_LINKS.resources.map((link) => {
                   const Icon = FOOTER_ICONS[link.label];
                   return (
-                  <li key={link.label}>
-                    <Link
-                      href={link.href}
-                      className="group flex items-center gap-2 text-birch/70 transition-all hover:translate-x-1 hover:text-primary"
-                    >
-                      {Icon && <Icon size={16} className="text-primary/70 transition-colors group-hover:text-primary" />}
-                      <span>{link.label}</span>
-                    </Link>
-                  </li>
-                )})}
+                    <li key={link.label}>
+                      <Link
+                        href={link.href}
+                        className="group flex items-center gap-2 text-birch/70 transition-all hover:translate-x-1 hover:text-primary-bright"
+                      >
+                        {Icon && (
+                          <Icon
+                            size={16}
+                            className="text-primary-bright/70 transition-colors group-hover:text-primary-bright"
+                          />
+                        )}
+                        <span>{link.label}</span>
+                      </Link>
+                    </li>
+                  );
+                })}
               </ul>
             </ScrollReveal>
           </div>
@@ -148,20 +166,20 @@ export function Footer() {
         {/* Bottom */}
         <ScrollReveal delay={0.4}>
           <div className="flex flex-col items-center justify-between gap-4 border-t border-birch/10 pt-8 md:flex-row md:gap-6 md:pt-10">
-            <p className="text-sm text-birch/50">
+            <p className="text-sm text-birch/60">
               © <span suppressHydrationWarning>{new Date().getFullYear()}</span>{" "}
               {siteConfig.name}. All rights reserved.
             </p>
-            <div className="flex gap-6 text-sm text-birch/50">
+            <div className="flex gap-6 text-sm text-birch/60">
               <Link
                 href="/privacy"
-                className="transition-colors hover:text-primary"
+                className="transition-colors hover:text-primary-bright"
               >
                 Privacy Policy
               </Link>
               <Link
                 href="/terms"
-                className="transition-colors hover:text-primary"
+                className="transition-colors hover:text-primary-bright"
               >
                 Terms of Service
               </Link>

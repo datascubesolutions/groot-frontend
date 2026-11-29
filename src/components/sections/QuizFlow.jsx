@@ -7,20 +7,20 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/RadioGroup";
 import { cn } from "@/lib/utils";
 import { Label } from "@radix-ui/react-label";
 import {
-    animate,
-    AnimatePresence,
-    motion,
-    useMotionValue,
-    useTransform,
+  animate,
+  AnimatePresence,
+  motion,
+  useMotionValue,
+  useTransform,
 } from "framer-motion";
 import {
-    ArrowLeft,
-    ArrowRight,
-    Calendar,
-    CheckCircle2,
-    Download,
-    Mail,
-    TrendingUp,
+  ArrowLeft,
+  ArrowRight,
+  Calendar,
+  CheckCircle2,
+  Download,
+  Mail,
+  TrendingUp,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
@@ -375,90 +375,101 @@ export function QuizFlow({ onComplete }) {
             Free Maturity Check
           </motion.span>
 
-      <motion.div
-        initial={{ y: 20, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.5, delay: 0.1 }}
-        className="mb-4"
-      >
-        <h2 className="mb-2 text-[2rem] font-extrabold tracking-tight text-foreground sm:text-4xl md:text-[2.75rem]">
-          Get Your <span className="text-forest">Data Readiness Score</span>
-        </h2>
-      </motion.div>
-
-      <motion.p
-        initial={{ y: 20, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.5, delay: 0.2 }}
-        className="mx-auto mb-8 max-w-xl text-base font-medium leading-relaxed text-muted-foreground sm:text-lg"
-      >
-        Answer 7 quick questions to find out:
-      </motion.p>
-
-      <ul className="mx-auto mb-9 max-w-md space-y-3.5 text-left sm:mb-10">
-        {[
-          "Where you stand on data maturity",
-          "Your recommended starting point",
-          "A personalized roadmap",
-        ].map((text, i) => (
-          <motion.li
-            key={i}
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.4, delay: 0.3 + i * 0.1 }}
-            className="flex items-center gap-3.5 rounded-xl border border-border/60 bg-muted/30 px-3 py-2.5"
+          <motion.div
+            initial={{ y: 20, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="mb-4"
           >
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-forest/20 bg-forest/10 text-forest">
-              <CheckCircle2 className="h-[18px] w-[18px]" strokeWidth={2.5} />
-            </div>
-            <span className="text-base font-medium text-foreground/85 sm:text-lg">
-              {text}
+            <h2 className="mb-2 text-[2rem] font-extrabold tracking-tight text-foreground sm:text-4xl md:text-[2.75rem]">
+              Get Your <span className="text-forest">Data Readiness Score</span>
+            </h2>
+          </motion.div>
+
+          <motion.p
+            initial={{ y: 20, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+            className="mx-auto mb-8 max-w-xl text-base font-medium leading-relaxed text-muted-foreground sm:text-lg"
+          >
+            Answer 7 quick questions to find out:
+          </motion.p>
+
+          <ul className="mx-auto mb-9 max-w-md space-y-3.5 text-left sm:mb-10">
+            {[
+              "Where you stand on data maturity",
+              "Your recommended starting point",
+              "A personalized roadmap",
+            ].map((text, i) => (
+              <motion.li
+                key={i}
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.4, delay: 0.3 + i * 0.1 }}
+                className="flex items-center gap-3.5 rounded-xl border border-border/60 bg-muted/30 px-3 py-2.5"
+              >
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-forest/20 bg-forest/10 text-forest">
+                  <CheckCircle2
+                    className="h-[18px] w-[18px]"
+                    strokeWidth={2.5}
+                  />
+                </div>
+                <span className="text-base font-medium text-foreground/85 sm:text-lg">
+                  {text}
+                </span>
+              </motion.li>
+            ))}
+          </ul>
+
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.6 }}
+            className="mb-7 flex items-center justify-center gap-2 text-sm font-semibold text-muted-foreground sm:mb-8"
+          >
+            <span className="relative flex h-2.5 w-2.5">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-forest/80 opacity-70"></span>
+              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-forest"></span>
             </span>
-          </motion.li>
-        ))}
-      </ul>
+            Takes about 2 minutes
+          </motion.div>
 
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.6 }}
-        className="mb-7 flex items-center justify-center gap-2 text-sm font-semibold text-muted-foreground sm:mb-8"
-      >
-        <span className="relative flex h-2.5 w-2.5">
-          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-forest/80 opacity-70"></span>
-          <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-forest"></span>
-        </span>
-        Takes about 2 minutes
-      </motion.div>
-
-      <motion.div
-        initial={{ y: 20, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ delay: 0.7 }}
-      >
-        <Button
-          onClick={() => setStep("questions")}
-          size="lg"
-          className="group relative isolate w-full overflow-hidden rounded-xl bg-forest px-7 py-4 text-base font-bold text-white shadow-[0_12px_30px_-10px_rgba(6,95,70,0.55)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-forest/90 hover:shadow-[0_18px_35px_-12px_rgba(6,95,70,0.6)] sm:w-auto sm:min-w-[260px] sm:px-10 sm:py-6 sm:text-lg"
-        >
-          <motion.span
-            aria-hidden
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_40%,rgba(255,255,255,0.22),transparent_55%)]"
-            animate={{ opacity: [0.35, 0.6, 0.35] }}
-            transition={{ duration: 2.2, ease: "easeInOut", repeat: Infinity }}
-          />
-          <span className="relative z-10 inline-flex items-center justify-center gap-2">
-            <span>Start Assessment</span>
-            <motion.span
-              className="inline-flex"
-              animate={{ x: [0, 2.5, 0] }}
-              transition={{ duration: 1.6, ease: "easeInOut", repeat: Infinity }}
+          <motion.div
+            initial={{ y: 20, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ delay: 0.7 }}
+          >
+            <Button
+              onClick={() => setStep("questions")}
+              size="lg"
+              className="group relative isolate w-full overflow-hidden rounded-xl bg-forest px-7 py-4 text-base font-bold text-white shadow-[0_12px_30px_-10px_rgba(6,95,70,0.55)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-forest/90 hover:shadow-[0_18px_35px_-12px_rgba(6,95,70,0.6)] sm:w-auto sm:min-w-[260px] sm:px-10 sm:py-6 sm:text-lg"
             >
-              <ArrowRight className="h-5 w-5" />
-            </motion.span>
-          </span>
-        </Button>
-      </motion.div>
+              <motion.span
+                aria-hidden
+                className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_40%,rgba(255,255,255,0.22),transparent_55%)]"
+                animate={{ opacity: [0.35, 0.6, 0.35] }}
+                transition={{
+                  duration: 2.2,
+                  ease: "easeInOut",
+                  repeat: Infinity,
+                }}
+              />
+              <span className="relative z-10 inline-flex items-center justify-center gap-2">
+                <span>Start Assessment</span>
+                <motion.span
+                  className="inline-flex"
+                  animate={{ x: [0, 2.5, 0] }}
+                  transition={{
+                    duration: 1.6,
+                    ease: "easeInOut",
+                    repeat: Infinity,
+                  }}
+                >
+                  <ArrowRight className="h-5 w-5" />
+                </motion.span>
+              </span>
+            </Button>
+          </motion.div>
         </div>
       </div>
     </motion.div>
@@ -872,7 +883,11 @@ export function QuizFlow({ onComplete }) {
           animate={{ opacity: 1 }}
           transition={{ delay: 0.8 }}
         >
-          <a href="/ai-roadmap.pdf" download="Groot_AI_Roadmap.pdf" className="flex h-auto flex-1 items-center justify-center whitespace-normal break-words rounded-xl bg-forest py-4 text-center text-sm font-bold text-white shadow-xl shadow-forest/20 transition-all hover:-translate-y-1 hover:bg-forest hover:shadow-forest/40 sm:text-lg">
+          <a
+            href="/ai-roadmap.pdf"
+            download="Groot_Data_AI_Roadmap.pdf"
+            className="flex h-auto flex-1 items-center justify-center whitespace-normal break-words rounded-xl bg-forest py-4 text-center text-sm font-bold text-white shadow-xl shadow-forest/20 transition-all hover:-translate-y-1 hover:bg-forest hover:shadow-forest/40 sm:text-lg"
+          >
             <Download className="mr-2 h-5 w-5 shrink-0 sm:h-6 sm:w-6" />
             <span>Download AI Roadmap</span>
           </a>

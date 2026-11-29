@@ -1,6 +1,8 @@
 // @ts-nocheck
 export const metadata = {
-  title: "Careers at Groot Analytics | Microsoft Fabric & Power BI Jobs",
+  title: {
+    absolute: "Careers at Groot Analytics | Microsoft Fabric & Power BI Jobs",
+  },
   description:
     "Join Groot Analytics. Hiring Azure Data Engineers, Fabric Data Engineers, Analytics Engineers, and Power BI Developers. Remote-first, Microsoft-focused.",
   keywords:

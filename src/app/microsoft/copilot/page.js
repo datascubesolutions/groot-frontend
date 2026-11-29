@@ -1,11 +1,18 @@
 // @ts-nocheck
-import { BenefitsSection } from "@/components/sections/microsoft/BenefitsSection";
 import { CapabilitiesSection } from "@/components/sections/microsoft/CapabilitiesSection";
 import { DeliveryTimeline } from "@/components/sections/microsoft/DeliveryTimeline";
 import { ExampleSection } from "@/components/sections/microsoft/ExampleSection";
 import { FAQSection } from "@/components/sections/microsoft/FAQSection";
 import { MicrosoftCTA } from "@/components/sections/microsoft/MicrosoftCTA";
-import { CopilotHero } from "@/components/sections/microsoft/CopilotHero";
+import { ProofStrip } from "@/components/sections/microsoft/ProofStrip";
+import { PageTracker } from "@/components/sections/microsoft/PageTracker";
+import { RelatedMicrosoft } from "@/components/sections/microsoft/RelatedMicrosoft";
+import {
+  CopilotBand,
+  CopilotBenefits,
+  CopilotHero,
+} from "@/components/sections/microsoft/CopilotHero";
+import { generateBreadcrumbSchema, generateRouteMetadata } from "@/lib/seo";
 import { ProblemSection } from "@/components/sections/microsoft/ProblemSection";
 import {
   AppWindow,
@@ -16,28 +23,25 @@ import {
   ShieldAlert,
 } from "lucide-react";
 
-export const metadata = {
-  title: "Microsoft Copilot Deployment & Custom Agents | Groot Analytics",
-  description:
-    "Deploy Microsoft Copilot for adoption, not shelfware. M365 Copilot enablement, Copilot Studio agents, readiness assessments. 100+ rollouts.",
-  keywords:
-    "Microsoft Copilot deployment, Copilot Studio agents, M365 Copilot implementation, Copilot readiness, AI adoption",
-};
+export const metadata = generateRouteMetadata("microsoftCopilot");
 
 export default function CopilotPage() {
   const problems = [
     {
       title: "Licenses Without Adoption",
+      outcome: "Use cases, training and a rollout people adopt.",
       description:
         "Leadership saw the demo. IT bought the licenses. Three months later, usage is flat. Employees tried it once, got generic responses, and went back to their old workflows. The AI investment isn't failing — it's stalling.",
     },
     {
       title: "Generic Answers, Specific Problems",
+      outcome: "Grounded in your SharePoint and systems.",
       description:
         "You ask Copilot about your company's return policy. It gives you a Wikipedia-quality summary of return policies in general. It doesn't know your products, your processes, or your exceptions. Without your business context, it's just another chatbot.",
     },
     {
       title: "Security Concerns Freeze Progress",
+      outcome: "Permissions fixed before rollout.",
       description:
         "Legal wants to know what data Copilot accesses. IT can't explain it clearly. Compliance worries about sensitive data exposure. Nobody moves forward because nobody's sure about the risks. The AI conversation becomes a governance debate.",
     },
@@ -46,36 +50,42 @@ export default function CopilotPage() {
   const benefits = [
     {
       title: "Works Where You Work",
+      outcome: "Inside Teams, Outlook and Word.",
       description:
         "Copilot inside Word drafts documents. Copilot in Excel analyzes data. Copilot in Teams summarizes meetings. Copilot in Outlook handles email. It's not a new app to learn — it's AI embedded in tools people already use daily.",
       icon: <AppWindow className="h-7 w-7" />,
     },
     {
       title: "Knows Your Organization",
+      outcome: "Answers from your own content.",
       description:
         'Microsoft 365 Copilot uses Microsoft Graph to access your emails, files, chats, and meetings. When you ask "what did we decide about the Phoenix project?" — it searches your actual conversations, not the internet.',
       icon: <Layers className="h-7 w-7" />,
     },
     {
       title: "Respects Your Permissions",
+      outcome: "Sees only what each user can.",
       description:
         "Copilot only accesses data users already have permission to see. Sensitivity labels apply. Compliance policies apply. It doesn't create new access risks — but it does make existing oversharing more visible.",
       icon: <Lock className="h-7 w-7" />,
     },
     {
       title: "Custom Agents for Your Workflows",
+      outcome: "Built for how you work.",
       description:
         "Copilot Studio lets you build agents for specific tasks. IT helpdesk. HR policy lookup. Customer service. Connect them to your data sources, configure the conversation flow, deploy to Teams or your website.",
       icon: <Bot className="h-7 w-7" />,
     },
     {
       title: "Automation, Not Just Chat",
+      outcome: "Work done, not just drafted.",
       description:
         "Agents can trigger on events, not just conversations. An email arrives, the agent processes it, takes action. Automate intake, triage, and routine responses. Free up your team for work that requires human judgment.",
       icon: <PlayCircle className="h-7 w-7" />,
     },
     {
       title: "Enterprise Security by Design",
+      outcome: "Your data stays in your tenant.",
       description:
         "Your prompts and outputs don't train Microsoft's models. Data stays in your tenant. Enterprise data protection (EDP) applies. Copilot is designed for enterprise, not bolted onto consumer AI.",
       icon: <ShieldAlert className="h-7 w-7" />,
@@ -85,31 +95,37 @@ export default function CopilotPage() {
   const capabilities = [
     {
       title: "Readiness Assessment",
+      outcome: "Know what to fix first.",
       description:
         "We audit your M365 environment for Copilot. Permission sprawl, oversharing risks, governance gaps. You need to fix these before rollout, not after someone surfaces sensitive data they shouldn't see.",
     },
     {
       title: "Environment Preparation",
+      outcome: "Oversharing cleaned up.",
       description:
         "We remediate oversharing. We configure sensitivity labels. We set up Copilot licensing and policies. We prepare SharePoint sites as knowledge sources. Proper setup so Copilot works on day one.",
     },
     {
       title: "Custom Agent Development",
+      outcome: "Agents for real workflows.",
       description:
         "We build agents in Copilot Studio. IT support bots, HR FAQ assistants, customer-facing agents. Connected to your knowledge sources, configured with your logic, deployed where your users are.",
     },
     {
       title: "Knowledge Source Integration",
+      outcome: "Your content, connected.",
       description:
         "We connect Copilot to your information — SharePoint sites, internal wikis, product databases, policy documents. Agents answer with your content, not generic responses.",
     },
     {
       title: "Use Case Prioritization",
+      outcome: "Start where the value is.",
       description:
         "Not every task benefits equally from Copilot. We work with your teams to identify high-value use cases. Meeting summarization for executives. Email drafting for sales. Document creation for legal. Targeted deployment, measurable outcomes.",
     },
     {
       title: "Adoption Program",
+      outcome: "People actually use it.",
       description:
         "Training on effective prompting. Champions who model usage and help peers. Measurement of adoption metrics. The goal is behavior change, not just deployment.",
     },
@@ -179,16 +195,59 @@ export default function CopilotPage() {
     },
   ];
 
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Copilot", path: "/microsoft/copilot" },
+  ]);
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.question,
+      acceptedAnswer: { "@type": "Answer", text: f.answer },
+    })),
+  };
+
   return (
-    <main className="flex min-h-screen flex-col">
-      <CopilotHero />
+    // Not <main>: the root layout already renders the page's <main> landmark.
+    <div className="relative w-full overflow-x-clip bg-background pt-16 md:pt-20">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
+      <CopilotHero stack="copilot" />
+      <PageTracker page="copilot" />
+      <CopilotBand />
+      <ProofStrip
+        label="Time saved"
+        after="2+ hrs a week per project manager"
+        client="180-person field service contractor"
+      />
 
-      <ProblemSection tagline="The AI gap." problems={problems} />
+      <ProblemSection
+        fixHref="#why-copilot"
+        title="When AI Becomes Shelfware."
+        tagline="Licenses bought, usage flat?"
+        bridgeText="The difference is the preparation. Here's what it takes."
+        problems={problems}
+      />
 
-      <BenefitsSection title="What Copilot Actually Does" benefits={benefits} />
+      <CopilotBenefits
+        id="why-copilot"
+        subtitle="Copilot in the apps your team already uses — grounded in your content, limited by your permissions."
+        workspaceLabel="Microsoft 365 tenant"
+        title="What Copilot Actually Does"
+        benefits={benefits}
+      />
 
       <CapabilitiesSection
         title="What You Actually Get"
+        subtitle="Readiness, permissions, agents and adoption — the work that makes Copilot stick."
         capabilities={capabilities}
       />
 
@@ -199,6 +258,8 @@ export default function CopilotPage() {
 
       <ExampleSection
         title="Field Service Transformation"
+        outcomeMetric="2+ hrs"
+        outcomeMetricLabel="Saved weekly per PM"
         context="Fire protection contractor. 180 employees, mostly field-based. Project managers on job sites. Service techs in trucks. Small office staff."
         reality="PMs spent 2+ hours weekly writing status reports. Field techs called the office for information that existed in SharePoint but was impossible to find. Leadership wanted AI but worried about subcontractors accessing sensitive bid data."
         build={[
@@ -209,17 +270,28 @@ export default function CopilotPage() {
         ]}
         outcome="PMs save 2+ hours weekly. Field techs get answers via the agent instead of calling the office. Subcontractors have Copilot access but only see data appropriate to their projects."
         linkText="See our AI approach"
-        linkUrl="/services/production-grade-ai"
+        linkUrl="/services/ai-that-ships"
+        ctaText="Get a Copilot Readiness Assessment"
+        ctaLink="/contact?service=copilot-assessment"
       />
 
       <FAQSection faqs={faqs} />
+
+      <RelatedMicrosoft current="copilot" />
 
       <MicrosoftCTA
         title="Ready to deploy AI that sticks?"
         description="We'll assess your environment, prioritize use cases, and build a rollout plan designed for adoption — not shelfware."
         primaryCta="Get a Copilot Readiness Assessment"
         primaryCtaLink="/contact?service=copilot-assessment"
+        secondaryCta="Talk to Our Team"
+        secondaryCtaLink="/contact"
+        stats={[
+          { value: "10", label: "Weeks from licenses to adoption" },
+          { value: "Week 2", label: "Readiness report in hand" },
+          { value: "Week 5", label: "Pilot with real users" },
+        ]}
       />
-    </main>
+    </div>
   );
 }

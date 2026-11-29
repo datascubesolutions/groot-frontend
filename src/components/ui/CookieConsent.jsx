@@ -158,7 +158,7 @@ export default function CookieConsent() {
 
   return (
     <div
-      className="pointer-events-none fixed inset-x-0 bottom-0 z-[9999] flex justify-center p-4 pt-12 sm:p-6 sm:pt-16"
+      className="pointer-events-none fixed inset-x-0 bottom-0 z-[9999] flex justify-center p-3 pt-6 sm:p-6 sm:pt-16"
       aria-live="polite"
     >
       <div
@@ -168,7 +168,7 @@ export default function CookieConsent() {
       >
         {/* Floating Cookie Icon */}
         {view === "banner" && (
-          <div className="absolute -top-10 left-1/2 z-10 -translate-x-1/2 transform text-[64px] leading-none drop-shadow-xl transition-transform duration-500 hover:rotate-12 hover:scale-110 cursor-default">
+          <div className="absolute -top-10 left-1/2 z-10 hidden -translate-x-1/2 transform text-[64px] sm:block leading-none drop-shadow-xl transition-transform duration-500 hover:rotate-12 hover:scale-110 cursor-default">
             🍪
           </div>
         )}
@@ -180,11 +180,11 @@ export default function CookieConsent() {
           className="flex max-h-[85vh] w-full flex-col overflow-hidden rounded-2xl border border-border bg-card text-card-foreground shadow-2xl"
         >
           {view === "banner" && (
-            <div className="p-6 pt-8 sm:p-8 sm:pt-10">
-              <div className="mb-4 flex items-start justify-between gap-4">
+            <div className="p-5 sm:p-8 sm:pt-10">
+              <div className="mb-2 flex items-start justify-between gap-4 sm:mb-4">
                 <h2
                   id="cookie-consent-title"
-                  className="text-xl font-bold tracking-tight text-foreground sm:text-2xl"
+                  className="text-lg font-bold tracking-tight text-foreground sm:text-2xl"
                 >
                   We value your privacy
                 </h2>
@@ -197,15 +197,17 @@ export default function CookieConsent() {
                   <X className="h-5 w-5" strokeWidth={2} />
                 </button>
               </div>
-              <p className="mb-8 text-sm leading-relaxed text-muted-foreground sm:text-[15px]">
-                We use cookies to enhance your browsing experience, serve personalized content, and analyze our traffic. You can accept all, reject non-essential cookies, or manage your preferences.
+              <p className="mb-4 text-[13px] leading-relaxed text-muted-foreground sm:mb-8 sm:text-[15px]">
+                We use cookies to enhance your browsing experience, serve
+                personalized content, and analyze our traffic. You can accept
+                all, reject non-essential cookies, or manage your preferences.
               </p>
-              
-              <div className="flex flex-col gap-3">
+
+              <div className="flex flex-col gap-2 sm:gap-3">
                 <button
                   type="button"
                   onClick={handleAcceptAll}
-                  className="w-full rounded-xl bg-forest px-4 py-3.5 text-sm font-bold text-white shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-forest/90 hover:shadow-lg"
+                  className="w-full rounded-xl bg-forest px-4 py-3 text-sm font-bold text-white sm:py-3.5 shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-forest/90 hover:shadow-lg"
                 >
                   Accept all cookies
                 </button>
@@ -229,91 +231,94 @@ export default function CookieConsent() {
             </div>
           )}
 
-        {view === "preferences" && (
-          <div className="flex max-h-[85vh] flex-col">
-            <div className="flex shrink-0 items-center gap-3 border-b border-border px-6 pb-4 pt-6">
-              <button
-                type="button"
-                onClick={() => setView("banner")}
-                className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
-              >
-                ← Back
-              </button>
-            </div>
-            <div className="px-6 pb-2 pt-4">
-              <h2
-                id="cookie-consent-title"
-                className="text-lg font-semibold tracking-tight text-foreground"
-              >
-                Cookie preferences
-              </h2>
-              <p className="mt-1 text-sm text-muted-foreground">
-                Turn categories on or off, then save. Necessary cookies stay
-                enabled.
-              </p>
-            </div>
-            <div className="min-h-0 flex-1 overflow-y-auto px-6">
-              <ul className="divide-y divide-border overflow-hidden rounded-xl border-y border-border bg-card">
-                {PREFS.map(({ key, title, description, locked }) => (
-                  <li key={key}>
-                    <div
-                      role={locked ? undefined : "button"}
-                      tabIndex={locked ? undefined : 0}
-                      className={`flex items-start justify-between gap-4 p-4 text-left sm:p-4 ${locked
-                          ? "bg-muted/30"
-                          : "cursor-pointer hover:bg-muted/20"
+          {view === "preferences" && (
+            <div className="flex max-h-[85vh] flex-col">
+              <div className="flex shrink-0 items-center gap-3 border-b border-border px-6 pb-4 pt-6">
+                <button
+                  type="button"
+                  onClick={() => setView("banner")}
+                  className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  ← Back
+                </button>
+              </div>
+              <div className="px-6 pb-2 pt-4">
+                <h2
+                  id="cookie-consent-title"
+                  className="text-lg font-semibold tracking-tight text-foreground"
+                >
+                  Cookie preferences
+                </h2>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  Turn categories on or off, then save. Necessary cookies stay
+                  enabled.
+                </p>
+              </div>
+              <div className="min-h-0 flex-1 overflow-y-auto px-6">
+                <ul className="divide-y divide-border overflow-hidden rounded-xl border-y border-border bg-card">
+                  {PREFS.map(({ key, title, description, locked }) => (
+                    <li key={key}>
+                      <div
+                        role={locked ? undefined : "button"}
+                        tabIndex={locked ? undefined : 0}
+                        className={`flex items-start justify-between gap-4 p-4 text-left sm:p-4 ${
+                          locked
+                            ? "bg-muted/30"
+                            : "cursor-pointer hover:bg-muted/20"
                         } transition-colors`}
-                      onClick={locked ? undefined : () => togglePreference(key)}
-                      onKeyDown={
-                        locked
-                          ? undefined
-                          : (e) => {
-                            if (e.key === "Enter" || e.key === " ") {
-                              e.preventDefault();
-                              togglePreference(key);
-                            }
-                          }
-                      }
-                    >
-                      <div className="min-w-0 flex-1">
-                        <p className="text-sm font-medium text-foreground">
-                          {title}
-                        </p>
-                        <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
-                          {description}
-                        </p>
+                        onClick={
+                          locked ? undefined : () => togglePreference(key)
+                        }
+                        onKeyDown={
+                          locked
+                            ? undefined
+                            : (e) => {
+                                if (e.key === "Enter" || e.key === " ") {
+                                  e.preventDefault();
+                                  togglePreference(key);
+                                }
+                              }
+                        }
+                      >
+                        <div className="min-w-0 flex-1">
+                          <p className="text-sm font-medium text-foreground">
+                            {title}
+                          </p>
+                          <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
+                            {description}
+                          </p>
+                        </div>
+                        <ConsentToggle
+                          id={locked ? undefined : `pref-${key}`}
+                          checked={preferences[key]}
+                          disabled={locked}
+                          onChange={() => togglePreference(key)}
+                        />
                       </div>
-                      <ConsentToggle
-                        id={locked ? undefined : `pref-${key}`}
-                        checked={preferences[key]}
-                        disabled={locked}
-                        onChange={() => togglePreference(key)}
-                      />
-                    </div>
-                  </li>
-                ))}
-              </ul>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="flex shrink-0 flex-col gap-2.5 border-t border-border p-6 pt-4">
+                <button
+                  type="button"
+                  onClick={handleSavePreferences}
+                  className="w-full rounded-xl bg-forest px-4 py-3 text-sm font-semibold text-forest-foreground transition-colors duration-200 hover:bg-forest/90"
+                >
+                  Save choices
+                </button>
+                <button
+                  type="button"
+                  onClick={handleAcceptAll}
+                  className="w-full rounded-xl border border-border px-4 py-3 text-sm font-medium text-muted-foreground transition-colors duration-200 hover:bg-muted hover:text-foreground"
+                >
+                  Accept all instead
+                </button>
+              </div>
             </div>
-            <div className="flex shrink-0 flex-col gap-2.5 border-t border-border p-6 pt-4">
-              <button
-                type="button"
-                onClick={handleSavePreferences}
-                className="w-full rounded-xl bg-forest px-4 py-3 text-sm font-semibold text-forest-foreground transition-colors duration-200 hover:bg-forest/90"
-              >
-                Save choices
-              </button>
-              <button
-                type="button"
-                onClick={handleAcceptAll}
-                className="w-full rounded-xl border border-border px-4 py-3 text-sm font-medium text-muted-foreground transition-colors duration-200 hover:bg-muted hover:text-foreground"
-              >
-                Accept all instead
-              </button>
-            </div>
-          </div>
-        )}
+          )}
+        </div>
       </div>
     </div>
-  </div>
-);
+  );
 }

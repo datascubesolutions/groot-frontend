@@ -29,7 +29,7 @@ const STYLES = {
   gridOuter: "grid lg:grid-cols-2 gap-16 lg:gap-24 items-center",
   badgeWrapper: "inline-flex items-center gap-4 mb-8",
   badgeLine: "w-12 h-px bg-cyan-600/60",
-  badgeText: "text-cyan-600 font-bold uppercase tracking-[0.2em] text-sm",
+  badgeText: "text-cyan-700 font-bold uppercase tracking-[0.2em] text-sm",
   heading:
     "text-6xl md:text-7xl lg:text-[5.5rem] font-black tracking-tighter mb-8 text-foreground leading-[1.05]",
   paragraph:

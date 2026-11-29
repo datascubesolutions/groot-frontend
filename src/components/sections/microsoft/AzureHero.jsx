@@ -1,190 +1,285 @@
 // @ts-nocheck
 "use client";
-import { Button } from "@/components/ui/Button";
-import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, Cloud } from "lucide-react";
-import Image from "next/image";
-import Link from "next/link";
 
-export function AzureHero() {
-  const reduceMotion = useReducedMotion();
+/* Azure Data Infrastructure — hero, feature band and benefit previews.
+   The visual is a hub-and-spoke network where every data service sits behind
+   a private endpoint (taken from the page's healthcare case study). */
 
+import {
+  Code2,
+  Database,
+  FileCode,
+  GitBranch,
+  HardDrive,
+  KeyRound,
+  Layers,
+  Lock,
+  Network,
+  Server,
+  Shield,
+  ShieldCheck,
+  Users,
+} from "lucide-react";
+import {
+  FloatChip,
+  ProductBand,
+  ProductHero,
+  VisualCard,
+  withVisuals,
+} from "./ProductHero";
+
+const SPOKES = [
+  { icon: Server, name: "Databricks", note: "No public IP" },
+  { icon: HardDrive, name: "ADLS Gen2", note: "Private Link" },
+  { icon: Database, name: "Azure SQL", note: "Private endpoint" },
+  { icon: KeyRound, name: "Key Vault", note: "Private endpoint" },
+];
+
+function NetworkVisual() {
   return (
-    <section className="relative flex min-h-[100dvh] items-center overflow-hidden bg-background pt-28 pb-10 text-foreground">
-      {/* Animated Cinematic Background Accents */}
-      <motion.div
-        animate={
-          reduceMotion
-            ? { scale: 1, opacity: 0.65 }
-            : { scale: [1, 1.05, 1], opacity: [0.5, 0.8, 0.5] }
+    <div className="relative" aria-hidden="true">
+      <VisualCard
+        icon={Network}
+        title="Analytics landing zone"
+        sub="Hub and spoke · defined in Terraform"
+        badge={
+          <span className="rounded-md border border-emerald-200 bg-emerald-50 px-2 py-1 text-[11px] font-semibold text-emerald-700">
+            0 public endpoints
+          </span>
         }
-        transition={
-          reduceMotion
-            ? { duration: 0 }
-            : { duration: 10, repeat: Infinity, ease: "easeInOut" }
-        }
-        className="pointer-events-none absolute right-0 top-0 h-[600px] w-[600px] rounded-full bg-forest/5 blur-[150px]"
-      />
-      <motion.div
-        animate={
-          reduceMotion
-            ? { scale: 1, opacity: 0.55 }
-            : { scale: [1, 1.1, 1], opacity: [0.4, 0.7, 0.4] }
-        }
-        transition={
-          reduceMotion
-            ? { duration: 0 }
-            : { duration: 12, repeat: Infinity, ease: "easeInOut", delay: 2 }
-        }
-        className="pointer-events-none absolute bottom-0 left-0 h-[600px] w-[600px] rounded-full bg-forest/5 blur-[150px]"
-      />
-
-      <div className="container relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
-          {/* Left content */}
-          <div className="space-y-6">
-            <motion.h1
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-              className="text-balance text-3xl font-bold leading-tight tracking-tight text-foreground antialiased md:text-4xl lg:text-5xl xl:text-6xl"
-            >
-              <span className="mb-4 block text-sm font-semibold uppercase tracking-widest text-forest">
-                Cloud Infrastructure
-              </span>
-              Azure Data Infrastructure
-            </motion.h1>
-
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 }}
-              className="max-w-2xl text-balance py-2 text-base font-normal leading-relaxed text-muted-foreground/90 antialiased md:text-lg"
-            >
-              The foundation beneath your data platform. Storage, networking,
-              security — configured for enterprise analytics.
-            </motion.p>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4 }}
-              className="flex flex-col gap-4 pt-4 sm:flex-row"
-            >
-              <Button
-                asChild
-                className="group w-full rounded-full bg-forest px-6 py-4 text-sm font-bold text-white shadow-lg shadow-forest/20 transition-all hover:bg-forest/90 sm:w-auto"
-              >
-                <Link href="/contact?service=azure-assessment">
-                  Get Infrastructure Assessment
-                  <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
-                </Link>
-              </Button>
-            </motion.div>
+      >
+        <div className="mb-4 flex items-center justify-center lg-short:mb-3">
+          <div className="flex items-center gap-3 rounded-xl border-2 border-[#0067B8]/30 bg-blue-50/70 px-5 py-3">
+            <Shield className="h-5 w-5 text-[#0067B8]" />
+            <div>
+              <p className="text-[13px] font-semibold text-slate-900">
+                Hub VNet
+              </p>
+              <p className="text-[11px] text-slate-600">
+                Firewall · forced tunneling to on-prem
+              </p>
+            </div>
           </div>
-
-          {/* Right visualization - Azure Architecture */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95, x: 20 }}
-            animate={{ opacity: 1, scale: 1, x: 0 }}
-            transition={{ delay: 0.3, duration: 0.8 }}
-            className="relative hidden aspect-square max-h-[480px] w-full items-center justify-center p-8 md:aspect-[4/3] lg:flex"
-          >
-            {/* Rich Glassmorphic Ambient Backing */}
-            <div className="absolute inset-4 z-0 transform overflow-hidden rounded-[3rem] border border-white/80 bg-white/40 shadow-[0_20px_80px_-20px_rgba(0,164,239,0.15)] backdrop-blur-3xl transition-transform duration-700 hover:scale-[1.01] lg:inset-8">
-              {/* Inner Architectural Grid */}
-              <div className="absolute inset-0 bg-[linear-gradient(to_right,#00a4ef0A_1px,transparent_1px),linear-gradient(to_bottom,#00a4ef0A_1px,transparent_1px)] bg-[size:20px_20px] [mask-image:radial-gradient(ellipse_70%_70%_at_50%_50%,#000_20%,transparent_100%)]" />
-
-              {/* Corner Dot Matrices */}
-              <svg className="absolute right-8 top-8 text-[#00A4EF] opacity-40" width="80" height="80" viewBox="0 0 80 80">
-                <pattern id="dots-tr" x="0" y="0" width="16" height="16" patternUnits="userSpaceOnUse">
-                  <circle cx="2" cy="2" r="1.5" fill="currentColor" />
-                </pattern>
-                <rect x="0" y="0" width="80" height="80" fill="url(#dots-tr)" />
-              </svg>
-
-              {/* Soft Internal Glowing Orbs */}
-              <motion.div
-                animate={{ scale: [1, 1.2, 1], opacity: [0.2, 0.4, 0.2] }}
-                transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-                className="pointer-events-none absolute -right-32 -top-32 h-80 w-80 rounded-full bg-[#00A4EF]/20 blur-[80px]"
-              />
-              <motion.div
-                animate={{ scale: [1, 1.3, 1], opacity: [0.1, 0.3, 0.1] }}
-                transition={{ duration: 10, repeat: Infinity, ease: "easeInOut", delay: 2 }}
-                className="pointer-events-none absolute -bottom-32 -left-32 h-80 w-80 rounded-full bg-[#00A4EF]/20 blur-[80px]"
-              />
-            </div>
-
-            <div className="relative h-full w-full flex flex-col items-center justify-center font-sans z-10">
-              <div className="absolute inset-0 bg-gradient-to-t from-[#00A4EF]/5 to-transparent blur-2xl" />
-
-              {/* Central Azure Node */}
-              <motion.div
-                initial={{ y: 0 }}
-                animate={{ y: [-10, 10, -10] }}
-                transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute top-1/4 z-20 flex h-24 w-24 items-center justify-center rounded-[2rem] border border-[#00A4EF]/20 bg-white shadow-2xl overflow-hidden group"
-              >
-                <div className="absolute inset-0 bg-gradient-to-b from-[#00A4EF]/5 to-transparent" />
-                <Image src="/svg/azure-2.svg" alt="Azure" width={48} height={48} className="relative z-10" />
-              </motion.div>
-
-              {/* Isometric Servers Stacking */}
-              <div className="perspective-1000 relative z-10 mt-20 flex h-64 w-64 flex-col items-center justify-end">
-                {[0, 1, 2].map((i) => (
-                  <motion.div
-                    key={i}
-                    initial={{ y: -50, opacity: 0 }}
-                    animate={{ y: 0, opacity: 1 }}
-                    transition={{ duration: 0.8, delay: 0.5 + i * 0.2 }}
-                    className="relative mb-4 flex h-16 w-48 items-center overflow-hidden rounded-xl border border-border bg-white px-6 shadow-[0_10px_30px_-10px_rgba(0,164,239,0.15)]"
-                  >
-                    {/* Server lights */}
-                    <div className="flex w-full gap-2">
-                      <motion.div
-                        animate={{ opacity: [0.5, 1, 0.5] }}
-                        transition={{ duration: 1.5, repeat: Infinity, delay: i }}
-                        className="h-2 w-2 rounded-full bg-[#00A4EF]/30"
-                      />
-                      <motion.div
-                        animate={{ opacity: [0.5, 1, 0.5] }}
-                        transition={{ duration: 2, repeat: Infinity, delay: i + 0.2 }}
-                        className="h-2 w-2 rounded-full bg-[#00A4EF]/60"
-                      />
-                      <motion.div
-                        animate={{ opacity: [0.5, 1, 0.5] }}
-                        transition={{ duration: 1.2, repeat: Infinity, delay: i + 0.4 }}
-                        className="h-2 w-2 rounded-full bg-[#00A4EF]"
-                      />
-                      <div className="ml-auto h-2 w-12 rounded-full bg-muted" />
-                    </div>
-
-                    {/* Data flow pulse */}
-                    <motion.div
-                      animate={{ x: [-100, 200] }}
-                      transition={{ duration: 2, repeat: Infinity, delay: i * 0.5 }}
-                      className="absolute left-0 top-0 h-full w-20 skew-x-12 bg-gradient-to-r from-transparent via-[#00A4EF]/10 to-transparent"
-                    />
-                  </motion.div>
-                ))}
-              </div>
-
-              {/* Connecting Lines */}
-              <svg className="pointer-events-none absolute inset-0 z-0 h-full w-full opacity-30">
-                <motion.path
-                  d="M 50% 30% L 50% 50%"
-                  stroke="#00A4EF"
-                  strokeWidth="2"
-                  strokeDasharray="6 6"
-                  animate={{ strokeDashoffset: [0, 12] }}
-                  transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
-                />
-              </svg>
-            </div>
-          </motion.div>
         </div>
-      </div>
-    </section>
+        <div className="relative grid grid-cols-2 gap-3">
+          <span className="pointer-events-none absolute -top-4 left-1/2 h-4 w-px bg-slate-300" />
+          {SPOKES.map((s) => (
+            <div
+              key={s.name}
+              className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-3.5 py-3 shadow-sm lg-short:py-2.5"
+            >
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-50 text-slate-600">
+                <s.icon className="h-4 w-4" />
+              </span>
+              <div className="min-w-0">
+                <p className="truncate text-[13px] font-semibold text-slate-900">
+                  {s.name}
+                </p>
+                <p className="flex items-center gap-1 text-[11px] font-semibold text-emerald-700">
+                  <Lock className="h-3 w-3" /> {s.note}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className="mt-4 flex items-center justify-between rounded-lg bg-slate-50 px-4 py-2.5 lg-short:mt-3">
+          <span className="font-mono text-[11px] text-slate-600">
+            terraform plan
+          </span>
+          <span className="font-mono text-[11px] font-semibold text-emerald-700">
+            No changes. Infrastructure matches.
+          </span>
+        </div>
+      </VisualCard>
+      <FloatChip className="-right-4 -top-5">
+        <ShieldCheck className="h-4 w-4 text-[#0067B8]" />
+        Azure Policy: <span className="text-slate-500">deny public IPs</span>
+      </FloatChip>
+      <FloatChip className="-bottom-6 -left-6" delay={1.25}>
+        <Users className="h-4 w-4 text-[#0067B8]" />
+        Entra ID groups{" "}
+        <span className="text-slate-500">· least-privilege RBAC</span>
+      </FloatChip>
+    </div>
   );
 }
+
+export function AzureHero({ stack } = {}) {
+  return (
+    <ProductHero
+      stack={stack}
+      logo="/svg/azure-2.svg"
+      eyebrow="Microsoft Azure · Data Infrastructure"
+      srPrefix="Azure data infrastructure consulting"
+      title={["Secure foundations", "for analytics."]}
+      lead="Storage, networking, security — configured for enterprise analytics. Private by default, defined as code, and approved by your security team."
+      cta={{
+        label: "Get an Infrastructure Assessment",
+        href: "/contact?service=azure-assessment",
+      }}
+      secondary={{ label: "Explore Azure", href: "#why-azure" }}
+      trust={[
+        [Lock, "Private endpoints — no public exposure"],
+        [Code2, "Everything defined in Terraform or Bicep"],
+        [Layers, "Storage and compute sized for analytics"],
+      ]}
+      visual={<NetworkVisual />}
+    />
+  );
+}
+
+export function AzureBand() {
+  return (
+    <ProductBand
+      id="azure-band"
+      label="Azure data foundation"
+      items={[
+        [Lock, "Private Endpoints"],
+        [Network, "Hub & Spoke VNets"],
+        [HardDrive, "ADLS Gen2"],
+        [Users, "Entra ID RBAC"],
+        [FileCode, "Terraform / Bicep"],
+        [ShieldCheck, "Azure Policy"],
+      ]}
+    />
+  );
+}
+
+export const AzureBenefits = withVisuals([
+  {
+    kind: "rows",
+    icon: Lock,
+    title: "Data services",
+    tag: "Private",
+    rows: [
+      {
+        label: "ADLS Gen2 · analytics",
+        sub: "Private Link",
+        value: "No public access",
+        state: "ok",
+      },
+      {
+        label: "Azure SQL · warehouse",
+        sub: "Private endpoint",
+        value: "No public access",
+        state: "ok",
+      },
+      {
+        label: "Databricks workspace",
+        sub: "Secure cluster connectivity",
+        value: "No public IP",
+        state: "ok",
+      },
+      {
+        label: "Key Vault",
+        sub: "Private endpoint",
+        value: "No public access",
+        state: "ok",
+      },
+    ],
+  },
+  {
+    kind: "rows",
+    icon: Layers,
+    title: "Resource organization",
+    tag: "Analytics",
+    rows: [
+      {
+        label: "rg-analytics-hub",
+        sub: "Networking, firewall, DNS",
+        value: "Shared",
+        state: "off",
+      },
+      {
+        label: "rg-analytics-data-prod",
+        sub: "Storage, SQL, Databricks",
+        value: "Prod",
+        state: "ok",
+      },
+      {
+        label: "rg-analytics-data-dev",
+        sub: "Mirrors prod, smaller SKUs",
+        value: "Dev",
+        state: "warn",
+      },
+      {
+        label: "Tags",
+        sub: "owner · cost-center · environment",
+        value: "Enforced",
+        state: "ok",
+      },
+    ],
+  },
+  {
+    kind: "tiles",
+    icon: HardDrive,
+    title: "Storage layout",
+    tag: "ADLS Gen2",
+    tiles: [
+      { label: "Bronze", value: "/raw", sub: "Landed as-is" },
+      { label: "Silver", value: "/clean", sub: "Validated" },
+      { label: "Gold", value: "/curated", sub: "Business-ready" },
+      {
+        label: "Lifecycle",
+        value: "Cool after 90d",
+        sub: "Lower storage cost",
+      },
+    ],
+  },
+  {
+    kind: "rows",
+    icon: Server,
+    title: "Compute sizing",
+    tag: "Right-sized",
+    rows: [
+      {
+        label: "ETL cluster",
+        sub: "Autoscale 2–8 nodes",
+        value: "Auto-terminate 20m",
+        state: "ok",
+      },
+      {
+        label: "SQL warehouse",
+        sub: "Scales with query load",
+        value: "Paused off-hours",
+        state: "ok",
+      },
+      {
+        label: "Dev cluster",
+        sub: "Single node",
+        value: "Auto-terminate 10m",
+        state: "ok",
+      },
+    ],
+  },
+  {
+    kind: "flow",
+    icon: Network,
+    title: "Network path",
+    tag: "Forced tunneling",
+    steps: [
+      { label: "Power BI" },
+      { label: "Gateway", state: "ok" },
+      { label: "Hub firewall", state: "ok" },
+      { label: "Private endpoint", state: "ok" },
+      { label: "Data" },
+    ],
+    note: "Traffic never crosses the public internet",
+  },
+  {
+    kind: "code",
+    icon: GitBranch,
+    title: "Infrastructure as code",
+    tag: "Terraform",
+    lines: [
+      'module "storage" {',
+      '  source            = "./modules/adls"',
+      "  public_access     = false",
+      "  private_endpoint  = true",
+      "  tags              = local.tags",
+      "}",
+      "",
+      "# reviewed in a pull request, applied by pipeline",
+    ],
+  },
+]);

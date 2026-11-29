@@ -8,7 +8,7 @@ import { ChevronRight } from "lucide-react";
 export function FAQItem({ q, a }) {
   return (
     <details className="group relative -mt-[3px] cursor-pointer rounded-none border-[3px] border-border/80 bg-card p-6 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] transition-all duration-300 hover:border-foreground hover:shadow-[12px_12px_0_0_foreground] md:p-10 dark:shadow-[8px_8px_0px_0px_rgba(255,255,255,1)] dark:hover:shadow-[12px_12px_0_0_rgba(255,255,255,1)] [&_summary::-webkit-details-marker]:hidden">
-      <summary className="flex select-none items-center justify-between gap-6 text-2xl font-black uppercase tracking-tight outline-none">
+      <summary className="flex select-none items-center justify-between gap-6 text-2xl font-black uppercase tracking-tight">
         <span className="flex-1">{q}</span>
         <div className="flex h-12 w-12 shrink-0 items-center justify-center bg-forest/10 text-forest shadow-[4px_4px_0_0_hsl(var(--forest)/0.3)] transition-all duration-300 group-open:rotate-90 group-open:bg-forest group-open:text-forest-foreground group-open:shadow-[2px_2px_0_0_foreground]">
           <ChevronRight className="h-6 w-6" />

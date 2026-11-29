@@ -5,7 +5,7 @@
        ═══════════════════════════════════════════════════════════════ */
 
   /* Base Surfaces */
-  --background: 155 25% 97%; /* Soft Mint-Tinted White */
+  --background: 150 14% 97.5%; /* Neutral off-white (#f8faf9) — matches slate-50 sections */
   --foreground: 200 28% 16%; /* Charcoal Bark #1F2933 */
 
   --card: 150 20% 98%;
@@ -17,6 +17,10 @@
   /* Brand Colors — Ocean Mint (Primary), Deep Forest (Secondary) */
   --primary: 168 64% 51%; /* #2DD4BF */
   --primary-foreground: 200 28% 16%;
+  /* Teal for TEXT on light surfaces (≈5.6:1 on --background). tailwind.config
+     maps text-primary to this; it was only defined inside .theme-elite, so on
+     public pages every text-primary silently inherited its parent's color. */
+  --primary-text: 161 94% 24%; /* emerald-700 #047857 — the one text accent on light surfaces */
 
   --secondary: 161 88% 16%; /* #064E3B — Deep Forest */
   --secondary-foreground: 150 20% 98%;
@@ -31,7 +35,7 @@
   --destructive-foreground: 0 0% 100%;
 
   --border: 160 20% 90%;
-  --input: 160 20% 90%;
+  --input: 200 10% 55%; /* form-field borders: ≥3:1 on all light surfaces (WCAG 1.4.11) */
   --ring: 168 64% 51%;
 
   --radius: 0.75rem;
@@ -147,6 +151,7 @@
 
   --primary: 168 64% 51%;
   --primary-foreground: 200 28% 10%;
+  --primary-text: 168 64% 51%; /* bright teal reads well on dark surfaces */
 
   --secondary: 161 50% 25%;
   --secondary-foreground: 150 20% 98%;

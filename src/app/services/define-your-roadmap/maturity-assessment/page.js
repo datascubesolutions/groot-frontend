@@ -6,19 +6,16 @@ import {
   Activity,
   AlertCircle,
   AlertTriangle,
-  BarChart3,
   CheckCircle2,
   ChevronRight,
   Database,
   FileCheck,
   FileQuestion,
   Lightbulb,
-  Network,
   PieChart,
   ShieldCheck,
   Target,
-  Users,
-  XCircle
+  XCircle,
 } from "lucide-react";
 import CaseStudySection from "./components/CaseStudySection";
 import HeroSection from "./components/HeroSection";
@@ -49,9 +46,8 @@ const staggerContainer = {
 
 export default function MaturityAssessment() {
   return (
-    <main className="relative min-h-screen overflow-x-hidden bg-background pt-20 selection:bg-forest/30">
+    <div className="relative min-h-screen overflow-x-hidden bg-background pt-20 selection:bg-forest/30">
       <HeroSection />
-
 
       {/* NEW PROBLEM SECTION REPLACEMENT */}
       {/* NEW PROBLEM SECTION REPLACEMENT */}
@@ -60,7 +56,7 @@ export default function MaturityAssessment() {
 
         <div className="container relative z-10 mx-auto max-w-[1536px] px-4 xl:px-8 2xl:px-12 py-10 lg:py-8 xl:py-10">
           <div className="mb-8 lg:mb-10 border-l-8 border-emerald-600 bg-card p-6 lg:p-8 shadow-[15px_15px_0px_0px_rgba(0,0,0,0.05)] md:w-3/4 lg:w-2/3 xl:w-[60%]">
-            <h2 className="mb-3 flex items-center gap-4 text-xs lg:text-sm font-black uppercase tracking-[0.3em] text-emerald-600">
+            <h2 className="mb-3 flex items-center gap-4 text-xs lg:text-sm font-black uppercase tracking-[0.3em] text-emerald-700">
               <span className="h-1 w-12 bg-emerald-600"></span>
               What we see in the field
             </h2>
@@ -70,143 +66,207 @@ export default function MaturityAssessment() {
           </div>
 
           <div className="grid gap-6 lg:gap-8 xl:gap-12 lg:grid-cols-3 items-start">
-            <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={fadeIn}
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: "-100px" }}
+              variants={fadeIn}
               className="group relative bg-card border-t-4 border-rose-500 p-6 xl:p-8 shadow-xl transition-transform hover:-translate-y-2 flex flex-col overflow-hidden"
             >
-              <div className="absolute right-4 top-4 select-none text-[5rem] font-black leading-none text-rose-500/10 pointer-events-none">01</div>
+              <div
+                aria-hidden="true"
+                className="absolute right-4 top-4 select-none text-[5rem] font-black leading-none text-rose-500/10 pointer-events-none"
+              >
+                01
+              </div>
               <Activity className="mb-5 h-10 w-10 lg:h-12 lg:w-12 text-rose-500 relative z-10" />
-              
+
               <h4 className="mb-3 text-xl lg:text-2xl font-black uppercase leading-[1] tracking-tight relative z-10 text-slate-900">
                 The Pipeline That Fails Every Monday
               </h4>
-              
+
               <div className="mb-5 relative z-10">
                 <p className="text-[13px] lg:text-sm font-semibold text-slate-600 leading-relaxed">
-                  Your Data Factory pipeline crashes. Someone added a new customer type in the ERP, and your pipeline doesn't handle it.
+                  Your Data Factory pipeline crashes. Someone added a new
+                  customer type in the ERP, and your pipeline doesn't handle it.
                 </p>
               </div>
 
               <div className="mb-5 relative z-10">
-                <h5 className="text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-3">What's Missing</h5>
+                <h5 className="text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-3">
+                  What's Missing
+                </h5>
                 <ul className="space-y-2.5">
                   <li className="flex items-start gap-3">
                     <XCircle className="h-4 w-4 text-rose-500 shrink-0 mt-0.5" />
-                    <span className="text-[13px] font-bold text-slate-800">No schema drift detection</span>
+                    <span className="text-[13px] font-bold text-slate-800">
+                      No schema drift detection
+                    </span>
                   </li>
                   <li className="flex items-start gap-3">
                     <XCircle className="h-4 w-4 text-rose-500 shrink-0 mt-0.5" />
-                    <span className="text-[13px] font-bold text-slate-800">No data quality enforcement</span>
+                    <span className="text-[13px] font-bold text-slate-800">
+                      No data quality enforcement
+                    </span>
                   </li>
                   <li className="flex items-start gap-3">
                     <XCircle className="h-4 w-4 text-rose-500 shrink-0 mt-0.5" />
-                    <span className="text-[13px] font-bold text-slate-800">No proactive alerting</span>
+                    <span className="text-[13px] font-bold text-slate-800">
+                      No proactive alerting
+                    </span>
                   </li>
                 </ul>
               </div>
 
               <div className="pt-4 border-t border-slate-200 relative z-10 bg-rose-50/80 -mx-6 px-6 xl:-mx-8 xl:px-8 -mb-6 pb-6 xl:-mb-8 xl:pb-8">
                 <div className="flex items-start gap-3 mt-2">
-                   <AlertTriangle className="h-5 w-5 text-rose-600 shrink-0 mt-0.5" />
-                   <div>
-                     <strong className="block text-[11px] uppercase tracking-wider text-rose-700 mb-1">The Reality</strong>
-                     <p className="text-[13px] lg:text-sm font-bold text-slate-900 leading-snug">
-                       You find out it's broken only when Finance calls asking why the Power BI dashboard is blank.
-                     </p>
-                   </div>
+                  <AlertTriangle className="h-5 w-5 text-rose-600 shrink-0 mt-0.5" />
+                  <div>
+                    <strong className="block text-[11px] uppercase tracking-wider text-rose-700 mb-1">
+                      The Reality
+                    </strong>
+                    <p className="text-[13px] lg:text-sm font-bold text-slate-900 leading-snug">
+                      You find out it's broken only when Finance calls asking
+                      why the Power BI dashboard is blank.
+                    </p>
+                  </div>
                 </div>
               </div>
             </motion.div>
 
-            <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={fadeIn}
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: "-100px" }}
+              variants={fadeIn}
               className="group relative bg-card border-t-4 border-amber-500 p-6 xl:p-8 shadow-xl transition-transform hover:-translate-y-2 lg:mt-8 flex flex-col overflow-hidden"
             >
-              <div className="absolute right-4 top-4 select-none text-[5rem] font-black leading-none text-amber-500/10 pointer-events-none">02</div>
+              <div
+                aria-hidden="true"
+                className="absolute right-4 top-4 select-none text-[5rem] font-black leading-none text-amber-500/10 pointer-events-none"
+              >
+                02
+              </div>
               <Database className="mb-5 h-10 w-10 lg:h-12 lg:w-12 text-amber-500 relative z-10" />
-              
+
               <h4 className="mb-3 text-xl lg:text-2xl font-black uppercase leading-[1] tracking-tight relative z-10 text-slate-900">
                 Six Customer IDs, Zero Master Data
               </h4>
-              
+
               <div className="mb-5 relative z-10">
                 <p className="text-[13px] lg:text-sm font-semibold text-slate-600 leading-relaxed">
-                  You need to join customers from Salesforce with orders from your ERP. Except they don't match, and there's no master data management.
+                  You need to join customers from Salesforce with orders from
+                  your ERP. Except they don't match, and there's no master data
+                  management.
                 </p>
               </div>
 
               <div className="mb-5 relative z-10">
-                <h5 className="text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-3">The Symptoms</h5>
+                <h5 className="text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-3">
+                  The Symptoms
+                </h5>
                 <ul className="space-y-2.5">
                   <li className="flex items-start gap-3">
                     <AlertCircle className="h-4 w-4 text-amber-500 shrink-0 mt-0.5" />
-                    <span className="text-[13px] font-bold text-slate-800">Salesforce uses "AccountID"</span>
+                    <span className="text-[13px] font-bold text-slate-800">
+                      Salesforce uses "AccountID"
+                    </span>
                   </li>
                   <li className="flex items-start gap-3">
                     <AlertCircle className="h-4 w-4 text-amber-500 shrink-0 mt-0.5" />
-                    <span className="text-[13px] font-bold text-slate-800">ERP uses "CustomerNumber"</span>
+                    <span className="text-[13px] font-bold text-slate-800">
+                      ERP uses "CustomerNumber"
+                    </span>
                   </li>
                   <li className="flex items-start gap-3">
                     <AlertCircle className="h-4 w-4 text-amber-500 shrink-0 mt-0.5" />
-                    <span className="text-[13px] font-bold text-slate-800">The same customer appears 47 ways</span>
+                    <span className="text-[13px] font-bold text-slate-800">
+                      The same customer appears 47 ways
+                    </span>
                   </li>
                 </ul>
               </div>
 
               <div className="pt-4 border-t border-slate-200 relative z-10 bg-amber-50/80 -mx-6 px-6 xl:-mx-8 xl:px-8 -mb-6 pb-6 xl:-mb-8 xl:pb-8">
                 <div className="flex items-start gap-3 mt-2">
-                   <AlertTriangle className="h-5 w-5 text-amber-600 shrink-0 mt-0.5" />
-                   <div>
-                     <strong className="block text-[11px] uppercase tracking-wider text-amber-700 mb-1">The Reality</strong>
-                     <p className="text-[13px] lg:text-sm font-bold text-slate-900 leading-snug">
-                       Your Engineer spent days building a fuzzy match that's 85% accurate. Everyone pretends that's good enough.
-                     </p>
-                   </div>
+                  <AlertTriangle className="h-5 w-5 text-amber-600 shrink-0 mt-0.5" />
+                  <div>
+                    <strong className="block text-[11px] uppercase tracking-wider text-amber-700 mb-1">
+                      The Reality
+                    </strong>
+                    <p className="text-[13px] lg:text-sm font-bold text-slate-900 leading-snug">
+                      Your Engineer spent days building a fuzzy match that's 85%
+                      accurate. Everyone pretends that's good enough.
+                    </p>
+                  </div>
                 </div>
               </div>
             </motion.div>
 
-            <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={fadeIn}
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: "-100px" }}
+              variants={fadeIn}
               className="group relative bg-card border-t-4 border-indigo-500 p-6 xl:p-8 shadow-xl transition-transform hover:-translate-y-2 lg:mt-16 flex flex-col overflow-hidden"
             >
-              <div className="absolute right-4 top-4 select-none text-[5rem] font-black leading-none text-indigo-500/10 pointer-events-none">03</div>
+              <div
+                aria-hidden="true"
+                className="absolute right-4 top-4 select-none text-[5rem] font-black leading-none text-indigo-500/10 pointer-events-none"
+              >
+                03
+              </div>
               <FileQuestion className="mb-5 h-10 w-10 lg:h-12 lg:w-12 text-indigo-500 relative z-10" />
-              
+
               <h4 className="mb-3 text-xl lg:text-2xl font-black uppercase leading-[1] tracking-tight relative z-10 text-slate-900">
                 Nobody Knows Where the Number Came From
               </h4>
-              
+
               <div className="mb-5 relative z-10">
                 <p className="text-[13px] lg:text-sm font-semibold text-slate-600 leading-relaxed">
-                  Finance asks why the revenue number in the executive Power BI dashboard doesn't match the revenue in the sales report.
+                  Finance asks why the revenue number in the executive Power BI
+                  dashboard doesn't match the revenue in the sales report.
                 </p>
               </div>
 
               <div className="mb-5 relative z-10">
-                <h5 className="text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-3">The Root Cause</h5>
+                <h5 className="text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-3">
+                  The Root Cause
+                </h5>
                 <ul className="space-y-2.5">
                   <li className="flex items-start gap-3">
                     <XCircle className="h-4 w-4 text-indigo-500 shrink-0 mt-0.5" />
-                    <span className="text-[13px] font-bold text-slate-800">No central semantic model</span>
+                    <span className="text-[13px] font-bold text-slate-800">
+                      No central semantic model
+                    </span>
                   </li>
                   <li className="flex items-start gap-3">
                     <XCircle className="h-4 w-4 text-indigo-500 shrink-0 mt-0.5" />
-                    <span className="text-[13px] font-bold text-slate-800">No documented definitions</span>
+                    <span className="text-[13px] font-bold text-slate-800">
+                      No documented definitions
+                    </span>
                   </li>
                   <li className="flex items-start gap-3">
                     <XCircle className="h-4 w-4 text-indigo-500 shrink-0 mt-0.5" />
-                    <span className="text-[13px] font-bold text-slate-800">Conflicting dashboard logic</span>
+                    <span className="text-[13px] font-bold text-slate-800">
+                      Conflicting dashboard logic
+                    </span>
                   </li>
                 </ul>
               </div>
 
               <div className="pt-4 border-t border-slate-200 relative z-10 bg-indigo-50/80 -mx-6 px-6 xl:-mx-8 xl:px-8 -mb-6 pb-6 xl:-mb-8 xl:pb-8">
                 <div className="flex items-start gap-3 mt-2">
-                   <AlertTriangle className="h-5 w-5 text-indigo-600 shrink-0 mt-0.5" />
-                   <div>
-                     <strong className="block text-[11px] uppercase tracking-wider text-indigo-700 mb-1">The Reality</strong>
-                     <p className="text-[13px] lg:text-sm font-bold text-slate-900 leading-snug">
-                       Neither report is wrong, but there's no canonical definition documented anywhere in your semantic model.
-                     </p>
-                   </div>
+                  <AlertTriangle className="h-5 w-5 text-indigo-600 shrink-0 mt-0.5" />
+                  <div>
+                    <strong className="block text-[11px] uppercase tracking-wider text-indigo-700 mb-1">
+                      The Reality
+                    </strong>
+                    <p className="text-[13px] lg:text-sm font-bold text-slate-900 leading-snug">
+                      Neither report is wrong, but there's no canonical
+                      definition documented anywhere in your semantic model.
+                    </p>
+                  </div>
                 </div>
               </div>
             </motion.div>
@@ -243,28 +303,31 @@ export default function MaturityAssessment() {
               whileInView="visible"
               viewport={{ once: true }}
               variants={fadeIn}
-              className="group relative col-span-1 flex min-h-[280px] flex-col overflow-hidden bg-card p-5 transition-colors duration-500 hover:bg-forest/5 lg:min-h-[400px] lg:p-6"
+              className="group relative col-span-1 flex min-h-[280px] flex-col overflow-hidden bg-card p-5 transition-[box-shadow] duration-500 hover:shadow-[inset_0_5px_0_0_hsl(var(--forest)),inset_0_0_0_9999px_hsl(var(--forest)/0.18)] lg:min-h-[400px] lg:p-6"
             >
               <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,hsl(var(--primary)/0.08),transparent_50%)]" />
               <div className="relative z-10 mb-8 flex items-start justify-between">
                 <PieChart
-                  className="h-10 w-10 text-forest transition-colors duration-500 group-hover:text-emerald-300 lg:h-12 lg:w-12"
+                  className="h-10 w-10 text-forest transition-colors duration-500 lg:h-12 lg:w-12"
                   strokeWidth={1.5}
                 />
-                <span className="text-[3rem] font-black leading-none tracking-tighter text-foreground/5 mix-blend-multiply transition-colors duration-500 group-hover:text-emerald-500/20 dark:mix-blend-screen lg:text-[4rem]">
+                <span
+                  aria-hidden="true"
+                  className="text-[3rem] font-black leading-none tracking-tighter text-foreground/5 mix-blend-multiply transition-colors duration-500 group-hover:text-emerald-500/20 dark:mix-blend-screen lg:text-[4rem]"
+                >
                   D-01
                 </span>
               </div>
               <div className="relative z-10 flex flex-col flex-1">
                 <div className="mb-3">
-                  <p className="inline-block border-b-2 border-forest/30 pb-1 text-[10px] sm:text-xs font-black uppercase tracking-[0.2em] text-forest transition-colors duration-500 group-hover:border-emerald-300/50 group-hover:text-emerald-300">
+                  <p className="inline-block border-b-2 border-forest/30 pb-1 text-[10px] sm:text-xs font-black uppercase tracking-[0.2em] text-forest transition-colors duration-500">
                     Six dimensions
                   </p>
                 </div>
-                <h4 className="mb-4 text-[1.15rem] font-black uppercase leading-[1.1] tracking-tight transition-colors duration-500 group-hover:text-white lg:text-[1.25rem] break-words text-slate-900">
+                <h4 className="mb-4 text-[1.15rem] font-black uppercase leading-[1.1] tracking-tight transition-colors duration-500 lg:text-[1.25rem] break-words text-slate-900">
                   Maturity Scorecard
                 </h4>
-                <p className="text-sm font-semibold leading-relaxed text-slate-600 transition-colors duration-500 group-hover:text-emerald-50">
+                <p className="text-sm font-semibold leading-relaxed text-slate-600 transition-colors duration-500">
                   A scored assessment across six dimensions: Data Management,
                   Analytics Capability, Governance, Technology, Organization,
                   and Culture. Rated with clear evidence, not gut feel.
@@ -278,27 +341,30 @@ export default function MaturityAssessment() {
               whileInView="visible"
               viewport={{ once: true }}
               variants={fadeIn}
-              className="group relative col-span-1 flex min-h-[280px] flex-col overflow-hidden bg-card p-5 transition-colors duration-500 hover:bg-cyan-500/5 lg:min-h-[400px] lg:p-6"
+              className="group relative col-span-1 flex min-h-[280px] flex-col overflow-hidden bg-card p-5 transition-[box-shadow] duration-500 hover:shadow-[inset_0_5px_0_0_rgb(6_182_212),inset_0_0_0_9999px_rgb(6_182_212/0.18)] lg:min-h-[400px] lg:p-6"
             >
               <div className="relative z-10 mb-8 flex items-start justify-between">
                 <Target
-                  className="h-10 w-10 text-cyan-500 transition-colors duration-500 group-hover:text-cyan-300 lg:h-12 lg:w-12"
+                  className="h-10 w-10 text-cyan-500 transition-colors duration-500 lg:h-12 lg:w-12"
                   strokeWidth={1.5}
                 />
-                <span className="text-[3rem] font-black leading-none tracking-tighter text-foreground/5 mix-blend-multiply transition-colors duration-500 group-hover:text-cyan-500/30 dark:mix-blend-screen lg:text-[4rem]">
+                <span
+                  aria-hidden="true"
+                  className="text-[3rem] font-black leading-none tracking-tighter text-foreground/5 mix-blend-multiply transition-colors duration-500 group-hover:text-cyan-500/30 dark:mix-blend-screen lg:text-[4rem]"
+                >
                   D-02
                 </span>
               </div>
               <div className="relative z-10 flex flex-col flex-1">
                 <div className="mb-3">
-                  <p className="inline-block border-b-2 border-cyan-500/30 pb-1 text-[10px] sm:text-xs font-black uppercase tracking-[0.2em] text-cyan-500 transition-colors duration-500 group-hover:border-cyan-300/50 group-hover:text-cyan-300">
+                  <p className="inline-block border-b-2 border-cyan-500/30 pb-1 text-[10px] sm:text-xs font-black uppercase tracking-[0.2em] text-cyan-700 transition-colors duration-500">
                     Current vs target
                   </p>
                 </div>
-                <h4 className="mb-4 text-[1.15rem] font-black uppercase leading-[1.1] tracking-tight transition-colors duration-500 group-hover:text-white lg:text-[1.25rem] break-words text-slate-900">
+                <h4 className="mb-4 text-[1.15rem] font-black uppercase leading-[1.1] tracking-tight transition-colors duration-500 lg:text-[1.25rem] break-words text-slate-900">
                   Gap Analysis
                 </h4>
-                <p className="text-sm font-semibold leading-relaxed text-slate-600 transition-colors duration-500 group-hover:text-cyan-50">
+                <p className="text-sm font-semibold leading-relaxed text-slate-600 transition-colors duration-500">
                   For each dimension, we document where you are today vs. where
                   you need to be. Gaps prioritized by business impact, not ease
                   of implementation.
@@ -312,30 +378,33 @@ export default function MaturityAssessment() {
               whileInView="visible"
               viewport={{ once: true }}
               variants={fadeIn}
-              className="group relative col-span-1 flex min-h-[280px] flex-col overflow-hidden bg-card p-5 transition-colors duration-500 hover:bg-blue-500/5 lg:min-h-[400px] lg:p-6"
+              className="group relative col-span-1 flex min-h-[280px] flex-col overflow-hidden bg-card p-5 transition-[box-shadow] duration-500 hover:shadow-[inset_0_5px_0_0_rgb(59_130_246),inset_0_0_0_9999px_rgb(59_130_246/0.16)] lg:min-h-[400px] lg:p-6"
             >
               <div className="relative z-10 mb-8 flex items-start justify-between">
                 <ShieldCheck
-                  className="h-10 w-10 text-blue-500 transition-colors duration-500 group-hover:text-blue-300 lg:h-12 lg:w-12"
+                  className="h-10 w-10 text-blue-500 transition-colors duration-500 lg:h-12 lg:w-12"
                   strokeWidth={1.5}
                 />
-                <span className="text-[3rem] font-black leading-none tracking-tighter text-foreground/5 mix-blend-multiply transition-colors duration-500 group-hover:text-blue-500/30 dark:mix-blend-screen lg:text-[4rem]">
+                <span
+                  aria-hidden="true"
+                  className="text-[3rem] font-black leading-none tracking-tighter text-foreground/5 mix-blend-multiply transition-colors duration-500 group-hover:text-blue-500/30 dark:mix-blend-screen lg:text-[4rem]"
+                >
                   D-03
                 </span>
               </div>
               <div className="relative z-10 flex flex-col flex-1">
                 <div className="mb-3">
-                  <p className="inline-block border-b-2 border-blue-500/30 pb-1 text-[10px] sm:text-xs font-black uppercase tracking-[0.2em] text-blue-500 transition-colors duration-500 group-hover:border-blue-300/50 group-hover:text-blue-300">
+                  <p className="inline-block border-b-2 border-blue-500/30 pb-1 text-[10px] sm:text-xs font-black uppercase tracking-[0.2em] text-blue-700 transition-colors duration-500">
                     Architecture
                   </p>
                 </div>
-                <h4 className="mb-4 text-[1.15rem] font-black uppercase leading-[1.1] tracking-tight transition-colors duration-500 group-hover:text-white lg:text-[1.25rem] break-words text-slate-900">
+                <h4 className="mb-4 text-[1.15rem] font-black uppercase leading-[1.1] tracking-tight transition-colors duration-500 lg:text-[1.25rem] break-words text-slate-900">
                   Technical Findings
                 </h4>
-                <p className="text-sm font-semibold leading-relaxed text-slate-600 transition-colors duration-500 group-hover:text-blue-50">
-                  Specific observations from our review:
-                  Fabric/Azure configuration, pipeline reliability, Power BI
-                  semantic model design, security, and technical debt.
+                <p className="text-sm font-semibold leading-relaxed text-slate-600 transition-colors duration-500">
+                  Specific observations from our review: Fabric/Azure
+                  configuration, pipeline reliability, Power BI semantic model
+                  design, security, and technical debt.
                 </p>
               </div>
             </motion.div>
@@ -346,28 +415,32 @@ export default function MaturityAssessment() {
               whileInView="visible"
               viewport={{ once: true }}
               variants={fadeIn}
-              className="group relative col-span-1 flex min-h-[280px] flex-col overflow-hidden bg-card p-5 transition-colors duration-500 hover:bg-amber-500/5 lg:min-h-[400px] lg:p-6"
+              className="group relative col-span-1 flex min-h-[280px] flex-col overflow-hidden bg-card p-5 transition-[box-shadow] duration-500 hover:shadow-[inset_0_5px_0_0_rgb(245_158_11),inset_0_0_0_9999px_rgb(245_158_11/0.20)] lg:min-h-[400px] lg:p-6"
             >
               <div className="relative z-10 mb-8 flex items-start justify-between">
                 <Lightbulb
-                  className="h-10 w-10 text-amber-500 transition-colors duration-500 group-hover:text-amber-300 lg:h-12 lg:w-12"
+                  className="h-10 w-10 text-amber-500 transition-colors duration-500 lg:h-12 lg:w-12"
                   strokeWidth={1.5}
                 />
-                <span className="text-[3rem] font-black leading-none tracking-tighter text-foreground/5 mix-blend-multiply transition-colors duration-500 group-hover:text-amber-500/30 dark:mix-blend-screen lg:text-[4rem]">
+                <span
+                  aria-hidden="true"
+                  className="text-[3rem] font-black leading-none tracking-tighter text-foreground/5 mix-blend-multiply transition-colors duration-500 group-hover:text-amber-500/30 dark:mix-blend-screen lg:text-[4rem]"
+                >
                   D-04
                 </span>
               </div>
               <div className="relative z-10 flex flex-col flex-1">
                 <div className="mb-3">
-                  <p className="inline-block border-b-2 border-amber-500/30 pb-1 text-[10px] sm:text-xs font-black uppercase tracking-[0.2em] text-amber-500 transition-colors duration-500 group-hover:border-amber-300/50 group-hover:text-amber-300">
+                  <p className="inline-block border-b-2 border-amber-500/30 pb-1 text-[10px] sm:text-xs font-black uppercase tracking-[0.2em] text-amber-700 transition-colors duration-500">
                     Prioritized Path
                   </p>
                 </div>
-                <h4 className="mb-4 text-[1.15rem] font-black uppercase leading-[1.1] tracking-tight transition-colors duration-500 group-hover:text-white lg:text-[1.25rem] break-words text-slate-900">
+                <h4 className="mb-4 text-[1.15rem] font-black uppercase leading-[1.1] tracking-tight transition-colors duration-500 lg:text-[1.25rem] break-words text-slate-900">
                   Prioritized Recommendations
                 </h4>
-                <p className="text-sm font-semibold leading-relaxed text-slate-600 transition-colors duration-500 group-hover:text-amber-50">
-                  A prioritized set of recommendations with rationale and rough effort estimates. We explain why and in what order.
+                <p className="text-sm font-semibold leading-relaxed text-slate-600 transition-colors duration-500">
+                  A prioritized set of recommendations with rationale and rough
+                  effort estimates. We explain why and in what order.
                 </p>
               </div>
             </motion.div>
@@ -382,8 +455,14 @@ export default function MaturityAssessment() {
             >
               <div className="pointer-events-none absolute right-0 top-0 h-full w-full bg-[radial-gradient(ellipse_at_center,hsl(var(--primary)/0.25),transparent_60%)] opacity-50 transition-opacity duration-700 group-hover:opacity-100" />
               <div className="relative z-10 mb-8 flex items-start justify-between">
-                <CheckCircle2 className="h-10 w-10 text-mint lg:h-12 lg:w-12" strokeWidth={1.5} />
-                <span className="text-[3rem] font-black leading-none tracking-tighter text-background/10 lg:text-[4rem]">
+                <CheckCircle2
+                  className="h-10 w-10 text-mint lg:h-12 lg:w-12"
+                  strokeWidth={1.5}
+                />
+                <span
+                  aria-hidden="true"
+                  className="text-[3rem] font-black leading-none tracking-tighter text-background/10 lg:text-[4rem]"
+                >
                   D-05
                 </span>
               </div>
@@ -397,7 +476,8 @@ export default function MaturityAssessment() {
                   Executive Summary
                 </h4>
                 <p className="text-sm font-semibold leading-relaxed text-background/80">
-                  A one-page summary for leadership that drives decisions, not just informs.
+                  A one-page summary for leadership that drives decisions, not
+                  just informs.
                 </p>
               </div>
             </motion.div>
@@ -452,8 +532,6 @@ export default function MaturityAssessment() {
         </div>
       </section>
 
-
-
       {/* NEW BENTO BOX CASE STUDY SECTION */}
       <CaseStudySection />
 
@@ -467,16 +545,22 @@ export default function MaturityAssessment() {
             {/* Left Column: Sticky Title */}
             <div className="md:col-span-5 lg:col-span-4 relative">
               <div className="lg:sticky lg:top-32 z-10 pr-4 lg:pr-8">
-
                 {/* Background 01 Watermark */}
-                <div className="absolute -top-16 -left-8 -z-10 select-none text-[16rem] font-black leading-none tracking-tighter text-slate-50/80">
+                <div
+                  aria-hidden="true"
+                  className="absolute -top-16 -left-8 -z-10 select-none text-[16rem] font-black leading-none tracking-tighter text-slate-50/80"
+                >
                   01
                 </div>
 
                 {/* Clean Eyebrow Badge */}
                 <div className="mb-6 inline-flex items-center gap-2 border border-rose-500 px-3 py-1.5 bg-white/50 backdrop-blur-sm">
-                  <FileQuestion size={16} className="text-rose-500" strokeWidth={2} />
-                  <span className="text-[11px] font-bold uppercase tracking-[0.15em] text-rose-500">
+                  <FileQuestion
+                    size={16}
+                    className="text-rose-500"
+                    strokeWidth={2}
+                  />
+                  <span className="text-[11px] font-bold uppercase tracking-[0.15em] text-rose-700">
                     Clarification
                   </span>
                 </div>
@@ -485,9 +569,7 @@ export default function MaturityAssessment() {
                 <h2 className="text-[2.5rem] font-black uppercase leading-[1] tracking-tight sm:text-[3rem] md:text-[4rem] lg:text-[4.5rem] text-slate-900">
                   Know
                   <br />
-                  <span className="text-rose-500">
-                    Before
-                  </span>
+                  <span className="text-rose-500">Before</span>
                   <br />
                   You Go
                 </h2>
@@ -497,7 +579,8 @@ export default function MaturityAssessment() {
 
                 {/* Description Text */}
                 <p className="text-base font-medium leading-relaxed text-slate-600 mb-8 max-w-[85%]">
-                  Clear answers to common questions about our assessment methodology, timeline, and deliverables.
+                  Clear answers to common questions about our assessment
+                  methodology, timeline, and deliverables.
                 </p>
 
                 {/* Neo-Brutalist Callout Card */}
@@ -505,7 +588,10 @@ export default function MaturityAssessment() {
                   <div className="absolute left-0 top-0 bottom-0 w-2 bg-rose-500"></div>
                   <div className="flex items-center gap-5 p-5 sm:p-6 pl-8">
                     <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-none border-2 border-rose-500 bg-rose-50">
-                      <FileCheck className="h-6 w-6 text-rose-600" strokeWidth={2} />
+                      <FileCheck
+                        className="h-6 w-6 text-rose-600"
+                        strokeWidth={2}
+                      />
                     </div>
                     <div className="flex flex-col">
                       <h4 className="text-lg font-black uppercase tracking-widest text-slate-900 mb-1">
@@ -517,9 +603,6 @@ export default function MaturityAssessment() {
                     </div>
                   </div>
                 </div>
-
-
-
               </div>
             </div>
 
@@ -529,16 +612,16 @@ export default function MaturityAssessment() {
                 {[
                   {
                     q: "How is this different from a Microsoft assessment?",
-                    a: "Microsoft's assessments focus on Azure adoption. We evaluate your organization's capabilities independent of tool vendor. We'll tell you if Fabric isn't the right choice — Microsoft won't."
+                    a: "Microsoft's assessments focus on Azure adoption. We evaluate your organization's capabilities independent of tool vendor. We'll tell you if Fabric isn't the right choice — Microsoft won't.",
                   },
                   {
                     q: "Who should be involved from our side?",
-                    a: "Typically 8-12 stakeholders: CDO or equivalent, IT leadership, business unit leaders, and 3-4 key data practitioners (your Data Engineers, Power BI developers, analysts)."
+                    a: "Typically 8-12 stakeholders: CDO or equivalent, IT leadership, business unit leaders, and 3-4 key data practitioners (your Data Engineers, Power BI developers, analysts).",
                   },
                   {
                     q: "What if we already know our gaps?",
-                    a: "You might know some. But assessments consistently reveal blind spots — capabilities teams assume exist but don't, or problems that look technical but are actually organizational."
-                  }
+                    a: "You might know some. But assessments consistently reveal blind spots — capabilities teams assume exist but don't, or problems that look technical but are actually organizational.",
+                  },
                 ].map((faq, i) => (
                   <FAQItem key={i} index={i} q={faq.q} a={faq.a} />
                 ))}
@@ -551,7 +634,9 @@ export default function MaturityAssessment() {
                     <ShieldCheck size={28} strokeWidth={2} />
                   </div>
                   <div className="flex flex-col">
-                    <span className="text-sm font-black uppercase tracking-wide text-slate-800 group-hover:text-rose-600 transition-colors duration-300">Unbiased Analysis</span>
+                    <span className="text-sm font-black uppercase tracking-wide text-slate-800 group-hover:text-rose-600 transition-colors duration-300">
+                      Unbiased Analysis
+                    </span>
                   </div>
                 </div>
 
@@ -560,7 +645,9 @@ export default function MaturityAssessment() {
                     <Target size={28} strokeWidth={2} />
                   </div>
                   <div className="flex flex-col">
-                    <span className="text-sm font-black uppercase tracking-wide text-slate-800 group-hover:text-rose-600 transition-colors duration-300">Actionable Strategy</span>
+                    <span className="text-sm font-black uppercase tracking-wide text-slate-800 group-hover:text-rose-600 transition-colors duration-300">
+                      Actionable Strategy
+                    </span>
                   </div>
                 </div>
 
@@ -569,7 +656,9 @@ export default function MaturityAssessment() {
                     <Lightbulb size={28} strokeWidth={2} />
                   </div>
                   <div className="flex flex-col">
-                    <span className="text-sm font-black uppercase tracking-wide text-slate-800 group-hover:text-rose-600 transition-colors duration-300">Clear Path Forward</span>
+                    <span className="text-sm font-black uppercase tracking-wide text-slate-800 group-hover:text-rose-600 transition-colors duration-300">
+                      Clear Path Forward
+                    </span>
                   </div>
                 </div>
               </div>
@@ -580,7 +669,7 @@ export default function MaturityAssessment() {
 
       {/* Related Services and Extreme CTA Section */}
       <NextStepsSection />
-    </main>
+    </div>
   );
 }
 
@@ -619,10 +708,10 @@ function MethodPanel({ step, week, title, desc, color }) {
       <div
         className={`flex items-center justify-between border-r border-border/50 bg-muted/40 p-4 lg:p-5 lg:flex-col ${accent.bar} min-w-[64px] transition-colors duration-500 group-hover/panel:text-white`}
       >
-        <span className="text-3xl font-black text-foreground/30 opacity-80 transition-colors group-hover/panel:text-white lg:text-4xl">
+        <span className="text-3xl font-black text-foreground/55 transition-colors group-hover/panel:text-white lg:text-4xl">
           {num}
         </span>
-        <div className="mt-auto rotate-180 whitespace-nowrap text-sm font-black uppercase tracking-[0.4em] text-foreground/40 transition-colors [writing-mode:horizontal-tb] group-hover/panel:text-white lg:[writing-mode:vertical-rl]">
+        <div className="mt-auto lg:rotate-180 whitespace-nowrap text-sm font-black uppercase tracking-[0.4em] text-foreground/70 transition-colors [writing-mode:horizontal-tb] group-hover/panel:text-white lg:[writing-mode:vertical-rl]">
           {week}
         </div>
       </div>
@@ -639,6 +728,7 @@ function MethodPanel({ step, week, title, desc, color }) {
 
       {/* Massive subtle background number */}
       <div
+        aria-hidden="true"
         className={`pointer-events-none absolute -bottom-6 -right-6 select-none text-[8rem] font-black leading-[0.7] text-foreground/5 dark:text-foreground/10 ${accent.num} transition-all duration-700 group-hover/panel:scale-110 lg:text-[10rem]`}
       >
         {num}
@@ -651,10 +741,17 @@ function FAQItem({ q, a, index = 0 }) {
   const num = String(index + 1).padStart(2, "0");
   return (
     <details className="group relative cursor-pointer overflow-hidden border-[3px] border-foreground bg-card transition-all duration-300 hover:-translate-y-1 hover:-translate-x-1 hover:shadow-[12px_12px_0px_0px_rgba(225,29,72,1)] shadow-none [&_summary::-webkit-details-marker]:hidden">
-      <summary className="flex select-none items-center justify-between gap-3 p-5 outline-none md:p-8">
+      <summary className="flex select-none items-center justify-between gap-3 p-5 md:p-8">
         <div className="flex items-center gap-6">
-          <span className="hidden text-5xl font-black text-rose-600/30 sm:block">{num}</span>
-          <span className="text-base font-black uppercase leading-[1.25] tracking-normal text-slate-900 sm:text-xl md:text-2xl">{q}</span>
+          <span
+            aria-hidden="true"
+            className="hidden text-5xl font-black text-rose-600/30 sm:block"
+          >
+            {num}
+          </span>
+          <span className="text-base font-black uppercase leading-[1.25] tracking-normal text-slate-900 sm:text-xl md:text-2xl">
+            {q}
+          </span>
         </div>
         <div className="flex h-10 w-10 shrink-0 items-center justify-center border-2 border-foreground bg-transparent text-foreground transition-all duration-300 group-open:bg-rose-600 group-open:text-white md:h-12 md:w-12">
           <ChevronRight className="h-5 w-5 transition-transform duration-300 group-open:rotate-90 md:h-6 md:w-6" />
@@ -665,9 +762,7 @@ function FAQItem({ q, a, index = 0 }) {
         <div className="absolute top-0 left-8 -translate-y-1/2 bg-rose-600 px-3 py-1 text-[11px] font-black uppercase tracking-widest text-white">
           Answer
         </div>
-        <p className="border-l-[3px] border-rose-600 pl-5">
-          {a}
-        </p>
+        <p className="border-l-[3px] border-rose-600 pl-5">{a}</p>
       </div>
     </details>
   );

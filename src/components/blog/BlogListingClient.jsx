@@ -101,7 +101,7 @@ export function BlogListingClient({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.5 }}
-            className="mb-12 border-b border-border/40 pb-12"
+            className="mb-10 border-b border-border/40 pb-10 lg-short:mb-8 lg-short:pb-7"
           >
             <FeaturedPost post={featuredPost} />
           </motion.div>
@@ -109,7 +109,7 @@ export function BlogListingClient({
       </AnimatePresence>
 
       {(searchTerm || selectedCategory !== "All" || !showFeatured) && (
-        <div className="mb-10 flex items-baseline justify-between border-b border-border/40 pb-4">
+        <div className="mb-8 flex items-baseline justify-between border-b border-border/40 pb-4">
           <h2 className="text-2xl font-semibold tracking-tight">
             {searchTerm ? `Search: "${searchTerm}"` : selectedCategory}
           </h2>
@@ -120,7 +120,7 @@ export function BlogListingClient({
       )}
 
       <div
-        className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3"
+        className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3"
         aria-busy={isPending}
       >
         <AnimatePresence mode="popLayout">
@@ -161,7 +161,7 @@ export function BlogListingClient({
       )}
 
       {totalPages > 1 && (
-        <div className="mt-24 flex justify-center">
+        <div className="mt-16 flex justify-center">
           <div className="inline-flex items-center gap-2 rounded-2xl border border-border/80 bg-card/60 px-3 py-3 shadow-sm backdrop-blur-md sm:gap-3 sm:px-4 sm:py-4">
             <button
               disabled={currentPage <= 1 || isPending}

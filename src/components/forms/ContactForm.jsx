@@ -5,7 +5,10 @@ import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
 import { AnimatePresence, motion } from "framer-motion";
 import { AlertCircle, CheckCircle2, Loader2, Send } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+
+import { SERVICE_PRESETS } from "@/lib/servicePresets";
+import { leadContextSummary } from "@/components/sections/microsoft/leadContext";
 
 const InputGroup = ({
   label,
@@ -42,11 +45,11 @@ const InputGroup = ({
         aria-invalid={!!error}
         aria-describedby={error ? `${name}-error` : undefined}
         className={cn(
-          "h-12 w-full rounded-xl border-2 bg-white/40 px-4 font-medium text-foreground outline-none transition-all duration-300",
-          "placeholder:text-muted-foreground/80",
-          "hover:border-primary/30 hover:bg-white/60",
+          "h-12 w-full rounded-xl border-2 bg-white/40 px-4 lg-short:h-11 font-medium text-foreground outline-none transition-all duration-300",
+          "placeholder:text-muted-foreground",
+          "hover:border-forest/60 hover:bg-white/60",
           "focus:border-primary focus:bg-white focus:shadow-[0_0_20px_rgba(34,197,94,0.1)]",
-          error ? "border-red-500/50 bg-red-50/50" : "border-gray-200"
+          error ? "border-red-500/50 bg-red-50/50" : "border-input"
         )}
       />
       <AnimatePresence>
@@ -106,16 +109,16 @@ const TextAreaGroup = ({
         value={value}
         onChange={onChange}
         placeholder={placeholder}
-        rows={5}
+        rows={3}
         aria-required={required}
         aria-invalid={!!error}
         aria-describedby={error ? `${name}-error` : undefined}
         className={cn(
-          "w-full resize-none rounded-xl border-2 bg-white/40 p-4 font-medium text-foreground outline-none transition-all duration-300",
-          "placeholder:text-muted-foreground/80",
-          "hover:border-primary/30 hover:bg-white/60",
+          "w-full resize-none rounded-xl border-2 bg-white/40 p-4 font-medium lg-short:h-[80px] lg-short:py-3 text-foreground outline-none transition-all duration-300",
+          "placeholder:text-muted-foreground",
+          "hover:border-forest/60 hover:bg-white/60",
           "focus:border-primary focus:bg-white focus:shadow-[0_0_20px_rgba(34,197,94,0.1)]",
-          error ? "border-red-500/50 bg-red-50/50" : "border-gray-200"
+          error ? "border-red-500/50 bg-red-50/50" : "border-input"
         )}
       />
     </div>
@@ -161,8 +164,8 @@ const SelectGroup = ({
         onChange={onChange}
         aria-required={required}
         className={cn(
-          "h-12 w-full appearance-none rounded-xl border-2 border-gray-200 bg-white/40 px-4 font-medium text-foreground outline-none transition-all duration-300",
-          "hover:border-primary/30 hover:bg-white/60",
+          "h-12 w-full appearance-none rounded-xl lg-short:h-11 border-2 border-input bg-white/40 px-4 font-medium text-foreground outline-none transition-all duration-300",
+          "hover:border-forest/60 hover:bg-white/60",
           "focus:border-primary focus:bg-white focus:shadow-[0_0_20px_rgba(34,197,94,0.1)]"
         )}
       >
@@ -204,6 +207,22 @@ export function ContactForm() {
     serviceInterest: "Strategy & Advisory",
     message: "",
   });
+
+  // Pre-select the service (and seed the message) from ?service= on arrival.
+  useEffect(() => {
+    const key = new URLSearchParams(window.location.search).get("service");
+    const preset = key && SERVICE_PRESETS[key];
+    // What the visitor told us on a Microsoft page (problems marked, estimate).
+    const context = leadContextSummary();
+    if (!preset && !context) return;
+    const intro = preset ? `I'm interested in ${preset[1]}.` : "";
+    setFormData((prev) => ({
+      ...prev,
+      serviceInterest: preset ? preset[0] : prev.serviceInterest,
+      message:
+        prev.message || [intro, context].filter(Boolean).join("\n") + " ",
+    }));
+  }, []);
 
   const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -316,20 +335,22 @@ export function ContactForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="space-y-5 rounded-3xl border border-white/20 bg-white/5 p-6 shadow-[0_0_50px_rgba(0,0,0,0.3)] backdrop-blur-xl md:p-8"
+      className="space-y-5 rounded-3xl border border-white/20 bg-white/5 p-6 shadow-[0_0_50px_rgba(0,0,0,0.3)] backdrop-blur-xl md:p-8 lg:space-y-4 lg:p-7 lg-short:space-y-3 lg-short:p-5"
     >
-      <div className="mb-6 space-y-2">
-        <h3 className="text-2xl font-bold text-foreground">Send a Message</h3>
+      <div className="mb-6 space-y-2 lg:mb-2 lg:space-y-1">
+        <h3 className="text-2xl font-bold text-foreground lg-short:text-xl">
+          Send a Message
+        </h3>
         <p className="text-sm text-muted-foreground">
           Fill out the form below and we&apos;ll get back to you shortly.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3 lg:gap-4 lg-short:gap-3">
         <InputGroup
           label="Full Name"
           name="name"
-          placeholder="Groot Analytics"
+          placeholder="Jane Smith"
           value={formData.name}
           onChange={handleChange}
           error={errors.name}
@@ -339,15 +360,13 @@ export function ContactForm() {
           label="Email Address"
           name="email"
           type="email"
-          placeholder="grootanalytics@gmail.com"
+          placeholder="jane@company.com"
           value={formData.email}
           onChange={handleChange}
           error={errors.email}
           required
         />
-      </div>
 
-      <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
         <InputGroup
           label="Phone Number"
           name="phone"
@@ -365,9 +384,6 @@ export function ContactForm() {
           value={formData.company}
           onChange={handleChange}
         />
-      </div>
-
-      <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
         <InputGroup
           label="Job Title"
           name="jobTitle"
@@ -400,7 +416,7 @@ export function ContactForm() {
         required
       />
 
-      <div className="flex justify-end pt-2">
+      <div className="flex justify-end pt-2 lg:pt-0">
         <Button
           type="submit"
           disabled={isSubmitting}

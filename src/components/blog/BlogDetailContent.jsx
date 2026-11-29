@@ -73,21 +73,39 @@ function ReadingProgress() {
   );
 }
 
+const ENTITIES = {
+  "&amp;": "&",
+  "&lt;": "<",
+  "&gt;": ">",
+  "&quot;": '"',
+  "&#39;": "'",
+  "&nbsp;": " ",
+};
+
+/** h2/h3 headings from an HTML string — works on server and client alike. */
+function extractHeadings(html) {
+  if (!html) return [];
+  const out = [];
+  const re = /<h([23])\b[^>]*>([\s\S]*?)<\/h\1>/gi;
+  let m;
+  while ((m = re.exec(html))) {
+    const text = m[2]
+      .replace(/<[^>]+>/g, "")
+      .replace(/&(amp|lt|gt|quot|#39|nbsp);/g, (e) => ENTITIES[e])
+      .trim();
+    out.push({ id: `heading-${out.length}`, text, level: Number(m[1]) });
+  }
+  return out;
+}
+
 /* ================================================================
    Table of Contents — sticky sidebar
    ================================================================ */
 function TableOfContents({ content }) {
-  const headings = useMemo(() => {
-    if (!content) return [];
-    const parser = new DOMParser();
-    const doc = parser.parseFromString(content, "text/html");
-    const elements = doc.querySelectorAll("h2, h3");
-    return Array.from(elements).map((el, index) => ({
-      id: `heading-${index}`,
-      text: el.textContent,
-      level: el.tagName === "H2" ? 2 : 3,
-    }));
-  }, [content]);
+  // Parse headings with a regex instead of DOMParser: this component also
+  // renders on the server (no DOMParser there → every article returned 500).
+  // Same order as ArticleContent assigns ids (h2/h3 in document order).
+  const headings = useMemo(() => extractHeadings(content), [content]);
   const [activeId, setActiveId] = useState("");
 
   useEffect(() => {
@@ -137,7 +155,9 @@ function TableOfContents({ content }) {
           }`}
           style={{
             color:
-              activeId === h.id ? "hsl(168, 64%, 51%)" : "hsl(200, 15%, 40%)",
+              activeId === h.id
+                ? "hsl(var(--primary-text))"
+                : "hsl(200, 15%, 40%)",
           }}
         >
           {h.text}
@@ -319,21 +339,27 @@ function BlogDetailView({ post, relatedPosts }) {
       <ReadingProgress />
 
       {/* ═══════════ FULL-WIDTH HERO ═══════════ */}
-      <div ref={heroRef} className="relative w-full overflow-hidden pt-20">
+      {/* Image is a background layer; the text sets the height, so it can never spill out on narrow screens. */}
+      <div
+        ref={heroRef}
+        className="relative flex min-h-[420px] w-full items-end overflow-hidden bg-background pt-20 md:min-h-[460px] lg:min-h-[min(560px,70vh)]"
+      >
         <motion.div
           style={{ y: heroY, opacity: heroOpacity }}
-          className="relative aspect-[2.8/1] max-h-[560px] min-h-[340px] w-full md:aspect-[3/1] lg:aspect-[3.2/1]"
+          className="absolute inset-x-0 bottom-0 top-16 bg-slate-900 md:top-20"
         >
           {/* LCP image — priority load, next/image for optimized formats */}
-          <Image
-            src={post.image || "/images/placeholder.jpg"}
-            alt={post.title}
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover"
-            style={{ filter: "brightness(1.05) contrast(1.05)" }}
-          />
+          {post.image && (
+            <Image
+              src={post.image}
+              alt=""
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover"
+              style={{ filter: "brightness(1.05) contrast(1.05)" }}
+            />
+          )}
           <div
             className="absolute inset-0"
             style={{
@@ -348,10 +374,20 @@ function BlogDetailView({ post, relatedPosts }) {
                 "linear-gradient(to top, hsl(168, 64%, 15%, 0.25), transparent)",
             }}
           />
+          {/* Side scrim behind the text column: the bottom-up gradient alone
+              left the upper-left (back link, title) on bright, busy cover
+              images. The right side of the image stays untouched. */}
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(to right, rgba(0,0,0,0.62) 0%, rgba(0,0,0,0.45) 40%, rgba(0,0,0,0.12) 70%, rgba(0,0,0,0) 85%)",
+            }}
+          />
         </motion.div>
 
         {/* Hero Content */}
-        <div className="absolute bottom-0 left-0 right-0 z-10">
+        <div className="relative z-10 w-full pt-10">
           <div className="container mx-auto max-w-[1400px] px-6 sm:px-8 lg:px-16 xl:px-20">
             <motion.div
               variants={fadeUp}
@@ -629,7 +665,7 @@ function BlogDetailView({ post, relatedPosts }) {
                       type="email"
                       aria-label="Email address for newsletter"
                       placeholder="your@email.com"
-                      className="h-12 flex-1 rounded-xl border border-border bg-background px-4 text-sm text-foreground transition-all placeholder:text-muted-foreground/50 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30"
+                      className="h-12 flex-1 rounded-xl border border-input bg-background px-4 text-sm text-foreground transition-all placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/30"
                     />
                     <Button className="h-12 whitespace-nowrap rounded-xl bg-forest px-7 font-semibold text-forest-foreground transition-all duration-300 hover:bg-primary hover:shadow-lg">
                       Subscribe

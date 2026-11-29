@@ -1,5 +1,6 @@
 import { ChevronRight, Home } from "lucide-react";
 import Link from "next/link";
+import { cn } from "@/lib/utils";
 
 /**
  * @typedef {Object} BreadcrumbItem
@@ -12,14 +13,16 @@ import Link from "next/link";
  *
  * @param {Object} props
  * @param {BreadcrumbItem[]} [props.items]
+ * @param {string} [props.className] - Extra classes for the <nav> (merged, can override defaults).
+ * @param {string} [props.containerClassName] - Overrides the inner container classes.
  */
-export function Breadcrumb({ items = [] }) {
+export function Breadcrumb({ items = [], className, containerClassName }) {
   return (
     <nav
       aria-label="Breadcrumb"
-      className="border-b border-border bg-background py-4"
+      className={cn("border-b border-border bg-background py-4", className)}
     >
-      <div className="container mx-auto px-6">
+      <div className={containerClassName ?? "container mx-auto px-6"}>
         <ol className="flex flex-wrap items-center gap-1 text-sm">
           {/* Home Link */}
           <li className="inline-flex items-center">

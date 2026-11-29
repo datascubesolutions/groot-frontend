@@ -60,7 +60,7 @@ function MethodPanel({ step, week, title, desc, color }) {
         <span className="text-4xl font-black text-foreground/30 opacity-80 transition-colors group-hover/panel:text-white">
           {num}
         </span>
-        <div className="mt-auto rotate-180 whitespace-nowrap text-sm font-black uppercase tracking-[0.4em] text-foreground/40 transition-colors [writing-mode:horizontal-tb] group-hover/panel:text-white lg:[writing-mode:vertical-rl]">
+        <div className="mt-auto rotate-180 whitespace-nowrap text-sm font-black uppercase tracking-[0.4em] text-foreground/70 transition-colors [writing-mode:horizontal-tb] group-hover/panel:text-white lg:[writing-mode:vertical-rl]">
           {week}
         </div>
       </div>
@@ -75,6 +75,7 @@ function MethodPanel({ step, week, title, desc, color }) {
       </div>
 
       <div
+        aria-hidden="true"
         className={`pointer-events-none absolute -bottom-8 -right-8 select-none text-[12rem] font-black leading-[0.7] text-foreground/5 dark:text-foreground/10 ${accent.num} transition-all duration-700 group-hover/panel:scale-110`}
       >
         {num}

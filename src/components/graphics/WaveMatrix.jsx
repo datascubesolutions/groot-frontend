@@ -21,7 +21,7 @@ export const WaveMatrix = () => {
     <div className="mx-auto w-full max-w-[600px]">
       <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-lg">
         {/* Header */}
-        <div className="bg-charcoal p-4 text-primary-foreground">
+        <div className="bg-charcoal p-4 text-white">
           <div className="grid grid-cols-4 gap-2 text-center">
             <div className="text-sm font-medium opacity-70">Initiative</div>
             {waves.map((wave) => (
@@ -34,7 +34,7 @@ export const WaveMatrix = () => {
 
         {/* Progress indicator */}
         <div className="flex items-center justify-between bg-muted px-4 py-2 text-xs">
-          <span className="font-medium text-teal">
+          <span className="font-medium text-primary">
             Minimum Viable Experience
           </span>
           <div className="mx-4 h-1 flex-1 rounded-full bg-gradient-to-r from-teal via-primary to-burgundy-dark" />

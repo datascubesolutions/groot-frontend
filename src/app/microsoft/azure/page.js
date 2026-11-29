@@ -1,36 +1,40 @@
 // @ts-nocheck
-import { BenefitsSection } from "@/components/sections/microsoft/BenefitsSection";
 import { CapabilitiesSection } from "@/components/sections/microsoft/CapabilitiesSection";
 import { DeliveryTimeline } from "@/components/sections/microsoft/DeliveryTimeline";
 import { ExampleSection } from "@/components/sections/microsoft/ExampleSection";
 import { FAQSection } from "@/components/sections/microsoft/FAQSection";
 import { MicrosoftCTA } from "@/components/sections/microsoft/MicrosoftCTA";
-import { AzureHero } from "@/components/sections/microsoft/AzureHero";
+import { ProofStrip } from "@/components/sections/microsoft/ProofStrip";
+import { PageTracker } from "@/components/sections/microsoft/PageTracker";
+import { RelatedMicrosoft } from "@/components/sections/microsoft/RelatedMicrosoft";
+import {
+  AzureBand,
+  AzureBenefits,
+  AzureHero,
+} from "@/components/sections/microsoft/AzureHero";
+import { generateBreadcrumbSchema, generateRouteMetadata } from "@/lib/seo";
 import { ProblemSection } from "@/components/sections/microsoft/ProblemSection";
 import { Activity, Cloud, Layers, Lock, Network, Server } from "lucide-react";
 
-export const metadata = {
-  title: "Azure Data Infrastructure & Architecture | Groot Analytics",
-  description:
-    "Enterprise foundation for your data platform. Azure networking, security, storage, and compute properly architected for analytics workloads.",
-  keywords:
-    "Azure data infrastructure, Azure architecture, Azure Data Lake Storage, private endpoints, managed VNets",
-};
+export const metadata = generateRouteMetadata("microsoftAzure");
 
 export default function AzurePage() {
   const problems = [
     {
       title: "The Security Review Blockade",
+      outcome: "Private by default. Approved in one review.",
       description:
         "Your data team wants to adopt Fabric or Databricks. InfoSec asks for the network architecture diagram showing how sensitive data is protected from the public internet. The project stops for three months while teams argue about VNets, firewalls, and private endpoints.",
     },
     {
       title: "Accidental Sprawl",
+      outcome: "One landing zone. Every resource owned and tagged.",
       description:
         "Every new project gets a new resource group. Some use Premium storage, some use Standard. Naming conventions are suggestions, not rules. Costs are rising linearly with the number of projects, but nobody can explain exactly what resources are driving the bill.",
     },
     {
       title: "Performance Without Design",
+      outcome: "Storage and compute designed for analytics.",
       description:
         "Queries are slow. The immediate reaction is \"scale up the compute.\" It works, but it's expensive. The real issue is data partitioning in the lake, network latency between regions, or missing indexes. You're paying for infrastructure to compensate for bad architecture.",
     },
@@ -39,36 +43,42 @@ export default function AzurePage() {
   const benefits = [
     {
       title: "Private by Default",
+      outcome: "No public endpoints.",
       description:
         "Configure PaaS services (Fabric, Databricks, SQL) without public internet exposure. Traffic stays on the Azure backbone through Private Link and managed VNets. Pass Infosec reviews because the foundation is secure by design.",
       icon: <Lock className="h-7 w-7" />,
     },
     {
       title: "Organized for Analytics",
+      outcome: "Every resource has a home.",
       description:
         "Resource groups, naming conventions, tagging, and RBAC designed specifically for data teams. Cost allocation becomes simple because resources are tagged by project, department, and environment.",
       icon: <Layers className="h-7 w-7" />,
     },
     {
       title: "Storage That Scales",
+      outcome: "Layered lake, lifecycle managed.",
       description:
         "Azure Data Lake Storage (ADLS Gen2) configured with hierarchical namespace, lifecycle management policies, and proper folder structures. Data moves to cold storage automatically when it's no longer queried.",
       icon: <Server className="h-7 w-7" />,
     },
     {
       title: "Compute Sized Correctly",
+      outcome: "Pay for what you use.",
       description:
         "Right-sizing Synapse, SQL DB, or Databricks clusters. Auto-pause for dev environments. Reserved instances for production baselines. Paying for what you need, not what the defaults suggested.",
       icon: <Activity className="h-7 w-7" />,
     },
     {
-      title: "Network Typography for Data",
+      title: "Network Topology for Data",
+      outcome: "Traffic stays private.",
       description:
         "Hub and spoke network designs that allow data movement between environments safely. ExpressRoute configured for on-premises data ingestion without saturating your corporate internet connection.",
       icon: <Network className="h-7 w-7" />,
     },
     {
       title: "Infrastructure as Code",
+      outcome: "Repeatable, reviewed, auditable.",
       description:
         "Bicep or Terraform templates for everything. When you need a new environment, you run a script, you don't click through the portal. Consistent, repeatable, auditable infrastructure.",
       icon: <Cloud className="h-7 w-7" />,
@@ -78,31 +88,37 @@ export default function AzurePage() {
   const capabilities = [
     {
       title: "Network Security Design",
+      outcome: "Architecture InfoSec approves.",
       description:
         "We architect secure network boundaries. Private endpoints for PaaS services, managed VNets, firewall routing, and NSGs. Secure data movement from on-prem to cloud.",
     },
     {
       title: "Storage Architecture",
+      outcome: "A lake built to scale.",
       description:
         "ADLS Gen2 hierarchy design. Raw, cleansing, and curated zones. Partitioning strategies that improve query performance instead of degrading it. Redundancy (LRS/ZRS/GRS) balanced with cost.",
     },
     {
       title: "Identity and Access (RBAC)",
+      outcome: "Least privilege, by group.",
       description:
         "Entra ID (Azure AD) integration. Custom roles following least privilege. Managed identities for service-to-service communication. No shared passwords or access keys in code.",
     },
     {
       title: "Cost Optimization",
+      outcome: "Spend matched to usage.",
       description:
         "We review existing Azure data estates for waste. Orphaned disks, over-provisioned compute, missing lifecycle management. Immediate ROI through bill reduction.",
     },
     {
       title: "Infrastructure as Code Implementation",
+      outcome: "Every change in a pull request.",
       description:
         "We build Terraform or Bicep templates for your data foundation. Modules for standard data landing zones. Version-controlled infrastructure.",
     },
     {
       title: "Disaster Recovery Planning",
+      outcome: "Recovery tested, not assumed.",
       description:
         "RPO and RTO definition for data assets. Geo-replication strategies. Disaster recovery testing procedures. Ensuring your data survives regional outages.",
     },
@@ -173,19 +189,59 @@ export default function AzurePage() {
     },
   ];
 
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Azure", path: "/microsoft/azure" },
+  ]);
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.question,
+      acceptedAnswer: { "@type": "Answer", text: f.answer },
+    })),
+  };
+
   return (
-    <main className="flex min-h-screen flex-col">
-      <AzureHero />
+    // Not <main>: the root layout already renders the page's <main> landmark.
+    <div className="relative w-full overflow-x-clip bg-background pt-16 md:pt-20">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
+      <AzureHero stack="azure" />
+      <PageTracker page="azure" />
+      <AzureBand />
+      <ProofStrip
+        label="InfoSec approval"
+        after="in one review"
+        client="HIPAA-regulated healthcare provider"
+      />
 
-      <ProblemSection tagline="The foundation cracks." problems={problems} />
+      <ProblemSection
+        fixHref="#why-azure"
+        title="When the Foundation Cracks."
+        tagline="If this sounds like your environment, you're in the right place."
+        bridgeText="A properly designed Azure foundation fixes it. Here's how."
+        problems={problems}
+      />
 
-      <BenefitsSection
+      <AzureBenefits
+        id="why-azure"
+        subtitle="Private networking, organized resources and right-sized compute — defined as code."
+        workspaceLabel="Azure subscription"
         title="What Proper Infrastructure Changes"
         benefits={benefits}
       />
 
       <CapabilitiesSection
         title="What You Actually Get"
+        subtitle="Network, storage, identity and cost — designed together and handed over as code."
         capabilities={capabilities}
       />
 
@@ -196,6 +252,8 @@ export default function AzurePage() {
 
       <ExampleSection
         title="Healthcare Provider Network Design"
+        outcomeMetric="1 review"
+        outcomeMetricLabel="InfoSec approval"
         context="Regional healthcare provider adopting Azure for clinical analytics. Strict HIPAA requirements. Existing data architecture was entirely on-premises, heavily firewalled."
         reality="The analytics team wanted to use Azure Databricks, but InfoSec blocked the project because default deployments exposed public IP addresses. Every proposed architecture was rejected for non-compliance with data exfiltration policies."
         build={[
@@ -208,16 +266,27 @@ export default function AzurePage() {
         outcome="InfoSec approved the architecture in one review. The analytics team deployed their platform. The automated policies ensure new resources remain compliant without manual review."
         linkText="See our security approach"
         linkUrl="/services/build-your-foundation"
+        ctaText="Get an Infrastructure Assessment"
+        ctaLink="/contact?service=azure-assessment"
       />
 
       <FAQSection faqs={faqs} />
+
+      <RelatedMicrosoft current="azure" />
 
       <MicrosoftCTA
         title="Ready for a solid foundation?"
         description="We'll review your current Azure architecture and design a secure, performant foundation for your data workloads."
         primaryCta="Get an Infrastructure Assessment"
         primaryCtaLink="/contact?service=azure-assessment"
+        secondaryCta="Talk to Our Team"
+        secondaryCtaLink="/contact"
+        stats={[
+          { value: "6", label: "Weeks to a secure foundation" },
+          { value: "0", label: "Public endpoints" },
+          { value: "100%", label: "Infrastructure as code" },
+        ]}
       />
-    </main>
+    </div>
   );
 }

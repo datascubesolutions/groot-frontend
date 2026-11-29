@@ -36,9 +36,13 @@ export function generateMetadata({
     ? `${siteUrl}${image}`
     : `${siteUrl}${siteConfig.assets.ogImagePath}`;
 
+  // The root layout appends " | <brand>"; titles that already contain the
+  // brand are emitted as absolute so it is never doubled.
+  const hasBrand = typeof title === "string" && title.includes(siteConfig.name);
+
   const metadata = {
     metadataBase: new URL(siteUrl),
-    title,
+    title: hasBrand ? { absolute: title } : title,
     description,
     keywords,
     alternates: {

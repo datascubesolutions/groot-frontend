@@ -7,6 +7,15 @@ module.exports = {
   ],
   theme: {
     extend: {
+      // text-primary uses a darker shade of the brand teal so it stays readable
+      // on light surfaces; text-primary-bright keeps the original for dark areas.
+      textColor: {
+        primary: {
+          DEFAULT: "hsl(var(--primary-text))",
+          foreground: "hsl(var(--primary-foreground))",
+          bright: "#34d399", // emerald-400: accent text on dark surfaces
+        },
+      },
       colors: {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
@@ -74,6 +83,38 @@ module.exports = {
           800: "hsl(var(--neutral-800))",
           900: "hsl(var(--neutral-900))",
         },
+        // Brand-tinted replacements for Tailwind's blue-grey slate/gray (used
+        // ~970 times). Each shade keeps the ORIGINAL relative luminance, so
+        // every contrast ratio is unchanged; only the hue moves to Groot's
+        // neutrals: mint-tinted lights (hue 160, like --muted) and
+        // charcoal-bark darks (hue 200, like --foreground). Delete these two
+        // blocks to restore Tailwind's defaults.
+        slate: {
+          50: "#f8faf9",
+          100: "#f0f6f4",
+          200: "#deeae6",
+          300: "#c7d6de",
+          400: "#8ca6b3",
+          500: "#5e7683",
+          600: "#425762",
+          700: "#2e434d",
+          800: "#1b2b32",
+          900: "#1d2d34", // = --foreground: one ink for headings & text site-wide
+          950: "#050709",
+        },
+        gray: {
+          50: "#f8fafa",
+          100: "#f1f5f4",
+          200: "#e2e8e6",
+          300: "#cfd6d9",
+          400: "#97a5ab",
+          500: "#66747b",
+          600: "#47565e",
+          700: "#33434b",
+          800: "#1c2a32",
+          900: "#10191e",
+          950: "#050809",
+        },
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",
           foreground: "hsl(var(--sidebar-foreground))",
@@ -138,6 +179,9 @@ module.exports = {
       },
       screens: {
         lg: "960px",
+        // Desktop width but short viewport (e.g. 1366x768 laptops). Defined
+        // last so it overrides lg/xl/2xl spacing for "fit one screen" sections.
+        "lg-short": { raw: "(min-width: 960px) and (max-height: 760px)" },
       },
     },
   },

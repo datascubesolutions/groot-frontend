@@ -1,166 +1,243 @@
 // src/components/sections/microsoft/CapabilitiesSection.jsx
 // @ts-nocheck
 "use client";
-import { motion } from "framer-motion";
-import { Layers, Database, Shield, GitMerge, FileSpreadsheet, Box, ArrowRight, Lock } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
+import {
+  Box,
+  CheckCircle2,
+  Database,
+  GitMerge,
+  Layers,
+  Lock,
+  Shield,
+} from "lucide-react";
+import { RichLead } from "@/components/shared/RichLead";
+import { RichTitle } from "./RichTitle";
+import {
+  BG_DOTS,
+  CARD,
+  CARD_HOVER,
+  CONTAINER,
+  EYEBROW,
+  H2,
+  LEAD,
+  SECTION,
+} from "./styles";
+
+/**
+ * "What We Deliver" — capability cards. The four Fabric capabilities get a
+ * small illustrative graphic each (four across on wide desktops); other
+ * pages' six capabilities render as a 3 × 2 grid..
+ */
+
+const ICONS = [Box, Database, GitMerge, Shield, Layers, Lock];
+
+function WorkspaceGraphic() {
+  return (
+    <div className="flex flex-col gap-2 rounded-xl border border-slate-200 bg-slate-50 p-3">
+      <div className="rounded-md border border-slate-200 bg-white py-1.5 text-center text-[11px] font-semibold text-slate-700">
+        Fabric tenant
+      </div>
+      <div className="grid grid-cols-2 gap-2">
+        {[
+          ["Prod", "F64"],
+          ["Dev", "F32"],
+        ].map(([env, sku]) => (
+          <div
+            key={env}
+            className="rounded-md border border-dashed border-slate-300 bg-white px-2.5 py-2"
+          >
+            <div className="mb-1.5 flex items-center justify-between text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+              <span>{env}</span>
+              <span className="text-[#0067B8]">{sku}</span>
+            </div>
+            <div className="mb-1 h-1.5 w-4/5 rounded-full bg-[#0067B8]/40" />
+            <div className="h-1.5 w-1/2 rounded-full bg-slate-200" />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function MedallionGraphic() {
+  return (
+    <div className="flex flex-col gap-1.5 rounded-xl border border-slate-200 bg-slate-50 p-2.5">
+      {[
+        ["Bronze", "Raw", "bg-[#B87333]"],
+        ["Silver", "Cleaned", "bg-slate-400"],
+        ["Gold", "Business-ready", "bg-amber-500"],
+      ].map(([name, tag, dot]) => (
+        <div
+          key={name}
+          className="flex items-center justify-between rounded-md border border-slate-200 bg-white px-2.5 py-1.5"
+        >
+          <span className="flex items-center gap-2 text-[12px] font-semibold text-slate-800">
+            <span className={`h-2 w-2 rounded-full ${dot}`} />
+            {name}
+          </span>
+          <span className="text-[11px] text-slate-500">{tag}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function PipelineGraphic({ reduceMotion }) {
+  return (
+    <div className="flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5">
+      <div className="flex flex-col items-center gap-1">
+        <span className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-300 bg-white">
+          <Database className="h-4 w-4 text-slate-500" />
+        </span>
+        <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+          Source
+        </span>
+      </div>
+      <div className="flex flex-1 items-center px-3">
+        <div className="relative flex h-0.5 w-full items-center justify-center bg-slate-300">
+          <motion.span
+            animate={reduceMotion ? undefined : { x: [-36, 36] }}
+            transition={{
+              repeat: Infinity,
+              duration: 1.6,
+              ease: "easeInOut",
+              repeatType: "reverse",
+            }}
+            className="h-2.5 w-2.5 rounded-full bg-[#0067B8]"
+          />
+        </div>
+      </div>
+      <div className="flex flex-col items-center gap-1">
+        <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[#0067B8]/40 bg-[#0067B8]/10">
+          <Layers className="h-4 w-4 text-[#0067B8]" />
+        </span>
+        <span className="text-[10px] font-semibold uppercase tracking-wider text-[#0067B8]">
+          Lakehouse
+        </span>
+      </div>
+    </div>
+  );
+}
+
+function PurviewGraphic() {
+  return (
+    <div className="flex flex-col rounded-xl border border-slate-200 bg-slate-50 p-3">
+      <div className="mb-1 flex items-center justify-between border-b border-slate-200 pb-1.5 text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+        <span>Asset</span>
+        <span>Sensitivity</span>
+      </div>
+      {[
+        [
+          "Customer_PII",
+          "Highly confidential",
+          "bg-rose-50 text-rose-700 ring-rose-200",
+        ],
+        [
+          "Q3_Financials",
+          "Confidential",
+          "bg-amber-50 text-amber-700 ring-amber-200",
+        ],
+      ].map(([name, label, tone]) => (
+        <div
+          key={name}
+          className="flex items-center justify-between gap-2 py-1.5"
+        >
+          <span className="flex min-w-0 items-center gap-1.5 truncate text-[12px] font-semibold text-slate-800">
+            <Lock className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+            {name}
+          </span>
+          <span
+            className={`shrink-0 rounded px-1.5 py-0.5 text-[10px] font-semibold ring-1 ${tone}`}
+          >
+            {label}
+          </span>
+        </div>
+      ))}
+    </div>
+  );
+}
 
 export function CapabilitiesSection({
   title = "What We Deliver",
-  subtitle = "End-to-end Microsoft Fabric implementation from architecture blueprinting to governance.",
+  // No default: the old one named Fabric and showed on every Microsoft page.
+  subtitle,
   capabilities = [],
 }) {
+  const reduceMotion = useReducedMotion();
   if (!capabilities || capabilities.length === 0) return null;
 
-  return (
-    <section className="relative z-20 bg-slate-50 font-sans overflow-hidden min-h-[calc(100vh-80px)] w-full flex flex-col justify-center border-t border-slate-200/60 py-6 lg:py-8">
-      
-      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-blue-600/5 rounded-full blur-[100px] pointer-events-none" />
+  // The four graphics illustrate the Fabric capabilities; shown only for that set.
+  const showGraphics = capabilities.length === 4;
+  const graphics = [
+    <WorkspaceGraphic key="w" />,
+    <MedallionGraphic key="m" />,
+    <PipelineGraphic key="p" reduceMotion={reduceMotion} />,
+    <PurviewGraphic key="v" />,
+  ];
 
-      <div className="container mx-auto px-6 max-w-[1400px] h-full flex flex-col justify-center relative z-10 w-full">
-        
-        {/* Header Block */}
-        <div className="mb-6 lg:mb-8 max-w-4xl text-center mx-auto shrink-0">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#0F172A] leading-[1.1] mb-3">
-            {title}
+  return (
+    <section className={`${SECTION} ${BG_DOTS}`}>
+      <div className={CONTAINER}>
+        <div className="mx-auto mb-12 max-w-3xl text-center lg-short:mb-8">
+          <p className={EYEBROW}>What we deliver</p>
+          <h2 className={H2}>
+            <RichTitle>{title}</RichTitle>
           </h2>
           {subtitle && (
-            <p className="text-sm lg:text-base text-slate-600 font-medium max-w-2xl mx-auto leading-relaxed">
-              {subtitle}
+            <p className={LEAD}>
+              <RichLead>{subtitle}</RichLead>
             </p>
           )}
         </div>
 
-        {/* 2x2 SYMMETRICAL GRID */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 lg:gap-6 flex-1 min-h-0">
-          
-          {/* Card 1: Workspace Architecture */}
-          <div className="bg-white rounded-3xl p-6 lg:p-7 border border-slate-200 shadow-sm hover:shadow-[0_20px_60px_-15px_rgba(0,0,0,0.05)] transition-all flex flex-col group relative overflow-hidden">
-            <div className="flex items-center gap-3.5 mb-3">
-              <div className="w-10 h-10 bg-indigo-50 text-indigo-600 rounded-xl flex items-center justify-center border border-indigo-100 shrink-0">
-                <Box className="w-5 h-5" />
-              </div>
-              <div>
-                <h3 className="text-2xl font-extrabold text-slate-900 tracking-tight">{capabilities[0]?.title || "Workspace Architecture"}</h3>
-                <p className="text-slate-600 text-[15px] mt-2 font-medium leading-relaxed line-clamp-2">{capabilities[0]?.description || "A foundation that grows with you."}</p>
-              </div>
-            </div>
-            {/* Flat UI Graphic */}
-            <div className="mt-auto bg-slate-900 rounded-xl p-4 flex flex-col gap-2.5 relative z-10">
-              <div className="bg-slate-800 border border-slate-700 rounded-lg p-2 text-center text-[12px] font-bold text-slate-300">Fabric Tenant</div>
-              <div className="flex gap-3 h-20">
-                <div className="flex-1 border-2 border-dashed border-indigo-500/30 rounded-xl flex flex-col items-center justify-center bg-indigo-500/5">
-                  <span className="text-indigo-500 text-[11px] font-bold uppercase tracking-widest mb-1.5">PROD (F64)</span>
-                  <div className="w-3/4 h-2.5 bg-indigo-500/40 rounded-full mb-1.5"></div>
-                  <div className="w-1/2 h-2.5 bg-indigo-500/20 rounded-full"></div>
+        <div
+          className={`grid grid-cols-1 md:grid-cols-2 ${showGraphics ? "gap-5 xl:grid-cols-4" : "gap-4 lg:grid-cols-3 lg-short:gap-3"}`}
+        >
+          {capabilities.map((cap, i) => {
+            const Icon = ICONS[i % ICONS.length];
+            return (
+              <article
+                key={cap.title}
+                className={`${CARD} ${CARD_HOVER} group relative flex flex-col overflow-hidden p-5 ${showGraphics ? "lg:p-6 lg-short:p-5" : "lg:p-5 lg-short:px-4 lg-short:py-3.5"}`}
+              >
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#0067B8] to-sky-400 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                />
+                <div className="mb-2.5 flex items-center gap-3">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#1A7FD0] to-[#0057A0] text-white shadow-[0_6px_14px_-6px_rgba(0,103,184,0.6)] transition-transform duration-300 group-hover:scale-105">
+                    <Icon className="h-[18px] w-[18px]" strokeWidth={1.75} />
+                  </span>
+                  <h3 className="text-lg font-semibold leading-snug tracking-tight text-slate-900">
+                    {cap.title}
+                  </h3>
                 </div>
-                <div className="flex-1 border-2 border-dashed border-emerald-500/30 rounded-xl flex flex-col items-center justify-center bg-emerald-500/5">
-                  <span className="text-emerald-500 text-[11px] font-bold uppercase tracking-widest mb-1.5">DEV (F32)</span>
-                  <div className="w-3/4 h-2.5 bg-emerald-500/40 rounded-full mb-1.5"></div>
-                  <div className="w-1/2 h-2.5 bg-emerald-500/20 rounded-full"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Card 2: Medallion Architecture */}
-          <div className="bg-white rounded-3xl p-6 lg:p-7 border border-slate-200 shadow-sm hover:shadow-[0_20px_60px_-15px_rgba(0,0,0,0.05)] transition-all flex flex-col group relative overflow-hidden">
-            <div className="flex items-center gap-3.5 mb-3">
-              <div className="w-10 h-10 bg-amber-50 text-amber-600 rounded-xl flex items-center justify-center border border-amber-100 shrink-0">
-                <Database className="w-5 h-5" />
-              </div>
-              <div>
-                <h3 className="text-2xl font-extrabold text-slate-900 tracking-tight">{capabilities[1]?.title || "Lakehouse with Medallion"}</h3>
-                <p className="text-slate-600 text-[15px] mt-2 font-medium leading-relaxed line-clamp-2">{capabilities[1]?.description || "From chaos to clarity."}</p>
-              </div>
-            </div>
-            {/* Flat UI Graphic */}
-            <div className="mt-auto bg-slate-50 rounded-xl p-4 border border-slate-200 flex flex-col gap-2 relative z-10">
-              <div className="bg-white border-l-4 border-[#B87333] shadow-sm rounded-lg p-3 flex justify-between items-center group-hover:translate-x-1.5 transition-transform">
-                <span className="text-[13px] font-extrabold text-slate-800">Bronze Layer</span>
-                <span className="text-[11px] text-slate-600 bg-slate-100 border border-slate-200 px-2.5 py-1 rounded font-bold uppercase tracking-wider">Raw Data</span>
-              </div>
-              <div className="bg-white border-l-4 border-slate-400 shadow-sm rounded-lg p-3.5 flex justify-between items-center group-hover:translate-x-2 transition-transform delay-75">
-                <span className="text-[13px] font-extrabold text-slate-800">Silver Layer</span>
-                <span className="text-[11px] text-slate-600 bg-slate-100 border border-slate-200 px-2.5 py-1 rounded font-bold uppercase tracking-wider">Cleaned</span>
-              </div>
-              <div className="bg-white border-l-4 border-emerald-500 shadow-sm rounded-lg p-3.5 flex justify-between items-center group-hover:translate-x-2 transition-transform delay-150">
-                <span className="text-[13px] font-extrabold text-slate-800">Gold Layer</span>
-                <span className="text-[11px] text-emerald-700 bg-emerald-50 border border-emerald-100 px-2.5 py-1 rounded uppercase tracking-wider font-bold">Business Ready</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Card 3: Pipelines That Run */}
-          <div className="bg-white rounded-3xl p-6 lg:p-7 border border-slate-200 shadow-sm hover:shadow-[0_20px_60px_-15px_rgba(0,0,0,0.05)] transition-all flex flex-col group relative overflow-hidden">
-            <div className="flex items-center gap-3.5 mb-3">
-              <div className="w-10 h-10 bg-blue-50 text-[#0067B8] rounded-xl flex items-center justify-center border border-blue-100 shrink-0">
-                <GitMerge className="w-5 h-5" />
-              </div>
-              <div>
-                <h3 className="text-2xl font-extrabold text-slate-900 tracking-tight">{capabilities[2]?.title || "Pipelines That Run"}</h3>
-                <p className="text-slate-600 text-[15px] mt-2 font-medium leading-relaxed line-clamp-2">{capabilities[2]?.description || "Data that arrives on time."}</p>
-              </div>
-            </div>
-            {/* Flat UI Graphic */}
-            <div className="mt-auto bg-slate-900 rounded-xl p-5 border border-slate-800 flex items-center justify-between relative z-10 shadow-inner">
-              <div className="flex flex-col items-center gap-2">
-                <div className="w-10 h-10 bg-slate-800 rounded-full border-2 border-slate-600 flex items-center justify-center">
-                  <Database className="w-5 h-5 text-slate-400" />
-                </div>
-                <span className="text-[11px] font-mono font-bold tracking-widest uppercase text-slate-400">Source</span>
-              </div>
-              
-              <div className="flex-1 flex flex-col items-center px-4">
-                <motion.div 
-                  className="w-full h-1 bg-slate-700 relative flex items-center justify-center rounded-full"
+                <p
+                  className={`text-[15px] leading-relaxed text-slate-700 lg-short:text-[13px] ${showGraphics ? "" : "mb-3 lg-short:mb-2.5 lg-short:leading-snug"}`}
                 >
-                  <motion.div 
-                    animate={{ x: [-40, 40] }}
-                    transition={{ repeat: Infinity, duration: 1.5, ease: "linear", repeatType: "reverse" }}
-                    className="w-4 h-4 rounded-full bg-blue-500 shadow-[0_0_15px_rgba(59,130,246,0.9)]"
-                  />
-                </motion.div>
-              </div>
-
-              <div className="flex flex-col items-center gap-2.5">
-                <div className="w-12 h-12 bg-emerald-900/30 rounded-full border-2 border-emerald-500/50 flex items-center justify-center">
-                  <Layers className="w-5 h-5 text-emerald-400" />
-                </div>
-                <span className="text-[11px] font-mono font-bold tracking-widest uppercase text-emerald-400">Lakehouse</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Card 4: Purview Configuration */}
-          <div className="bg-white rounded-3xl p-6 lg:p-7 border border-slate-200 shadow-sm hover:shadow-[0_20px_60px_-15px_rgba(0,0,0,0.05)] transition-all flex flex-col group relative overflow-hidden">
-            <div className="flex items-center gap-3.5 mb-3">
-              <div className="w-10 h-10 bg-rose-50 text-rose-600 rounded-xl flex items-center justify-center border border-rose-100 shrink-0">
-                <Shield className="w-5 h-5" />
-              </div>
-              <div>
-                <h3 className="text-2xl font-extrabold text-slate-900 tracking-tight">{capabilities[3]?.title || "Purview Configuration"}</h3>
-                <p className="text-slate-600 text-[15px] mt-2 font-medium leading-relaxed line-clamp-2">{capabilities[3]?.description || "Governance from day one."}</p>
-              </div>
-            </div>
-            {/* Flat UI Graphic */}
-            <div className="mt-auto bg-slate-50 rounded-xl p-4 border border-slate-200 flex flex-col gap-2.5 relative z-10">
-              <div className="flex items-center justify-between pb-2 border-b border-slate-200">
-                <span className="text-[11px] font-bold text-slate-500 uppercase tracking-widest">Asset Name</span>
-                <span className="text-[11px] font-bold text-slate-500 uppercase tracking-widest">Sensitivity</span>
-              </div>
-              <div className="flex items-center justify-between py-1.5">
-                <span className="text-[13px] font-bold text-slate-800 flex items-center gap-2.5"><Lock className="w-4 h-4 text-slate-500"/> Customer_PII</span>
-                <span className="text-[10px] uppercase tracking-widest text-rose-700 bg-rose-100 border border-rose-200 px-2.5 py-1 rounded font-extrabold">Highly Confidential</span>
-              </div>
-              <div className="flex items-center justify-between py-1.5">
-                <span className="text-[13px] font-bold text-slate-800 flex items-center gap-2.5"><Lock className="w-4 h-4 text-slate-500"/> Q3_Financials</span>
-                <span className="text-[10px] uppercase tracking-widest text-amber-700 bg-amber-100 border border-amber-200 px-2.5 py-1 rounded font-extrabold">Confidential</span>
-              </div>
-            </div>
-          </div>
-
+                  {cap.description}
+                </p>
+                {cap.outcome && (
+                  <p
+                    className={`flex items-start gap-1.5 text-[13px] font-medium text-slate-800 ${showGraphics ? "mt-3" : "mt-auto border-t border-slate-100 pt-3 lg-short:pt-2.5"}`}
+                  >
+                    <CheckCircle2
+                      className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600"
+                      strokeWidth={1.75}
+                    />
+                    {cap.outcome}
+                  </p>
+                )}
+                {showGraphics && (
+                  <div className="mt-auto pt-5 lg-short:pt-3">
+                    {graphics[i]}
+                  </div>
+                )}
+              </article>
+            );
+          })}
         </div>
-
       </div>
     </section>
   );

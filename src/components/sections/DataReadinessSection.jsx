@@ -42,31 +42,36 @@ export function DataReadinessSection({ content }) {
                 </p>
 
                 <div className="grid w-full max-w-3xl grid-cols-1 gap-4 sm:grid-cols-2">
-                  <Link href="/assessment" className="w-full">
-                    <Button
-                      variant="hero"
-                      size="xl"
-                      className="group h-auto min-h-[4rem] w-full cursor-pointer px-6 py-4 text-center text-base font-bold leading-tight tracking-wide shadow-xl shadow-forest/20 md:text-lg"
-                    >
+                  <Button
+                    asChild
+                    variant="hero"
+                    size="xl"
+                    className="group h-auto min-h-[4rem] w-full cursor-pointer px-6 py-4 text-center text-base font-bold leading-tight tracking-wide shadow-xl shadow-forest/20 md:text-lg"
+                  >
+                    <Link href="/assessment">
                       <span className="flex items-center justify-center gap-3">
                         {buttonText}
                         <ArrowRight className="h-5 w-5 shrink-0 transition-transform group-hover:translate-x-1" />
                       </span>
-                    </Button>
-                  </Link>
+                    </Link>
+                  </Button>
 
-                  <a href="/ai-roadmap.pdf" download="Groot_AI_Roadmap.pdf" className="w-full">
-                    <Button
-                      variant="hero-outline"
-                      size="xl"
-                      className="h-auto min-h-[4rem] w-full border-2 bg-card px-6 py-4 text-center text-base font-bold leading-tight text-forest shadow-sm transition-all duration-300 hover:bg-secondary/5 hover:text-forest md:text-lg"
+                  <Button
+                    asChild
+                    variant="hero-outline"
+                    size="xl"
+                    className="h-auto min-h-[4rem] w-full border-2 bg-card px-6 py-4 text-center text-base font-bold leading-tight text-forest shadow-sm transition-all duration-300 hover:bg-secondary/5 hover:text-forest md:text-lg"
+                  >
+                    <a
+                      href="/ai-roadmap.pdf"
+                      download="Groot_Data_AI_Roadmap.pdf"
                     >
                       <span className="flex items-center justify-center gap-3">
                         <FileText className="h-5 w-5 shrink-0" />
                         Download AI Roadmap
                       </span>
-                    </Button>
-                  </a>
+                    </a>
+                  </Button>
                 </div>
 
                 {/* Trust Indicators */}
@@ -100,7 +105,7 @@ export function DataReadinessSection({ content }) {
                   <div className="flex items-center justify-between bg-charcoal px-6 py-4">
                     <div className="flex items-center gap-3">
                       <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/20">
-                        <BarChart className="h-4 w-4 text-primary" />
+                        <BarChart className="h-4 w-4 text-primary-bright" />
                       </div>
                       <div>
                         <div className="text-sm font-bold text-birch">
@@ -111,7 +116,7 @@ export function DataReadinessSection({ content }) {
                         </div>
                       </div>
                     </div>
-                    <span className="rounded border border-primary/20 bg-primary/10 px-2 py-0.5 font-mono text-xs uppercase text-primary">
+                    <span className="rounded border border-primary/20 bg-primary/10 px-2 py-0.5 font-mono text-xs uppercase text-primary-bright">
                       Unified
                     </span>
                   </div>

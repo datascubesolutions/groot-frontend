@@ -4,9 +4,9 @@
 import { Button } from "@/components/ui/Button";
 import { NAV_LINKS, SERVICE_CATEGORIES } from "@/lib/constants/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { 
-  ChevronDown, 
-  Menu, 
+import {
+  ChevronDown,
+  Menu,
   X,
   Home,
   Layers,
@@ -22,7 +22,7 @@ import {
   Cloud,
   Wrench,
   Briefcase,
-  Globe
+  Globe,
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -30,24 +30,24 @@ import { useEffect, useState } from "react";
 import { MegaMenu } from "./MegaMenu";
 
 const MOBILE_ICONS = {
-  "Home": Home,
-  "Services": Layers,
-  "Industries": Building2,
-  "Microsoft": AppWindow,
-  "Blog": FileText,
+  Home: Home,
+  Services: Layers,
+  Industries: Building2,
+  Microsoft: AppWindow,
+  Blog: FileText,
   "About Us": Users,
 };
 
 const SUB_ICONS = {
-  "Fabric": Database,
+  Fabric: Database,
   "Power BI": PieChart,
-  "Copilot": Bot,
+  Copilot: Bot,
   "AI Foundry": Cpu,
-  "Purview": ShieldCheck,
-  "Azure": Cloud,
-  "DevOps": Wrench,
+  Purview: ShieldCheck,
+  Azure: Cloud,
+  DevOps: Wrench,
   "About Us": Users,
-  "Careers": Briefcase,
+  Careers: Briefcase,
   "Contact Us": Globe,
 };
 
@@ -99,76 +99,82 @@ export function Navbar() {
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden h-full items-center gap-5 lg:gap-7 md:flex">
+          <div className="hidden h-full items-center gap-5 lg:flex xl:gap-7">
             {NAV_LINKS.map((link) => {
               const Icon = MOBILE_ICONS[link.label];
               return (
-              <div
-                key={link.label}
-                className="relative flex h-full items-center"
-                onMouseEnter={() => handleMouseEnter(link.label)}
-              >
-                <Link
-                  href={link.href}
-                  className={`group relative flex items-center gap-1.5 py-2 text-sm font-medium transition-colors duration-200 ${activeDropdown === link.label ? "text-forest" : "text-foreground/80 hover:text-forest"}`}
+                <div
+                  key={link.label}
+                  className="relative flex h-full items-center"
+                  onMouseEnter={() => handleMouseEnter(link.label)}
                 >
-                  {Icon && <Icon size={16} className="text-forest/80 transition-colors group-hover:text-forest" />}
-                  <span>{link.label}</span>
-                  {link.hasDropdown && (
-                    <ChevronDown
-                      size={16}
-                      className={`transition-transform duration-200 ${
-                        activeDropdown === link.label ? "rotate-180" : ""
-                      }`}
-                    />
-                  )}
-                  <span className="absolute bottom-0 left-0 h-0.5 w-0 bg-forest transition-all duration-300 group-hover:w-full" />
-                </Link>
+                  <Link
+                    href={link.href}
+                    className={`group relative flex items-center gap-1.5 py-2 text-sm font-medium transition-colors duration-200 ${activeDropdown === link.label ? "text-forest" : "text-foreground/80 hover:text-forest"}`}
+                  >
+                    {Icon && (
+                      <Icon
+                        size={16}
+                        className="text-forest/80 transition-colors group-hover:text-forest"
+                      />
+                    )}
+                    <span>{link.label}</span>
+                    {link.hasDropdown && (
+                      <ChevronDown
+                        size={16}
+                        className={`transition-transform duration-200 ${
+                          activeDropdown === link.label ? "rotate-180" : ""
+                        }`}
+                      />
+                    )}
+                    <span className="absolute bottom-0 left-0 h-0.5 w-0 bg-forest transition-all duration-300 group-hover:w-full" />
+                  </Link>
 
-                {/* Regular Dropdown for non-MegaMenu links (Microsoft uses MegaMenu like Services) */}
-                {link.hasDropdown &&
-                  link.label !== "Services" &&
-                  link.label !== "About Us" &&
-                  link.label !== "Microsoft" &&
-                  activeDropdown === link.label && (
-                    <motion.div
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.2 }}
-                      className="absolute left-0 top-full z-50 w-64 rounded-xl border border-border bg-background py-4 shadow-xl"
-                    >
-                      {link.subLinks?.map((sub) => {
-                        const SubIcon = SUB_ICONS[sub.label];
-                        return (
-                        <Link
-                          key={sub.label}
-                          href={sub.href}
-                          className="flex items-center gap-3 px-6 py-2.5 text-sm text-foreground/70 transition-all hover:bg-primary/5 hover:text-primary"
-                        >
-                          {SubIcon && <SubIcon size={16} className="text-forest/60" />}
-                          <span>{sub.label}</span>
-                        </Link>
-                        );
-                      })}
-                    </motion.div>
-                  )}
-              </div>
-            )})}
+                  {/* Regular Dropdown for non-MegaMenu links (Microsoft uses MegaMenu like Services) */}
+                  {link.hasDropdown &&
+                    link.label !== "Services" &&
+                    link.label !== "About Us" &&
+                    link.label !== "Microsoft" &&
+                    activeDropdown === link.label && (
+                      <motion.div
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.2 }}
+                        className="absolute left-0 top-full z-50 w-64 rounded-xl border border-border bg-background py-4 shadow-xl"
+                      >
+                        {link.subLinks?.map((sub) => {
+                          const SubIcon = SUB_ICONS[sub.label];
+                          return (
+                            <Link
+                              key={sub.label}
+                              href={sub.href}
+                              className="flex items-center gap-3 px-6 py-2.5 text-sm text-foreground/70 transition-all hover:bg-primary/5 hover:text-primary"
+                            >
+                              {SubIcon && (
+                                <SubIcon size={16} className="text-forest/60" />
+                              )}
+                              <span>{sub.label}</span>
+                            </Link>
+                          );
+                        })}
+                      </motion.div>
+                    )}
+                </div>
+              );
+            })}
           </div>
 
           {/* CTA Button */}
-          <div className="hidden items-center gap-4 md:flex">
-            <Link href="/contact">
-              <Button variant="hero" size="default">
-                Let&apos;s Connect
-              </Button>
-            </Link>
+          <div className="hidden items-center gap-4 lg:flex">
+            <Button asChild variant="hero" size="default">
+              <Link href="/contact">Let&apos;s Connect</Link>
+            </Button>
           </div>
 
           {/* Mobile Menu Button */}
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="p-2 text-foreground md:hidden"
+            className="p-2 text-foreground lg:hidden"
             aria-label="Toggle menu"
           >
             {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
@@ -196,96 +202,104 @@ export function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="glass max-h-[85vh] overflow-hidden overflow-y-auto border-t border-border md:hidden"
+            className="glass max-h-[85vh] overflow-hidden overflow-y-auto border-t border-border lg:hidden"
           >
             <div className="container mx-auto flex flex-col gap-2 px-6 py-4">
               {NAV_LINKS.map((link) => {
                 const Icon = MOBILE_ICONS[link.label];
                 return (
-                <div key={link.label} className="flex flex-col">
-                  <Link
-                    href={link.hasDropdown ? "#" : link.href}
-                    onClick={(e) => {
-                      if (link.hasDropdown) {
-                        toggleMobileMenu(link.label, e);
-                      } else {
-                        setIsMobileMenuOpen(false);
-                      }
-                    }}
-                    className={`flex items-center justify-between py-1.5 text-[15px] font-medium transition-colors ${
-                      expandedMobileMenus[link.label]
-                        ? "text-forest"
-                        : "text-foreground/80 hover:text-forest"
-                    }`}
-                  >
-                    <div className="flex items-center gap-3">
-                      {Icon && <Icon size={18} className="text-forest/80" />}
-                      <span>{link.label}</span>
-                    </div>
-                    {link.hasDropdown && (
-                      <ChevronDown
-                        size={16}
-                        className={`transition-transform duration-200 ${
-                          expandedMobileMenus[link.label] ? "rotate-180" : ""
-                        }`}
-                      />
-                    )}
-                  </Link>
-                  <AnimatePresence>
-                    {link.hasDropdown && expandedMobileMenus[link.label] && (
-                      <motion.div
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: "auto" }}
-                        exit={{ opacity: 0, height: 0 }}
-                        className="mb-1 mt-1 flex flex-col gap-1 overflow-hidden border-l border-border pl-3"
-                      >
-                      {/* Simplified Services for mobile if needed, or just iterate sublinks */}
-                      {/* The original code had a special check for Services to list sub-services differently.
+                  <div key={link.label} className="flex flex-col">
+                    <Link
+                      href={link.hasDropdown ? "#" : link.href}
+                      onClick={(e) => {
+                        if (link.hasDropdown) {
+                          toggleMobileMenu(link.label, e);
+                        } else {
+                          setIsMobileMenuOpen(false);
+                        }
+                      }}
+                      className={`flex items-center justify-between py-1.5 text-[15px] font-medium transition-colors ${
+                        expandedMobileMenus[link.label]
+                          ? "text-forest"
+                          : "text-foreground/80 hover:text-forest"
+                      }`}
+                    >
+                      <div className="flex items-center gap-3">
+                        {Icon && <Icon size={18} className="text-forest/80" />}
+                        <span>{link.label}</span>
+                      </div>
+                      {link.hasDropdown && (
+                        <ChevronDown
+                          size={16}
+                          className={`transition-transform duration-200 ${
+                            expandedMobileMenus[link.label] ? "rotate-180" : ""
+                          }`}
+                        />
+                      )}
+                    </Link>
+                    <AnimatePresence>
+                      {link.hasDropdown && expandedMobileMenus[link.label] && (
+                        <motion.div
+                          initial={{ opacity: 0, height: 0 }}
+                          animate={{ opacity: 1, height: "auto" }}
+                          exit={{ opacity: 0, height: 0 }}
+                          className="mb-1 mt-1 flex flex-col gap-1 overflow-hidden border-l border-border pl-3"
+                        >
+                          {/* Simplified Services for mobile if needed, or just iterate sublinks */}
+                          {/* The original code had a special check for Services to list sub-services differently.
                            However, NAV_LINKS doesn't have subLinks for Services (it has SERVICE_CATEGORIES which are more complex).
                            Navbar currently just shows categories.
                            Wait, NAV_LINKS for 'Services' does NOT have 'subLinks' in my definition?
                            Let's check navigation.js.
                         */}
 
-                      {link.label === "Services" ? (
-                        /* Fetching categories from somewhere? No, we should probably add them to NAV_LINKS or handle it here */
-                        /* In my previous Navbar code, it hardcoded the list.
+                          {link.label === "Services" ? (
+                            /* Fetching categories from somewhere? No, we should probably add them to NAV_LINKS or handle it here */
+                            /* In my previous Navbar code, it hardcoded the list.
                            I should import SERVICE_CATEGORIES here if I want to iterate them,
                            OR rely on subLinks being present if I added them.
                            I did NOT add subLinks to 'Services' in NAV_LINKS in navigation.js.
                            So I need to import SERVICE_CATEGORIES to iterate.
                         */
-                        // We will fix this by importing SERVICE_CATEGORIES from constants and iterating
-                        <ServicesMobileMenu
-                          setIsMobileMenuOpen={setIsMobileMenuOpen}
-                        />
-                      ) : (
-                        link.subLinks?.map((sub) => {
-                          const SubIcon = SUB_ICONS[sub.label];
-                          return (
-                          <Link
-                            key={sub.label}
-                            href={sub.href}
-                            onClick={() => setIsMobileMenuOpen(false)}
-                            className="flex items-center gap-3 py-2 text-[15px] font-medium text-foreground/80 transition-all hover:translate-x-1 hover:text-forest"
-                          >
-                            {SubIcon && <SubIcon size={16} className="text-forest/60" />}
-                            <span>{sub.label}</span>
-                          </Link>
-                          );
-                        })
+                            // We will fix this by importing SERVICE_CATEGORIES from constants and iterating
+                            <ServicesMobileMenu
+                              setIsMobileMenuOpen={setIsMobileMenuOpen}
+                            />
+                          ) : (
+                            link.subLinks?.map((sub) => {
+                              const SubIcon = SUB_ICONS[sub.label];
+                              return (
+                                <Link
+                                  key={sub.label}
+                                  href={sub.href}
+                                  onClick={() => setIsMobileMenuOpen(false)}
+                                  className="flex items-center gap-3 py-2 text-[15px] font-medium text-foreground/80 transition-all hover:translate-x-1 hover:text-forest"
+                                >
+                                  {SubIcon && (
+                                    <SubIcon
+                                      size={16}
+                                      className="text-forest/60"
+                                    />
+                                  )}
+                                  <span>{sub.label}</span>
+                                </Link>
+                              );
+                            })
+                          )}
+                        </motion.div>
                       )}
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
+                    </AnimatePresence>
+                  </div>
                 );
               })}
-              <Link href="/contact" onClick={() => setIsMobileMenuOpen(false)}>
-                <Button variant="hero" className="mt-2 w-full">
+              <Button asChild variant="hero" className="mt-2 w-full">
+                <Link
+                  href="/contact"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                >
                   Let&apos;s Connect
-                </Button>
-              </Link>
+                </Link>
+              </Button>
             </div>
           </motion.div>
         )}
@@ -311,13 +325,15 @@ const ServicesMobileMenu = ({ setIsMobileMenuOpen }) => {
               {Icon && <Icon size={16} className="text-forest/80" />}
               <span>{category.title}</span>
             </Link>
-            
+
             {category.subServices && category.subServices.length > 0 && (
               <div className="ml-5 mt-1 flex flex-col gap-2 border-l-2 border-border/50 pl-3">
                 {category.subServices.map((sub) => (
                   <Link
                     key={sub.slug}
-                    href={sub.slug ? `${category.href}/${sub.slug}` : category.href}
+                    href={
+                      sub.slug ? `${category.href}/${sub.slug}` : category.href
+                    }
                     onClick={() => setIsMobileMenuOpen(false)}
                     className="text-[13px] font-medium text-foreground/70 transition-all hover:translate-x-1 hover:text-forest"
                   >

@@ -63,7 +63,7 @@ export function TechStackVisualizer() {
                       <h2 className="mb-4 bg-gradient-to-r from-foreground to-foreground/70 bg-clip-text text-3xl font-bold text-transparent">
                         {category.label}
                       </h2>
-                      <p className="mx-auto max-w-2xl text-xl leading-relaxed text-muted-foreground/90">
+                      <p className="mx-auto max-w-2xl text-xl leading-relaxed text-muted-foreground">
                         {category.description}
                       </p>
                     </div>

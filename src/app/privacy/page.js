@@ -2,7 +2,7 @@
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 
 export const metadata = {
-  title: "Privacy Policy | Groot Analytics",
+  title: { absolute: "Privacy Policy | Groot Analytics" },
   description: "Privacy Policy for Groot Analytics.",
 };
 

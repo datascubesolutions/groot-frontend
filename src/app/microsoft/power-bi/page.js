@@ -1,11 +1,17 @@
 // @ts-nocheck
-import { BenefitsSection } from "@/components/sections/microsoft/BenefitsSection";
 import { CapabilitiesSection } from "@/components/sections/microsoft/CapabilitiesSection";
 import { DeliveryTimeline } from "@/components/sections/microsoft/DeliveryTimeline";
 import { ExampleSection } from "@/components/sections/microsoft/ExampleSection";
 import { FAQSection } from "@/components/sections/microsoft/FAQSection";
 import { MicrosoftCTA } from "@/components/sections/microsoft/MicrosoftCTA";
-import { PowerBIHero } from "@/components/sections/microsoft/PowerBIHero";
+import { ProofStrip } from "@/components/sections/microsoft/ProofStrip";
+import { PageTracker } from "@/components/sections/microsoft/PageTracker";
+import { RelatedMicrosoft } from "@/components/sections/microsoft/RelatedMicrosoft";
+import {
+  PowerBIFeatures,
+  PowerBIHero,
+  PowerBIBenefits,
+} from "@/components/sections/microsoft/PowerBIHero";
 import { ProblemSection } from "@/components/sections/microsoft/ProblemSection";
 import {
   Filter,
@@ -15,29 +21,27 @@ import {
   Sparkles,
   Target,
 } from "lucide-react";
+import { generateBreadcrumbSchema, generateRouteMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "Power BI Consulting & Dashboard Development | Groot Analytics",
-  description:
-    "Transform data into decisions with Power BI. Semantic models, executive dashboards, self-service enablement. 100+ dashboards delivered.",
-  keywords:
-    "Power BI consulting, Power BI semantic model, Power BI dashboard development, self-service analytics, Power BI implementation",
-};
+export const metadata = generateRouteMetadata("microsoftPowerBI");
 
 export default function PowerBIPage() {
   const problems = [
     {
       title: "The Endless Backlog",
+      outcome: "Certified models. Analysts answer their own questions.",
       description:
         '"Can you add customer segment to this report?" Sure. That request joins the queue behind 47 others. Two weeks later, the requester has moved on to a different question. Meanwhile, they built their own spreadsheet because they couldn\'t wait.',
     },
     {
       title: "Fifty Dashboards, Zero Accountability",
+      outcome: "One owner per metric. One version of the numbers.",
       description:
         'Everyone has "their" dashboard. Marketing\'s version. Sales\'s version. The CFO\'s "real" numbers. When leadership meets, the first ten minutes are always "let me explain where my data comes from." Nobody knows which dashboard is right because nobody owns the answer.',
     },
     {
       title: "Beautiful Charts, Ugly Data",
+      outcome: "Tuned models and refresh. Numbers you can defend.",
       description:
         "The visualizations look professional. But underneath? Direct connections to production databases that time out. Imported data that's three days stale. Measures that calculate differently depending on which filter you apply. The dashboard is a facade over chaos.",
     },
@@ -46,36 +50,42 @@ export default function PowerBIPage() {
   const benefits = [
     {
       title: "Connect Once, Use Everywhere",
+      outcome: "Build once. Reuse everywhere.",
       description:
         "Power BI connects to 200+ data sources. Cloud databases, on-prem systems, REST APIs, flat files. Bring it all into a semantic model. Build connections once — then every report uses the same governed source.",
       icon: <Link className="h-7 w-7" />,
     },
     {
       title: "Self-Service with Guardrails",
+      outcome: "Freedom to explore, within limits.",
       description:
         'Analysts build their own reports without waiting for IT. But they build on certified semantic models with defined measures and relationships. Freedom to explore, boundaries on what "revenue" means.',
       icon: <Lock className="h-7 w-7" />,
     },
     {
       title: "Lives Where Your Team Works",
+      outcome: "Insights where people already look.",
       description:
         "Embed dashboards in Teams channels. Export to PowerPoint for board meetings. Analyze in Excel for the CFO who will never stop using spreadsheets. Insights in the tools people already open every day.",
       icon: <MonitorSmartphone className="h-7 w-7" />,
     },
     {
       title: "Measures That Mean Something",
+      outcome: "One definition of revenue.",
       description:
         'A semantic model defines "revenue" once. Every report calculates it the same way. No more "my dashboard shows $12M, yours shows $11.7M." One truth, documented and owned.',
       icon: <Target className="h-7 w-7" />,
     },
     {
       title: "AI That's Actually Useful",
+      outcome: "Less building, more understanding.",
       description:
         "Copilot writes DAX formulas, explains measures, and suggests visualizations. Smart narratives summarize charts in plain language. Less time building, more time understanding.",
       icon: <Sparkles className="h-7 w-7" />,
     },
     {
       title: "Enterprise Controls That Don't Slow You Down",
+      outcome: "Governance that enables.",
       description:
         "Workspaces organize content by team. Deployment pipelines promote reports from dev to test to production. Row-level security controls who sees what. Endorsement labels mark what's certified. Governance that enables instead of blocks.",
       icon: <Filter className="h-7 w-7" />,
@@ -85,31 +95,37 @@ export default function PowerBIPage() {
   const capabilities = [
     {
       title: "Semantic Model Design",
+      outcome: "A model analysts can build on.",
       description:
         "We design the data model that encodes your business logic. Star schemas, proper relationships, calculated measures, display folders. The foundation analysts build on — not raw tables they have to figure out.",
     },
     {
       title: "Executive Dashboards",
+      outcome: "Designed for decisions.",
       description:
         "Clean layouts for decision-makers. Relevant KPIs without clutter. Drill-through for the details when needed. Mobile views for executives who check numbers from the airport. Designed for decisions, not decoration.",
     },
     {
       title: "Migration and Optimization",
+      outcome: "Legacy reports rescued.",
       description:
         'We migrate legacy reports from SSRS, Crystal Reports, or "that Excel file nobody can explain." We fix slow reports — inefficient DAX, bloated models, refresh timeouts. Existing investments rescued.',
     },
     {
       title: "Row-Level Security",
+      outcome: "One report, the right access.",
       description:
         "Sales reps see their territory. Managers see their team. Executives see everything. One report, appropriate access for everyone. No separate versions to maintain.",
     },
     {
       title: "Deployment Pipelines",
+      outcome: "Tested before anyone sees it.",
       description:
         "Changes move through dev → test → production. Validated before end users see them. Version control. Rollback capability. CI/CD thinking for analytics.",
     },
     {
       title: "Analyst Training",
+      outcome: "Self-service that actually works.",
       description:
         "We train your people to build reports confidently. DAX fundamentals. Visualization best practices. How to use the semantic models we built. Self-service that actually works.",
     },
@@ -180,19 +196,60 @@ export default function PowerBIPage() {
     },
   ];
 
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Power BI", path: "/microsoft/power-bi" },
+  ]);
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.question,
+      acceptedAnswer: { "@type": "Answer", text: f.answer },
+    })),
+  };
+
   return (
-    <main className="relative min-h-screen overflow-x-hidden bg-background pt-20">
-      <PowerBIHero />
+    // Not <main>: the root layout already renders the page's <main> landmark.
+    <div className="relative w-full overflow-x-clip bg-background pt-16 md:pt-20">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
+      <PowerBIHero stack="power-bi" />
+      <PageTracker page="power-bi" />
+      <PowerBIFeatures />
+      <ProofStrip
+        label="Monthly reporting"
+        before="5 days"
+        after="same-day"
+        client="$80M distribution company"
+      />
 
-      <ProblemSection tagline="The reporting reality." problems={problems} />
+      <ProblemSection
+        fixHref="#why-power-bi"
+        title="Dashboards Nobody Trusts."
+        tagline="If your team still double-checks every report in Excel, you're in the right place."
+        bridgeText="Proper Power BI changes that. Here's how."
+        problems={problems}
+      />
 
-      <BenefitsSection
+      <PowerBIBenefits
+        id="why-power-bi"
         title="What Changes with Proper Power BI"
+        subtitle="Governed models underneath. Self-service on top. Numbers everyone trusts."
         benefits={benefits}
+        workspaceLabel="Power BI workspace"
       />
 
       <CapabilitiesSection
         title="What You Actually Get"
+        subtitle="Semantic models, dashboards and the controls around them — built to last."
         capabilities={capabilities}
       />
 
@@ -203,6 +260,8 @@ export default function PowerBIPage() {
 
       <ExampleSection
         title="Financial Consolidation Desktop"
+        outcomeMetric="5 days → same-day"
+        outcomeMetricLabel="Monthly reporting"
         context="$80M distribution company. Finance team of three. Reporting infrastructure: a network folder with 847 Excel files and a 12-year-old Access database nobody dares to touch."
         reality="Month-end meant exporting data from SAP, GP, and their WMS into Excel, then manually reconciling for five days. Different stakeholders received slightly different versions depending on when the export happened. The CFO built her own 'trust but verify' spreadsheet."
         build={[
@@ -215,16 +274,27 @@ export default function PowerBIPage() {
         outcome="Monthly reporting: 5 days → same-day. CFO retired her verification spreadsheet. Finance team now spends time analyzing data instead of preparing it."
         linkText="See our approach"
         linkUrl="/services/decision-intelligence"
+        ctaText="Get a Dashboard Assessment"
+        ctaLink="/contact?service=powerbi-assessment"
       />
 
       <FAQSection faqs={faqs} />
+
+      <RelatedMicrosoft current="power-bi" />
 
       <MicrosoftCTA
         title="Ready for dashboards people trust?"
         description="We'll assess your current reporting, identify quick wins, and map out what governed self-service looks like."
         primaryCta="Get a Dashboard Assessment"
         primaryCtaLink="/contact?service=powerbi-assessment"
+        secondaryCta="Talk to Our Team"
+        secondaryCtaLink="/contact"
+        stats={[
+          { value: "100+", label: "Dashboards delivered" },
+          { value: "8", label: "Weeks to real analytics" },
+          { value: "Same-day", label: "Monthly reporting, down from 5 days" },
+        ]}
       />
-    </main>
+    </div>
   );
 }

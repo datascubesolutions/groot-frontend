@@ -10,8 +10,8 @@ import HomePageClient from "./HomePageClient";
 export const metadata = {
   ...generateRouteMetadata("home"),
 };
-export const dynamic = "force-dynamic";
-export const revalidate = 0;
+// Static: the server output (metadata + JSON-LD + client shell) never varies.
+// CMS content is still fetched fresh in the browser by HomePageClient.
 
 export default async function HomePage() {
   const breadcrumbSchema = generateBreadcrumbSchema([

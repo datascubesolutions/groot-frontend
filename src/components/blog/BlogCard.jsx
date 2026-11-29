@@ -13,7 +13,7 @@ export function BlogCard({ post }) {
   return (
     <Link
       href={`/blog/${post.slug}?id=${post.id}${post.host ? `&host=${post.host}` : ""}`}
-      className="group block h-full outline-none"
+      className="group block h-full rounded-2xl"
       aria-label={`Read article: ${post.title}`}
     >
       <article className="flex h-full flex-col gap-4">
@@ -64,7 +64,7 @@ export function BlogCard({ post }) {
           </h3>
 
           {/* Excerpt */}
-          <p className="line-clamp-2 text-sm leading-relaxed text-muted-foreground/80">
+          <p className="line-clamp-2 text-sm leading-relaxed text-muted-foreground">
             {post.excerpt}
           </p>
 

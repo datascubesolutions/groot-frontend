@@ -8,14 +8,15 @@ import {
   mapInternalApiPostToPost,
   parseMarkdownContent,
 } from "@/lib/blog-server";
-import { fetchHashnodePostById, fetchHashnodePostBySlug } from "@/lib/hashnode";
 import { generateArticleSchema, generateBreadcrumbSchema } from "@/lib/seo";
+import { notFound } from "next/navigation";
+import { cache } from "react";
 
 // ─── Metadata ────────────────────────────────────────────────────────────────
 
-export async function generateMetadata({ params, searchParams }) {
+export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const post = await resolvePost(slug, await searchParams);
+  const post = await resolvePost(slug);
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || siteConfig.url;
   const canonicalUrl = `${siteUrl}/blog/${slug}`;
   const defaultImage = `${siteUrl}/og-image.png`;
@@ -23,7 +24,8 @@ export async function generateMetadata({ params, searchParams }) {
   if (post) {
     const publishedIso = getIsoDate(post);
     return {
-      title: `${post.title} | Groot Analytics`,
+      // No brand suffix: the root layout title template appends it.
+      title: post.title,
       description:
         post.excerpt || "Read our latest article on Groot Analytics.",
       alternates: {
@@ -51,25 +53,15 @@ export async function generateMetadata({ params, searchParams }) {
     };
   }
 
-  const title = slug
-    .split("-")
-    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
-    .join(" ");
-  return {
-    title: `${title} | Groot Analytics`,
-    description: "Read our latest article on Groot Analytics.",
-    alternates: {
-      canonical: canonicalUrl,
-    },
-  };
+  return { title: "Article not found", robots: { index: false } };
 }
 
 // ─── Page ────────────────────────────────────────────────────────────────────
 
-export default async function BlogDetailPage({ params, searchParams }) {
+export default async function BlogDetailPage({ params }) {
   const { slug } = await params;
-  const resolvedParams = await searchParams;
-  const post = await resolvePost(slug, resolvedParams);
+  const post = await resolvePost(slug);
+  if (!post) notFound();
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || siteConfig.url;
 
   const articleSchema = post
@@ -114,24 +106,15 @@ export default async function BlogDetailPage({ params, searchParams }) {
 // ─── Data resolution ─────────────────────────────────────────────────────────
 
 /**
- * Resolve a blog post from any source given the URL slug and query params.
- * Resolution order:
- *   1. Static BLOG_POSTS (instant, no network)
- *   2. Internal API — match by slug from list, then fetch full content
- *   3. Hashnode — by `id` query param, then by slug (with optional `host`)
+ * Resolve a blog post by slug: static posts first, then the internal API.
+ * Wrapped in React `cache()` so generateMetadata and the page share one
+ * lookup per request (the API calls are POSTs, which fetch does not dedupe).
  */
-async function resolvePost(slug, searchParams = {}) {
-  // 1. Static data
+const resolvePost = cache(async (slug) => {
   const staticPost = BLOG_POSTS.find((p) => p.slug === slug);
   if (staticPost) return staticPost;
-
-  // 2. Internal API
-  const internalPost = await resolveInternalPost(slug);
-  if (internalPost) return internalPost;
-
-  // 3. Hashnode
-  return resolveHashnodePost(slug, searchParams);
-}
+  return resolveInternalPost(slug);
+});
 
 async function resolveInternalPost(slug) {
   try {
@@ -153,44 +136,6 @@ async function resolveInternalPost(slug) {
   } catch {
     return null;
   }
-}
-
-async function resolveHashnodePost(slug, { id: blogId, host } = {}) {
-  // Strategy 1: fetch by explicit ID query param
-  if (blogId) {
-    try {
-      const post = await fetchHashnodePostById(blogId);
-      if (post) return post;
-    } catch {
-      // fall through to slug strategy
-    }
-  }
-
-  // Strategy 2: the slug may be in "original-slug-{id}" format
-  // Extract the embedded ID (last segment if it looks like a Hashnode ID)
-  const parts = slug.split("-");
-  const lastPart = parts[parts.length - 1];
-  const hasEmbeddedId = lastPart && lastPart.length > 8;
-
-  if (hasEmbeddedId) {
-    try {
-      const post = await fetchHashnodePostById(lastPart);
-      if (post) return post;
-    } catch {
-      // fall through
-    }
-  }
-
-  // Strategy 3: fetch by slug (with host for publication-scoped lookup)
-  const originalSlug = hasEmbeddedId ? parts.slice(0, -1).join("-") : slug;
-  try {
-    const post = await fetchHashnodePostBySlug(originalSlug, host ?? null);
-    if (post) return post;
-  } catch {
-    // fall through
-  }
-
-  return null;
 }
 
 function getIsoDate(post) {

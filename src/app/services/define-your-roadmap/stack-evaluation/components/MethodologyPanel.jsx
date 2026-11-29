@@ -46,7 +46,7 @@ const STYLES = {
     "mb-16 flex flex-col md:flex-row md:items-end justify-between gap-8 border-b-4 border-cyan-600 pb-8",
   headerLeft: "max-w-4xl",
   methodologyBadge:
-    "text-sm font-black uppercase tracking-[0.4em] text-cyan-600 mb-6 bg-cyan-600/10 inline-block px-4 py-2 border border-cyan-600/30",
+    "text-sm font-black uppercase tracking-[0.4em] text-cyan-700 mb-6 bg-cyan-600/10 inline-block px-4 py-2 border border-cyan-600/30",
   heading:
     "text-[2.5rem] md:text-[4.5rem] font-black tracking-tighter text-foreground uppercase leading-[0.85]",
   paragraph:

@@ -104,11 +104,25 @@ export const NAVIGATION_CONFIG = {
       href: "/industries",
       type: "dropdown",
       items: [
-        { label: "Healthcare", href: "/industries/healthcare" },
-        { label: "Fintech", href: "/industries/fintech" },
-        { label: "Retail & Ecommerce", href: "/industries/retail" },
-        { label: "Education", href: "/industries/education" },
-        { label: "Logistics", href: "/industries/logistics" },
+        // Must match real routes in src/app/industries (see src/lib/industries/data.js)
+        {
+          label: "Private Equity & M&A",
+          href: "/industries/private-equity-ma",
+        },
+        {
+          label: "Construction & Fleet",
+          href: "/industries/construction-fleet",
+        },
+        { label: "Financial Services", href: "/industries/financial-services" },
+        {
+          label: "Healthcare & Life Sciences",
+          href: "/industries/healthcare-lifesciences",
+        },
+        { label: "Retail & E-Commerce", href: "/industries/retail-ecommerce" },
+        {
+          label: "Logistics & Transport",
+          href: "/industries/logistics-transport",
+        },
       ],
     },
     {

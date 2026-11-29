@@ -7,22 +7,24 @@ import { Sparkles } from "lucide-react";
 import Image from "next/image";
 
 const STYLES = {
-  section: "relative z-10 pt-24 pb-20 border-b border-border/50 bg-card/30",
-  container: "container mx-auto container-padding",
-  grid: "mt-16 lg:mt-24 grid lg:grid-cols-2 gap-16 lg:gap-20 items-center",
+  section:
+    "relative z-10 pt-24 pb-20 border-b border-border/50 bg-card/30 lg:flex lg:min-h-screen lg:flex-col lg:pb-10 lg-short:pt-[88px] lg-short:pb-6",
+  container:
+    "container mx-auto container-padding lg:flex lg:w-full lg:flex-1 lg:flex-col",
+  grid: "mt-16 grid gap-16 items-center lg:mt-6 lg:flex-1 lg:grid-cols-2 lg:gap-16 xl:gap-20 lg-short:mt-3",
   textContent: "max-w-2xl",
-  badgeWrapper: "inline-flex items-center gap-3 mb-10",
+  badgeWrapper: "inline-flex items-center gap-3 mb-10 lg:mb-6 lg-short:mb-4",
   badgeLine: "w-12 h-px bg-primary/60",
   badgeText: "text-primary font-bold uppercase tracking-[0.2em] text-sm",
   heading:
-    "text-5xl md:text-7xl lg:text-[6rem] font-black tracking-tighter mb-8 leading-[1.05] text-foreground text-balance",
+    "text-5xl md:text-7xl lg:text-[clamp(4rem,6vw,6rem)] font-black tracking-tighter mb-8 leading-[1.05] text-foreground text-balance lg:mb-6 lg-short:text-[4rem] lg-short:mb-4",
   headingAccent:
-    "text-transparent bg-clip-text bg-gradient-to-r from-primary to-forest relative whitespace-nowrap",
+    "text-transparent bg-clip-text bg-gradient-to-r from-[hsl(var(--groot-dark-primary))] to-forest relative whitespace-nowrap",
   swoosh: "absolute -bottom-2 left-0 w-full h-4 text-primary opacity-30",
   paragraph:
-    "text-xl md:text-2xl text-muted-foreground leading-relaxed font-medium max-w-xl text-balance",
+    "text-xl md:text-2xl text-muted-foreground leading-relaxed font-medium max-w-xl text-balance lg:text-xl lg-short:text-lg",
   imageWrapper:
-    "relative w-full aspect-[4/3] lg:aspect-[4/5] xl:aspect-square rounded-[2.5rem] overflow-hidden shadow-2xl group",
+    "relative w-full aspect-[4/3] lg:aspect-auto lg:h-[clamp(300px,calc(100vh-240px),560px)] rounded-[2.5rem] overflow-hidden shadow-2xl group",
   overlayColor:
     "absolute inset-0 bg-primary/10 mix-blend-color z-10 transition-colors duration-700 pointer-events-none",
   overlayGradient:
@@ -139,9 +141,7 @@ export default function HeroSection() {
             <div className={STYLES.glassCard}>
               <div>
                 <p className={STYLES.glassTitle}>Elite Engineering Culture</p>
-                <p className={STYLES.glassSubtitle}>
-                  Join our growing team.
-                </p>
+                <p className={STYLES.glassSubtitle}>Join our growing team.</p>
               </div>
               <div className={STYLES.glassIconWrapper} aria-hidden="true">
                 <Sparkles className={STYLES.glassIcon} />

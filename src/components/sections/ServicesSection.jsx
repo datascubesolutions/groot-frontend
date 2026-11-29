@@ -3,11 +3,13 @@
 
 import { domAnimation, LazyMotion, m } from "framer-motion";
 import { Bot, Cpu, Database, TrendingUp } from "lucide-react";
+import { HOME_SERVICE_KEYS, mergeCmsItems } from "@/lib/homepageCms";
 import Link from "next/link";
 import React from "react";
 
 const defaultCards = [
   {
+    key: HOME_SERVICE_KEYS[0],
     title: "FABRIC-READY FOUNDATION",
     subtitle: "Azure + Fabric + Purview",
     description: "We deploy your modern data platform — or fix what's broken.",
@@ -16,6 +18,7 @@ const defaultCards = [
     textGradient: "from-forest via-primary to-leaf",
   },
   {
+    key: HOME_SERVICE_KEYS[1],
     title: "DECISION INTELLIGENCE ENGINE",
     subtitle: "Power BI + Semantic Models",
     description: "We build dashboards your leadership actually trusts.",
@@ -24,6 +27,7 @@ const defaultCards = [
     textGradient: "from-leaf to-primary",
   },
   {
+    key: HOME_SERVICE_KEYS[2],
     title: "PRODUCTION-GRADE AI FOUNDRY",
     subtitle: "Azure AI Foundry",
     description: "We architect AI on governed data so pilots actually ship.",
@@ -32,6 +36,7 @@ const defaultCards = [
     textGradient: "from-primary to-leaf",
   },
   {
+    key: HOME_SERVICE_KEYS[3],
     title: "COPILOT DEPLOYMENT & AGENTS",
     subtitle: "Microsoft Copilot + Copilot Studio",
     description:
@@ -43,10 +48,11 @@ const defaultCards = [
 ];
 
 export function ServicesSection({ content }) {
-  const cards = defaultCards.map((card, index) => ({
+  // Follows the CMS order; icon, link and subtitle travel with each card.
+  const cards = mergeCmsItems(defaultCards, content?.items, (card, item) => ({
     ...card,
-    title: content?.items?.[index]?.title || card.title,
-    description: content?.items?.[index]?.description || card.description,
+    title: item.title || card.title,
+    description: item.description || card.description,
   }));
   const sectionTitle = content?.sectionTitle || "Our Services";
 
@@ -73,12 +79,12 @@ export function ServicesSection({ content }) {
           while preserving the pixel-perfect SVG connections.
         */}
           <div className="flex w-full justify-center">
-            <div className="relative transform transition-transform duration-300 lg:origin-top lg:scale-[0.80] xl:scale-[0.90] 2xl:scale-100">
-              <div className="relative mx-auto flex flex-col flex-nowrap items-center justify-center gap-6 rounded-2xl p-4 sm:gap-8 sm:p-6 md:gap-10 md:p-8 lg:flex-row lg:items-stretch lg:gap-0">
+            <div className="relative transform transition-transform duration-300 xl:-mb-24 xl:origin-top xl:scale-[0.80] 2xl:mb-0 2xl:scale-100">
+              <div className="relative mx-auto flex flex-col flex-nowrap items-center justify-center gap-6 rounded-2xl p-4 sm:gap-8 sm:p-6 md:gap-10 md:p-8 lg:grid lg:grid-cols-2 lg:justify-items-center xl:flex xl:flex-row xl:items-stretch xl:gap-0">
                 {/* Mobile vertical line removed for cleaner card stacking */}
                 {/* Card 1 (Left) */}
-                <div className="group relative z-10 h-auto w-full max-w-[22rem] flex-shrink-0 overflow-visible rounded-[2rem] border border-border/60 bg-card p-6 shadow-xl transition-all duration-500 hover:-translate-y-1 lg:hover:translate-y-0 hover:border-forest/20 hover:shadow-2xl hover:shadow-forest/5 sm:p-8 lg:z-40 lg:mr-[99px] lg:h-[28rem] lg:w-[18rem] lg:max-w-[18rem] lg:translate-y-0 lg:rounded-lg lg:border-0 lg:p-6 lg:shadow-none lg:hover:shadow-md">
-                  <div className="pointer-events-none absolute inset-0 z-0 hidden lg:block">
+                <div className="group relative z-10 h-auto w-full max-w-[22rem] flex-shrink-0 overflow-visible rounded-[2rem] border border-border/60 bg-card p-6 shadow-xl transition-all duration-500 hover:-translate-y-1 xl:hover:translate-y-0 hover:border-forest/20 hover:shadow-2xl hover:shadow-forest/5 sm:p-8 xl:z-40 xl:mr-[99px] xl:h-[28rem] xl:w-[18rem] xl:max-w-[18rem] xl:translate-y-0 xl:rounded-lg xl:border-0 xl:p-6 xl:shadow-none xl:hover:shadow-md">
+                  <div className="pointer-events-none absolute inset-0 z-0 hidden xl:block">
                     <svg
                       className="h-full w-full overflow-visible"
                       viewBox="0 0 288 448"
@@ -146,12 +152,12 @@ export function ServicesSection({ content }) {
                     </div>
 
                     <div className="mt-5 flex min-h-[5.5rem] w-full flex-shrink-0 flex-col justify-center text-center sm:mt-6">
-                      <h2
+                      <h3
                         className="line-clamp-3 text-xl font-bold uppercase leading-tight tracking-tight text-foreground md:text-2xl"
                         style={{ margin: "0" }}
                       >
                         {cards[0].title}
-                      </h2>
+                      </h3>
                       <p className="mt-2 text-sm font-semibold text-forest">
                         {cards[0].subtitle}
                       </p>
@@ -165,18 +171,19 @@ export function ServicesSection({ content }) {
 
                     <Link
                       href={cards[0].link || "#"}
+                      aria-label={`Learn more about ${cards[0].title}`}
                       className="mt-4 flex w-full flex-shrink-0 justify-center"
                     >
-                      <button className="w-full sm:w-auto rounded-full bg-forest px-6 py-2.5 text-sm font-medium tracking-wide text-forest-foreground shadow-md transition-all duration-300 hover:bg-forest/90 hover:shadow-lg group-hover:-translate-y-0.5 group-hover:shadow-lg">
+                      <span className="inline-block w-full text-center sm:w-auto rounded-full bg-forest px-6 py-2.5 text-sm font-medium tracking-wide text-forest-foreground shadow-md transition-all duration-300 hover:bg-forest/90 hover:shadow-lg group-hover:-translate-y-0.5 group-hover:shadow-lg">
                         Learn More
-                      </button>
+                      </span>
                     </Link>
                   </div>
                 </div>
 
                 {/* Card 2 (Middle) */}
-                <div className="group relative z-10 h-auto w-full max-w-[22rem] flex-shrink-0 overflow-visible rounded-[2rem] border border-border/60 bg-card p-6 shadow-xl transition-all duration-500 hover:-translate-y-1 lg:hover:translate-y-0 hover:border-forest/20 hover:shadow-2xl hover:shadow-forest/5 sm:p-8 lg:z-30 lg:mr-[99px] lg:h-[28rem] lg:w-[18rem] lg:max-w-[18rem] lg:translate-y-0 lg:rounded-lg lg:border-0 lg:p-6 lg:shadow-none lg:hover:shadow-md">
-                  <div className="pointer-events-none absolute inset-0 z-0 hidden lg:block">
+                <div className="group relative z-10 h-auto w-full max-w-[22rem] flex-shrink-0 overflow-visible rounded-[2rem] border border-border/60 bg-card p-6 shadow-xl transition-all duration-500 hover:-translate-y-1 xl:hover:translate-y-0 hover:border-forest/20 hover:shadow-2xl hover:shadow-forest/5 sm:p-8 xl:z-30 xl:mr-[99px] xl:h-[28rem] xl:w-[18rem] xl:max-w-[18rem] xl:translate-y-0 xl:rounded-lg xl:border-0 xl:p-6 xl:shadow-none xl:hover:shadow-md">
+                  <div className="pointer-events-none absolute inset-0 z-0 hidden xl:block">
                     <svg
                       className="h-full w-full overflow-visible"
                       viewBox="0 0 288 448"
@@ -238,12 +245,12 @@ export function ServicesSection({ content }) {
                     </div>
 
                     <div className="mt-5 flex min-h-[5.5rem] w-full flex-shrink-0 flex-col justify-center text-center sm:mt-6">
-                      <h2
+                      <h3
                         className="line-clamp-3 text-xl font-bold uppercase leading-tight tracking-tight text-foreground md:text-2xl"
                         style={{ margin: "0" }}
                       >
                         {cards[1].title}
-                      </h2>
+                      </h3>
                       <p className="mt-2 text-sm font-semibold text-forest">
                         {cards[1].subtitle}
                       </p>
@@ -257,18 +264,19 @@ export function ServicesSection({ content }) {
 
                     <Link
                       href={cards[1].link || "#"}
+                      aria-label={`Learn more about ${cards[1].title}`}
                       className="mt-4 flex w-full flex-shrink-0 justify-center"
                     >
-                      <button className="w-full sm:w-auto rounded-full bg-forest px-6 py-2.5 text-sm font-medium tracking-wide text-forest-foreground shadow-md transition-all duration-300 hover:bg-forest/90 hover:shadow-lg group-hover:-translate-y-0.5 group-hover:shadow-lg">
+                      <span className="inline-block w-full text-center sm:w-auto rounded-full bg-forest px-6 py-2.5 text-sm font-medium tracking-wide text-forest-foreground shadow-md transition-all duration-300 hover:bg-forest/90 hover:shadow-lg group-hover:-translate-y-0.5 group-hover:shadow-lg">
                         Learn More
-                      </button>
+                      </span>
                     </Link>
                   </div>
                 </div>
 
                 {/* Card 3 (AI Foundry) - Middle connector */}
-                <div className="group relative z-10 h-auto w-full max-w-[22rem] flex-shrink-0 overflow-visible rounded-[2rem] border border-border/60 bg-card p-6 shadow-xl transition-all duration-500 hover:-translate-y-1 lg:hover:translate-y-0 hover:border-forest/20 hover:shadow-2xl hover:shadow-forest/5 sm:p-8 lg:z-20 lg:mr-[99px] lg:h-[28rem] lg:w-[18rem] lg:max-w-[18rem] lg:translate-y-0 lg:rounded-lg lg:border-0 lg:p-6 lg:shadow-none lg:hover:shadow-md">
-                  <div className="pointer-events-none absolute inset-0 z-0 hidden lg:block">
+                <div className="group relative z-10 h-auto w-full max-w-[22rem] flex-shrink-0 overflow-visible rounded-[2rem] border border-border/60 bg-card p-6 shadow-xl transition-all duration-500 hover:-translate-y-1 xl:hover:translate-y-0 hover:border-forest/20 hover:shadow-2xl hover:shadow-forest/5 sm:p-8 xl:z-20 xl:mr-[99px] xl:h-[28rem] xl:w-[18rem] xl:max-w-[18rem] xl:translate-y-0 xl:rounded-lg xl:border-0 xl:p-6 xl:shadow-none xl:hover:shadow-md">
+                  <div className="pointer-events-none absolute inset-0 z-0 hidden xl:block">
                     <svg
                       className="h-full w-full overflow-visible"
                       viewBox="0 0 288 448"
@@ -330,12 +338,12 @@ export function ServicesSection({ content }) {
                     </div>
 
                     <div className="mt-5 flex min-h-[5.5rem] w-full flex-shrink-0 flex-col justify-center text-center sm:mt-6">
-                      <h2
+                      <h3
                         className="line-clamp-3 text-xl font-bold uppercase leading-tight tracking-tight text-foreground md:text-2xl"
                         style={{ margin: "0" }}
                       >
                         {cards[2].title}
-                      </h2>
+                      </h3>
                       <p className="mt-2 text-sm font-semibold text-forest">
                         {cards[2].subtitle}
                       </p>
@@ -349,18 +357,19 @@ export function ServicesSection({ content }) {
 
                     <Link
                       href={cards[2].link || "#"}
+                      aria-label={`Learn more about ${cards[2].title}`}
                       className="mt-4 flex w-full flex-shrink-0 justify-center"
                     >
-                      <button className="w-full sm:w-auto rounded-full bg-forest px-6 py-2.5 text-sm font-medium tracking-wide text-forest-foreground shadow-md transition-all duration-300 hover:bg-forest/90 hover:shadow-lg group-hover:-translate-y-0.5 group-hover:shadow-lg">
+                      <span className="inline-block w-full text-center sm:w-auto rounded-full bg-forest px-6 py-2.5 text-sm font-medium tracking-wide text-forest-foreground shadow-md transition-all duration-300 hover:bg-forest/90 hover:shadow-lg group-hover:-translate-y-0.5 group-hover:shadow-lg">
                         Learn More
-                      </button>
+                      </span>
                     </Link>
                   </div>
                 </div>
 
                 {/* Card 4 (Copilot) - Closing card */}
-                <div className="group relative z-10 h-auto w-full max-w-[22rem] flex-shrink-0 overflow-visible rounded-[2rem] border border-border/60 bg-card p-6 shadow-xl transition-all duration-500 hover:-translate-y-1 lg:hover:translate-y-0 hover:border-forest/20 hover:shadow-2xl hover:shadow-forest/5 sm:p-8 lg:z-10 lg:h-[28rem] lg:w-[18rem] lg:max-w-[18rem] lg:translate-y-0 lg:rounded-lg lg:border-0 lg:p-6 lg:shadow-none lg:hover:shadow-md">
-                  <div className="pointer-events-none absolute inset-0 z-0 hidden lg:block">
+                <div className="group relative z-10 h-auto w-full max-w-[22rem] flex-shrink-0 overflow-visible rounded-[2rem] border border-border/60 bg-card p-6 shadow-xl transition-all duration-500 hover:-translate-y-1 xl:hover:translate-y-0 hover:border-forest/20 hover:shadow-2xl hover:shadow-forest/5 sm:p-8 xl:z-10 xl:h-[28rem] xl:w-[18rem] xl:max-w-[18rem] xl:translate-y-0 xl:rounded-lg xl:border-0 xl:p-6 xl:shadow-none xl:hover:shadow-md">
+                  <div className="pointer-events-none absolute inset-0 z-0 hidden xl:block">
                     <svg
                       className="h-full w-full overflow-visible"
                       viewBox="0 0 288 448"
@@ -400,12 +409,12 @@ export function ServicesSection({ content }) {
                     </div>
 
                     <div className="mt-5 flex min-h-[5.5rem] w-full flex-shrink-0 flex-col justify-center text-center sm:mt-6">
-                      <h2
+                      <h3
                         className="line-clamp-3 text-xl font-bold uppercase leading-tight tracking-tight text-foreground md:text-2xl"
                         style={{ margin: "0" }}
                       >
                         {cards[3].title}
-                      </h2>
+                      </h3>
                       <p className="mt-2 text-sm font-semibold text-forest">
                         {cards[3].subtitle}
                       </p>
@@ -419,11 +428,12 @@ export function ServicesSection({ content }) {
 
                     <Link
                       href={cards[3].link || "#"}
+                      aria-label={`Learn more about ${cards[3].title}`}
                       className="mt-4 flex w-full flex-shrink-0 justify-center"
                     >
-                      <button className="w-full sm:w-auto rounded-full bg-forest px-6 py-2.5 text-sm font-medium tracking-wide text-forest-foreground shadow-md transition-all duration-300 hover:bg-forest/90 hover:shadow-lg group-hover:-translate-y-0.5 group-hover:shadow-lg">
+                      <span className="inline-block w-full text-center sm:w-auto rounded-full bg-forest px-6 py-2.5 text-sm font-medium tracking-wide text-forest-foreground shadow-md transition-all duration-300 hover:bg-forest/90 hover:shadow-lg group-hover:-translate-y-0.5 group-hover:shadow-lg">
                         Learn More
-                      </button>
+                      </span>
                     </Link>
                   </div>
                 </div>

@@ -123,20 +123,24 @@ const optionsMap = {
 function SideParticlesInner({ side = "left", variant = "chaotic" }) {
   const [init, setInit] = useState(false);
   const isDesktop = useMediaQuery("(min-width: 1024px)");
+  // Respect the OS "reduce motion" setting; unchanged for everyone else.
+  const prefersReducedMotion = useMediaQuery(
+    "(prefers-reduced-motion: reduce)"
+  );
+  const enabled = isDesktop && !prefersReducedMotion;
 
   // Only load the particle engine on desktop
   useEffect(() => {
-    if (!isDesktop) return;
+    if (!enabled) return;
     initParticlesEngine(async (engine) => {
       await loadSlim(engine);
     }).then(() => {
       setInit(true);
     });
-  }, [isDesktop]);
+  }, [enabled]);
 
-
-  // Don't render anything on mobile/tablet
-  if (!isDesktop || !init) {
+  // Don't render anything on mobile/tablet or with reduced motion
+  if (!enabled || !init) {
     return null;
   }
 

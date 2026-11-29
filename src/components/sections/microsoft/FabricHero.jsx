@@ -1,324 +1,602 @@
 // @ts-nocheck
 "use client";
 
+/*
+ * Microsoft Fabric hero.
+ *
+ * - Fits one desktop viewport (min-h, never a fixed height → nothing clips).
+ * - The layered "Gold / Governance / OneLake" illustration is a single SVG
+ *   (isometric slabs with light/side/shadow faces) instead of ~220 stacked
+ *   3D-transformed divs: crisp, high-contrast and cheap to render.
+ * - "Data Sources" sits in normal flow under the illustration.
+ * - The workloads strip is a separate band (FabricWorkloads) below the hero.
+ */
+
+import { Button } from "@/components/ui/Button";
 import { motion } from "framer-motion";
-import { ArrowRight, Cloud, ShieldCheck, TrendingUp, Snowflake, Factory, Database, Layers, Cpu, Activity, PieChart } from "lucide-react";
+import {
+  Activity,
+  ArrowRight,
+  Cloud,
+  Cpu,
+  Database,
+  Factory,
+  Layers,
+  PieChart,
+  ShieldCheck,
+  TrendingUp,
+} from "lucide-react";
 import Link from "next/link";
+import { HERO_BTN_PRIMARY, HERO_BTN_SECONDARY } from "./styles";
+import { HeroStack } from "./TechStackStrip";
 
 const fadeIn = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: "easeOut" } },
+  hidden: { opacity: 0, y: 16 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
 };
 
-export function FabricHero() {
+/* ─── Isometric illustration ───────────────────────────────────────────── */
+
+/*
+ * Geometry (viewBox 560 × 600). Layers are spaced so each layer's icon
+ * clears the slab above it with a margin:
+ *   slab extent  = cy − H … cy + H + T      (top point … bottom edge)
+ *   icon height  ≤ 62 above the slab centre
+ *   spacing 180  > (H + T) + 62 + 16 margin
+ */
+const W = 150; // slab half-width
+const H = 75; // slab half-height (2:1 isometric)
+const T = 22; // slab thickness
+const CX = 172;
+const GAP = 180;
+const LAYERS = { gold: 100, gov: 100 + GAP, lake: 100 + GAP * 2 };
+
+/*
+ * Rounded slab: a rounded square (side A, corner radius R) projected to
+ * isometric (rotate 45°, squash Y by half), extruded by T. Points are computed
+ * in screen space so the side faces can use a left-light / right-dark split.
+ */
+const A = W * Math.SQRT2; // square side that projects to half-width W
+const R = 30; // corner radius (matches the original rounded slabs)
+
+function isoRounded(cy) {
+  const h = A / 2 - R;
+  const corners = [
+    [h, h, 0],
+    [-h, h, 90],
+    [-h, -h, 180],
+    [h, -h, 270],
+  ];
+  const pts = [];
+  for (const [cx0, cy0, start] of corners) {
+    for (let k = 0; k <= 8; k++) {
+      const t = ((start + (k * 90) / 8) * Math.PI) / 180;
+      const x = cx0 + R * Math.cos(t);
+      const y = cy0 + R * Math.sin(t);
+      // rotate 45°, then squash vertically
+      pts.push([CX + (x - y) / Math.SQRT2, cy + ((x + y) / Math.SQRT2) * 0.5]);
+    }
+  }
+  return pts;
+}
+
+/** Visible side of the extrusion: the front half of the outline plus its copy T lower. */
+function sideOutline(pts) {
+  const n = pts.length;
+  let iMin = 0;
+  let iMax = 0;
+  pts.forEach(([x], i) => {
+    if (x < pts[iMin][0]) iMin = i;
+    if (x > pts[iMax][0]) iMax = i;
+  });
+  // walk from left-most to right-most through the lowest (front) points
+  const walk = (dir) => {
+    const out = [];
+    for (let i = iMin; ; i = (i + dir + n) % n) {
+      out.push(pts[i]);
+      if (i === iMax) break;
+    }
+    return out;
+  };
+  const a = walk(1);
+  const b = walk(-1);
+  const front =
+    Math.max(...a.map((p) => p[1])) >= Math.max(...b.map((p) => p[1])) ? a : b;
+  return [
+    ...front,
+    ...front
+      .slice()
+      .reverse()
+      .map(([x, y]) => [x, y + T]),
+  ];
+}
+
+const fmt = (pts) =>
+  pts.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(" ");
+
+/** Rounded isometric slab: shaded extrusion + gradient top face. */
+function Slab({ cy, id, top, left, right, edge }) {
+  const pts = isoRounded(cy);
   return (
-    <section className="relative w-full min-h-screen lg:h-[calc(100vh-80px)] flex flex-col justify-center bg-[#F8FAFC] overflow-hidden pt-12 md:pt-16 pb-12 font-sans">
-      
-      {/* Soft Background Gradients */}
-      <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-blue-100/40 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3 pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-purple-50/50 rounded-full blur-3xl translate-y-1/3 -translate-x-1/3 pointer-events-none" />
-      
-      {/* Optional faint dot grid to match subtle texture */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808008_1px,transparent_1px),linear-gradient(to_bottom,#80808008_1px,transparent_1px)] bg-[size:32px_32px] pointer-events-none" />
+    <g>
+      <defs>
+        <linearGradient id={`top-${id}`} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor={top[0]} />
+          <stop offset="100%" stopColor={top[1]} />
+        </linearGradient>
+        {/* side faces: lighter on the left, darker on the right */}
+        <linearGradient
+          id={`side-${id}`}
+          gradientUnits="userSpaceOnUse"
+          x1={CX - W}
+          y1="0"
+          x2={CX + W}
+          y2="0"
+        >
+          <stop offset="0%" stopColor={left} />
+          <stop offset="48%" stopColor={left} />
+          <stop offset="52%" stopColor={right} />
+          <stop offset="100%" stopColor={right} />
+        </linearGradient>
+      </defs>
+      {/* extrusion: front outline (left-most → bottom → right-most) joined to
+          the same outline shifted down by T — one shape, no seams */}
+      <polygon points={fmt(sideOutline(pts))} fill={`url(#side-${id})`} />
+      <polygon
+        points={fmt(pts)}
+        fill={`url(#top-${id})`}
+        stroke={edge}
+        strokeWidth="1.5"
+        strokeLinejoin="round"
+      />
+      {/* sheen */}
+      <polygon
+        points={fmt(
+          isoRounded(cy).map(([x, y]) => [
+            CX + (x - CX) * 0.88,
+            cy + (y - cy) * 0.88 - 3,
+          ])
+        )}
+        fill="white"
+        opacity="0.10"
+      />
+    </g>
+  );
+}
 
-      <div className="container mx-auto px-6 lg:px-12 max-w-[1400px] relative z-10 flex flex-col justify-center flex-1 h-full">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center h-full">
-          
-          {/* ── Left Text Column ── */}
-          <motion.div initial="hidden" animate="visible" variants={{ hidden: { opacity: 0 }, visible: { opacity: 1, transition: { staggerChildren: 0.1 } } }} className="lg:col-span-6 flex flex-col justify-center">
-            
-            <motion.div variants={fadeIn} className="mb-4">
-              <span className="text-[#0067B8] font-bold text-[11px] tracking-[0.2em] uppercase">
-                Enterprise Data Modernization
-              </span>
-            </motion.div>
-            
-            <motion.h1 variants={fadeIn} className="mb-6 text-[3rem] sm:text-[4rem] lg:text-[4.5rem] font-bold tracking-tight text-[#0F172A] leading-[1.1]">
-              Unify your data.<br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#0067B8] to-[#5C2D91]">
-                Unlock real impact.
-              </span>
-            </motion.h1>
+/** Small rounded bar (cylinder) for the chart on the Gold slab. */
+function Bar({ x, y, r, h }) {
+  const ry = r / 2;
+  return (
+    <g>
+      <ellipse
+        cx={x}
+        cy={y}
+        rx={r + 3}
+        ry={ry + 1.5}
+        fill="#78350f"
+        opacity="0.25"
+      />
+      <path
+        d={`M${x - r} ${y - h} L${x - r} ${y} A${r} ${ry} 0 0 0 ${x + r} ${y} L${x + r} ${y - h} Z`}
+        fill="url(#bar-side)"
+      />
+      <ellipse
+        cx={x}
+        cy={y - h}
+        rx={r}
+        ry={ry}
+        fill="#fde68a"
+        stroke="#fef3c7"
+        strokeWidth="1"
+      />
+    </g>
+  );
+}
 
-            <motion.p variants={fadeIn} className="max-w-lg mb-10 text-[15px] lg:text-lg text-slate-600 font-medium leading-relaxed">
-              Move from data silos to a unified, secure, and intelligent foundation with Microsoft Fabric.
+function Label({ y, color, title, sub }) {
+  return (
+    <g transform={`translate(${CX + W + 36} ${y})`}>
+      <line
+        x1="-24"
+        y1="-4"
+        x2="-6"
+        y2="-4"
+        stroke={color}
+        strokeWidth="1.5"
+        strokeDasharray="3 3"
+      />
+      <rect x="0" y="-18" width="4" height="19" rx="2" fill={color} />
+      <text
+        x="13"
+        y="-3"
+        fontSize="17"
+        fontWeight="800"
+        letterSpacing="1.8"
+        fill={color}
+      >
+        {title}
+      </text>
+      <text x="13" y="20" fontSize="15" fontWeight="500" fill="#475569">
+        {sub}
+      </text>
+    </g>
+  );
+}
+
+function FabricStack() {
+  const { gold: gy, gov: by, lake: oy } = LAYERS;
+  return (
+    <svg
+      viewBox="0 0 610 620"
+      role="img"
+      aria-labelledby="fabric-stack-title"
+      className="h-auto w-full"
+      style={{ fontFamily: "inherit" }}
+    >
+      <title id="fabric-stack-title">
+        Microsoft Fabric layers: OneLake data foundation, governance, and
+        gold-layer analytics. Data sources: Azure, SAP, Snowflake, Salesforce
+      </title>
+
+      {/* ground shadow */}
+      <ellipse
+        cx={CX}
+        cy={oy + H + T + 20}
+        rx="172"
+        ry="24"
+        fill="#1d2d34"
+        opacity="0.09"
+      />
+
+      {/* connectors (corners + centre) */}
+      {[CX - W + 20, CX + W - 20].map((x) => (
+        <line
+          key={x}
+          x1={x}
+          y1={gy + 12}
+          x2={x}
+          y2={oy + 12}
+          stroke="#94a3b8"
+          strokeWidth="1.25"
+          strokeDasharray="4 6"
+          opacity="0.6"
+        />
+      ))}
+
+      {/* OneLake (bottom): database cylinder */}
+      <Slab
+        cy={oy}
+        id="lake"
+        top={["#34d399", "#059669"]}
+        left="#047857"
+        right="#065f46"
+        edge="#6ee7b7"
+      />
+      <g>
+        <ellipse
+          cx={CX}
+          cy={oy + 2}
+          rx="44"
+          ry="22"
+          fill="#022c22"
+          opacity="0.30"
+        />
+        <path
+          d={`M${CX - 38} ${oy - 46} L${CX - 38} ${oy - 2} A38 19 0 0 0 ${CX + 38} ${oy - 2} L${CX + 38} ${oy - 46} Z`}
+          fill="#065f46"
+        />
+        <path
+          d={`M${CX - 38} ${oy - 31} A38 19 0 0 0 ${CX + 38} ${oy - 31}`}
+          fill="none"
+          stroke="#a7f3d0"
+          strokeWidth="1.5"
+          opacity="0.6"
+        />
+        <path
+          d={`M${CX - 38} ${oy - 16} A38 19 0 0 0 ${CX + 38} ${oy - 16}`}
+          fill="none"
+          stroke="#a7f3d0"
+          strokeWidth="1.5"
+          opacity="0.6"
+        />
+        <ellipse
+          cx={CX}
+          cy={oy - 46}
+          rx="38"
+          ry="19"
+          fill="#34d399"
+          stroke="#d1fae5"
+          strokeWidth="1.5"
+        />
+      </g>
+
+      {/* Governance (middle): shield */}
+      <Slab
+        cy={by}
+        id="gov"
+        top={["#60a5fa", "#1d4ed8"]}
+        left="#1e40af"
+        right="#1e3a8a"
+        edge="#93c5fd"
+      />
+      <g transform={`translate(${CX} ${by - 18})`}>
+        <ellipse cx="0" cy="28" rx="34" ry="12" fill="#172554" opacity="0.3" />
+        <path
+          d="M0 -40 L30 -29 V-6 C30 12 17 23 0 30 C-17 23 -30 12 -30 -6 V-29 Z"
+          fill="#ffffff"
+          stroke="#1e3a8a"
+          strokeWidth="3"
+          strokeLinejoin="round"
+        />
+        <path d="M0 -32 L23 -24 V-6 C23 8 13 17 0 22 Z" fill="#dbeafe" />
+        <path
+          d="M-11 -5 L-3 3 L12 -12"
+          fill="none"
+          stroke="#1d4ed8"
+          strokeWidth="4.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </g>
+
+      {/* Gold (top): bar chart */}
+      <Slab
+        cy={gy}
+        id="gold"
+        top={["#fcd34d", "#f59e0b"]}
+        left="#d97706"
+        right="#b45309"
+        edge="#fde68a"
+      />
+      <defs>
+        <linearGradient id="bar-side" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stopColor="#d97706" />
+          <stop offset="55%" stopColor="#b45309" />
+          <stop offset="100%" stopColor="#92400e" />
+        </linearGradient>
+      </defs>
+      <Bar x={CX - 48} y={gy + 22} r={13} h={20} />
+      <Bar x={CX} y={gy + 3} r={13} h={36} />
+      <Bar x={CX + 48} y={gy - 16} r={13} h={50} />
+
+      <Label
+        y={gy + 8}
+        color="#b45309"
+        title="GOLD LAYER"
+        sub="Board-ready analytics"
+      />
+      <Label
+        y={by + 8}
+        color="#1d4ed8"
+        title="GOVERNANCE"
+        sub="Security, lineage & compliance"
+      />
+      <Label
+        y={oy + 8}
+        color="#047857"
+        title="ONELAKE"
+        sub="Unified data foundation"
+      />
+
+      {/* Data sources card — in the free corner below the OneLake label */}
+      <defs>
+        <filter id="card-shadow" x="-20%" y="-20%" width="140%" height="160%">
+          <feDropShadow
+            dx="0"
+            dy="6"
+            stdDeviation="8"
+            floodColor="#1d2d34"
+            floodOpacity="0.12"
+          />
+        </filter>
+      </defs>
+      <g transform="translate(372 522)">
+        <rect
+          width="228"
+          height="86"
+          rx="16"
+          fill="#ffffff"
+          stroke="#e2e8f0"
+          filter="url(#card-shadow)"
+        />
+        <text
+          x="18"
+          y="26"
+          fontSize="11"
+          fontWeight="800"
+          letterSpacing="1.8"
+          fill="#0067B8"
+        >
+          DATA SOURCES
+        </text>
+        {SOURCES.map((src, i) => (
+          <g
+            key={src}
+            transform={`translate(${18 + (i % 2) * 104} ${50 + Math.floor(i / 2) * 22})`}
+          >
+            <image
+              href={SOURCE_LOGOS[src]}
+              x="-2"
+              y="-13"
+              width="16"
+              height="16"
+              preserveAspectRatio={
+                src === "Snowflake" ? "xMinYMid slice" : "xMidYMid meet"
+              }
+            />
+            <text x="20" y="0" fontSize="14" fontWeight="600" fill="#334155">
+              {src}
+            </text>
+          </g>
+        ))}
+      </g>
+    </svg>
+  );
+}
+
+const SOURCES = ["Azure", "SAP", "Snowflake", "Salesforce"];
+// Real marks for each source (Snowflake's file is a wordmark; the slice above
+// crops it to just the snowflake symbol).
+const SOURCE_LOGOS = {
+  Azure: "/svg/azure-2.svg",
+  SAP: "/sap-com-brandmark.svg",
+  Snowflake: "/svg/snowflake.png",
+  Salesforce: "/salesforce-com-logo.svg",
+};
+
+/* ─── Hero ─────────────────────────────────────────────────────────────── */
+
+export function FabricHero({ stack } = {}) {
+  return (
+    <section className="relative flex w-full flex-col justify-center overflow-hidden bg-[#E7EDF4] bg-[linear-gradient(135deg,#E3EEFA_0%,#F3F7FC_45%,#E6EEFA_100%)] py-14 font-sans lg:min-h-[calc(100vh-80px)] lg:py-10 lg-short:py-6">
+      <div className="pointer-events-none absolute right-0 top-0 h-[700px] w-[700px] -translate-y-1/3 translate-x-1/4 rounded-full bg-blue-100/50 blur-3xl" />
+      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#80808008_1px,transparent_1px),linear-gradient(to_bottom,#80808008_1px,transparent_1px)] bg-[size:32px_32px]" />
+
+      <div className="container relative z-10 mx-auto max-w-[1400px] px-5 sm:px-8">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10 xl:gap-16">
+          {/* ── Text ── */}
+          <motion.div
+            initial={false}
+            animate="visible"
+            variants={{
+              hidden: { opacity: 0 },
+              visible: { opacity: 1, transition: { staggerChildren: 0.08 } },
+            }}
+            className="flex flex-col lg:col-span-6"
+          >
+            <motion.p
+              variants={fadeIn}
+              className="mb-5 inline-flex items-center gap-2 self-start rounded-full border border-blue-100 bg-white px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#0067B8] shadow-sm lg-short:mb-3"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/svg/fabric_48_color.svg"
+                alt=""
+                className="h-4 w-4 object-contain"
+              />
+              Microsoft Fabric · Enterprise Data Modernization
             </motion.p>
 
-            <motion.div variants={fadeIn} className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
-              <Link href="/contact?service=fabric-assessment">
-                <button className="h-12 w-full sm:w-auto rounded-lg bg-[#0067B8] hover:bg-[#005DA6] px-6 text-white font-semibold transition-all duration-300 shadow-md flex items-center justify-center">
-                  Get Readiness Assessment <ArrowRight className="ml-2 w-5 h-5" />
-                </button>
-              </Link>
-              <Link href="/services/microsoft/fabric">
-                <button className="h-12 w-full sm:w-auto rounded-lg bg-transparent border-[1.5px] border-[#0067B8] text-[#0067B8] hover:bg-blue-50 px-6 font-semibold transition-all duration-300 flex items-center justify-center">
-                  Explore Microsoft Fabric
-                </button>
-              </Link>
+            <motion.h1
+              variants={fadeIn}
+              className="mb-5 text-[2.6rem] font-bold leading-[1.05] tracking-tight text-[#1d2d34] sm:text-[3.5rem] lg:text-[clamp(3rem,4.6vw,4.1rem)] lg-short:mb-4 lg-short:text-[3rem]"
+            >
+              <span className="sr-only">Microsoft Fabric implementation: </span>
+              Unify your data.
+              <br />
+              <span className="text-[#0067B8]">Unlock real impact.</span>
+            </motion.h1>
+
+            <motion.p
+              variants={fadeIn}
+              className="mb-8 max-w-[620px] text-[17px] leading-[1.6] text-[#1b2b36] sm:text-lg lg:text-[1.3rem] 2xl:text-[1.4rem] lg-short:mb-6 lg-short:text-[1.05rem]"
+            >
+              Move from data silos to{" "}
+              <strong className="font-bold text-[#1b2b36]">
+                a unified, secure, and intelligent foundation
+              </strong>{" "}
+              with Microsoft Fabric.
+            </motion.p>
+
+            <motion.div
+              variants={fadeIn}
+              className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row"
+            >
+              <Button asChild className={HERO_BTN_PRIMARY}>
+                <Link href="/assessment">
+                  Get Your Data Readiness Assessment{" "}
+                  <ArrowRight className="ml-1 h-5 w-5" />
+                </Link>
+              </Button>
+              <Button asChild variant="outline" className={HERO_BTN_SECONDARY}>
+                <a href="#why-fabric">Explore Microsoft Fabric</a>
+              </Button>
             </motion.div>
 
-            {/* Three Features */}
-            <motion.div variants={fadeIn} className="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-12 pt-8 border-t border-slate-200 max-w-2xl">
-              <div className="flex items-start gap-3">
-                <ShieldCheck className="w-7 h-7 text-[#0067B8] shrink-0" strokeWidth={1.5} />
-                <span className="text-[13px] font-semibold text-slate-700 leading-snug pt-1">Enterprise-grade<br/>security & governance</span>
-              </div>
-              <div className="flex items-start gap-3">
-                <TrendingUp className="w-7 h-7 text-[#0067B8] shrink-0" strokeWidth={1.5} />
-                <span className="text-[13px] font-semibold text-slate-700 leading-snug pt-1">Faster insights with<br/>AI-powered analytics</span>
-              </div>
-              <div className="flex items-start gap-3">
-                <Cloud className="w-7 h-7 text-[#0067B8] shrink-0" strokeWidth={1.5} />
-                <span className="text-[13px] font-semibold text-slate-700 leading-snug pt-1">Scalable. Flexible.<br/>Future-ready.</span>
-              </div>
-            </motion.div>
-
+            <motion.ul
+              variants={fadeIn}
+              className="mt-10 grid max-w-2xl grid-cols-1 gap-5 border-t border-slate-200 pt-7 sm:grid-cols-3 lg-short:mt-7 lg-short:pt-5"
+            >
+              {[
+                [ShieldCheck, "Enterprise-grade security & governance"],
+                [TrendingUp, "Faster insights with AI-powered analytics"],
+                [Cloud, "Scalable. Flexible. Future-ready."],
+              ].map(([Icon, text]) => (
+                <li key={text} className="flex items-start gap-3">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-[#0067B8]">
+                    <Icon className="h-5 w-5" strokeWidth={1.75} />
+                  </span>
+                  <span className="pt-0.5 text-[13px] font-semibold leading-snug text-slate-700">
+                    {text}
+                  </span>
+                </li>
+              ))}
+            </motion.ul>
           </motion.div>
 
-          {/* ── Right Visual Column (Isometric Thick 3D Stack) ── */}
-          <motion.div 
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1 }}
-            className="lg:col-span-6 relative w-full h-[500px] lg:h-[600px] hidden md:flex flex-col items-center justify-center"
+          {/* ── Illustration ── */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.15 }}
+            className="hidden flex-col items-center md:flex lg:col-span-6"
           >
-            {/* The Stack Container */}
-            <div className="relative w-full max-w-[600px] h-full flex flex-col items-center justify-center -translate-y-4 z-10">
-              
-              {/* Connecting glowing dashed elevator shafts behind */}
-              <div className="absolute top-[10%] bottom-[15%] left-[calc(50%-135px)] md:left-[calc(50%-158px)] w-px bg-gradient-to-b from-transparent via-slate-300 to-transparent z-0" />
-              <div className="absolute top-[10%] bottom-[15%] left-[calc(50%+135px)] md:left-[calc(50%+158px)] w-px bg-gradient-to-b from-transparent via-slate-300 to-transparent z-0" />
-              <div className="absolute top-[5%] bottom-[10%] left-1/2 w-px bg-gradient-to-b from-transparent via-slate-400/50 to-transparent z-0" />
-
-              {/* Layer 1: Top (Gold) */}
-              <motion.div 
-                initial={{ opacity: 0, y: -20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.2 }}
-                className="relative z-30 flex items-center justify-center w-full"
-              >
-                <div style={{ perspective: '1200px' }} className="relative w-48 h-48 md:w-56 md:h-56 flex justify-center items-center group">
-                  <div style={{ transformStyle: 'preserve-3d', transform: 'rotateX(60deg) rotateZ(-45deg)' }} className="relative w-full h-full transition-transform duration-500 group-hover:translate-z-4">
-                    {/* Shadow underneath */}
-                    <div className="absolute inset-0 rounded-[2rem] blur-[16px] bg-[#B45309]/50" style={{ transform: 'translateZ(-30px)' }} />
-                    {/* True CSS 3D Thickness (Darker for Contrast) */}
-                    {[...Array(12)].map((_, i) => (
-                      <div key={i} className="absolute inset-0 rounded-[2rem] bg-[#B45309]" style={{ transform: `translateZ(-${i * 2}px)` }} />
-                    ))}
-                    <div className="absolute inset-0 rounded-[2rem] bg-[#92400E]" style={{ transform: `translateZ(-24px)` }} /> {/* Bottom Plate */}
-                    
-                    {/* Top Glowing Surface - MORE SATURATED */}
-                    <div className="absolute inset-0 rounded-[2rem] bg-gradient-to-br from-[#FBBF24] to-[#D97706] border-[1px] border-slate-300/80 overflow-hidden shadow-inner" style={{ transform: 'translateZ(0px)' }}>
-                      <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/10 to-white/30" />
-                      <div className="absolute top-0 left-0 w-full h-1/2 bg-gradient-to-b from-white/20 to-transparent" />
-                    </div>
-                    
-                    {/* True 3D Extruded Bar Chart on the surface */}
-                    <div className="absolute inset-0 flex items-center justify-center gap-[12px] md:gap-[16px] pointer-events-none" style={{ transform: 'translateZ(1px)', transformStyle: 'preserve-3d' }}>
-                      {/* Bar 1 */}
-                      <div className="relative w-5 h-5 md:w-7 md:h-7 rounded-full bg-[#78350F]" style={{ transformStyle: 'preserve-3d' }}>
-                        {[...Array(20)].map((_, i) => <div key={i} className="absolute inset-0 rounded-full bg-[#92400E]" style={{ transform: `translateZ(${i}px)` }} />)}
-                        <div className="absolute inset-0 rounded-full bg-gradient-to-br from-[#F59E0B] to-[#B45309] border-[1px] border-slate-300/60" style={{ transform: 'translateZ(20px)' }} />
-                      </div>
-                      {/* Bar 2 */}
-                      <div className="relative w-5 h-5 md:w-7 md:h-7 rounded-full bg-[#78350F]" style={{ transformStyle: 'preserve-3d' }}>
-                        {[...Array(35)].map((_, i) => <div key={i} className="absolute inset-0 rounded-full bg-[#92400E]" style={{ transform: `translateZ(${i}px)` }} />)}
-                        <div className="absolute inset-0 rounded-full bg-gradient-to-br from-[#F59E0B] to-[#B45309] border-[1px] border-slate-300/60" style={{ transform: 'translateZ(35px)' }} />
-                      </div>
-                      {/* Bar 3 */}
-                      <div className="relative w-5 h-5 md:w-7 md:h-7 rounded-full bg-[#78350F]" style={{ transformStyle: 'preserve-3d' }}>
-                        {[...Array(50)].map((_, i) => <div key={i} className="absolute inset-0 rounded-full bg-[#92400E]" style={{ transform: `translateZ(${i}px)` }} />)}
-                        <div className="absolute inset-0 rounded-full bg-gradient-to-br from-[#F59E0B] to-[#B45309] border-[1px] border-slate-300/60" style={{ transform: 'translateZ(50px)' }} />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div className="absolute top-1/2 -translate-y-1/2 left-[calc(50%+160px)] md:left-[calc(50%+190px)] w-48 pointer-events-none">
-                  <div className="flex items-center gap-2 mb-1">
-                    <div className="w-[3px] h-4 bg-[#D97706]" />
-                    <h4 className="text-[13px] font-bold tracking-widest uppercase" style={{ color: '#D97706' }}>Gold Layer</h4>
-                  </div>
-                  <p className="text-[13px] text-slate-600 font-medium">Board-ready analytics</p>
-                </div>
-              </motion.div>
-
-              {/* Layer 2: Middle (Blue) */}
-              <motion.div 
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.4 }}
-                className="relative z-20 flex items-center justify-center w-full -mt-2 md:-mt-4"
-              >
-                <div style={{ perspective: '1200px' }} className="relative w-48 h-48 md:w-56 md:h-56 flex justify-center items-center group">
-                  <div style={{ transformStyle: 'preserve-3d', transform: 'rotateX(60deg) rotateZ(-45deg)' }} className="relative w-full h-full transition-transform duration-500 group-hover:translate-z-4">
-                    <div className="absolute inset-0 rounded-[2rem] blur-[16px] bg-[#1E3A8A]/50" style={{ transform: 'translateZ(-30px)' }} />
-                    {[...Array(12)].map((_, i) => (
-                      <div key={i} className="absolute inset-0 rounded-[2rem] bg-[#1E3A8A]" style={{ transform: `translateZ(-${i * 2}px)` }} />
-                    ))}
-                    <div className="absolute inset-0 rounded-[2rem] bg-[#172554]" style={{ transform: `translateZ(-24px)` }} />
-                    
-                    {/* Top Glowing Surface - MORE SATURATED */}
-                    <div className="absolute inset-0 rounded-[2rem] bg-gradient-to-br from-[#3B82F6] to-[#1D4ED8] border-[1px] border-slate-300/80 overflow-hidden shadow-inner" style={{ transform: 'translateZ(0px)' }}>
-                      <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/10 to-white/30" />
-                      <div className="absolute top-0 left-0 w-full h-1/2 bg-gradient-to-b from-white/20 to-transparent" />
-                    </div>
-
-                    {/* True 3D Upright Extruded Shield */}
-                    <div className="absolute inset-0 flex items-center justify-center pointer-events-none" style={{ transform: 'translateZ(42px)', transformStyle: 'preserve-3d' }}>
-                      <div className="relative w-20 h-20 md:w-24 md:h-24" style={{ transformStyle: 'preserve-3d', transform: 'rotateZ(45deg) rotateX(-60deg)' }}>
-                        <div className="absolute bottom-[-10px] left-1/2 -translate-x-1/2 w-16 h-4 bg-black/50 blur-[6px] rounded-full" style={{ transform: 'rotateX(60deg) rotateZ(-45deg)' }} />
-                        {[...Array(16)].map((_, i) => (
-                          <ShieldCheck key={i} className="absolute inset-0 w-full h-full text-[#172554]" strokeWidth={0} fill="currentColor" style={{ transform: `translateZ(${-i*1.5}px)` }} />
-                        ))}
-                        <ShieldCheck className="absolute inset-0 w-full h-full text-white" strokeWidth={1.5} fill="#2563EB" style={{ transform: 'translateZ(1px)' }} />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div className="absolute top-1/2 -translate-y-1/2 left-[calc(50%+160px)] md:left-[calc(50%+190px)] w-56 pointer-events-none">
-                  <div className="flex items-center gap-2 mb-1">
-                    <div className="w-[3px] h-4 bg-[#2563EB]" />
-                    <h4 className="text-[13px] font-bold tracking-widest uppercase" style={{ color: '#2563EB' }}>Governance</h4>
-                  </div>
-                  <p className="text-[13px] text-slate-600 font-medium">Security, lineage & compliance</p>
-                </div>
-              </motion.div>
-
-              {/* Layer 3: Bottom (Green) */}
-              <motion.div 
-                initial={{ opacity: 0, y: 40 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.6 }}
-                className="relative z-10 flex items-center justify-center w-full -mt-2 md:-mt-4"
-              >
-                <div style={{ perspective: '1200px' }} className="relative w-48 h-48 md:w-56 md:h-56 flex justify-center items-center group">
-                  <div style={{ transformStyle: 'preserve-3d', transform: 'rotateX(60deg) rotateZ(-45deg)' }} className="relative w-full h-full transition-transform duration-500 group-hover:translate-z-4">
-                    <div className="absolute inset-0 rounded-[2rem] blur-[16px] bg-[#064E3B]/40" style={{ transform: 'translateZ(-30px)' }} />
-                    {[...Array(12)].map((_, i) => (
-                      <div key={i} className="absolute inset-0 rounded-[2rem] bg-[#064E3B]" style={{ transform: `translateZ(-${i * 2}px)` }} />
-                    ))}
-                    <div className="absolute inset-0 rounded-[2rem] bg-[#022C22]" style={{ transform: `translateZ(-24px)` }} />
-                    
-                    {/* Top Glowing Surface - MORE SATURATED */}
-                    <div className="absolute inset-0 rounded-[2rem] bg-gradient-to-br from-[#10B981] to-[#047857] border-[1px] border-slate-300/80 overflow-hidden shadow-inner" style={{ transform: 'translateZ(0px)' }}>
-                      <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/10 to-white/30" />
-                      <div className="absolute top-0 left-0 w-full h-1/2 bg-gradient-to-b from-white/20 to-transparent" />
-                    </div>
-
-                    {/* True 3D Extruded Cylinder (Database) */}
-                    <div className="absolute inset-0 flex items-center justify-center pointer-events-none" style={{ transform: 'translateZ(1px)', transformStyle: 'preserve-3d' }}>
-                      <div className="absolute w-16 h-16 md:w-20 md:h-20 bg-black/40 blur-[8px] rounded-full" style={{ transform: 'translate(4px, 4px)' }} />
-                      <div className="relative w-16 h-16 md:w-20 md:h-20 rounded-full bg-[#022C22]" style={{ transformStyle: 'preserve-3d' }}>
-                        {[...Array(48)].map((_, i) => (
-                          <div key={i} className="absolute inset-0 rounded-full bg-[#064E3B]" style={{ transform: `translateZ(${i}px)` }} />
-                        ))}
-                        <div className="absolute inset-0 rounded-full border-t-[1.5px] border-white/30" style={{ transform: 'translateZ(16px)' }} />
-                        <div className="absolute inset-0 rounded-full border-t-[1.5px] border-white/30" style={{ transform: 'translateZ(32px)' }} />
-                        <div className="absolute inset-0 rounded-full bg-gradient-to-br from-[#10B981] to-[#047857] border-[1px] border-slate-300/80" style={{ transform: 'translateZ(48px)' }} />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div className="absolute top-1/2 -translate-y-1/2 left-[calc(50%+160px)] md:left-[calc(50%+190px)] w-48 pointer-events-none">
-                  <div className="flex items-center gap-2 mb-1">
-                    <div className="w-[3px] h-4 bg-[#059669]" />
-                    <h4 className="text-[13px] font-bold tracking-widest uppercase" style={{ color: '#059669' }}>OneLake</h4>
-                  </div>
-                  <p className="text-[13px] text-slate-600 font-medium">Unified data foundation</p>
-                </div>
-              </motion.div>
-
-              {/* Data Sources Pill (Centered, internal text) */}
-              <motion.div 
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.8, delay: 0.8 }}
-                className="absolute bottom-[-90px] md:bottom-[-120px] left-1/2 -translate-x-1/2 z-40 bg-white/95 backdrop-blur-xl rounded-[2rem] px-8 md:px-12 py-4 shadow-[0_12px_40px_-10px_rgba(0,0,0,0.15)] border border-slate-200 flex flex-col items-center gap-3 min-w-max"
-              >
-                <div className="text-[9px] font-bold text-[#0067B8] tracking-[0.15em] uppercase leading-relaxed whitespace-nowrap mt-1">
-                  Data Sources
-                </div>
-                <div className="flex items-center gap-6 md:gap-8 mb-1">
-                  {/* Azure */}
-                  <div className="flex items-center justify-center">
-                    <span className="font-black text-[#0067B8] text-2xl leading-none">A</span>
-                  </div>
-                  <div className="w-px h-5 bg-slate-200" />
-                  {/* SAP */}
-                  <div className="font-bold text-slate-800 text-[15px]">SAP</div>
-                  <div className="w-px h-5 bg-slate-200" />
-                  {/* Snowflake */}
-                  <div className="flex items-center justify-center">
-                    <Snowflake className="w-6 h-6 text-[#0067B8]" strokeWidth={2} />
-                  </div>
-                  <div className="w-px h-5 bg-slate-200" />
-                  {/* SFDC */}
-                  <div className="font-bold text-slate-800 text-[15px]">SFDC</div>
-                </div>
-              </motion.div>
-
+            {/* Sized from the viewport: fills the hero height (minus padding), up to the column width.
+                viewBox is 610 × 620 → width ≈ height × 0.984. The extra reserve leaves
+                room for the stack logo row at the bottom of the hero. */}
+            <div className="relative w-full max-w-[640px] lg:max-w-[min(100%,calc((100vh-80px-200px)*0.984))] lg-short:max-w-[min(100%,calc((100vh-80px-140px)*0.984))]">
+              <FabricStack />
             </div>
           </motion.div>
-
         </div>
+        {stack && <HeroStack page={stack} />}
       </div>
+    </section>
+  );
+}
 
-      {/* Fabric Workloads */}
-      <motion.div 
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1, delay: 1 }}
-        className="w-full max-w-6xl mx-auto mt-32 lg:mt-auto lg:pt-32 px-6 relative z-10 hidden lg:block"
-      >
-        <div className="bg-white/60 backdrop-blur-xl rounded-[24px] shadow-[0_8px_32px_rgba(0,0,0,0.04)] border border-white/80 p-6 flex flex-col items-center">
-          <h5 className="text-[11px] font-bold text-[#0067B8] tracking-[0.2em] uppercase mb-5">Unified Fabric Workloads</h5>
-          <div className="flex flex-wrap justify-center items-center gap-x-4 gap-y-3">
-            
-            <div className="flex items-center gap-3 px-4 py-2.5 rounded-xl hover:bg-white/80 hover:shadow-sm transition-all duration-300 cursor-pointer group">
-              <div className="w-9 h-9 rounded-full bg-blue-50/80 flex items-center justify-center group-hover:scale-110 transition-transform duration-300 group-hover:bg-[#0067B8] group-hover:shadow-md">
-                <Factory className="w-4 h-4 text-[#0067B8] group-hover:text-white transition-colors" strokeWidth={2} />
-              </div>
-              <span className="font-semibold text-[13.5px] text-slate-700 group-hover:text-[#0067B8] transition-colors">Data Factory</span>
-            </div>
+/* ─── Workloads band ───────────────────────────────────────────────────── */
 
-            <div className="flex items-center gap-3 px-4 py-2.5 rounded-xl hover:bg-white/80 hover:shadow-sm transition-all duration-300 cursor-pointer group">
-              <div className="w-9 h-9 rounded-full bg-purple-50/80 flex items-center justify-center group-hover:scale-110 transition-transform duration-300 group-hover:bg-[#5C2D91] group-hover:shadow-md">
-                <Layers className="w-4 h-4 text-[#5C2D91] group-hover:text-white transition-colors" strokeWidth={2} />
-              </div>
-              <span className="font-semibold text-[13.5px] text-slate-700 group-hover:text-[#5C2D91] transition-colors">Data Engineering</span>
-            </div>
+const WORKLOADS = [
+  [Factory, "Data Factory"],
+  [Layers, "Data Engineering"],
+  [Database, "Data Warehouse"],
+  [Cpu, "Data Science"],
+  [Activity, "Real-Time Intelligence"],
+  [PieChart, "Power BI"],
+];
 
-            <div className="flex items-center gap-3 px-4 py-2.5 rounded-xl hover:bg-white/80 hover:shadow-sm transition-all duration-300 cursor-pointer group">
-              <div className="w-9 h-9 rounded-full bg-emerald-50/80 flex items-center justify-center group-hover:scale-110 transition-transform duration-300 group-hover:bg-[#059669] group-hover:shadow-md">
-                <Database className="w-4 h-4 text-[#059669] group-hover:text-white transition-colors" strokeWidth={2} />
-              </div>
-              <span className="font-semibold text-[13.5px] text-slate-700 group-hover:text-[#059669] transition-colors">Data Warehouse</span>
-            </div>
-
-            <div className="flex items-center gap-3 px-4 py-2.5 rounded-xl hover:bg-white/80 hover:shadow-sm transition-all duration-300 cursor-pointer group">
-              <div className="w-9 h-9 rounded-full bg-rose-50/80 flex items-center justify-center group-hover:scale-110 transition-transform duration-300 group-hover:bg-[#E11D48] group-hover:shadow-md">
-                <Cpu className="w-4 h-4 text-[#E11D48] group-hover:text-white transition-colors" strokeWidth={2} />
-              </div>
-              <span className="font-semibold text-[13.5px] text-slate-700 group-hover:text-[#E11D48] transition-colors">Data Science</span>
-            </div>
-
-            <div className="flex items-center gap-3 px-4 py-2.5 rounded-xl hover:bg-white/80 hover:shadow-sm transition-all duration-300 cursor-pointer group">
-              <div className="w-9 h-9 rounded-full bg-amber-50/80 flex items-center justify-center group-hover:scale-110 transition-transform duration-300 group-hover:bg-[#D97706] group-hover:shadow-md">
-                <Activity className="w-4 h-4 text-[#D97706] group-hover:text-white transition-colors" strokeWidth={2} />
-              </div>
-              <span className="font-semibold text-[13.5px] text-slate-700 group-hover:text-[#D97706] transition-colors">Real-Time Analytics</span>
-            </div>
-
-            <div className="flex items-center gap-3 px-4 py-2.5 rounded-xl hover:bg-white/80 hover:shadow-sm transition-all duration-300 cursor-pointer group">
-              <div className="w-9 h-9 rounded-full bg-yellow-50/80 flex items-center justify-center group-hover:scale-110 transition-transform duration-300 group-hover:bg-[#F2C811] group-hover:shadow-md">
-                <PieChart className="w-4 h-4 text-[#B49200] group-hover:text-white transition-colors" strokeWidth={2} />
-              </div>
-              <span className="font-semibold text-[13.5px] text-slate-700 group-hover:text-[#B49200] transition-colors">Power BI</span>
-            </div>
-
-          </div>
-        </div>
-      </motion.div>
+/** Fabric workloads, shown as a band directly under the hero (informational, not links). */
+export function FabricWorkloads() {
+  return (
+    <section
+      aria-labelledby="fabric-workloads"
+      className="border-y border-[#0067B8]/10 bg-gradient-to-r from-[#F4F8FD] via-white to-[#EEF5FC] py-8"
+    >
+      <div className="container mx-auto max-w-[1320px] px-5 sm:px-8">
+        <h2
+          id="fabric-workloads"
+          className="mb-5 text-center text-[11px] font-bold uppercase tracking-[0.2em] text-[#0067B8]"
+        >
+          Unified Fabric workloads
+        </h2>
+        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+          {WORKLOADS.map(([Icon, name]) => (
+            <li
+              key={name}
+              className="flex items-center gap-3 rounded-xl border border-slate-100 bg-slate-50/60 px-3 py-2.5"
+            >
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#0067B8]/10 text-[#0067B8]">
+                <Icon className="h-4 w-4" strokeWidth={2} />
+              </span>
+              <span className="text-[13px] font-semibold leading-tight text-slate-700">
+                {name}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }

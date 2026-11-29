@@ -17,6 +17,12 @@ const fadeIn = {
   },
 };
 
+// Section title system: the same eyebrow + heading pattern on every section.
+const EYEBROW =
+  "mb-5 border-l-2 border-forest pl-4 font-mono text-xs font-bold uppercase tracking-[0.4em] text-foreground/75";
+const H2 =
+  "text-5xl font-black uppercase leading-[0.9] tracking-tighter text-foreground md:text-6xl lg:text-7xl";
+
 const capabilities = [
   {
     id: "01",
@@ -119,7 +125,10 @@ export default function AboutPage() {
         {/* Left - Engineering Core */}
         <div className="relative flex flex-col justify-center overflow-hidden px-8 py-32 text-white lg:w-1/2 lg:px-20">
           {/* Massive Watermark */}
-          <div className="pointer-events-none absolute -right-[20%] top-1/2 origin-center -translate-y-1/2 rotate-90 transform select-none font-mono text-[10rem] font-black text-white/5 lg:rotate-0 lg:text-[18rem]">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-[20%] top-1/2 origin-center -translate-y-1/2 rotate-90 transform select-none font-mono text-[10rem] font-black text-white/5 lg:rotate-0 lg:text-[18rem]"
+          >
             GRT
           </div>
 
@@ -200,17 +209,14 @@ export default function AboutPage() {
             className="grid grid-cols-1 items-start gap-16 lg:grid-cols-12 lg:gap-24"
           >
             <div className="lg:sticky lg:top-32 lg:col-span-5">
-              <h2 className="mb-8 text-sm font-black uppercase tracking-[0.4em] text-forest">
-                How We Got Here
-              </h2>
-              <div className="mb-12 hidden h-[4px] w-24 bg-forest lg:block"></div>
+              <p className={EYEBROW}>How We Got Here</p>
 
-              <p className="mb-8 text-3xl font-black leading-[1.1] tracking-tighter text-foreground/90 md:text-4xl lg:text-5xl">
+              <h2 className="mb-8 text-3xl font-black leading-[1.1] tracking-tighter text-foreground/90 md:text-4xl lg:text-5xl">
                 Groot Analytics started with a pattern I kept seeing in{" "}
-                <span className="bg-gradient-to-r from-foreground to-foreground/40 bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-foreground to-foreground/65 bg-clip-text text-transparent">
                   private equity.
                 </span>
-              </p>
+              </h2>
 
               <p className="border-l-[3px] border-emerald-400 pl-6 text-xl font-bold leading-relaxed text-foreground/60 md:text-2xl">
                 Why does every engagement start from scratch? <br />
@@ -275,14 +281,12 @@ export default function AboutPage() {
       {/* 3. The Expansion Bellows (Core Capabilities) */}
       <section className="bg-background pb-40 pt-32">
         <div className="container mx-auto max-w-[1400px] px-6">
-          <div className="mb-20">
-            <h2 className="mb-4 border-l-2 border-forest pl-4 font-mono text-xs font-bold uppercase tracking-[0.4em] text-foreground/50">
-              The Short Version
-            </h2>
-            <h3 className="text-5xl font-black uppercase leading-[0.9] tracking-tighter md:text-7xl">
-              What <br /> We Do.
-            </h3>
-            <p className="mt-6 max-w-2xl text-xl font-bold text-foreground/70 md:text-2xl">
+          <div className="mb-14 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
+            <div>
+              <p className={EYEBROW}>The Short Version</p>
+              <h2 className={H2}>What We Do.</h2>
+            </div>
+            <p className="max-w-md border-l-[3px] border-emerald-400 pl-6 text-xl font-bold leading-relaxed text-foreground/70 lg:mb-1">
               We build data platforms and analytics on the Microsoft stack.
             </p>
           </div>
@@ -318,11 +322,11 @@ export default function AboutPage() {
                       >
                         {cap.id}
                       </span>
-                      <h4
+                      <h3
                         className={`text-3xl font-black uppercase tracking-tight transition-colors duration-500 lg:text-5xl ${isActive ? "text-foreground" : "text-foreground/70"}`}
                       >
                         {cap.title}
-                      </h4>
+                      </h3>
                     </div>
                     <div className="hidden w-1/3 items-center justify-end gap-6 lg:flex">
                       <p
@@ -369,12 +373,10 @@ export default function AboutPage() {
         <div className="container mx-auto max-w-[1400px] px-6">
           <div className="grid grid-cols-1 gap-16 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <h2 className="mb-4 border-l-2 border-forest pl-4 font-mono text-xs font-bold uppercase tracking-[0.4em] text-foreground/50">
-                Who Does The Work
-              </h2>
-              <h2 className="mb-8 mt-2 text-5xl font-black uppercase leading-[0.9] tracking-tighter text-foreground md:text-7xl">
-                Our <br />
-                <span className="stroke-text bg-gradient-to-r from-foreground to-foreground/30 bg-clip-text text-transparent">
+              <p className={EYEBROW}>Who Does The Work</p>
+              <h2 className={`${H2} mb-8`}>
+                Our{" "}
+                <span className="stroke-text bg-gradient-to-r from-foreground to-foreground/60 bg-clip-text text-transparent">
                   Team.
                 </span>
               </h2>
@@ -401,22 +403,22 @@ export default function AboutPage() {
                       <span className="font-mono text-xs font-bold text-muted-foreground transition-colors duration-300 group-hover:text-emerald-400">
                         [{row.num}]
                       </span>
-                      <h4 className="text-2xl font-black uppercase tracking-tight text-foreground transition-all duration-500 group-hover:translate-x-2 group-hover:text-white lg:text-3xl">
+                      <h3 className="text-2xl font-black uppercase tracking-tight text-foreground transition-all duration-500 group-hover:translate-x-2 group-hover:text-white lg:text-3xl">
                         {row.category}
-                      </h4>
+                      </h3>
                     </div>
 
                     <div className="relative z-10 flex flex-wrap gap-2 md:justify-end">
                       {row.tools.map((tool, i) => (
                         <span
                           key={i}
-                          className="border border-border/50 bg-muted/50 px-3 py-1.5 text-xs font-bold uppercase tracking-widest text-foreground/50 transition-all duration-500 group-hover:border-emerald-400/40 group-hover:bg-emerald-400/10 group-hover:text-emerald-400"
+                          className="border border-border/50 bg-muted/50 px-3 py-1.5 text-xs font-bold uppercase tracking-widest text-foreground/75 transition-all duration-500 group-hover:border-emerald-400/40 group-hover:bg-emerald-400/10 group-hover:text-emerald-400"
                           style={{
                             transform:
                               hoveredIndex === idx
                                 ? "translateX(0)"
                                 : "translateX(10px)",
-                            opacity: hoveredIndex === idx ? 1 : 0.5,
+                            opacity: 1,
                             transitionDelay: `${i * 0.04}s`,
                           }}
                         >
@@ -432,46 +434,52 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 5. The Geometric Anchor (Extreme CTA) */}
-      <section
-        className="relative z-[50] overflow-hidden bg-background"
-        style={{ paddingBottom: "60px" }}
-      >
-        <div className="relative flex flex-col items-center pt-4 lg:pt-6">
-          {/* The Lens — circle is centered, bottom half clipped by section overflow:hidden */}
-          <div className="group relative flex h-[560px] w-[560px] flex-col items-center justify-center text-forest-foreground md:h-[640px] md:w-[640px] lg:h-[720px] lg:w-[720px]">
-            {/* GPU Background layer */}
-            <div className="ease-[cubic-bezier(0.16,1,0.3,1)] absolute inset-0 z-0 transform-gpu rounded-full bg-forest shadow-[0_0_80px_rgba(34,197,94,0.12)] transition-transform duration-1000 will-change-transform group-hover:scale-[1.02]"></div>
+      {/* 5. Let's Talk */}
+      <section className="bg-background px-6 py-24 lg:py-32">
+        <div className="container mx-auto max-w-[1400px]">
+          <div className="relative overflow-hidden border-[3px] border-foreground bg-forest text-forest-foreground shadow-[12px_12px_0_0_hsl(var(--foreground))]">
+            {/* Texture: fine grid + concentric rings (a nod to the old lens) */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.06)_1px,transparent_1px)] bg-[size:48px_48px] [mask-image:linear-gradient(to_right,transparent,black_60%)]"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-40 -right-24 h-[520px] w-[520px] rounded-full border border-white/10"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-24 -right-8 h-[360px] w-[360px] rounded-full border border-white/10"
+            />
 
-            <div className="relative z-10 -mt-16 w-full px-8 text-center">
-              <div className="mx-auto mb-6 h-[2px] w-16 bg-forest-foreground/50"></div>
-              <h2 className="mb-6 text-4xl font-black uppercase leading-[0.95] tracking-tighter md:text-5xl lg:text-[4rem]">
-                Let&apos;s <br /> Talk.
-              </h2>
-              <p className="mx-auto mb-8 max-w-sm text-base font-bold leading-relaxed text-forest-foreground/80 md:text-lg">
-                Whether you&apos;re integrating an acquisition, replacing
-                spreadsheets, or trying to get more from your Microsoft
-                investment — we&apos;re happy to have a conversation.
-              </p>
+            <div className="relative grid grid-cols-1 gap-10 p-8 sm:p-12 lg:grid-cols-12 lg:items-end lg:gap-16 lg:p-16">
+              <div className="lg:col-span-7">
+                <p className="mb-5 border-l-2 border-emerald-300 pl-4 font-mono text-xs font-bold uppercase tracking-[0.4em] text-forest-foreground/70">
+                  Next Step
+                </p>
+                <h2 className="text-[3.5rem] font-black uppercase leading-[0.85] tracking-tighter sm:text-7xl lg:text-8xl">
+                  Let&apos;s Talk.
+                </h2>
+              </div>
 
-              <Link href="/contact" passHref>
+              <div className="lg:col-span-5">
+                <p className="mb-8 text-lg font-bold leading-relaxed text-forest-foreground/85">
+                  Whether you&apos;re integrating an acquisition, replacing
+                  spreadsheets, or trying to get more from your Microsoft
+                  investment — we&apos;re happy to have a conversation.
+                </p>
                 <Button
+                  asChild
                   variant="hero"
                   size="lg"
-                  className="rounded-none border-4 border-forest-foreground bg-forest-foreground px-8 py-6 text-lg font-black uppercase tracking-[0.2em] text-forest shadow-none transition-all duration-300 hover:bg-transparent hover:text-forest-foreground"
+                  className="h-auto w-full rounded-none border-[3px] border-forest-foreground bg-forest-foreground px-7 py-5 text-sm font-black uppercase tracking-[0.2em] text-forest shadow-[6px_6px_0_0_rgba(0,0,0,0.35)] transition-all duration-300 hover:translate-x-[3px] hover:translate-y-[3px] hover:shadow-none sm:w-auto sm:text-base"
                 >
-                  Book a Conversation
-                  <ArrowRight className="ml-3 h-5 w-5" />
+                  <Link href="/contact">
+                    Book a Conversation
+                    <ArrowRight className="ml-3 h-5 w-5" />
+                  </Link>
                 </Button>
-              </Link>
-            </div>
-
-            {/* Decorative elements */}
-            <div className="pointer-events-none absolute left-8 top-[30%] z-0 origin-left rotate-90 select-none font-mono text-[4rem] font-black text-forest-foreground/10 md:left-14 lg:text-[6rem]">
-              ACT
-            </div>
-            <div className="pointer-events-none absolute right-8 top-[30%] z-0 origin-right -rotate-90 select-none font-mono text-[4rem] font-black text-forest-foreground/10 md:right-14 lg:text-[6rem]">
-              NOW
+              </div>
             </div>
           </div>
         </div>

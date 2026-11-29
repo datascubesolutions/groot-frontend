@@ -28,7 +28,7 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 export const metadata = {
   title: {
     default: METADATA.TITLE,
-    template: `%s | ${METADATA.TITLE}`,
+    template: `%s | ${siteConfig.name}`,
   },
   description: METADATA.DESCRIPTION,
   applicationName: siteConfig.name,
@@ -51,9 +51,8 @@ export const metadata = {
   creator: siteConfig.name,
   publisher: siteConfig.name,
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || siteConfig.url),
-  alternates: {
-    canonical: "/",
-  },
+  // No site-wide canonical: a root canonical of "/" is inherited by every page
+  // that doesn't set its own, marking them as duplicates of the homepage.
   openGraph: {
     type: "website",
     locale: "en_US",

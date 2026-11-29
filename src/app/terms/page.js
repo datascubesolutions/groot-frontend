@@ -2,7 +2,7 @@
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 
 export const metadata = {
-  title: "Terms of Service | Groot Analytics",
+  title: { absolute: "Terms of Service | Groot Analytics" },
   description: "Terms of Service for Groot Analytics.",
 };
 

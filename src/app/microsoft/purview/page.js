@@ -1,11 +1,17 @@
 // @ts-nocheck
-import { BenefitsSection } from "@/components/sections/microsoft/BenefitsSection";
 import { CapabilitiesSection } from "@/components/sections/microsoft/CapabilitiesSection";
 import { DeliveryTimeline } from "@/components/sections/microsoft/DeliveryTimeline";
 import { ExampleSection } from "@/components/sections/microsoft/ExampleSection";
 import { FAQSection } from "@/components/sections/microsoft/FAQSection";
 import { MicrosoftCTA } from "@/components/sections/microsoft/MicrosoftCTA";
-import { PurviewHero } from "@/components/sections/microsoft/PurviewHero";
+import { ProofStrip } from "@/components/sections/microsoft/ProofStrip";
+import { PageTracker } from "@/components/sections/microsoft/PageTracker";
+import { RelatedMicrosoft } from "@/components/sections/microsoft/RelatedMicrosoft";
+import {
+  PurviewCapabilities,
+  PurviewHero,
+  PurviewBenefits,
+} from "@/components/sections/microsoft/PurviewHero";
 import { ProblemSection } from "@/components/sections/microsoft/ProblemSection";
 import {
   Activity,
@@ -15,14 +21,9 @@ import {
   Search,
   ShieldAlert,
 } from "lucide-react";
+import { generateBreadcrumbSchema, generateRouteMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "Microsoft Purview Data Governance & Implementation | Groot Analytics",
-  description:
-    "Govern your data estate with Microsoft Purview. Data catalog, lineage, classification, compliance. Governance that gets used.",
-  keywords:
-    "Microsoft Purview, data governance, data lineage, data catalog, sensitive data classification",
-};
+export const metadata = generateRouteMetadata("microsoftPurview");
 
 export default function PurviewPage() {
   const problems = [
@@ -42,43 +43,50 @@ export default function PurviewPage() {
       title: "Unknown Quality",
       description:
         "Reports are built on data nobody has validated. ETL processes transform data without quality checks. Decisions happen on information that might be stale, duplicated, or wrong. There's no measurement, no ownership, no accountability.",
-      outcome: "Defined ownership. Measurable quality. Accountability built in.",
+      outcome:
+        "Defined ownership. Measurable quality. Accountability built in.",
     },
   ];
 
   const benefits = [
     {
       title: "Data Map Across Everything",
+      outcome: "Your whole estate, searchable.",
       description:
         'Purview Data Map scans on-premises databases, Azure services, AWS, GCP, and SaaS applications. Your complete data estate, cataloged and searchable. No more "I think it\'s somewhere in Azure."',
       icon: <Network className="h-7 w-7" />,
     },
     {
       title: "Find Data Using Business Terms",
+      outcome: "Data people can actually find.",
       description:
         "Unified Catalog lets business users search for data by business terms, not technical names. Glossary definitions, ownership, quality scores. Data becomes discoverable to people who aren't database administrators.",
       icon: <Search className="h-7 w-7" />,
     },
     {
       title: "Lineage That's Automatic",
+      outcome: "Trace any number to its source.",
       description:
         "Purview tracks where data comes from and where it goes. When a report shows unexpected numbers, trace back to the source. When a source changes, see what downstream assets are affected. Lineage that updates itself.",
       icon: <ArrowRightLeft className="h-7 w-7" />,
     },
     {
       title: "Know Where Sensitive Data Lives",
+      outcome: "Know exactly where PII lives.",
       description:
         "Automatic classification identifies PII, financial data, health information. Built-in classifiers for common patterns. Custom classifiers for your industry-specific data. Sensitivity labels applied consistently.",
       icon: <ShieldAlert className="h-7 w-7" />,
     },
     {
       title: "Policies That Work Across Systems",
+      outcome: "Define once. Enforce everywhere.",
       description:
         "Define access policies in Purview, enforce them at the source. Who can access what data under what conditions. Governance that works across your heterogeneous environment, not just within one platform.",
       icon: <FileKey className="h-7 w-7" />,
     },
     {
       title: "Data Quality You Can Measure",
+      outcome: "Quality you can see and fix.",
       description:
         "Define quality rules. Run profiling. Measure health. Identify issues before they affect decisions. Assign ownership for remediation. Quality becomes visible and actionable.",
       icon: <Activity className="h-7 w-7" />,
@@ -88,31 +96,37 @@ export default function PurviewPage() {
   const capabilities = [
     {
       title: "Source Registration and Scanning",
+      outcome: "Every source cataloged and current.",
       description:
         "We register your data sources in Purview. We configure automated scans. Azure, on-premises, cloud storage, SaaS apps. Your complete estate, cataloged and current.",
     },
     {
       title: "Governance Domain Design",
+      outcome: "Clear ownership by domain.",
       description:
         "We design governance domains that match your organization. Sales data, finance data, customer data — each with appropriate ownership, policies, and quality standards.",
     },
     {
       title: "Classification and Labeling",
+      outcome: "Labels applied automatically.",
       description:
         "We configure sensitivity labels and classification rules. Built-in classifiers for common patterns. Custom classifiers for your specific data. Labels applied automatically.",
     },
     {
       title: "Lineage Configuration",
+      outcome: "Source-to-report visibility.",
       description:
         "We configure lineage tracking for your pipelines. Azure Data Factory, Synapse, Databricks, Fabric. Complete picture from source to report.",
     },
     {
       title: "Data Quality Rules",
+      outcome: "Health measured over time.",
       description:
         "We define quality rules based on your requirements. Completeness, accuracy, timeliness. Automated profiling and scoring. Dashboards showing health over time.",
     },
     {
       title: "Fabric Integration",
+      outcome: "One governance layer for Fabric.",
       description:
         "We configure Purview within your Fabric environment. OneLake catalog, sensitivity labels on Lakehouse data, lineage from ingestion to Power BI. Unified governance for unified data.",
     },
@@ -183,21 +197,60 @@ export default function PurviewPage() {
     },
   ];
 
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Microsoft Purview", path: "/microsoft/purview" },
+  ]);
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.question,
+      acceptedAnswer: { "@type": "Answer", text: f.answer },
+    })),
+  };
+
   return (
-    <main className="relative min-h-screen overflow-x-hidden bg-background pt-20">
-      <PurviewHero />
+    // Not <main>: the root layout already renders the page's <main> landmark.
+    <div className="relative w-full overflow-x-clip bg-background pt-16 md:pt-20">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
+      <PurviewHero stack="purview" />
+      <PageTracker page="purview" />
+      <PurviewCapabilities />
+      <ProofStrip
+        label="Audit response time"
+        before="3 weeks"
+        after="3 hours"
+        client="Regional bank, 50+ data sources"
+      />
 
       <ProblemSection
+        fixHref="#why-purview"
         title="The Governance Gap."
         tagline="If this feels like your Friday, you're in the right place."
         problems={problems}
         bridgeText="Purview changes that. Here's how."
       />
 
-      <BenefitsSection title="What Purview Changes" benefits={benefits} />
+      <PurviewBenefits
+        id="why-purview"
+        title="What Purview Changes"
+        subtitle="Discovery, lineage, classification and policy — in one place, kept current."
+        benefits={benefits}
+        workspaceLabel="Microsoft Purview portal"
+      />
 
       <CapabilitiesSection
         title="What You Actually Get"
+        subtitle="A governance program your teams actually use — and own."
         capabilities={capabilities}
       />
 
@@ -222,9 +275,13 @@ export default function PurviewPage() {
         outcome="Regulatory questions answered in hours, not weeks. Compliance has continuous visibility instead of point-in-time panic. New data sources automatically cataloged and classified as they're added."
         linkText="See our data governance approach"
         linkUrl="/services/build-your-foundation"
+        ctaText="Get a Governance Assessment"
+        ctaLink="/contact?service=purview-assessment"
       />
 
       <FAQSection faqs={faqs} />
+
+      <RelatedMicrosoft current="purview" />
 
       <MicrosoftCTA
         title="Ready to govern your data?"
@@ -234,11 +291,11 @@ export default function PurviewPage() {
         secondaryCta="Talk to Our Team"
         secondaryCtaLink="/contact"
         stats={[
-          { value: "50+", label: "Source types supported" },
+          { value: "Week 4", label: "Purview operational" },
           { value: "10", label: "Weeks to governed data" },
-          { value: "100%", label: "Audit-ready by default" },
+          { value: "3 hrs", label: "Audit response, down from 3 weeks" },
         ]}
       />
-    </main>
+    </div>
   );
 }

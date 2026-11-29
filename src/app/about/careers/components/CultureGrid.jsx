@@ -5,34 +5,37 @@ import { m, useReducedMotion } from "framer-motion";
 import { Workflow, Cpu } from "lucide-react";
 
 const STYLES = {
-  section: "py-20 md:py-32 bg-background relative overflow-hidden",
+  section:
+    "py-20 md:py-32 bg-background relative overflow-hidden lg:flex lg:min-h-[calc(100vh-80px)] lg:flex-col lg:justify-center lg:py-12 lg-short:py-8",
   ambientLighting:
     "absolute top-1/2 right-0 -translate-y-1/2 w-[800px] h-[800px] bg-[radial-gradient(circle_at_center,hsl(152,76%,96%)_0%,transparent_60%)] pointer-events-none",
-  container: "container mx-auto container-padding relative z-10",
-  gridOuter: "grid lg:grid-cols-12 gap-16 lg:gap-24 items-center",
+  container: "container mx-auto container-padding relative z-10 w-full",
+  gridOuter: "grid lg:grid-cols-12 gap-16 lg:gap-16 xl:gap-24 items-center",
   leftColumn: "lg:col-span-5",
   heading:
-    "text-4xl md:text-5xl lg:text-6xl font-black tracking-tighter mb-8 text-foreground leading-[1.05]",
+    "text-4xl md:text-5xl lg:text-[clamp(2.75rem,4vw,3.75rem)] font-black tracking-tighter mb-8 text-foreground leading-[1.05] lg:mb-6 lg-short:mb-4 lg-short:text-[2.6rem]",
   paragraphWrapper:
-    "space-y-6 text-xl text-muted-foreground font-medium leading-relaxed max-w-lg",
+    "space-y-6 text-xl text-muted-foreground font-medium leading-relaxed max-w-lg lg:space-y-4 lg:text-lg lg-short:space-y-3 lg-short:text-base",
   paragraphHighlight: "text-foreground font-black",
-  divider: "h-px w-16 bg-primary/40 block my-8 origin-left",
+  divider:
+    "h-px w-16 bg-primary/40 block my-8 origin-left lg:my-5 lg-short:my-3",
   rightColumn: "lg:col-span-7 grid md:grid-cols-2 gap-8 relative",
   connectorLine:
     "absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 hidden md:block z-0 mix-blend-multiply opacity-50",
   card1:
-    "p-8 lg:p-12 rounded-[2.5rem] bg-card border border-border shadow-sm hover:shadow-xl relative z-10 hover:-translate-y-2 transition-all duration-500 overflow-hidden group flex flex-col",
+    "p-8 lg:p-9 rounded-[2.5rem] bg-card border border-border shadow-sm hover:shadow-xl relative z-10 hover:-translate-y-2 transition-all duration-500 overflow-hidden group flex flex-col lg-short:p-7",
   card2:
-    "p-8 lg:p-12 rounded-[2.5rem] bg-card border border-border shadow-sm hover:shadow-xl relative z-10 hover:-translate-y-2 transition-all duration-500 overflow-hidden group md:translate-y-16 flex flex-col",
+    "p-8 rounded-[2.5rem] bg-card border border-border shadow-sm hover:shadow-xl relative z-10 hover:-translate-y-2 transition-all duration-500 overflow-hidden group md:translate-y-16 flex flex-col lg:p-9 lg:translate-y-10 lg-short:p-7 lg-short:translate-y-6",
   cardHoverBg:
     "absolute top-0 right-0 w-64 h-64 bg-gradient-to-bl from-primary/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none",
   cardIconWrapper:
-    "w-16 h-16 rounded-2xl bg-background text-primary flex items-center justify-center mb-8 border border-border/80 group-hover:bg-primary group-hover:text-primary-foreground group-hover:scale-110 group-hover:border-primary transition-all duration-500 relative z-10 shadow-sm",
+    "w-16 h-16 rounded-2xl bg-background text-primary flex items-center justify-center mb-8 lg:mb-6 lg-short:mb-4 border border-border/80 group-hover:bg-primary group-hover:text-primary-foreground group-hover:scale-110 group-hover:border-primary transition-all duration-500 relative z-10 shadow-sm",
   cardTitle:
     "text-2xl font-bold mb-4 text-foreground tracking-tight group-hover:text-primary transition-colors relative z-10",
-  cardDesc: "text-muted-foreground font-medium leading-relaxed relative z-10 flex-grow",
+  cardDesc:
+    "text-muted-foreground font-medium leading-relaxed relative z-10 flex-grow",
   cardTagsWrapper:
-    "mt-8 pt-8 border-t border-border/50 flex flex-wrap gap-2 relative z-10",
+    "mt-8 pt-8 border-t border-border/50 flex flex-wrap gap-2 relative z-10 lg:mt-6 lg:pt-6 lg-short:mt-4 lg-short:pt-4",
   cardTag:
     "px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold tracking-wide uppercase",
 };
@@ -131,7 +134,8 @@ export default function CultureGrid() {
               <h3 className={STYLES.cardTitle}>Partnership, Not Tickets</h3>
               <p className={STYLES.cardDesc}>
                 You work in direct partnership with clients. No layers of PMs
-                translating requirements. You own the architecture and the outcome.
+                translating requirements. You own the architecture and the
+                outcome.
               </p>
               <div className={STYLES.cardTagsWrapper}>
                 <span className={STYLES.cardTag}>Direct Access</span>
@@ -156,7 +160,8 @@ export default function CultureGrid() {
               <h3 className={STYLES.cardTitle}>Flat & Remote</h3>
               <p className={STYLES.cardDesc}>
                 We operate remote-first with direct access to senior team
-                members and architects. No corporate bureaucracy, just focused engineering.
+                members and architects. No corporate bureaucracy, just focused
+                engineering.
               </p>
               <div className={STYLES.cardTagsWrapper}>
                 <span className={STYLES.cardTag}>Remote-First</span>

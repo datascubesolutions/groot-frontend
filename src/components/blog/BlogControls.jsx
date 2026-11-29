@@ -92,7 +92,7 @@ export function BlogControls({
   };
 
   return (
-    <div className="sticky top-20 z-40 mb-8 w-full">
+    <div className="sticky top-20 z-40 mb-6 w-full lg-short:mb-4">
       <div className="mx-auto w-full max-w-7xl">
         <div className="flex flex-col items-center gap-4 rounded-2xl border border-border/60 bg-background/80 p-2 px-3 shadow-lg backdrop-blur-xl transition-all duration-300 hover:shadow-xl md:flex-row md:p-2.5 md:px-4">
           {/* Search Bar - Expanded visuals on focus */}
@@ -113,7 +113,7 @@ export function BlogControls({
             <Input
               type="text"
               placeholder="Search..."
-              className="h-11 w-full rounded-xl border-border/50 bg-muted/40 pl-10 text-sm text-foreground shadow-sm transition-all placeholder:text-foreground/60 hover:bg-muted/60 focus-visible:border-forest/50 focus-visible:bg-background focus-visible:ring-2 focus-visible:ring-forest/30"
+              className="h-11 w-full rounded-xl border-input bg-muted/40 pl-10 text-sm text-foreground shadow-sm transition-all placeholder:text-muted-foreground hover:bg-muted/60 focus-visible:border-forest/50 focus-visible:bg-background focus-visible:ring-2 focus-visible:ring-forest/30"
               value={searchTerm}
               onChange={(e) => onSearchChange(e.target.value)}
               onFocus={() => setIsSearchFocused(true)}

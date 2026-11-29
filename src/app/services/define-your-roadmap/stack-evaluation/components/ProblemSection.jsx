@@ -14,7 +14,7 @@ const STYLES = {
   heroCard:
     "bg-card/95 backdrop-blur-xl p-8 lg:p-10 border-l-[12px] border-y border-r border-cyan-500 shadow-[30px_30px_60px_-15px_rgba(6,182,212,0.15)] rounded-tr-[4rem] rounded-bl-[4rem]",
   badgeWrapper:
-    "text-sm font-black uppercase tracking-[0.3em] text-cyan-600 mb-6 flex items-center gap-4",
+    "text-sm font-black uppercase tracking-[0.3em] text-cyan-700 mb-6 flex items-center gap-4",
   badgeLine: "w-12 h-1 bg-cyan-600",
   heading:
     "text-[3rem] md:text-[3.5rem] font-black leading-[0.85] tracking-tighter text-foreground mb-8 uppercase",
@@ -31,7 +31,7 @@ const STYLES = {
     "flex items-center justify-between mb-8 pb-4 border-b border-border/60",
   graphicIcon: "text-cyan-500 w-10 h-10",
   graphicBadge:
-    "text-[10px] font-black tracking-[0.2em] uppercase text-cyan-600 px-3 py-1 bg-cyan-500/10 border border-cyan-500/20",
+    "text-[10px] font-black tracking-[0.2em] uppercase text-cyan-700 px-3 py-1 bg-cyan-500/10 border border-cyan-500/20",
   graphicTitle:
     "text-[1.8rem] font-black uppercase tracking-tight leading-[0.9] text-foreground mb-4",
   graphicAccent:
@@ -47,7 +47,7 @@ const STYLES = {
   pCardIconWrapper1:
     "w-14 h-14 bg-rose-500/10 border border-rose-500/30 text-rose-500 flex items-center justify-center -rotate-6",
   pCardBadge1:
-    "text-sm font-black uppercase tracking-[0.2em] text-rose-500 bg-rose-500/10 px-3 py-1",
+    "text-sm font-black uppercase tracking-[0.2em] text-rose-700 bg-rose-500/10 px-3 py-1",
   pCardTitle1:
     "text-3xl font-black mb-6 tracking-tight uppercase leading-[0.9]",
   pCardDesc1: "text-lg text-foreground font-medium leading-relaxed",
@@ -59,7 +59,7 @@ const STYLES = {
   pCardIconWrapper2:
     "w-14 h-14 bg-amber-500/20 border border-amber-500/40 text-amber-500 flex items-center justify-center rotate-3",
   pCardBadge2:
-    "text-sm font-black uppercase tracking-[0.2em] text-amber-500 bg-amber-500/10 px-3 py-1 border border-amber-500/20",
+    "text-sm font-black uppercase tracking-[0.2em] text-amber-700 bg-amber-500/10 px-3 py-1 border border-amber-500/20",
   pCardTitle2:
     "text-3xl font-black mb-6 tracking-tight uppercase leading-[0.9] text-background",
   pCardDesc2: "text-lg text-background/80 font-medium leading-relaxed",

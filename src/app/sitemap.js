@@ -9,7 +9,6 @@
 import { getIndexableRoutes } from "@/lib/routes/metadata";
 import { siteConfig } from "@/config/site.config";
 import { BLOG_POSTS } from "@/lib/blog-data";
-import { fetchHashnodePosts } from "@/lib/hashnode";
 import { fetchInternalBlogList } from "@/lib/blog-server";
 
 // Regenerate sitemap hourly in production so new/removed posts are picked up quickly
@@ -46,14 +45,12 @@ export default async function sitemap() {
   }
 
   try {
-    const [internalPosts, hashnodePosts] = await Promise.race([
-      Promise.all([fetchInternalBlogList(), fetchHashnodePosts(50)]),
-      new Promise((resolve) =>
-        setTimeout(() => resolve([[], []]), 15000)
-      ),
+    const internalPosts = await Promise.race([
+      fetchInternalBlogList(),
+      new Promise((resolve) => setTimeout(() => resolve([]), 15000)),
     ]);
 
-    for (const post of [...internalPosts, ...hashnodePosts]) {
+    for (const post of internalPosts) {
       if (post?.slug) {
         // Prefer the most recent update date; fall back to publish date, then now
         const lastMod =
@@ -68,7 +65,10 @@ export default async function sitemap() {
   for (const [url, lastModified] of blogUrls) {
     blogRoutes.push({
       url,
-      lastModified: new Date(lastModified),
+      // "Recently" or other unparsable dates fall back to now (invalid dates break the sitemap)
+      lastModified: Number.isNaN(new Date(lastModified).getTime())
+        ? new Date()
+        : new Date(lastModified),
       changeFrequency: "weekly",
       priority: 0.7,
     });

@@ -1,11 +1,21 @@
 // src/components/sections/microsoft/ExampleSection.jsx
 // @ts-nocheck
 "use client";
-import { motion } from "framer-motion";
-import { CheckCircle2, Zap, ArrowRight, TrendingDown } from "lucide-react";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
 import Link from "next/link";
-import { Button } from "@/components/ui/Button";
+import {
+  BG_MINT,
+  BTN_PRIMARY,
+  BTN_SECONDARY,
+  CONTAINER,
+  EYEBROW,
+  SECTION,
+} from "./styles";
 
+/**
+ * Featured case study. Shows the page's own outcome metric
+ * ("10 days → 3 days" is split into before / after)..
+ */
 export function ExampleSection({
   title = "Private Equity: 3 ERPs, 1 Truth",
   outcomeMetric,
@@ -16,117 +26,131 @@ export function ExampleSection({
   outcome,
   linkText,
   linkUrl,
+  ctaText,
+  ctaLink,
+  ctaDescription = "Start with an assessment of where you are today and leave with a prioritized plan for what to fix first.",
 }) {
+  const [metricBefore, metricAfter] = (() => {
+    const parts = String(outcomeMetric || "").split(/\s*(?:→|->)\s*/);
+    return parts.length === 2 ? parts : [null, outcomeMetric];
+  })();
+
   return (
-    <section className="relative z-30 bg-white font-sans w-full py-20 lg:py-32">
-      <div className="container mx-auto px-6 max-w-[1320px] relative z-10 w-full">
-        
-        <motion.div 
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6, ease: "easeOut" }}
-          className="bg-slate-50 rounded-[2rem] lg:rounded-[3rem] border border-slate-200/80 shadow-2xl flex flex-col lg:flex-row overflow-hidden w-full"
-        >
-          
-          {/* Left Column - High Premium Dark Mode */}
-          <div className="lg:w-5/12 p-8 lg:p-14 flex flex-col justify-between bg-slate-900 border-b lg:border-b-0 lg:border-r border-slate-800 relative overflow-hidden shrink-0">
-            {/* Dark Mode Background Effects */}
-            <div className="absolute top-0 left-0 w-[400px] h-[400px] bg-blue-500/10 rounded-full blur-[100px] pointer-events-none -translate-x-1/3 -translate-y-1/3" />
-            <div className="absolute bottom-0 right-0 w-[300px] h-[300px] bg-emerald-500/10 rounded-full blur-[80px] pointer-events-none translate-x-1/3 translate-y-1/3" />
-            
-            <div className="relative z-10 mb-12">
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-500/10 border border-blue-400/20 text-blue-400 mb-8 shadow-sm">
-                <Zap className="w-3.5 h-3.5" />
-                <span className="text-[11px] font-bold tracking-[0.15em] uppercase">Featured Case Study</span>
-              </div>
-              
-              <h3 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-[1.15] mb-4">
-                {title}
-              </h3>
-            </div>
-            
-            <div className="space-y-8 relative z-10 mt-auto">
+    <section id="case-study" className={`${SECTION} ${BG_MINT} scroll-mt-20`}>
+      <div className={CONTAINER}>
+        <div className="grid grid-cols-1 overflow-hidden rounded-3xl border border-slate-200/80 shadow-[0_30px_60px_-30px_rgba(15,23,42,0.35)] lg:grid-cols-12">
+          {/* Story */}
+          <div className="relative flex flex-col overflow-hidden bg-gradient-to-br from-[#0A1A33] via-[#0D2547] to-[#0B4F9C] p-8 text-white lg:col-span-5 lg:p-10 lg-short:p-7">
+            <p className="mb-3 text-[13px] font-semibold uppercase tracking-[0.12em] text-sky-300 lg-short:mb-2">
+              Case study
+            </p>
+            <h2 className="mb-8 text-3xl font-semibold leading-[1.15] tracking-tight lg:text-[2.25rem] lg-short:mb-5 lg-short:text-[1.9rem]">
+              {title}
+            </h2>
+            <dl className="mt-auto space-y-5 lg-short:space-y-4">
               {context && (
-                <div className="border-l-[3px] border-blue-500 pl-5">
-                  <span className="text-[11px] font-bold uppercase tracking-widest text-slate-400 block mb-2">Context</span>
-                  <p className="text-[15px] font-medium text-slate-300 leading-relaxed">
+                <div>
+                  <dt className="mb-1 text-[12px] font-semibold uppercase tracking-wider text-slate-400">
+                    Context
+                  </dt>
+                  <dd className="text-[15px] leading-relaxed text-slate-200 lg-short:text-[14px]">
                     {context}
-                  </p>
+                  </dd>
                 </div>
               )}
               {reality && (
-                <div className="border-l-[3px] border-slate-700 pl-5">
-                  <span className="text-[11px] font-bold uppercase tracking-widest text-slate-400 block mb-2">The Challenge</span>
-                  <p className="text-[15px] font-medium text-slate-400 leading-relaxed">
+                <div>
+                  <dt className="mb-1 text-[12px] font-semibold uppercase tracking-wider text-slate-400">
+                    The challenge
+                  </dt>
+                  <dd className="text-[15px] leading-relaxed text-slate-300 lg-short:text-[14px]">
                     {reality}
-                  </p>
+                  </dd>
                 </div>
               )}
-            </div>
+            </dl>
           </div>
 
-          {/* Right Column - Clean Data / Bento Aesthetic */}
-          <div className="lg:w-7/12 p-8 lg:p-14 bg-white flex flex-col justify-center">
-            
+          {/* Results */}
+          <div className="flex flex-col bg-white p-8 lg:col-span-7 lg:p-10 lg-short:p-7">
             {outcomeMetric && (
-              <div className="mb-12">
-                <div className="flex items-center gap-3 mb-4">
-                  <span className="flex items-center justify-center w-8 h-8 rounded-full bg-emerald-100 text-emerald-600">
-                    <TrendingDown className="w-4 h-4 stroke-[3]" />
+              <div className="mb-7 border-b border-slate-100 pb-7 lg-short:mb-5 lg-short:pb-5">
+                <p className={EYEBROW}>{outcomeMetricLabel}</p>
+                <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                  {metricBefore && (
+                    <>
+                      <span className="text-3xl font-semibold text-slate-500 line-through decoration-slate-300 decoration-2 lg:text-4xl lg-short:text-3xl">
+                        {metricBefore}
+                      </span>
+                      <ArrowRight
+                        className="h-6 w-6 self-center text-slate-300"
+                        aria-hidden="true"
+                      />
+                    </>
+                  )}
+                  <span className="text-4xl font-semibold tracking-tight text-emerald-700 lg:text-5xl lg-short:text-4xl">
+                    {metricAfter}
                   </span>
-                  <span className="text-[12px] font-bold uppercase tracking-widest text-slate-500">{outcomeMetricLabel}</span>
-                </div>
-                
-                {/* Custom Split Metric Visualization */}
-                <div className="flex flex-wrap items-baseline gap-4 lg:gap-6 bg-slate-50 border border-slate-100 p-6 lg:p-8 rounded-3xl shadow-sm">
-                  <div className="text-4xl lg:text-5xl font-black text-slate-400 line-through decoration-red-500/80 decoration-4">
-                    10 Days
-                  </div>
-                  <div className="text-slate-300">
-                    <ArrowRight className="w-8 h-8 lg:w-10 lg:h-10" />
-                  </div>
-                  <div className="text-5xl lg:text-6xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-emerald-700 to-emerald-500 pb-2">
-                    3 Days
-                  </div>
                 </div>
               </div>
             )}
 
             {build && (
-              <div className="mb-12">
-                <div className="text-[12px] font-bold uppercase tracking-widest text-slate-400 mb-5">What We Built</div>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="mb-7 lg-short:mb-5">
+                <p className="mb-3 text-[12px] font-semibold uppercase tracking-wider text-slate-500">
+                  What we built
+                </p>
+                <ul className="grid grid-cols-1 gap-x-6 gap-y-3 md:grid-cols-2">
                   {build.map((item, i) => (
-                    <div key={i} className="flex items-start gap-3.5 p-4 rounded-2xl bg-slate-50 border border-slate-200/60 transition-colors hover:border-blue-200 group">
-                      <CheckCircle2 className="w-5 h-5 text-blue-500 shrink-0 mt-0.5 group-hover:text-blue-600" />
-                      <span className="text-[14px] font-semibold text-slate-700 leading-snug">{item}</span>
-                    </div>
+                    <li
+                      key={i}
+                      className="flex items-start gap-2.5 text-[14px] leading-snug text-slate-700 lg-short:text-[13px]"
+                    >
+                      <CheckCircle2
+                        className="mt-0.5 h-4 w-4 shrink-0 text-[#0067B8]"
+                        strokeWidth={1.75}
+                      />
+                      {item}
+                    </li>
                   ))}
-                </div>
+                </ul>
               </div>
             )}
 
-            <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-6 pt-8 border-t border-slate-100 mt-auto">
+            <div className="mt-auto flex flex-col justify-between gap-5 border-t border-slate-100 pt-6 xl:flex-row xl:items-center lg-short:pt-4">
               {outcome && (
-                <p className="text-[15px] font-medium text-slate-600 italic flex-1 xl:pr-8">
-                  "{outcome}"
-                </p>
+                <blockquote className="flex-1 border-l-2 border-emerald-600 pl-4 text-[15px] leading-relaxed text-slate-700 xl:pr-6 lg-short:text-[14px]">
+                  {outcome}
+                </blockquote>
               )}
               {linkUrl && (
-                <Link href={linkUrl} className="shrink-0">
-                  <Button className="h-14 px-8 rounded-2xl bg-[#0067B8] hover:bg-[#005A9E] text-white text-[13px] font-bold uppercase tracking-wider transition-all shadow-lg hover:shadow-xl hover:-translate-y-0.5 w-full xl:w-auto flex items-center justify-center">
-                     {linkText}
-                     <ArrowRight className="ml-2.5 h-4 w-4" />
-                  </Button>
+                <Link href={linkUrl} className={`${BTN_SECONDARY} shrink-0`}>
+                  {linkText}
+                  <ArrowRight className="h-4 w-4" />
                 </Link>
               )}
             </div>
-            
           </div>
-        </motion.div>
+        </div>
+
+        {/* Mid-page conversion point: catch readers convinced by the story. */}
+        {ctaLink && (
+          <div className="mt-6 flex flex-col items-start justify-between gap-4 rounded-2xl border border-[#0067B8]/15 bg-gradient-to-r from-white via-white to-sky-50 p-6 shadow-[0_12px_32px_-18px_rgba(0,103,184,0.35)] sm:flex-row sm:items-center lg:px-8 lg-short:mt-4 lg-short:p-5">
+            <div>
+              <p className="text-lg font-semibold tracking-tight text-slate-900">
+                Facing something similar?
+              </p>
+              <p className="mt-1 text-[15px] leading-relaxed text-slate-700">
+                {ctaDescription}
+              </p>
+            </div>
+            <Link href={ctaLink} className={`${BTN_PRIMARY} shrink-0`}>
+              {ctaText}
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+        )}
       </div>
     </section>
   );
 }
-

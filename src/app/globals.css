@@ -19,7 +19,12 @@
     font-family: var(--font-sans);
   }
 
-  h1, h2, h3, h4, h5, h6 {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
     font-family: var(--font-heading);
   }
 }
@@ -98,6 +103,9 @@
 
     --primary: 168 76% 50%;
     --primary-foreground: 0 0% 100%;
+    /* Same teal, darkened for TEXT on light surfaces (≈5.5:1 on white).
+       bg-/border-primary keep the bright --primary. */
+    --primary-text: 161 94% 24%; /* emerald-700 #047857 — the site's one text accent */
 
     --secondary: 150 60% 96%;
     --secondary-foreground: 162 82% 15%;
@@ -110,6 +118,9 @@
 
     --forest: 162 82% 16%;
     --forest-foreground: 0 0% 100%;
+
+    /* Tailwind emerald-600 (#059669); used as hsl(var(--emerald-600)) in page shadows */
+    --emerald-600: 161 94% 30%;
 
     --mint: 152 76% 96%;
     --mint-foreground: 162 82% 16%;
@@ -132,6 +143,7 @@
 
     --primary: 168 76% 50%;
     --primary-foreground: 0 0% 100%;
+    --primary-text: 168 76% 50%;
 
     --secondary: 240 3.7% 15.9%;
     --secondary-foreground: 0 0% 98%;

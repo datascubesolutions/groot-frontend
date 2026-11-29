@@ -5,7 +5,7 @@ import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { Button } from "@/components/ui/Button";
 
 export const metadata = {
-  title: "Technologies | Groot Analytics",
+  title: { absolute: "Technologies | Groot Analytics" },
   description:
     "Explore our modern technology stack including Databricks, Snowflake, Azure, AWS, GCP, and more.",
 };
@@ -26,7 +26,7 @@ export default function TechnologiesPage() {
 
         <div className="container z-10 mx-auto px-6 text-center">
           <div className="animate-fade-in mb-6 inline-block rounded-full border border-primary/20 bg-background/50 px-4 py-1.5 shadow-[0_0_15px_-3px_hsl(var(--primary)/0.2)] backdrop-blur-md">
-            <span className="bg-gradient-to-r from-primary to-forest bg-clip-text text-xs font-bold uppercase tracking-widest text-transparent md:text-sm">
+            <span className="bg-gradient-to-r from-[hsl(var(--primary-text))] to-forest bg-clip-text text-xs font-bold uppercase tracking-widest text-transparent md:text-sm">
               Core Infrastructure
             </span>
           </div>

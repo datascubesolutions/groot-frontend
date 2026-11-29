@@ -13,9 +13,9 @@ export function FeaturedPost({ post }) {
 
   return (
     <section className="group relative w-full">
-      <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
+      <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
         {/* Image */}
-        <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-muted shadow-2xl shadow-primary/5 lg:aspect-[4/3] lg:rounded-3xl">
+        <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-muted shadow-2xl shadow-primary/5 lg:aspect-auto lg:h-[clamp(280px,calc(100vh-450px),460px)] lg:rounded-3xl">
           <Link href={href} className="block h-full w-full">
             {/* Featured post LCP image — load with priority */}
             <Image
@@ -31,15 +31,15 @@ export function FeaturedPost({ post }) {
         </div>
 
         {/* Content */}
-        <div className="flex flex-col justify-center space-y-6 lg:space-y-8">
-          <div className="space-y-4">
+        <div className="flex flex-col justify-center space-y-5 lg:space-y-6 lg-short:space-y-4">
+          <div className="space-y-3">
             <div className="flex items-center gap-3 text-sm font-semibold uppercase tracking-wider text-forest">
               <span>Featured Article</span>
               <span className="h-1 w-1 rounded-full bg-forest/70" />
               <span>{post.category}</span>
             </div>
 
-            <h2 className="text-3xl font-bold leading-[1.1] tracking-tight text-foreground sm:text-4xl lg:text-5xl">
+            <h2 className="text-3xl font-bold leading-[1.1] tracking-tight text-foreground sm:text-4xl lg:text-[2.5rem] lg-short:text-[2rem]">
               <Link
                 href={href}
                 className="block rounded transition-colors duration-300 hover:text-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/50 focus-visible:ring-offset-2"
@@ -48,7 +48,7 @@ export function FeaturedPost({ post }) {
               </Link>
             </h2>
 
-            <p className="line-clamp-3 max-w-xl text-lg leading-relaxed text-muted-foreground">
+            <p className="line-clamp-3 max-w-xl text-lg leading-relaxed text-muted-foreground lg-short:text-base">
               {post.excerpt}
             </p>
           </div>

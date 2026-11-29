@@ -15,6 +15,7 @@ import {
   Users,
   Workflow,
 } from "lucide-react";
+import { HOME_STEP_KEYS, mergeCmsItems } from "@/lib/homepageCms";
 import { useRef } from "react";
 
 // Groot brand colors – use CSS variables for theme consistency
@@ -22,11 +23,16 @@ const THEME_COLORS = {
   forest: "hsl(var(--forest))",
   primary: "hsl(var(--primary))",
   leaf: "hsl(var(--leaf))",
-  teal: "hsl(var(--primary))",
 };
+
+// Step accents are stored as CSS variable names so alpha can be applied
+// (appending hex alpha to an hsl() string produces invalid CSS).
+const withAlpha = (cssVar, alpha) => `hsl(var(${cssVar}) / ${alpha})`;
+const accent = (cssVar) => `hsl(var(${cssVar}))`;
 
 const defaultSteps = [
   {
+    key: HOME_STEP_KEYS[0],
     id: "01",
     title: "Discover & Assess",
     subtitle: "Week 1–2",
@@ -37,9 +43,10 @@ const defaultSteps = [
       "Map sources, flows, and ownership",
       "Define clear success metrics & roadmap",
     ],
-    color: THEME_COLORS.forest,
+    colorVar: "--forest",
   },
   {
+    key: HOME_STEP_KEYS[1],
     id: "02",
     title: "Build Foundation",
     subtitle: "Week 3–6",
@@ -50,9 +57,10 @@ const defaultSteps = [
       "Establish governance & security framework",
       "Stand up first production pipelines",
     ],
-    color: THEME_COLORS.teal,
+    colorVar: "--primary",
   },
   {
+    key: HOME_STEP_KEYS[2],
     id: "03",
     title: "Enable & Scale",
     subtitle: "Week 7–12",
@@ -63,9 +71,10 @@ const defaultSteps = [
       "AI Foundry & Copilot integration",
       "User training & enablement",
     ],
-    color: THEME_COLORS.primary,
+    colorVar: "--primary",
   },
   {
+    key: HOME_STEP_KEYS[3],
     id: "04",
     title: "Protect Your Investment",
     subtitle: "Ongoing",
@@ -76,21 +85,19 @@ const defaultSteps = [
       "Data quality & lineage tracking",
       "New use cases & expansion",
     ],
-    color: THEME_COLORS.leaf,
+    colorVar: "--leaf",
   },
 ];
 
 export const ProcessTimelineSection = ({ content }) => {
   const containerRef = useRef(null);
-  const steps =
-    Array.isArray(content?.steps) && content.steps.length > 0
-      ? defaultSteps.map((step, index) => ({
-          ...step,
-          id: content.steps[index]?.num || step.id,
-          title: content.steps[index]?.title || step.title,
-          tagline: content.steps[index]?.description || step.tagline,
-        }))
-      : defaultSteps;
+  // Follows the CMS order; icon, timing and activities travel with each step.
+  const steps = mergeCmsItems(defaultSteps, content?.steps, (step, item) => ({
+    ...step,
+    id: item.num || step.id,
+    title: item.title || step.title,
+    tagline: item.description || step.tagline,
+  }));
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -189,7 +196,7 @@ export const ProcessTimelineSection = ({ content }) => {
 
             <div className="relative z-10 space-y-8 md:space-y-10">
               {steps.map((step, index) => (
-                <StepCard key={step.id} step={step} index={index} />
+                <StepCard key={step.key} step={step} index={index} />
               ))}
             </div>
           </div>
@@ -217,7 +224,7 @@ const StepCard = ({ step, index }) => {
           <div
             className="absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-500 group-hover:opacity-100"
             style={{
-              background: `radial-gradient(circle at center, ${step.color}15, transparent 70%)`,
+              background: `radial-gradient(circle at center, ${withAlpha(step.colorVar, 0.08)}, transparent 70%)`,
             }}
           />
 
@@ -225,11 +232,14 @@ const StepCard = ({ step, index }) => {
             <div
               className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl transition-transform duration-300 group-hover:scale-105"
               style={{
-                background: `linear-gradient(135deg, ${step.color}20, ${step.color}10)`,
-                border: `1px solid ${step.color}30`,
+                background: `linear-gradient(135deg, ${withAlpha(step.colorVar, 0.125)}, ${withAlpha(step.colorVar, 0.06)})`,
+                border: `1px solid ${withAlpha(step.colorVar, 0.19)}`,
               }}
             >
-              <step.icon className="h-6 w-6" style={{ color: step.color }} />
+              <step.icon
+                className="h-6 w-6"
+                style={{ color: accent(step.colorVar) }}
+              />
             </div>
 
             <div className="flex flex-1 flex-col items-center md:items-start">
@@ -256,7 +266,7 @@ const StepCard = ({ step, index }) => {
                     >
                       <ArrowRight
                         className="mt-0.5 h-3.5 w-3.5 shrink-0 opacity-70"
-                        style={{ color: step.color }}
+                        style={{ color: accent(step.colorVar) }}
                       />
                       <span>{activity}</span>
                     </li>

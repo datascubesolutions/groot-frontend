@@ -4,7 +4,6 @@ import { BlogPageHeader } from "@/components/blog/BlogPageHeader";
 import { BlogSkeleton } from "@/components/skeletons/BlogSkeleton";
 import { BLOG_POSTS, CATEGORIES } from "@/lib/blog-data";
 import { fetchInternalBlogList } from "@/lib/blog-server";
-import { fetchHashnodePosts } from "@/lib/hashnode";
 import { generateBreadcrumbSchema, generateRouteMetadata } from "@/lib/seo";
 import { isEnglish } from "@/lib/utils/language";
 import { Suspense } from "react";
@@ -15,9 +14,6 @@ export const metadata = {
   ...generateRouteMetadata("blog"),
 };
 
-// Revalidate the page every 5 minutes so new posts appear without a full redeploy
-export const revalidate = 300;
-
 export default async function BlogListingPage({ searchParams }) {
   const { category, q, page } = await searchParams;
 
@@ -26,16 +22,14 @@ export default async function BlogListingPage({ searchParams }) {
   const currentPage = Math.max(1, parseInt(page, 10) || 1);
 
   // ── Fetch all post sources in parallel ──────────────────────────────────
-  const [internalPosts, hashnodePosts] = await Promise.all([
-    fetchInternalBlogList(),
-    fetchHashnodePosts(15),
-  ]);
+  // Data is cached for 5 minutes at the fetch level (see blog-server.js).
+  const internalPosts = await fetchInternalBlogList();
 
   // ── Merge & deduplicate by id ────────────────────────────────────────────
   const seenIds = new Set();
   const allPosts = [];
 
-  for (const post of [...internalPosts, ...BLOG_POSTS, ...hashnodePosts]) {
+  for (const post of [...internalPosts, ...BLOG_POSTS]) {
     if (!seenIds.has(post.id)) {
       seenIds.add(post.id);
       allPosts.push(post);
@@ -109,15 +103,19 @@ export default async function BlogListingPage({ searchParams }) {
     return matchesCategory && matchesSearch;
   });
 
-  // ── Featured post (first page, no filters) ───────────────────────────────
-  const showFeatured =
-    selectedCategory === "All" && !searchTerm && currentPage === 1;
-  const featuredPost = showFeatured
+  // ── Featured post ────────────────────────────────────────────────────────
+  // The featured post is picked from the unfiltered view and removed from the
+  // list on *every* page, so pagination stays stable (it used to be removed
+  // only on page 1, which shifted page 2 and repeated a post).
+  const noFilters = selectedCategory === "All" && !searchTerm;
+  const featuredCandidate = noFilters
     ? (filteredPosts.find((p) => p.featured) ?? filteredPosts[0] ?? null)
     : null;
+  const featuredPost =
+    featuredCandidate && currentPage === 1 ? featuredCandidate : null;
 
-  const listPosts = featuredPost
-    ? filteredPosts.filter((p) => p.id !== featuredPost.id)
+  const listPosts = featuredCandidate
+    ? filteredPosts.filter((p) => p.id !== featuredCandidate.id)
     : filteredPosts;
 
   // ── Pagination ───────────────────────────────────────────────────────────
@@ -138,11 +136,8 @@ export default async function BlogListingPage({ searchParams }) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
-      <main
-        className="min-h-screen bg-background pb-32"
-        role="main"
-        id="blog-content"
-      >
+      {/* Not <main>: the root layout already provides the main landmark. */}
+      <div className="min-h-screen bg-background pb-24" id="blog-content">
         <BlogPageHeader />
 
         <div className="container relative z-10 mx-auto max-w-[1400px] px-6 sm:px-8 lg:px-12">
@@ -159,7 +154,7 @@ export default async function BlogListingPage({ searchParams }) {
             />
           </Suspense>
         </div>
-      </main>
+      </div>
     </>
   );
 }

@@ -8,6 +8,7 @@ import { ProcessTimelineSection } from "@/components/sections/ProcessTimelineSec
 import ServicesSection from "@/components/sections/ServicesSection";
 import VideoScrollSection from "@/components/sections/VideoScrollSection";
 import { API_ENDPOINTS } from "@/lib/api/endpoints";
+import { MotionConfig } from "framer-motion";
 import { useEffect, useState } from "react";
 
 export default function HomePageClient() {
@@ -43,14 +44,18 @@ export default function HomePageClient() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-background">
-      <HeroSection content={dynamicContent?.hero} />
-      <VideoScrollSection content={dynamicContent?.videoScroll} />
-      <ClientLogosSection content={dynamicContent?.clientLogos} />
-      <ServicesSection content={dynamicContent?.services} />
-      <ProcessTimelineSection content={dynamicContent?.processTimeline} />
-      <PainPointsSection content={dynamicContent?.painPoints} />
-      <DataReadinessSection content={dynamicContent?.dataReadiness} />
-    </div>
+    // Honour the OS "reduce motion" setting for all framer-motion animations
+    // (the CSS rule in accessibility.css only covers CSS animations).
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen bg-background">
+        <HeroSection content={dynamicContent?.hero} />
+        <VideoScrollSection content={dynamicContent?.videoScroll} />
+        <ClientLogosSection content={dynamicContent?.clientLogos} />
+        <ServicesSection content={dynamicContent?.services} />
+        <ProcessTimelineSection content={dynamicContent?.processTimeline} />
+        <PainPointsSection content={dynamicContent?.painPoints} />
+        <DataReadinessSection content={dynamicContent?.dataReadiness} />
+      </div>
+    </MotionConfig>
   );
 }

@@ -15,8 +15,11 @@
 }
 
 /* Focus Visible Styles */
+/* Mid teal (#159d82) clears the 3:1 focus-indicator minimum on both the light
+   surfaces (≈3.2–3.4:1) and the navy sections (≈4.2:1); the bright --primary
+   mint was ≈1.75:1 on light backgrounds. */
 *:focus-visible {
-  outline: 2px solid hsl(var(--primary));
+  outline: 2px solid hsl(var(--groot-dark-primary));
   outline-offset: 2px;
 }
 

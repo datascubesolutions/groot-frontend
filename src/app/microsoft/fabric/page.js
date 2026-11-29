@@ -3,25 +3,21 @@ import { BenefitsSection } from "@/components/sections/microsoft/BenefitsSection
 import { CapabilitiesSection } from "@/components/sections/microsoft/CapabilitiesSection";
 import { DeliveryTimeline } from "@/components/sections/microsoft/DeliveryTimeline";
 import { ExampleSection } from "@/components/sections/microsoft/ExampleSection";
-import { FabricHero } from "@/components/sections/microsoft/FabricHero";
+import {
+  FabricHero,
+  FabricWorkloads,
+} from "@/components/sections/microsoft/FabricHero";
 import { FAQSection } from "@/components/sections/microsoft/FAQSection";
 import { MicrosoftCTA } from "@/components/sections/microsoft/MicrosoftCTA";
+import { ProofStrip } from "@/components/sections/microsoft/ProofStrip";
+import { PageTracker } from "@/components/sections/microsoft/PageTracker";
+import { RelatedMicrosoft } from "@/components/sections/microsoft/RelatedMicrosoft";
 import { ProblemSection } from "@/components/sections/microsoft/ProblemSection";
-import {
-  Cpu,
-  Database,
-  Search,
-  Share2,
-  ShieldCheck,
-  TrendingDown,
-} from "lucide-react";
+import { generateBreadcrumbSchema, generateRouteMetadata } from "@/lib/seo";
+import { Cpu, Database, Search, Share2, ShieldCheck } from "lucide-react";
 
 export const metadata = {
-  title: "Microsoft Fabric Implementation & Consulting | Groot Analytics",
-  description:
-    "Unify your data with Microsoft Fabric. Groot Analytics delivers Lakehouse architecture, Purview governance, and production-ready pipelines. 20+ implementations.",
-  keywords:
-    "Microsoft Fabric implementation, Fabric Lakehouse, OneLake, medallion architecture, Microsoft Purview, Fabric consulting",
+  ...generateRouteMetadata("microsoftFabric"),
 };
 
 export default function FabricPage() {
@@ -170,83 +166,107 @@ export default function FabricPage() {
     },
   ];
 
+  // Structured data: breadcrumb + FAQ rich results (built from the FAQs above)
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Microsoft Fabric", path: "/microsoft/fabric" },
+  ]);
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.question,
+      acceptedAnswer: { "@type": "Answer", text: f.answer },
+    })),
+  };
+
   return (
-    <main className="relative w-full bg-background overflow-x-clip">
-      <div className="w-full h-auto lg:h-screen lg:min-h-[700px] pt-[80px]">
-        <FabricHero />
-      </div>
+    // Not <main>: the root layout already renders the page's <main> landmark.
+    // Sections size to their content (min-h on desktop), so nothing overlaps.
+    <div className="relative w-full overflow-x-clip bg-background pt-16 md:pt-20">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
 
-      <div className="w-full h-auto lg:h-screen lg:min-h-[700px]">
-        <ProblemSection
-          title="Same Question. Too Many Answers."
-          tagline="If this feels like your Monday, you're in the right place."
-          problems={problems}
-          bridgeText="Fabric changes that. Here's how."
-        />
-      </div>
+      <FabricHero stack="fabric" />
+      <FabricWorkloads />
+      <PageTracker page="fabric" />
+      <ProofStrip
+        label="Monthly close"
+        before="10 days"
+        after="3 days"
+        client="Private equity portfolio, 3 ERPs unified"
+      />
 
-      <div className="w-full h-auto lg:h-screen lg:min-h-[700px]">
-        <BenefitsSection
-          title="Why Leading Teams Choose Fabric"
-          subtitle="One platform. Unified data. Decisions, not debates."
-          benefits={benefits}
-        />
-      </div>
+      <ProblemSection
+        fixHref="#why-fabric"
+        title="Same Question. Too Many Answers."
+        tagline="If this feels like your Monday, you're in the right place."
+        problems={problems}
+        bridgeText="Fabric changes that. Here's how."
+      />
 
-      <div className="w-full h-auto lg:h-screen lg:min-h-[700px]">
-        <CapabilitiesSection
-          title="What We Deliver"
-          subtitle="From fragmented sources to a production-ready platform. In 10 weeks."
-          capabilities={capabilities}
-        />
-      </div>
+      <BenefitsSection
+        id="why-fabric"
+        title="Why Leading Teams Choose Fabric"
+        subtitle="One platform. Unified data. Decisions, not debates."
+        benefits={benefits}
+      />
 
-      <div className="w-full">
-        <DeliveryTimeline
-          title="From Chaos to Clarity in 10 Weeks"
-          subtitle="A proven path. No endless discovery. Real deliverables, every phase."
-          timeline={timeline}
-        />
-      </div>
+      <CapabilitiesSection
+        title="What You Actually Get"
+        subtitle="Workspaces, Lakehouse, pipelines and governance — built for production and handed over to your team."
+        capabilities={capabilities}
+      />
 
-      <div className="w-full h-auto lg:h-screen lg:min-h-[700px]">
-        <ExampleSection
-          title="Private Equity: 3 ERPs, 1 Truth"
-          outcomeMetric="10 days → 3 days"
-          outcomeMetricLabel="Monthly close"
-          context="PE-backed portfolio company. Three acquisitions. Three ERPs — SAP, NetSuite, QuickBooks. CFO needed consolidated financials. Fast."
-          reality="Finance spent the first week of every month in Excel. Manual exports. VLOOKUP hell. Board meetings delayed. 'Final' numbers still came with asterisks."
-          build={[
-            "Fabric Lakehouse with unified chart of accounts across all three ERPs",
-            "Automated daily pipelines from SAP, NetSuite, and QuickBooks",
-            "Medallion architecture: Bronze → Silver → Gold, fully traceable",
-            "Purview lineage from source to executive dashboard",
-          ]}
-          outcome="Monthly close: 10 days → 3 days. Finance shifted from data wrestling to analysis. Board gets weekly flash reports. Asterisks eliminated."
-          linkText="See the PE approach"
-          linkUrl="/industries/private-equity-ma"
-        />
-      </div>
+      <DeliveryTimeline
+        title="From Chaos to Clarity in 10 Weeks"
+        subtitle="A proven path. No endless discovery. Real deliverables, every phase."
+        timeline={timeline}
+      />
 
-      <div className="w-full h-auto lg:h-screen lg:min-h-[700px]">
-        <FAQSection faqs={faqs} />
-      </div>
+      <ExampleSection
+        title="Private Equity: 3 ERPs, 1 Truth"
+        outcomeMetric="10 days → 3 days"
+        outcomeMetricLabel="Monthly close"
+        context="PE-backed portfolio company. Three acquisitions. Three ERPs — SAP, NetSuite, QuickBooks. CFO needed consolidated financials. Fast."
+        reality="Finance spent the first week of every month in Excel. Manual exports. VLOOKUP hell. Board meetings delayed. 'Final' numbers still came with asterisks."
+        build={[
+          "Fabric Lakehouse with unified chart of accounts across all three ERPs",
+          "Automated daily pipelines from SAP, NetSuite, and QuickBooks",
+          "Medallion architecture: Bronze → Silver → Gold, fully traceable",
+          "Purview lineage from source to executive dashboard",
+        ]}
+        outcome="Monthly close: 10 days → 3 days. Finance shifted from data wrestling to analysis. Board gets weekly flash reports. Asterisks eliminated."
+        linkText="See the PE approach"
+        linkUrl="/industries/private-equity-ma"
+        ctaText="Discuss Your Fabric Project"
+        ctaLink="/contact?service=fabric"
+        ctaDescription="Tell us about your data sources and goals, and we'll map out what a Fabric rollout could look like for you."
+      />
 
-      <div className="w-full h-auto lg:h-screen lg:min-h-[700px]">
-        <MicrosoftCTA
-          title="Ready to stop chasing the same number?"
-          description="20+ Fabric implementations delivered. We'll assess your landscape, identify quick wins, and map a path to one source of truth."
-          primaryCta="Get Your Data Readiness Assessment"
-          primaryCtaLink="/contact?service=fabric-assessment"
-          secondaryCta="Talk to Our Team"
-          secondaryCtaLink="/contact"
-          stats={[
-            { value: "20+", label: "Fabric implementations" },
-            { value: "10", label: "Weeks to foundation" },
-            { value: "1", label: "Source of truth" },
-          ]}
-        />
-      </div>
-    </main>
+      <FAQSection faqs={faqs} />
+
+      <RelatedMicrosoft current="fabric" />
+
+      <MicrosoftCTA
+        title="Ready to stop chasing the same number?"
+        description="20+ Fabric implementations delivered. We'll assess your landscape, identify quick wins, and map a path to one source of truth."
+        primaryCta="Contact Us"
+        primaryCtaLink="/contact?service=fabric"
+        secondaryCta={null}
+        stats={[
+          { value: "20+", label: "Fabric implementations" },
+          { value: "10", label: "Weeks to foundation" },
+          { value: "3 days", label: "Monthly close, down from 10" },
+        ]}
+      />
+    </div>
   );
 }

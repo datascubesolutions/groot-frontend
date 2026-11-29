@@ -1,11 +1,13 @@
 // src/components/sections/microsoft/MicrosoftCTA.jsx
 // @ts-nocheck
 "use client";
-import { Button } from "@/components/ui/Button";
-import { motion } from "framer-motion";
-import { ArrowRight, MessageSquare, Rocket } from "lucide-react";
-import Link from "next/link";
+import { InlineLeadForm } from "./InlineLeadForm";
+import { CONTAINER } from "./styles";
 
+/**
+ * Closing call to action: brand panel with a short inline contact form on the
+ * left (visitors can reach us without leaving the page) and stats on the right.
+ */
 export function MicrosoftCTA({
   title = "Ready to get started?",
   description = "We'll assess your current state and map out what a solid foundation looks like for your organization.",
@@ -15,78 +17,60 @@ export function MicrosoftCTA({
   secondaryCtaLink = "/contact",
   stats = [],
 }) {
+  // The form files the request under the same service the link pointed to.
+  const service =
+    new URLSearchParams(String(primaryCtaLink).split("?")[1] || "").get(
+      "service"
+    ) || undefined;
+  void secondaryCta;
+  void secondaryCtaLink;
   return (
-    <section className="relative font-sans overflow-hidden bg-[#F8FAFC] border-t border-slate-200/60 h-full w-full flex flex-col justify-center pt-[80px]">
-
-      {/* Background gradients */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-blue-100/50 rounded-full blur-[120px]" />
-        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-emerald-100/40 rounded-full blur-[100px]" />
-      </div>
-
-      <div className="container mx-auto max-w-5xl px-6 text-center relative z-10 w-full h-full flex flex-col justify-center py-10">
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="bg-white rounded-[3rem] p-10 lg:p-12 border border-slate-200/80 shadow-2xl relative overflow-hidden flex flex-col justify-center flex-1 max-h-[800px]"
-        >
-          <div className="absolute -left-20 -top-20 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
-
-          <div className="mb-6 mx-auto flex items-center justify-center w-16 h-16 rounded-3xl bg-blue-50 text-[#0067B8] border border-blue-100 shadow-sm relative z-10 shrink-0">
-             <Rocket className="w-8 h-8 text-[#0067B8]" strokeWidth={2} />
+    <section
+      id="get-started"
+      className="relative w-full scroll-mt-20 bg-gradient-to-b from-[#E7EFF9] to-[#DCE8F7] py-16 font-sans md:pt-14 md:pb-20 lg:pt-16 lg:pb-24 lg-short:py-12"
+    >
+      <div className={CONTAINER}>
+        <div className="relative isolate grid grid-cols-1 gap-10 overflow-hidden rounded-3xl bg-gradient-to-br from-[#0B4F9C] via-[#0067B8] to-[#0A1A33] p-8 text-white shadow-[0_30px_60px_-30px_rgba(0,60,120,0.6)] sm:p-10 lg:grid-cols-12 lg:gap-12 lg:p-14 lg-short:p-10">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-24 -top-24 -z-10 h-80 w-80 rounded-full bg-sky-400/30 blur-3xl"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-32 left-1/3 -z-10 h-80 w-80 rounded-full bg-emerald-400/20 blur-3xl"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_right,rgba(255,255,255,0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.06)_1px,transparent_1px)] bg-[size:40px_40px] [mask-image:linear-gradient(to_bottom_right,black,transparent_70%)]"
+          />
+          <div className={stats?.length ? "lg:col-span-8" : "lg:col-span-12"}>
+            <h2 className="mb-4 text-3xl font-semibold leading-[1.15] tracking-tight sm:text-4xl lg:text-[2.5rem]">
+              {title}
+            </h2>
+            <p className="mb-8 max-w-2xl text-base leading-relaxed text-blue-50/90 lg:text-lg">
+              {description}
+            </p>
+            <InlineLeadForm service={service} submitLabel={primaryCta} />
           </div>
 
-          <h2 className="mb-6 text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#0F172A] leading-[1.1] relative z-10 shrink-0">
-            {title}
-          </h2>
-
-          <p className="mx-auto mb-8 max-w-2xl text-base sm:text-lg font-medium leading-relaxed text-slate-600 relative z-10 shrink-0">
-            {description}
-          </p>
-
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto mb-10 relative z-10 shrink-0">
-            <Link href={primaryCtaLink} passHref className="w-full sm:w-auto">
-              <Button
-                className="h-14 w-full sm:w-auto rounded-2xl bg-[#0067B8] px-10 text-white hover:bg-[#005DA6] transition-all shadow-xl hover:shadow-blue-900/20 hover:-translate-y-1"
-              >
-                <span className="text-base font-bold">
-                  {primaryCta}
-                </span>
-                <ArrowRight className="ml-2 h-5 w-5" strokeWidth={2} />
-              </Button>
-            </Link>
-
-            <Link href={secondaryCtaLink} passHref className="w-full sm:w-auto">
-              <Button
-                variant="outline"
-                className="h-14 w-full sm:w-auto rounded-2xl bg-white border-2 border-slate-200 px-10 text-[#0F172A] hover:bg-slate-50 hover:border-slate-300 transition-all shadow-sm"
-              >
-                <MessageSquare className="mr-2 h-5 w-5 text-[#0067B8]" strokeWidth={2} />
-                <span className="text-base font-bold">
-                  {secondaryCta}
-                </span>
-              </Button>
-            </Link>
-          </div>
-
-          {stats && stats.length > 0 && (
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-8 border-t border-slate-200/80 max-w-3xl mx-auto relative z-10 shrink-0 w-full">
+          {stats?.length > 0 && (
+            <dl className="grid grid-cols-3 gap-3 border-t sm:gap-6 border-white/20 pt-8 lg:col-span-4 lg:grid-cols-1 lg:gap-0 lg:divide-y lg:divide-white/20 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
               {stats.map((stat, idx) => (
-                <div key={idx} className="text-center p-2">
-                  <div className="text-4xl lg:text-5xl font-black text-[#0F172A] tracking-tight mb-2">
-                    {stat.value}
-                  </div>
-                  <div className="text-[12px] font-bold uppercase tracking-widest text-[#0067B8]">
+                <div
+                  key={idx}
+                  className="flex flex-col-reverse gap-1 lg:py-4 lg:first:pt-0 lg:last:pb-0"
+                >
+                  <dt className="text-[12px] font-medium leading-snug text-blue-100 sm:text-[13px]">
                     {stat.label}
-                  </div>
+                  </dt>
+                  <dd className="whitespace-nowrap bg-gradient-to-r from-white to-sky-200 bg-clip-text text-2xl font-bold tracking-tight text-transparent sm:text-3xl lg:text-4xl">
+                    {stat.value}
+                  </dd>
                 </div>
               ))}
-            </div>
+            </dl>
           )}
-        </motion.div>
+        </div>
       </div>
     </section>
   );

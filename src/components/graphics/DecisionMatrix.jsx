@@ -23,7 +23,7 @@ export const DecisionMatrix = () => {
     <div className="mx-auto w-full max-w-[600px]">
       <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-lg">
         {/* Header */}
-        <div className="bg-charcoal p-4 text-primary-foreground">
+        <div className="bg-charcoal p-4 text-white">
           <div className="grid grid-cols-6 gap-2 text-center">
             {columns.map((col, index) => (
               <div
