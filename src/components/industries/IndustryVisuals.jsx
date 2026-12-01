@@ -111,7 +111,7 @@ function Kpis({ items }) {
           </span>
           {k.delta && (
             <span
-              className={`mt-1 flex items-center gap-0.5 text-[10px] font-semibold ${k.good === false ? "text-rose-600" : "text-emerald-600"}`}
+              className={`mt-1 flex items-center gap-0.5 text-[10px] font-semibold ${k.good === false ? "text-rose-600" : "text-emerald-700"}`}
             >
               {k.up === false ? (
                 <TrendingDown className="h-3 w-3" />
@@ -135,7 +135,7 @@ function MapPanel({ label, points, legend }) {
       label={label}
       right={
         legend && (
-          <span className="text-[9px] font-semibold text-slate-400">
+          <span className="text-[9px] font-semibold text-slate-500">
             {legend}
           </span>
         )
@@ -302,7 +302,7 @@ function BarsPanel({ label, bars, labels }) {
               style={{ background: i === bars.length - 1 ? ACC : "#cbd5e1" }}
             />
             {labels && (
-              <span className="text-[8px] font-semibold text-slate-400">
+              <span className="text-[8px] font-semibold text-slate-500">
                 {labels[i]}
               </span>
             )}

@@ -55,7 +55,7 @@ const BENEFITS = [
 
 const STYLES = {
   section:
-    "py-20 md:py-32 bg-background relative overflow-hidden lg:flex lg:min-h-[calc(100vh-80px)] lg:flex-col lg:justify-center lg:py-8 lg-short:py-5",
+    "py-20 md:py-32 bg-background relative overflow-hidden lg:flex lg:min-h-[calc(var(--fit-vh)-80px)] lg:flex-col lg:justify-center lg:py-8 lg-short:py-5",
   ambientLight:
     "absolute top-0 right-0 w-[600px] h-[600px] bg-primary/5 rounded-full blur-[100px] pointer-events-none",
   container: "container mx-auto container-padding w-full",

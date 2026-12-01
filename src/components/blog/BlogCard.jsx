@@ -6,6 +6,20 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 
+// Hosts allowed in next.config.mjs `images.remotePatterns`. Images from these
+// go through the Next image optimizer (right-sized AVIF/WebP instead of the
+// full-size original); anything else falls back to being served as-is.
+const OPTIMIZABLE_HOSTS = ["images.unsplash.com", "res.cloudinary.com"];
+const canOptimize = (src) => {
+  if (!src) return false;
+  if (src.startsWith("/")) return true;
+  try {
+    return OPTIMIZABLE_HOSTS.includes(new URL(src).hostname);
+  } catch {
+    return false;
+  }
+};
+
 export function BlogCard({ post }) {
   const [imgError, setImgError] = useState(false);
   const showPlaceholder = !post.image || imgError;
@@ -24,7 +38,7 @@ export function BlogCard({ post }) {
               src={post.image}
               alt={post.title}
               fill
-              unoptimized
+              unoptimized={!canOptimize(post.image)}
               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 400px"
               className="object-cover transition-transform duration-700 group-hover:scale-105"
               onError={() => setImgError(true)}
@@ -78,7 +92,7 @@ export function BlogCard({ post }) {
                     alt={post.author.name}
                     width={24}
                     height={24}
-                    unoptimized
+                    unoptimized={!canOptimize(post.author.avatar)}
                     className="object-cover"
                   />
                 ) : (

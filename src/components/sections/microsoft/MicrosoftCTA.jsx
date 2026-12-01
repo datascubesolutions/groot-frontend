@@ -33,7 +33,7 @@ export function MicrosoftCTA({
         <div className="relative isolate grid grid-cols-1 gap-10 overflow-hidden rounded-3xl bg-gradient-to-br from-[#0B4F9C] via-[#0067B8] to-[#0A1A33] p-8 text-white shadow-[0_30px_60px_-30px_rgba(0,60,120,0.6)] sm:p-10 lg:grid-cols-12 lg:gap-12 lg:p-14 lg-short:p-10">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -right-24 -top-24 -z-10 h-80 w-80 rounded-full bg-sky-400/30 blur-3xl"
+            className="pointer-events-none absolute -right-24 -top-24 -z-10 h-80 w-80 rounded-full bg-sky-400/20 blur-3xl"
           />
           <div
             aria-hidden="true"
@@ -47,7 +47,7 @@ export function MicrosoftCTA({
             <h2 className="mb-4 text-3xl font-semibold leading-[1.15] tracking-tight sm:text-4xl lg:text-[2.5rem]">
               {title}
             </h2>
-            <p className="mb-8 max-w-2xl text-base leading-relaxed text-blue-50/90 lg:text-lg">
+            <p className="mb-8 max-w-2xl text-base leading-relaxed text-white lg:text-lg">
               {description}
             </p>
             <InlineLeadForm service={service} submitLabel={primaryCta} />

@@ -24,7 +24,7 @@ export function ProofStrip({ label, before, after, client }) {
             <span className="font-semibold text-white">{label}:</span>{" "}
             {before && (
               <>
-                <span className="text-slate-400 line-through decoration-slate-500">
+                <span className="text-slate-300 line-through decoration-slate-400">
                   {before}
                 </span>{" "}
                 →{" "}
@@ -33,7 +33,7 @@ export function ProofStrip({ label, before, after, client }) {
             <span className="text-[17px] font-bold text-emerald-300">
               {after}
             </span>
-            {client && <span className="text-slate-400"> · {client}</span>}
+            {client && <span className="text-slate-300"> · {client}</span>}
           </p>
         </div>
         <a

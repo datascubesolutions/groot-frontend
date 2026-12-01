@@ -35,7 +35,7 @@ const MaturityMockup = () => {
       <div className="flex items-end justify-between h-full py-4 z-10 px-4 mt-2">
         {/* Left Bars */}
         <div className="flex gap-3 h-full items-end pb-5 relative">
-          <div className="absolute -left-4 top-0 bottom-5 flex flex-col justify-between text-[7px] text-slate-400 font-medium">
+          <div className="absolute -left-4 top-0 bottom-5 flex flex-col justify-between text-[7px] text-slate-500 font-medium">
             <span>6</span>
             <span>4</span>
             <span>2</span>
@@ -59,7 +59,7 @@ const MaturityMockup = () => {
               className="flex-1 w-full bg-[#1b3d2f] rounded-b-[2px]"
               style={{ opacity: 1 }}
             ></div>
-            <div className="absolute -bottom-5 w-full text-[8px] font-semibold text-slate-500 text-center bg-slate-100 rounded-sm py-0.5">
+            <div className="absolute -bottom-5 w-full text-[8px] font-semibold text-slate-600 text-center bg-slate-100 rounded-sm py-0.5">
               M
             </div>
           </div>
@@ -89,7 +89,7 @@ const MaturityMockup = () => {
               className="flex-1 w-full bg-[#1b3d2f] rounded-b-[2px]"
               style={{ opacity: 1 }}
             ></div>
-            <div className="absolute -bottom-5 w-full text-[8px] font-semibold text-slate-500 text-center bg-slate-100 rounded-sm py-0.5">
+            <div className="absolute -bottom-5 w-full text-[8px] font-semibold text-slate-600 text-center bg-slate-100 rounded-sm py-0.5">
               A
             </div>
           </div>
@@ -115,7 +115,7 @@ const MaturityMockup = () => {
               className="flex-1 w-full bg-[#1b3d2f] rounded-b-[2px]"
               style={{ opacity: 1 }}
             ></div>
-            <div className="absolute -bottom-5 w-full text-[8px] font-semibold text-slate-500 text-center bg-slate-100 rounded-sm py-0.5">
+            <div className="absolute -bottom-5 w-full text-[8px] font-semibold text-slate-600 text-center bg-slate-100 rounded-sm py-0.5">
               B
             </div>
           </div>
@@ -175,7 +175,7 @@ const MaturityMockup = () => {
 
         {/* Right Bars */}
         <div className="flex gap-3 h-full items-end pb-5 relative">
-          <div className="absolute -right-3 top-0 bottom-5 flex flex-col justify-between text-[7px] text-slate-400 font-medium text-right">
+          <div className="absolute -right-3 top-0 bottom-5 flex flex-col justify-between text-[7px] text-slate-500 font-medium text-right">
             <span>5</span>
             <span>3</span>
             <span>0</span>
@@ -210,7 +210,7 @@ const MaturityMockup = () => {
               className="flex-1 w-full bg-[#1b3d2f] rounded-b-[2px]"
               style={{ opacity: 0.9 }}
             ></div>
-            <div className="absolute -bottom-5 w-full text-[8px] font-semibold text-slate-500 text-center bg-slate-100 rounded-sm py-0.5">
+            <div className="absolute -bottom-5 w-full text-[8px] font-semibold text-slate-600 text-center bg-slate-100 rounded-sm py-0.5">
               5
             </div>
           </div>
@@ -236,7 +236,7 @@ const MaturityMockup = () => {
               className="flex-1 w-full bg-[#1b3d2f] rounded-b-[2px]"
               style={{ opacity: 1 }}
             ></div>
-            <div className="absolute -bottom-5 w-full text-[8px] font-semibold text-slate-500 text-center bg-slate-100 rounded-sm py-0.5">
+            <div className="absolute -bottom-5 w-full text-[8px] font-semibold text-slate-600 text-center bg-slate-100 rounded-sm py-0.5">
               3
             </div>
           </div>

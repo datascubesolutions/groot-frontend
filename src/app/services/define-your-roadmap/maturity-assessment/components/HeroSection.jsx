@@ -34,7 +34,7 @@ export default function HeroSection() {
     <>
 
 
-      <section className="relative w-full flex flex-col border-t border-b border-[#1b2b36] lg:min-h-[calc(100vh-80px)]">
+      <section className="relative w-full flex flex-col border-t border-b border-[#1b2b36] lg:min-h-[calc(var(--fit-vh)-80px)]">
         {/* Absolute full width border container to break out of any constraints */}
         <div className="relative flex flex-col lg:flex-row w-full flex-1 overflow-hidden">
 
@@ -50,12 +50,12 @@ export default function HeroSection() {
 
             {/* Background typographic elements to fill space */}
             <div className="absolute top-10 -left-10 z-0 select-none opacity-[0.04] pointer-events-none overflow-hidden">
-              <span className="text-[10rem] lg:text-[14rem] font-black uppercase leading-none text-[#1b2b36] whitespace-nowrap">
+              <span aria-hidden="true" className="text-[10rem] lg:text-[14rem] font-black uppercase leading-none text-[#1b2b36] whitespace-nowrap">
                 ASSESS
               </span>
             </div>
             <div className="absolute bottom-10 right-0 z-0 select-none opacity-[0.04] pointer-events-none overflow-hidden">
-              <span className="text-[10rem] lg:text-[14rem] font-black uppercase leading-none text-[#1b2b36] whitespace-nowrap">
+              <span aria-hidden="true" className="text-[10rem] lg:text-[14rem] font-black uppercase leading-none text-[#1b2b36] whitespace-nowrap">
                 EVOLVE
               </span>
             </div>

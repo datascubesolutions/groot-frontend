@@ -40,10 +40,10 @@ export default function VideoScrollSection({ content }) {
       ref={sectionRef}
       className="relative z-20 bg-background"
       style={{
-        height: "calc(100vh + clamp(400px, 50vw, 800px))", // Shorter scroll distance on mobile
+        height: "calc(var(--fit-vh) + clamp(400px, 50vw, 800px))", // Shorter scroll distance on mobile
       }}
     >
-      <div className="sticky top-0 flex h-screen w-full items-center justify-center overflow-hidden pt-[5rem]">
+      <div className="sticky top-0 flex h-[var(--fit-vh)] w-full items-center justify-center overflow-hidden pt-[5rem]">
         {/* Seamless transition grid pattern */}
         <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-[linear-gradient(to_right,hsl(var(--border)/0.08)_1px,transparent_1px),linear-gradient(to_bottom,hsl(var(--border)/0.08)_1px,transparent_1px)] bg-[size:24px_24px] [mask-image:linear-gradient(to_bottom,black,transparent)]" />
 
@@ -53,7 +53,7 @@ export default function VideoScrollSection({ content }) {
             scale,
             width: "90%",
             maxWidth: "1600px",
-            height: "80vh",
+            height: "calc(var(--fit-vh) * 0.8)",
             backfaceVisibility: "hidden",
             WebkitBackfaceVisibility: "hidden",
           }}

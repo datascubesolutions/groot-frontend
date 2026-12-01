@@ -105,7 +105,7 @@ export function ServiceHero({
   watermarks = ["ANALYZE", "DECIDE"],
 }) {
   return (
-    <section className="relative flex w-full flex-col border-b border-t border-[#1b2b36] lg:min-h-[calc(100vh-80px)]">
+    <section className="relative flex w-full flex-col border-b border-t border-[#1b2b36] lg:min-h-[calc(var(--fit-vh)-80px)]">
       <div className="relative flex w-full flex-1 flex-col overflow-hidden lg:flex-row">
         {/* Left: content */}
         <div className="relative z-10 flex min-h-[55vh] w-full flex-col justify-center overflow-hidden bg-[#e6f0eb] lg:min-h-0 lg:w-1/2">
@@ -114,12 +114,12 @@ export function ServiceHero({
             style={DIAGONAL_BG}
           />
           <div className="pointer-events-none absolute -left-10 top-10 z-0 select-none overflow-hidden opacity-[0.04]">
-            <span className="whitespace-nowrap text-[10rem] font-black uppercase leading-none text-[#1b2b36] lg:text-[14rem]">
+            <span aria-hidden="true" className="whitespace-nowrap text-[10rem] font-black uppercase leading-none text-[#1b2b36] lg:text-[14rem]">
               {watermarks[0]}
             </span>
           </div>
           <div className="pointer-events-none absolute bottom-10 right-0 z-0 select-none overflow-hidden opacity-[0.04]">
-            <span className="whitespace-nowrap text-[10rem] font-black uppercase leading-none text-[#1b2b36] lg:text-[14rem]">
+            <span aria-hidden="true" className="whitespace-nowrap text-[10rem] font-black uppercase leading-none text-[#1b2b36] lg:text-[14rem]">
               {watermarks[1]}
             </span>
           </div>
@@ -208,7 +208,7 @@ export function ServiceProblem({
   cards,
 }) {
   return (
-    <section className="relative z-30 flex flex-col justify-center overflow-hidden border-t-2 border-foreground bg-muted/20 py-10 lg:min-h-[calc(100vh-80px)] lg:py-10">
+    <section className="relative z-30 flex flex-col justify-center overflow-hidden border-t-2 border-foreground bg-muted/20 py-10 lg:min-h-[calc(var(--fit-vh)-80px)] lg:py-10">
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808008_1px,transparent_1px),linear-gradient(to_bottom,#80808008_1px,transparent_1px)] bg-[size:24px_24px]" />
       <div className="container relative z-10 mx-auto max-w-[1536px] px-4 xl:px-8 2xl:px-12">
         <div className="mb-8 border-l-8 border-emerald-600 bg-card p-6 shadow-[15px_15px_0px_0px_rgba(0,0,0,0.05)] md:w-3/4 lg:mb-10 lg:w-2/3 lg:p-8 xl:w-[60%]">
@@ -275,7 +275,7 @@ export function ServiceDeliverables({
       items.length
     ] ?? "lg:grid-cols-4";
   return (
-    <section className="relative flex flex-col justify-center border-b-2 border-t-2 border-foreground bg-muted/20 py-10 lg:min-h-[calc(100vh-80px)] lg:py-10">
+    <section className="relative flex flex-col justify-center border-b-2 border-t-2 border-foreground bg-muted/20 py-10 lg:min-h-[calc(var(--fit-vh)-80px)] lg:py-10">
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:40px_40px]" />
       <div className="container relative z-10 mx-auto max-w-[1536px] px-4 xl:px-8 2xl:px-12">
         <div className="mb-6 flex flex-col justify-between gap-4 border-b-4 border-forest pb-4 md:flex-row md:items-end">
@@ -355,7 +355,7 @@ export function ServiceProcess({
   steps,
 }) {
   return (
-    <section className="relative flex flex-col justify-center overflow-hidden border-b-2 border-t-2 border-foreground bg-background py-12 lg:min-h-[calc(100vh-80px)] lg:py-12">
+    <section className="relative flex flex-col justify-center overflow-hidden border-b-2 border-t-2 border-foreground bg-background py-12 lg:min-h-[calc(var(--fit-vh)-80px)] lg:py-12">
       <div className="container relative z-10 mx-auto flex max-w-7xl flex-col px-6">
         <div className="mb-10 flex flex-col justify-between gap-6 border-b-4 border-foreground pb-8 md:flex-row md:items-center md:gap-10">
           <h3 className="mb-0 text-[clamp(2rem,6vw,4.5rem)] font-black uppercase leading-none tracking-tighter text-forest">
@@ -537,7 +537,7 @@ export function ServiceCaseStudies({ title = "Real results.", studies }) {
   const study = studies[active];
 
   return (
-    <section className="relative flex flex-col justify-center overflow-hidden border-b-2 border-t-2 border-foreground bg-background py-14 lg:min-h-[calc(100vh-80px)] lg:py-12 lg-short:py-6">
+    <section className="relative flex flex-col justify-center overflow-hidden border-b-2 border-t-2 border-foreground bg-background py-14 lg:min-h-[calc(var(--fit-vh)-80px)] lg:py-12 lg-short:py-6">
       <div className={GRID_BG} />
 
       <div className="relative z-10 mx-auto flex w-full max-w-[1400px] flex-col px-4 sm:px-6 xl:px-8">
@@ -614,7 +614,7 @@ function FAQItem({ q, a, index }) {
         <div className="flex items-center gap-6">
           <span
             aria-hidden="true"
-            className="hidden text-5xl font-black text-rose-600/30 sm:block"
+            className="hidden text-5xl font-black text-rose-500 sm:block"
           >
             {pad2(index + 1)}
           </span>
@@ -638,7 +638,7 @@ function FAQItem({ q, a, index }) {
 
 export function ServiceFAQ({ description, faqs }) {
   return (
-    <section className="relative flex flex-col justify-center overflow-hidden border-b-2 border-t-2 border-foreground bg-muted/20 py-12 lg:min-h-[calc(100vh-80px)] lg:py-16">
+    <section className="relative flex flex-col justify-center overflow-hidden border-b-2 border-t-2 border-foreground bg-muted/20 py-12 lg:min-h-[calc(var(--fit-vh)-80px)] lg:py-16">
       <div className={GRID_BG} />
       <div className="container relative z-10 mx-auto max-w-7xl px-6">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-12 md:gap-16">

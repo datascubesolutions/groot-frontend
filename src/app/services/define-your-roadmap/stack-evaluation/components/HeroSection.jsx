@@ -30,7 +30,7 @@ const staggerContainer = {
 export default function HeroSection() {
   return (
     <>
-      <section className="relative w-full flex flex-col border-t border-b border-[#1b2b36] lg:min-h-[calc(100vh-80px)]">
+      <section className="relative w-full flex flex-col border-t border-b border-[#1b2b36] lg:min-h-[calc(var(--fit-vh)-80px)]">
         <div className="relative flex flex-col lg:flex-row w-full flex-1 overflow-hidden">
           <div className="relative flex w-full flex-col justify-center bg-[#e6f0eb] lg:w-1/2 z-10 overflow-hidden min-h-[55vh] lg:min-h-0">
             <div
@@ -40,12 +40,12 @@ export default function HeroSection() {
               }}
             />
             <div className="absolute top-10 -left-10 z-0 select-none opacity-[0.04] pointer-events-none overflow-hidden">
-              <span className="text-[10rem] lg:text-[14rem] font-black uppercase leading-none text-[#1b2b36] whitespace-nowrap">
+              <span aria-hidden="true" className="text-[10rem] lg:text-[14rem] font-black uppercase leading-none text-[#1b2b36] whitespace-nowrap">
                 EVALUATE
               </span>
             </div>
             <div className="absolute bottom-10 right-0 z-0 select-none opacity-[0.04] pointer-events-none overflow-hidden">
-              <span className="text-[10rem] lg:text-[14rem] font-black uppercase leading-none text-[#1b2b36] whitespace-nowrap">
+              <span aria-hidden="true" className="text-[10rem] lg:text-[14rem] font-black uppercase leading-none text-[#1b2b36] whitespace-nowrap">
                 DECIDE
               </span>
             </div>

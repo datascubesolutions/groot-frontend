@@ -150,7 +150,7 @@ function ReportCanvas() {
                 </span>
               </div>
             </div>
-            <div className="relative h-[150px] lg:h-[clamp(110px,calc(100vh-650px),170px)]">
+            <div className="relative h-[150px] lg:h-[clamp(110px,calc(var(--fit-vh)-650px),170px)]">
               <div className="absolute inset-0 flex items-end gap-2.5">
                 {ACTUAL.map((v, i) => (
                   <motion.div
@@ -253,11 +253,11 @@ function ReportCanvas() {
 
 export function PowerBIHero({ stack } = {}) {
   return (
-    <section className="relative flex w-full flex-col justify-center overflow-hidden bg-[#E7EDF4] bg-[linear-gradient(135deg,#E3EEFA_0%,#F3F7FC_45%,#E6EEFA_100%)] py-14 font-sans lg:min-h-[calc(100vh-80px)] lg:py-10 lg-short:py-6">
+    <section className="relative flex w-full flex-col justify-center overflow-hidden bg-[#E7EDF4] bg-[linear-gradient(135deg,#E3EEFA_0%,#F3F7FC_45%,#E6EEFA_100%)] py-14 font-sans lg:min-h-[calc(var(--fit-vh)-80px)] lg:py-10 lg-short:py-6">
       <div className="pointer-events-none absolute right-0 top-0 h-[700px] w-[700px] -translate-y-1/3 translate-x-1/4 rounded-full bg-amber-100/60 blur-3xl" />
       <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#80808008_1px,transparent_1px),linear-gradient(to_bottom,#80808008_1px,transparent_1px)] bg-[size:32px_32px]" />
 
-      <div className="container relative z-10 mx-auto max-w-[1400px] px-5 sm:px-8">
+      <div className="container relative z-10 mx-auto max-w-[1400px] px-6 sm:px-8">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10 xl:gap-16">
           <motion.div
             initial={false}
@@ -373,7 +373,7 @@ export function PowerBIFeatures() {
       aria-labelledby="powerbi-features"
       className="border-y border-[#0067B8]/10 bg-gradient-to-r from-[#F4F8FD] via-white to-[#EEF5FC] py-8"
     >
-      <div className="container mx-auto max-w-[1320px] px-5 sm:px-8">
+      <div className="container mx-auto max-w-[1320px] px-6 sm:px-8">
         <h2
           id="powerbi-features"
           className="mb-5 text-center text-[11px] font-bold uppercase tracking-[0.2em] text-[#0067B8]"

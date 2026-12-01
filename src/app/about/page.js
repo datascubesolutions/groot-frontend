@@ -121,9 +121,9 @@ export default function AboutPage() {
   return (
     <main className="min-h-screen overflow-x-clip bg-background pt-20 font-sans selection:bg-forest/30">
       {/* 1. The Monolith Hero (50/50 Split) */}
-      <section className="relative flex min-h-[calc(100vh-60px)] flex-col border-b-[8px] border-foreground bg-[#0c1214] lg:flex-row">
+      <section className="relative flex min-h-[calc(var(--fit-vh)-60px)] flex-col border-b-[8px] border-foreground bg-[#0c1214] lg:flex-row">
         {/* Left - Engineering Core */}
-        <div className="relative flex flex-col justify-center overflow-hidden px-8 py-32 text-white lg:w-1/2 lg:px-20">
+        <div className="relative flex flex-col justify-center overflow-hidden px-8 py-32 text-white lg:w-1/2 lg:px-12 xl:px-20">
           {/* Massive Watermark */}
           <div
             aria-hidden="true"
@@ -145,7 +145,7 @@ export default function AboutPage() {
               </span>
             </div>
 
-            <h1 className="mb-10 text-[3.5rem] font-black uppercase leading-[0.85] tracking-tighter drop-shadow-sm lg:text-[5rem] xl:text-[5.5rem]">
+            <h1 className="mb-10 text-[3.5rem] font-black uppercase leading-[0.85] tracking-tighter drop-shadow-sm lg:text-[4rem] xl:text-[5rem] 2xl:text-[5.5rem]">
               We Build Data <br />
               <span className="bg-gradient-to-r from-white to-white/40 bg-clip-text text-transparent">
                 Platforms
@@ -206,7 +206,7 @@ export default function AboutPage() {
             whileInView="visible"
             viewport={{ once: true, margin: "-100px" }}
             variants={fadeIn}
-            className="grid grid-cols-1 items-start gap-16 lg:grid-cols-12 lg:gap-24"
+            className="grid grid-cols-1 items-start gap-16 lg:grid-cols-12 lg:gap-12 xl:gap-24"
           >
             <div className="lg:sticky lg:top-32 lg:col-span-5">
               <p className={EYEBROW}>How We Got Here</p>

@@ -128,7 +128,7 @@ export function Screen({
             }
           : undefined
       }
-      className={`relative flex scroll-mt-20 flex-col justify-center overflow-hidden py-16 text-slate-900 lg:min-h-[calc(100vh-80px)] lg:py-12 lg-short:py-7 ${TONES[tone] ?? ""} ${className}`}
+      className={`relative flex scroll-mt-20 flex-col justify-center overflow-hidden py-16 text-slate-900 lg:min-h-[calc(var(--fit-vh)-80px)] lg:py-12 lg-short:py-7 ${TONES[tone] ?? ""} ${className}`}
     >
       {children}
     </section>

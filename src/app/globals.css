@@ -5,6 +5,25 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * "Fit one screen" height. Sections sized with 100vh look right on landscape
+ * desktops, but a wide *portrait* viewport (phone in "Desktop site" mode is
+ * ~980px wide and ~2000px tall, iPad Pro portrait, rotated monitors) turns
+ * every such section into a huge, mostly empty block. Cap it at a 4:3 height
+ * there. Real phones (<960px) and landscape screens keep plain 100vh.
+ */
+:root {
+  --fit-vh: 100vh;
+  --fit-dvh: 100dvh;
+}
+
+@media (min-width: 960px) and (orientation: portrait) {
+  :root {
+    --fit-vh: min(100vh, 75vw);
+    --fit-dvh: min(100dvh, 75vw);
+  }
+}
+
 @layer base {
   * {
     @apply border-border;

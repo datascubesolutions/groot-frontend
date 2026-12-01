@@ -130,7 +130,7 @@ function Selector() {
                           />
                         </span>
                         <span
-                          className={`flex-1 text-[15px] font-semibold transition-colors ${on ? "text-slate-900" : "text-slate-500 group-hover:text-slate-800"}`}
+                          className={`flex-1 text-[15px] font-semibold transition-colors ${on ? "text-slate-900" : "text-slate-600 group-hover:text-slate-800"}`}
                         >
                           {it.name}
                         </span>

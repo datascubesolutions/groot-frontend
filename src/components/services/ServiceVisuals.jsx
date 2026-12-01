@@ -144,7 +144,7 @@ export function ExecDashboardVisual() {
           {["Company", "EMEA", "Top Customers"].map((c, i, a) => (
             <span key={c} className="flex items-center gap-1">
               <span
-                className={`rounded px-1.5 py-0.5 ${i === a.length - 1 ? "bg-emerald-100 text-emerald-800" : "bg-slate-100"}`}
+                className={`rounded px-1.5 py-0.5 ${i === a.length - 1 ? "bg-emerald-100 text-emerald-800" : "bg-slate-100 text-slate-600"}`}
               >
                 {c}
               </span>
@@ -170,7 +170,7 @@ export function ExecDashboardVisual() {
                 {k.value}
               </span>
               <span
-                className={`mt-1 text-[10px] font-bold ${k.up ? "text-emerald-600" : "text-rose-500"}`}
+                className={`mt-1 text-[10px] font-bold ${k.up ? "text-emerald-700" : "text-rose-600"}`}
               >
                 {k.delta}
               </span>
@@ -192,7 +192,7 @@ export function ExecDashboardVisual() {
               <span className="text-[9px] font-black uppercase tracking-widest text-slate-500 sm:text-[10px]">
                 Revenue vs Plan
               </span>
-              <span className="flex items-center gap-2 text-[9px] font-bold text-slate-400">
+              <span className="flex items-center gap-2 text-[9px] font-bold text-slate-500">
                 <span className="flex items-center gap-1">
                   <span className="h-1.5 w-3 bg-[#1b2b36]" />
                   Actual
@@ -295,7 +295,7 @@ export function ExecMobileVisual() {
                   </span>
                 </div>
                 <span
-                  className={`text-[9px] font-bold ${up ? "text-emerald-600" : "text-rose-500"}`}
+                  className={`text-[9px] font-bold ${up ? "text-emerald-700" : "text-rose-600"}`}
                 >
                   {d}
                 </span>
@@ -413,7 +413,7 @@ export function GovernanceFlowVisual() {
                     <span className="truncate text-[10px] font-black uppercase tracking-wider text-[#1b2b36] sm:text-[11px]">
                       {t.name}
                     </span>
-                    <span className="truncate text-[9px] font-semibold text-slate-500">
+                    <span className="truncate text-[9px] font-semibold text-slate-600">
                       {t.sub}
                     </span>
                   </div>
@@ -505,7 +505,7 @@ export function DatasetCatalogVisual() {
     >
       <div className="flex items-center gap-2 border-b-2 border-[#1b2b36] px-3 py-2.5">
         <Search className="h-4 w-4 text-slate-400" />
-        <span className="text-xs font-semibold text-slate-400">
+        <span className="text-xs font-semibold text-slate-500">
           Find certified data…
         </span>
         <span className="ml-auto bg-emerald-100 px-2 py-0.5 text-[9px] font-black uppercase tracking-widest text-emerald-800">
@@ -516,7 +516,7 @@ export function DatasetCatalogVisual() {
         {rows.map((r) => (
           <div
             key={r.name}
-            className={`flex items-center gap-3 px-3 py-2.5 ${r.certified ? "" : "opacity-50"}`}
+            className={`flex items-center gap-3 px-3 py-2.5 ${r.certified ? "" : "bg-slate-50"}`}
           >
             <span
               className={`flex h-7 w-7 shrink-0 items-center justify-center ${r.certified ? "bg-[#0A2518] text-emerald-300" : "bg-slate-200 text-slate-500"}`}
@@ -536,7 +536,7 @@ export function DatasetCatalogVisual() {
                 <BadgeCheck className="h-4 w-4" /> Certified
               </span>
             ) : (
-              <span className="text-[10px] font-black uppercase tracking-wider text-rose-500">
+              <span className="text-[10px] font-black uppercase tracking-wider text-rose-600">
                 Not endorsed
               </span>
             )}
@@ -662,9 +662,9 @@ export function StarSchemaVisual() {
                 (c) => (
                   <span
                     key={c}
-                    className="truncate text-[9px] font-semibold text-slate-500 sm:text-[10px]"
+                    className="truncate text-[9px] font-semibold text-slate-600 sm:text-[10px]"
                   >
-                    {c} <span className="text-emerald-600">∞</span>
+                    {c} <span className="text-emerald-700">∞</span>
                   </span>
                 )
               )}

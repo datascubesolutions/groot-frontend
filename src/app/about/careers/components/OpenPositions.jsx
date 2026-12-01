@@ -46,7 +46,7 @@ export const JOBS = [
 
 const STYLES = {
   section:
-    "py-20 md:py-32 bg-background relative border-y border-border/50 overflow-hidden lg:flex lg:min-h-[calc(100vh-80px)] lg:flex-col lg:justify-center lg:py-8 lg-short:py-5",
+    "py-20 md:py-32 bg-background relative border-y border-border/50 overflow-hidden lg:flex lg:min-h-[calc(var(--fit-vh)-80px)] lg:flex-col lg:justify-center lg:py-8 lg-short:py-5",
   bgTopRight:
     "absolute top-0 right-0 w-[1200px] h-[1200px] bg-[radial-gradient(ellipse_at_top_right,hsl(var(--primary)/0.08),transparent_60%)] pointer-events-none",
   bgBottomLeft:

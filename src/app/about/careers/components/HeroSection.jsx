@@ -24,7 +24,7 @@ const STYLES = {
   paragraph:
     "text-xl md:text-2xl text-muted-foreground leading-relaxed font-medium max-w-xl text-balance lg:text-xl lg-short:text-lg",
   imageWrapper:
-    "relative w-full aspect-[4/3] lg:aspect-auto lg:h-[clamp(300px,calc(100vh-240px),560px)] rounded-[2.5rem] overflow-hidden shadow-2xl group",
+    "relative w-full aspect-[4/3] lg:aspect-auto lg:h-[clamp(300px,calc(var(--fit-vh)-240px),560px)] rounded-[2.5rem] overflow-hidden shadow-2xl group",
   overlayColor:
     "absolute inset-0 bg-primary/10 mix-blend-color z-10 transition-colors duration-700 pointer-events-none",
   overlayGradient:

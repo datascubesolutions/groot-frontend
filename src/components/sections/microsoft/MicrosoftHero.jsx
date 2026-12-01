@@ -1,7 +1,7 @@
 // @ts-nocheck
 "use client";
 
-import { SideParticles } from "@/components/animations/SideParticles";
+import { LazySideParticles as SideParticles } from "@/components/animations/LazySideParticles";
 import { Button } from "@/components/ui/Button";
 import { domAnimation, LazyMotion, m } from "framer-motion";
 import { ArrowRight } from "lucide-react";
@@ -18,7 +18,7 @@ export function MicrosoftHero({
 }) {
   return (
     <LazyMotion features={domAnimation} strict>
-      <section className="relative flex min-h-[100dvh] flex-col items-center justify-center overflow-hidden pt-28 pb-10">
+      <section className="relative flex min-h-[var(--fit-dvh)] flex-col items-center justify-center overflow-hidden pt-28 pb-10">
         {/* Background Elements */}
         <div className="absolute inset-0 -z-20 bg-background">
           <>

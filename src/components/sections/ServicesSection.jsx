@@ -83,7 +83,7 @@ export function ServicesSection({ content }) {
               <div className="relative mx-auto flex flex-col flex-nowrap items-center justify-center gap-6 rounded-2xl p-4 sm:gap-8 sm:p-6 md:gap-10 md:p-8 lg:grid lg:grid-cols-2 lg:justify-items-center xl:flex xl:flex-row xl:items-stretch xl:gap-0">
                 {/* Mobile vertical line removed for cleaner card stacking */}
                 {/* Card 1 (Left) */}
-                <div className="group relative z-10 h-auto w-full max-w-[22rem] flex-shrink-0 overflow-visible rounded-[2rem] border border-border/60 bg-card p-6 shadow-xl transition-all duration-500 hover:-translate-y-1 xl:hover:translate-y-0 hover:border-forest/20 hover:shadow-2xl hover:shadow-forest/5 sm:p-8 xl:z-40 xl:mr-[99px] xl:h-[28rem] xl:w-[18rem] xl:max-w-[18rem] xl:translate-y-0 xl:rounded-lg xl:border-0 xl:p-6 xl:shadow-none xl:hover:shadow-md">
+                <div className="group relative z-10 h-auto w-full max-w-[22rem] flex-shrink-0 overflow-visible rounded-[2rem] border-[1.5px] border-transparent [background:linear-gradient(hsl(var(--card)),hsl(var(--card)))_padding-box,linear-gradient(135deg,hsl(var(--primary)),hsl(var(--primary-text))_55%,hsl(var(--forest)))_border-box] p-6 shadow-lg shadow-forest/10 transition-all duration-500 hover:-translate-y-1 xl:hover:translate-y-0 hover:shadow-xl hover:shadow-forest/15 xl:[background:hsl(var(--card))] sm:p-8 xl:z-40 xl:mr-[99px] xl:h-[28rem] xl:w-[18rem] xl:max-w-[18rem] xl:translate-y-0 xl:rounded-lg xl:border-0 xl:p-6 xl:shadow-none xl:hover:shadow-md">
                   <div className="pointer-events-none absolute inset-0 z-0 hidden xl:block">
                     <svg
                       className="h-full w-full overflow-visible"
@@ -97,23 +97,16 @@ export function ServicesSection({ content }) {
                           x2="100%"
                           y2="100%"
                         >
-                          <stop
-                            offset="0%"
-                            stopColor="hsl(var(--primary))"
-                            stopOpacity="1"
-                          />
-                          <stop
-                            offset="100%"
-                            stopColor="hsl(var(--forest))"
-                            stopOpacity="1"
-                          />
+                          <stop offset="0%" stopColor="hsl(var(--primary))" />
+                          <stop offset="55%" stopColor="hsl(var(--primary-text))" />
+                          <stop offset="100%" stopColor="hsl(var(--forest))" />
                         </linearGradient>
                       </defs>
                       <m.path
                         d="M 0 0 H 288 V 100"
                         fill="none"
                         stroke="url(#techGradient)"
-                        strokeWidth="1.5"
+                        strokeWidth="2"
                         strokeLinecap="round"
                         strokeLinejoin="round"
                         initial={{ pathLength: 0 }}
@@ -124,14 +117,16 @@ export function ServicesSection({ content }) {
                       <circle
                         cx="288"
                         cy="100"
-                        r="3"
+                        r="4.5"
                         fill="hsl(var(--primary))"
+                        stroke="hsl(var(--card))"
+                        strokeWidth="2"
                       />
                       <m.path
                         d="M 0 0 V 448 H 288 V 348 L 387 100 V 0"
                         fill="none"
                         stroke="url(#techGradient)"
-                        strokeWidth="1.5"
+                        strokeWidth="2"
                         strokeLinecap="round"
                         strokeLinejoin="round"
                         initial={{ pathLength: 0 }}
@@ -182,7 +177,7 @@ export function ServicesSection({ content }) {
                 </div>
 
                 {/* Card 2 (Middle) */}
-                <div className="group relative z-10 h-auto w-full max-w-[22rem] flex-shrink-0 overflow-visible rounded-[2rem] border border-border/60 bg-card p-6 shadow-xl transition-all duration-500 hover:-translate-y-1 xl:hover:translate-y-0 hover:border-forest/20 hover:shadow-2xl hover:shadow-forest/5 sm:p-8 xl:z-30 xl:mr-[99px] xl:h-[28rem] xl:w-[18rem] xl:max-w-[18rem] xl:translate-y-0 xl:rounded-lg xl:border-0 xl:p-6 xl:shadow-none xl:hover:shadow-md">
+                <div className="group relative z-10 h-auto w-full max-w-[22rem] flex-shrink-0 overflow-visible rounded-[2rem] border-[1.5px] border-transparent [background:linear-gradient(hsl(var(--card)),hsl(var(--card)))_padding-box,linear-gradient(135deg,hsl(var(--primary)),hsl(var(--primary-text))_55%,hsl(var(--forest)))_border-box] p-6 shadow-lg shadow-forest/10 transition-all duration-500 hover:-translate-y-1 xl:hover:translate-y-0 hover:shadow-xl hover:shadow-forest/15 xl:[background:hsl(var(--card))] sm:p-8 xl:z-30 xl:mr-[99px] xl:h-[28rem] xl:w-[18rem] xl:max-w-[18rem] xl:translate-y-0 xl:rounded-lg xl:border-0 xl:p-6 xl:shadow-none xl:hover:shadow-md">
                   <div className="pointer-events-none absolute inset-0 z-0 hidden xl:block">
                     <svg
                       className="h-full w-full overflow-visible"
@@ -192,7 +187,7 @@ export function ServicesSection({ content }) {
                         d="M 0 0 H 288 V 100"
                         fill="none"
                         stroke="url(#techGradient)"
-                        strokeWidth="1.5"
+                        strokeWidth="2"
                         strokeLinecap="round"
                         strokeLinejoin="round"
                         initial={{ pathLength: 0 }}
@@ -207,14 +202,16 @@ export function ServicesSection({ content }) {
                       <circle
                         cx="288"
                         cy="100"
-                        r="3"
+                        r="4.5"
                         fill="hsl(var(--primary))"
+                        stroke="hsl(var(--card))"
+                        strokeWidth="2"
                       />
                       <m.path
                         d="M 0 348 V 448 H 288 V 348 L 387 100 V 0"
                         fill="none"
                         stroke="url(#techGradient)"
-                        strokeWidth="1.5"
+                        strokeWidth="2"
                         strokeLinecap="round"
                         strokeLinejoin="round"
                         initial={{ pathLength: 0 }}
@@ -229,8 +226,10 @@ export function ServicesSection({ content }) {
                       <circle
                         cx="0"
                         cy="348"
-                        r="3"
+                        r="4.5"
                         fill="hsl(var(--primary))"
+                        stroke="hsl(var(--card))"
+                        strokeWidth="2"
                       />
                     </svg>
                   </div>
@@ -275,7 +274,7 @@ export function ServicesSection({ content }) {
                 </div>
 
                 {/* Card 3 (AI Foundry) - Middle connector */}
-                <div className="group relative z-10 h-auto w-full max-w-[22rem] flex-shrink-0 overflow-visible rounded-[2rem] border border-border/60 bg-card p-6 shadow-xl transition-all duration-500 hover:-translate-y-1 xl:hover:translate-y-0 hover:border-forest/20 hover:shadow-2xl hover:shadow-forest/5 sm:p-8 xl:z-20 xl:mr-[99px] xl:h-[28rem] xl:w-[18rem] xl:max-w-[18rem] xl:translate-y-0 xl:rounded-lg xl:border-0 xl:p-6 xl:shadow-none xl:hover:shadow-md">
+                <div className="group relative z-10 h-auto w-full max-w-[22rem] flex-shrink-0 overflow-visible rounded-[2rem] border-[1.5px] border-transparent [background:linear-gradient(hsl(var(--card)),hsl(var(--card)))_padding-box,linear-gradient(135deg,hsl(var(--primary)),hsl(var(--primary-text))_55%,hsl(var(--forest)))_border-box] p-6 shadow-lg shadow-forest/10 transition-all duration-500 hover:-translate-y-1 xl:hover:translate-y-0 hover:shadow-xl hover:shadow-forest/15 xl:[background:hsl(var(--card))] sm:p-8 xl:z-20 xl:mr-[99px] xl:h-[28rem] xl:w-[18rem] xl:max-w-[18rem] xl:translate-y-0 xl:rounded-lg xl:border-0 xl:p-6 xl:shadow-none xl:hover:shadow-md">
                   <div className="pointer-events-none absolute inset-0 z-0 hidden xl:block">
                     <svg
                       className="h-full w-full overflow-visible"
@@ -285,7 +284,7 @@ export function ServicesSection({ content }) {
                         d="M 0 0 H 288 V 100"
                         fill="none"
                         stroke="url(#techGradient)"
-                        strokeWidth="1.5"
+                        strokeWidth="2"
                         strokeLinecap="round"
                         strokeLinejoin="round"
                         initial={{ pathLength: 0 }}
@@ -300,14 +299,16 @@ export function ServicesSection({ content }) {
                       <circle
                         cx="288"
                         cy="100"
-                        r="3"
+                        r="4.5"
                         fill="hsl(var(--primary))"
+                        stroke="hsl(var(--card))"
+                        strokeWidth="2"
                       />
                       <m.path
                         d="M 0 348 V 448 H 288 V 348 L 387 100 V 0"
                         fill="none"
                         stroke="url(#techGradient)"
-                        strokeWidth="1.5"
+                        strokeWidth="2"
                         strokeLinecap="round"
                         strokeLinejoin="round"
                         initial={{ pathLength: 0 }}
@@ -322,8 +323,10 @@ export function ServicesSection({ content }) {
                       <circle
                         cx="0"
                         cy="348"
-                        r="3"
+                        r="4.5"
                         fill="hsl(var(--primary))"
+                        stroke="hsl(var(--card))"
+                        strokeWidth="2"
                       />
                     </svg>
                   </div>
@@ -368,7 +371,7 @@ export function ServicesSection({ content }) {
                 </div>
 
                 {/* Card 4 (Copilot) - Closing card */}
-                <div className="group relative z-10 h-auto w-full max-w-[22rem] flex-shrink-0 overflow-visible rounded-[2rem] border border-border/60 bg-card p-6 shadow-xl transition-all duration-500 hover:-translate-y-1 xl:hover:translate-y-0 hover:border-forest/20 hover:shadow-2xl hover:shadow-forest/5 sm:p-8 xl:z-10 xl:h-[28rem] xl:w-[18rem] xl:max-w-[18rem] xl:translate-y-0 xl:rounded-lg xl:border-0 xl:p-6 xl:shadow-none xl:hover:shadow-md">
+                <div className="group relative z-10 h-auto w-full max-w-[22rem] flex-shrink-0 overflow-visible rounded-[2rem] border-[1.5px] border-transparent [background:linear-gradient(hsl(var(--card)),hsl(var(--card)))_padding-box,linear-gradient(135deg,hsl(var(--primary)),hsl(var(--primary-text))_55%,hsl(var(--forest)))_border-box] p-6 shadow-lg shadow-forest/10 transition-all duration-500 hover:-translate-y-1 xl:hover:translate-y-0 hover:shadow-xl hover:shadow-forest/15 xl:[background:hsl(var(--card))] sm:p-8 xl:z-10 xl:h-[28rem] xl:w-[18rem] xl:max-w-[18rem] xl:translate-y-0 xl:rounded-lg xl:border-0 xl:p-6 xl:shadow-none xl:hover:shadow-md">
                   <div className="pointer-events-none absolute inset-0 z-0 hidden xl:block">
                     <svg
                       className="h-full w-full overflow-visible"
@@ -378,7 +381,7 @@ export function ServicesSection({ content }) {
                         d="M 0 0 H 288 V 448 H 0 V 348"
                         fill="none"
                         stroke="url(#techGradient)"
-                        strokeWidth="1.5"
+                        strokeWidth="2"
                         strokeLinecap="round"
                         strokeLinejoin="round"
                         initial={{ pathLength: 0 }}
@@ -393,8 +396,10 @@ export function ServicesSection({ content }) {
                       <circle
                         cx="0"
                         cy="348"
-                        r="3"
+                        r="4.5"
                         fill="hsl(var(--primary))"
+                        stroke="hsl(var(--card))"
+                        strokeWidth="2"
                       />
                     </svg>
                   </div>

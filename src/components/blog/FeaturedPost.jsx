@@ -15,7 +15,7 @@ export function FeaturedPost({ post }) {
     <section className="group relative w-full">
       <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
         {/* Image */}
-        <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-muted shadow-2xl shadow-primary/5 lg:aspect-auto lg:h-[clamp(280px,calc(100vh-450px),460px)] lg:rounded-3xl">
+        <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-muted shadow-2xl shadow-primary/5 lg:aspect-auto lg:h-[clamp(280px,calc(var(--fit-vh)-450px),460px)] lg:rounded-3xl">
           <Link href={href} className="block h-full w-full">
             {/* Featured post LCP image — load with priority */}
             <Image

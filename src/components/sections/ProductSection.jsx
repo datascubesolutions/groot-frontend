@@ -24,7 +24,7 @@ export const ProductSection = ({
   return (
     <section
       ref={ref}
-      className={`py-20 md:py-24 ${bgVariant === "muted" ? "bg-muted/30" : "bg-background"}`}
+      className={`overflow-x-clip py-20 md:py-24 ${bgVariant === "muted" ? "bg-muted/30" : "bg-background"}`}
     >
       <div className="container mx-auto px-6">
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">

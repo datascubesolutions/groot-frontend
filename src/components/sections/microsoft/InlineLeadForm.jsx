@@ -222,7 +222,7 @@ export function InlineLeadForm({ service, submitLabel = "Contact Us" }) {
             .
           </p>
         ) : (
-          <p className="text-[13px] text-blue-100/80">
+          <p className="text-[13px] text-blue-100">
             Prefer the full form?{" "}
             <Link
               href={service ? `/contact?service=${service}` : "/contact"}

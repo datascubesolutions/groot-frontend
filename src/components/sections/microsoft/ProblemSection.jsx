@@ -93,7 +93,7 @@ export function ProblemSection({
                     <Icon className="h-5 w-5" strokeWidth={1.75} />
                   </span>
                   <span
-                    className={`text-3xl font-bold tabular-nums transition-colors duration-300 group-hover:text-rose-200 ${isPicked ? "text-rose-300" : "text-slate-200"}`}
+                    className={`text-3xl font-bold tabular-nums transition-colors duration-300 group-hover:text-rose-500 ${isPicked ? "text-rose-500" : "text-slate-500"}`}
                   >
                     0{idx + 1}
                   </span>

@@ -11,11 +11,14 @@ import {
   CheckCircle2,
   Code2,
   Loader2,
+  Lock,
   Phone,
+  Send,
   Sparkles,
 } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
+import { ResumeUploader } from "./ResumeUploader";
 
 const TIMELINE_STEPS = [
   {
@@ -39,6 +42,36 @@ const TIMELINE_STEPS = [
     desc: "Join the elite data engineering squad at Groot.",
   },
 ];
+
+// Same field look as the contact form, so the two forms feel like one site.
+const FIELD =
+  "h-12 w-full rounded-xl border-2 border-input bg-white px-4 text-[15px] font-medium text-foreground shadow-[0_1px_2px_rgba(4,47,36,0.06)] outline-none transition-all duration-300 placeholder:text-muted-foreground/80 hover:border-forest/40 focus-visible:border-primary focus-visible:ring-4 focus-visible:ring-primary/15";
+
+/**
+ * Where resume files go. Not wired yet: the backend only accepts a resume
+ * link (`resumeUrl`) and there is no file storage. Set this to an endpoint
+ * that takes multipart `file` and returns `{ url }` to turn uploads on.
+ */
+const RESUME_UPLOAD_ENDPOINT = null;
+
+async function uploadResume(file) {
+  if (!RESUME_UPLOAD_ENDPOINT) {
+    throw new Error(
+      "File upload isn't available yet. Please switch to “Paste link” and share a link to your resume."
+    );
+  }
+  const body = new FormData();
+  body.append("file", file);
+  const res = await fetch(RESUME_UPLOAD_ENDPOINT, { method: "POST", body });
+  const json = await res.json().catch(() => ({}));
+  if (!res.ok || !json.url)
+    throw new Error("We couldn't upload your resume. Please try again.");
+  return json.url;
+}
+
+// Fine film grain for the dark panel (inline SVG noise, no network request).
+const GRAIN =
+  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")";
 
 const CAREER_APPLY_ENDPOINT =
   "https://us-central1-datascube-2b74e.cloudfunctions.net/career_apply";
@@ -72,6 +105,9 @@ export default function ApplicationModal({ isOpen, onClose, job }) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [formError, setFormError] = useState("");
+  const [resumeMode, setResumeMode] = useState("upload"); // upload | link
+  const [resumeFile, setResumeFile] = useState(null);
+  const [resumeError, setResumeError] = useState("");
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -97,8 +133,20 @@ export default function ApplicationModal({ isOpen, onClose, job }) {
       return;
     }
 
+    let resumeUrl = get("resumeUrl");
+    if (resumeMode === "upload" && !resumeFile) {
+      setResumeError("Please add your resume, or switch to Paste link.");
+      return;
+    }
+    if (resumeMode === "link" && !/^https?:\/\/\S+\.\S+/i.test(resumeUrl)) {
+      setResumeError("Please paste a full link, starting with https://");
+      return;
+    }
+    setResumeError("");
+
     setIsSubmitting(true);
     try {
+      if (resumeMode === "upload") resumeUrl = await uploadResume(resumeFile);
       const response = await fetch(CAREER_APPLY_ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -112,7 +160,7 @@ export default function ApplicationModal({ isOpen, onClose, job }) {
               (isLinkedIn
                 ? { linkedinUrl: profile }
                 : { portfolioUrl: profile })),
-            resumeUrl: get("resumeUrl"),
+            resumeUrl,
             coverLetter: get("whyGroot"),
             screeningAnswers: {
               whyGroot: get("whyGroot"),
@@ -157,71 +205,92 @@ export default function ApplicationModal({ isOpen, onClose, job }) {
       setIsSuccess(false);
       setIsSubmitting(false);
       setFormError("");
+      setResumeError("");
+      setResumeFile(null);
     }, 300);
   };
 
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && handleClose()}>
-      <DialogContent className="max-w-[1100px] w-[95vw] max-h-[90vh] overflow-y-auto lg:overflow-hidden p-0 border-0 bg-transparent shadow-none">
-        <div className="bg-card/90 backdrop-blur-3xl rounded-2xl sm:rounded-[3rem] border border-border/50 shadow-[0_0_80px_-20px_hsl(var(--primary)/0.15)] overflow-hidden relative flex flex-col lg:flex-row min-h-[auto] lg:min-h-[760px] lg:h-[90vh]">
-          {/* LEFT PANEL - CONTEXT & BRANDING */}
-          <div className="w-full lg:w-[40%] bg-forest relative p-5 sm:p-8 md:p-12 text-forest-foreground flex flex-col justify-between overflow-hidden shrink-0">
-            {/* Background graphics */}
-            <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[radial-gradient(circle_at_top_right,hsl(var(--primary)/0.25),transparent_70%)] pointer-events-none" />
-            <div className="absolute bottom-0 left-[-20%] w-[400px] h-[400px] bg-[radial-gradient(circle_at_bottom_left,hsl(var(--mint)/0.15),transparent_70%)] pointer-events-none" />
+      <DialogContent className="w-[95vw] max-w-[1120px] max-h-[calc(100dvh-2rem)] overflow-y-auto border-0 bg-transparent p-0 shadow-none lg:overflow-hidden">
+        <div className="relative flex flex-col overflow-hidden rounded-2xl bg-card shadow-[0_40px_100px_-30px_rgba(4,47,36,0.55)] ring-1 ring-forest/10 sm:rounded-3xl lg:max-h-[calc(100dvh-2rem)] lg:flex-row">
+          {/* LEFT PANEL - ROLE & PROCESS */}
+          <div className="relative shrink-0 overflow-hidden bg-[linear-gradient(165deg,#01140f_0%,#022a1e_50%,#043d2c_100%)] p-6 text-forest-foreground sm:p-8 lg:flex lg:w-[36%] lg:flex-col lg:px-10 lg:py-9">
+            {/* Grain, one soft light source, hairline edges */}
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-0 opacity-[0.07] mix-blend-overlay"
+              style={{ backgroundImage: GRAIN }}
+            />
+            <div className="pointer-events-none absolute -right-32 -top-40 h-96 w-96 rounded-full bg-emerald-400/20 blur-[90px]" />
+            <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#d9bf8c]/60 to-transparent" />
+            <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-px bg-gradient-to-b from-[#d9bf8c]/30 via-[#d9bf8c]/10 to-transparent lg:block" />
 
-            <div className="relative z-10 h-full flex flex-col">
-              <div className="mb-0 md:mb-12">
-                <h2 className="text-[10px] md:text-xs font-black uppercase tracking-[0.3em] text-primary-bright mb-3 md:mb-4 flex items-center gap-2 md:gap-3">
-                  <span className="w-4 md:w-6 h-px bg-primary" /> Active
-                  Position
-                </h2>
-                <DialogTitle className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tighter leading-[1.1] mb-4 md:mb-6 text-background">
-                  {jobTitle}
-                </DialogTitle>
-                <p className="text-background/80 font-medium text-sm sm:text-base md:text-lg leading-relaxed max-w-sm">
-                  Join an elite engineering culture building the world&apos;s
-                  most robust data platforms on the Microsoft stack.
-                </p>
-              </div>
+            <div className="relative z-10 flex h-full flex-col">
+              <p className="mb-4 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.32em] text-[#d9bf8c]">
+                <span className="h-px w-8 bg-[#d9bf8c]/70" />
+                Now hiring
+              </p>
+              <DialogTitle className="mb-4 bg-gradient-to-b from-white to-emerald-50 bg-clip-text text-3xl font-bold leading-[1.08] tracking-[-0.02em] text-transparent sm:text-4xl">
+                {jobTitle}
+              </DialogTitle>
+              <p className="max-w-sm text-sm leading-relaxed text-emerald-50/65 sm:text-[15px]">
+                Join an elite engineering culture building the world&apos;s most
+                robust data platforms on the Microsoft stack.
+              </p>
 
-              <div className="mt-8 md:mt-auto hidden md:block">
-                <h3 className="text-xs font-black uppercase tracking-[0.3em] text-primary-bright mb-8 border-b border-primary/20 pb-4">
-                  What to Expect
-                </h3>
-
-                <div className="space-y-6">
-                  {TIMELINE_STEPS.map((step, i) => (
-                    <div
-                      key={i}
-                      className="flex items-start gap-5 relative group"
+              {job && (job.location || job.experience) && (
+                <div className="mt-5 flex flex-wrap gap-2">
+                  {[job.location, job.experience].filter(Boolean).map((t) => (
+                    <span
+                      key={t}
+                      className="rounded-full border border-[#d9bf8c]/30 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.14em] text-[#eadbb8]"
                     >
-                      {/* Timeline Line */}
+                      {t}
+                    </span>
+                  ))}
+                </div>
+              )}
+
+              <div className="mt-8 hidden md:block lg:mt-auto lg:pt-8">
+                <div className="mb-5 flex items-center gap-3">
+                  <h3 className="text-[11px] font-semibold uppercase tracking-[0.32em] text-[#d9bf8c]">
+                    The process
+                  </h3>
+                  <span className="h-px flex-1 bg-gradient-to-r from-[#d9bf8c]/30 to-transparent" />
+                </div>
+                <ol className="space-y-3.5">
+                  {TIMELINE_STEPS.map((step, i) => (
+                    <li
+                      key={step.title}
+                      className="relative flex items-start gap-4"
+                    >
                       {i !== TIMELINE_STEPS.length - 1 && (
-                        <div className="absolute top-10 left-[1.1rem] bottom-[-24px] w-px bg-primary/20 group-hover:bg-primary/50 transition-colors" />
+                        <span className="absolute bottom-[-14px] left-[17px] top-10 w-px bg-[#d9bf8c]/15" />
                       )}
-
-                      <div className="w-9 h-9 rounded-full bg-background/5 border border-background/20 flex items-center justify-center shrink-0 text-primary-bright shadow-[0_0_15px_-3px_hsl(var(--primary)/0.3)]">
+                      <span className="flex h-[35px] w-[35px] shrink-0 items-center justify-center rounded-full border border-[#d9bf8c]/35 bg-white/[0.03] text-[#e4cd9d]">
                         {step.icon}
-                      </div>
-
-                      <div className="pt-1">
-                        <h4 className="font-bold text-background tracking-wide mb-1">
+                      </span>
+                      <div className="pt-0.5">
+                        <h4 className="flex items-baseline gap-2 text-sm font-semibold text-white">
+                          <span className="text-[11px] font-medium tabular-nums tracking-wider text-[#d9bf8c]/80">
+                            0{i + 1}
+                          </span>
                           {step.title}
                         </h4>
-                        <p className="text-background/60 text-sm font-medium leading-relaxed max-w-[250px]">
+                        <p className="text-[13px] leading-snug text-emerald-50/55">
                           {step.desc}
                         </p>
                       </div>
-                    </div>
+                    </li>
                   ))}
-                </div>
+                </ol>
               </div>
             </div>
           </div>
 
           {/* RIGHT PANEL - THE FORM */}
-          <div className="w-full lg:w-[60%] p-5 sm:p-6 md:p-8 lg:p-10 relative flex flex-col lg:overflow-y-auto custom-scrollbar">
+          <div className="relative flex min-w-0 flex-1 flex-col bg-[radial-gradient(ellipse_80%_50%_at_100%_0%,hsl(var(--primary)/0.10),transparent_60%),linear-gradient(to_bottom,#ecfdf5,#ffffff_40%)] p-6 sm:p-8 lg:overflow-y-auto lg:px-9 lg:py-8">
             <AnimatePresence mode="wait">
               {isSuccess ? (
                 <m.div
@@ -229,20 +298,16 @@ export default function ApplicationModal({ isOpen, onClose, job }) {
                   initial={{ opacity: 0, scale: 0.95 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.95 }}
-                  className="flex flex-col items-center justify-center h-full text-center py-20"
+                  className="flex h-full flex-col items-center justify-center py-12 text-center"
                 >
-                  <div className="w-24 h-24 sm:w-28 sm:h-28 bg-forest/10 text-forest rounded-full flex items-center justify-center mb-6 sm:mb-8 border border-forest/20 shadow-[0_0_60px_-10px_hsl(var(--forest)/0.4)] relative">
-                    <div className="absolute inset-0 rounded-full border border-forest/30 animate-ping opacity-20" />
-                    <CheckCircle2
-                      size={48}
-                      strokeWidth={2.5}
-                      className="sm:w-14 sm:h-14"
-                    />
+                  <div className="relative mb-6 flex h-24 w-24 items-center justify-center rounded-full bg-gradient-to-br from-primary to-forest text-white shadow-[0_20px_50px_-15px_hsl(var(--forest)/0.7)]">
+                    <div className="absolute inset-0 animate-ping rounded-full border-2 border-primary/40 opacity-30" />
+                    <CheckCircle2 size={48} strokeWidth={2.5} />
                   </div>
-                  <h3 className="text-3xl sm:text-4xl font-black text-foreground mb-4 tracking-tight">
-                    Application Sent!
+                  <h3 className="mb-3 text-3xl font-bold tracking-tight text-foreground">
+                    Application sent!
                   </h3>
-                  <p className="text-lg sm:text-xl text-muted-foreground font-medium max-w-md mx-auto">
+                  <p className="mx-auto max-w-md text-base text-muted-foreground sm:text-lg">
                     Thanks for applying for the {jobTitle} role. Our engineering
                     team will review your profile and be in touch.
                   </p>
@@ -254,195 +319,149 @@ export default function ApplicationModal({ isOpen, onClose, job }) {
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   onSubmit={handleSubmit}
-                  className="flex flex-col h-full"
+                  className="flex flex-col gap-4"
                 >
-                  <div className="mb-6 sm:mb-8">
-                    <h3 className="text-2xl sm:text-4xl font-black uppercase tracking-tighter text-foreground mb-4">
-                      Submit Your Application
+                  <div className="lg:pr-12">
+                    <h3 className="text-2xl font-bold tracking-tight text-foreground">
+                      Submit your{" "}
+                      <span className="bg-gradient-to-r from-forest to-emerald-600 bg-clip-text text-transparent">
+                        application
+                      </span>
                     </h3>
-                    <p className="text-sm sm:text-base text-forest/70 font-medium border-l-2 border-primary/50 pl-4 py-1 bg-primary/5 rounded-r-lg">
-                      Fields marked with an asterisk are required.
+                    <p className="mt-1 text-sm text-muted-foreground">
+                      Takes about 3 minutes. Fields marked{" "}
+                      <span className="font-semibold text-primary">*</span> are
+                      required.
                     </p>
                   </div>
 
-                  <div className="space-y-4 sm:space-y-6 flex-1">
-                    {/* Compact Grid for Basics */}
-                    <div className="grid sm:grid-cols-2 gap-4 sm:gap-6">
-                      <div className="space-y-1.5">
-                        <Label
-                          htmlFor="firstName"
-                          className="text-forest/80 font-black uppercase tracking-[0.2em] text-[10px] ml-1"
-                        >
-                          First Name <span className="text-primary">*</span>
-                        </Label>
-                        <Input
-                          id="firstName"
-                          name="firstName"
-                          autoComplete="given-name"
-                          required
-                          placeholder="Jane"
-                          className="h-12 rounded-2xl border border-border/80 bg-muted/30 px-5 text-base font-semibold text-foreground transition-all duration-300 placeholder:text-muted-foreground/60 shadow-sm hover:bg-muted/50 hover:border-border outline-none focus-visible:outline-none focus-visible:border-primary focus-visible:bg-white focus-visible:ring-[3px] focus-visible:ring-primary/20"
-                        />
-                      </div>
-                      <div className="space-y-2.5">
-                        <Label
-                          htmlFor="lastName"
-                          className="text-forest/80 font-black uppercase tracking-[0.2em] text-[10px] ml-1"
-                        >
-                          Last Name <span className="text-primary">*</span>
-                        </Label>
-                        <Input
-                          id="lastName"
-                          name="lastName"
-                          autoComplete="family-name"
-                          required
-                          placeholder="Smith"
-                          className="h-12 rounded-2xl border border-border/80 bg-muted/30 px-5 text-base font-semibold text-foreground transition-all duration-300 placeholder:text-muted-foreground/60 shadow-sm hover:bg-muted/50 hover:border-border outline-none focus-visible:outline-none focus-visible:border-primary focus-visible:bg-white focus-visible:ring-[3px] focus-visible:ring-primary/20"
-                        />
-                      </div>
-                    </div>
-
-                    <div className="grid sm:grid-cols-2 gap-5 sm:gap-8">
-                      <div className="space-y-2.5">
-                        <Label
-                          htmlFor="email"
-                          className="text-forest/80 font-black uppercase tracking-[0.2em] text-[10px] ml-1"
-                        >
-                          Email Address <span className="text-primary">*</span>
-                        </Label>
-                        <Input
-                          id="email"
-                          name="email"
-                          type="email"
-                          autoComplete="email"
-                          required
-                          placeholder="jane@example.com"
-                          className="h-12 rounded-2xl border border-border/80 bg-muted/30 px-5 text-base font-semibold text-foreground transition-all duration-300 placeholder:text-muted-foreground/60 shadow-sm hover:bg-muted/50 hover:border-border outline-none focus-visible:outline-none focus-visible:border-primary focus-visible:bg-white focus-visible:ring-[3px] focus-visible:ring-primary/20"
-                        />
-                      </div>
-                      <div className="space-y-2.5">
-                        <Label
-                          htmlFor="linkedin"
-                          className="text-forest/80 font-black uppercase tracking-[0.2em] text-[10px] ml-1"
-                        >
-                          LinkedIn / Portfolio
-                        </Label>
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+                    <Field id="firstName" label="First name" required>
+                      <Input
+                        id="firstName"
+                        name="firstName"
+                        autoComplete="given-name"
+                        required
+                        placeholder="Jane"
+                        className={FIELD}
+                      />
+                    </Field>
+                    <Field id="lastName" label="Last name" required>
+                      <Input
+                        id="lastName"
+                        name="lastName"
+                        autoComplete="family-name"
+                        required
+                        placeholder="Smith"
+                        className={FIELD}
+                      />
+                    </Field>
+                    <Field id="email" label="Email address" required>
+                      <Input
+                        id="email"
+                        name="email"
+                        type="email"
+                        autoComplete="email"
+                        required
+                        placeholder="jane@example.com"
+                        className={FIELD}
+                      />
+                    </Field>
+                    <Field id="phone" label="Phone" required>
+                      <Input
+                        id="phone"
+                        name="phone"
+                        type="tel"
+                        autoComplete="tel"
+                        required
+                        placeholder="+1 555 000 0000"
+                        className={FIELD}
+                      />
+                    </Field>
+                    <div className="sm:col-span-1 xl:col-span-2">
+                      <Field id="linkedin" label="LinkedIn / Portfolio">
                         <Input
                           id="linkedin"
                           name="linkedin"
                           type="url"
-                          placeholder="https://linkedin.com/in/..."
-                          className="h-12 rounded-2xl border border-border/80 bg-muted/30 px-5 text-base font-semibold text-foreground transition-all duration-300 placeholder:text-muted-foreground/60 shadow-sm hover:bg-muted/50 hover:border-border outline-none focus-visible:outline-none focus-visible:border-primary focus-visible:bg-white focus-visible:ring-[3px] focus-visible:ring-primary/20"
+                          placeholder="https://linkedin.com/in/…"
+                          className={FIELD}
                         />
-                      </div>
+                      </Field>
                     </div>
+                  </div>
 
-                    <div className="grid sm:grid-cols-2 gap-5 sm:gap-8">
-                      <div className="space-y-2.5">
-                        <Label
-                          htmlFor="phone"
-                          className="text-forest/80 font-black uppercase tracking-[0.2em] text-[10px] ml-1"
-                        >
-                          Phone <span className="text-primary">*</span>
-                        </Label>
-                        <Input
-                          id="phone"
-                          name="phone"
-                          type="tel"
-                          autoComplete="tel"
-                          required
-                          placeholder="+1 555 000 0000"
-                          className="h-12 rounded-2xl border border-border/80 bg-muted/30 px-5 text-base font-semibold text-foreground transition-all duration-300 placeholder:text-muted-foreground/60 shadow-sm hover:bg-muted/50 hover:border-border outline-none focus-visible:outline-none focus-visible:border-primary focus-visible:bg-white focus-visible:ring-[3px] focus-visible:ring-primary/20"
-                        />
-                      </div>
-                      <div className="space-y-2.5">
-                        <Label
-                          htmlFor="resumeUrl"
-                          className="text-forest/80 font-black uppercase tracking-[0.2em] text-[10px] ml-1"
-                        >
-                          Resume / CV Link{" "}
-                          <span className="text-primary">*</span>
-                        </Label>
-                        <Input
-                          id="resumeUrl"
-                          name="resumeUrl"
-                          type="url"
-                          required
-                          placeholder="Google Drive, Dropbox or OneDrive link"
-                          aria-describedby="resumeUrl-hint"
-                          className="h-12 rounded-2xl border border-border/80 bg-muted/30 px-5 text-base font-semibold text-foreground transition-all duration-300 placeholder:text-muted-foreground/60 shadow-sm hover:bg-muted/50 hover:border-border outline-none focus-visible:outline-none focus-visible:border-primary focus-visible:bg-white focus-visible:ring-[3px] focus-visible:ring-primary/20"
-                        />
-                        <p
-                          id="resumeUrl-hint"
-                          className="ml-1 text-[11px] font-semibold text-muted-foreground"
-                        >
-                          Make sure the link is viewable by anyone who has it.
-                        </p>
-                      </div>
-                    </div>
+                  <ResumeUploader
+                    mode={resumeMode}
+                    onModeChange={(v) => {
+                      setResumeMode(v);
+                      setResumeError("");
+                      setFormError("");
+                    }}
+                    file={resumeFile}
+                    onFileChange={(f) => {
+                      setResumeFile(f);
+                      if (f) setResumeError("");
+                    }}
+                    error={resumeError}
+                    inputClassName={FIELD}
+                  />
 
-                    <div className="space-y-1.5 pt-1">
-                      <Label
-                        htmlFor="whyGroot"
-                        className="text-forest/80 font-black uppercase tracking-[0.2em] text-[10px] ml-1"
-                      >
-                        Why Groot Analytics?{" "}
-                        <span className="text-primary">*</span>
-                      </Label>
+                  <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                    <Field id="whyGroot" label="Why Groot Analytics?" required>
                       <Textarea
                         id="whyGroot"
                         name="whyGroot"
                         required
-                        placeholder="A few short sentences on why Groot interests you..."
-                        className="h-20 sm:h-24 rounded-2xl border border-border/80 bg-muted/30 p-4 sm:p-5 text-base font-semibold text-foreground transition-all duration-300 placeholder:text-muted-foreground/60 shadow-sm hover:bg-muted/50 hover:border-border outline-none focus-visible:outline-none focus-visible:border-primary focus-visible:bg-white focus-visible:ring-[3px] focus-visible:ring-primary/20 resize-none"
+                        placeholder="A few short sentences on why Groot interests you…"
+                        className={`${FIELD} h-24 resize-none py-3 leading-relaxed`}
                       />
-                    </div>
-
-                    <div className="space-y-1.5 pt-1 pb-4">
-                      <Label
-                        htmlFor="dataProject"
-                        className="text-forest/80 font-black uppercase tracking-[0.2em] text-[10px] ml-1"
-                      >
-                        A Data Project You&apos;re Proud Of{" "}
-                        <span className="text-primary">*</span>
-                      </Label>
+                    </Field>
+                    <Field
+                      id="dataProject"
+                      label="A data project you're proud of"
+                      required
+                    >
                       <Textarea
                         id="dataProject"
                         name="dataProject"
                         required
-                        placeholder="Briefly describe a data puzzle, pipeline, or model you built."
-                        className="h-20 sm:h-24 rounded-2xl border border-border/80 bg-muted/30 p-4 sm:p-5 text-base font-semibold text-foreground transition-all duration-300 placeholder:text-muted-foreground/60 shadow-sm hover:bg-muted/50 hover:border-border outline-none focus-visible:outline-none focus-visible:border-primary focus-visible:bg-white focus-visible:ring-[3px] focus-visible:ring-primary/20 resize-none"
+                        placeholder="A pipeline, model or data puzzle you built…"
+                        className={`${FIELD} h-24 resize-none py-3 leading-relaxed`}
                       />
-                    </div>
+                    </Field>
                   </div>
 
                   {formError && (
                     <p
                       role="alert"
-                      className="mt-4 rounded-xl border border-destructive/30 bg-destructive/5 px-4 py-3 text-sm font-semibold text-destructive"
+                      className="rounded-xl border border-destructive/30 bg-destructive/5 px-4 py-3 text-sm font-semibold text-destructive"
                     >
                       {formError}
                     </p>
                   )}
 
-                  {/* Footer Area */}
-                  <div className="border-t-2 border-border/30 mt-6 pt-5 sm:pt-8 -mx-5 -mb-5 px-5 pb-5 sm:-mx-6 sm:-mb-6 sm:px-6 sm:pb-6 md:-mx-8 md:-mb-8 md:px-8 md:pb-8 lg:mx-0 lg:mb-0 lg:px-0 lg:pb-0 relative z-20">
+                  <div className="flex flex-col-reverse items-stretch gap-3 border-t border-forest/10 pt-4 sm:flex-row sm:items-center sm:justify-between">
+                    <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                      <Lock className="h-3.5 w-3.5 text-primary" />
+                      We only use your details for this application.
+                    </p>
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="w-full h-14 sm:h-16 rounded-2xl bg-forest text-forest-foreground font-black tracking-[0.25em] uppercase text-[12px] sm:text-[14px] transition-all duration-500 flex items-center justify-center shadow-[0_15px_40px_-10px_hsl(var(--forest)/0.4)] hover:shadow-[0_20px_50px_-10px_hsl(var(--forest)/0.6)] hover:-translate-y-1 hover:bg-forest/90 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:translate-y-0 disabled:shadow-none group overflow-hidden relative"
+                      className="group relative inline-flex h-12 items-center justify-center gap-2 overflow-hidden rounded-xl bg-gradient-to-r from-forest via-[#0a6b52] to-forest bg-[length:200%_100%] px-8 text-[15px] font-semibold text-white shadow-[0_12px_30px_-10px_hsl(var(--forest)/0.7)] ring-1 ring-inset ring-white/10 transition-all duration-500 hover:-translate-y-0.5 hover:bg-[position:100%_0] hover:shadow-[0_18px_40px_-12px_hsl(var(--forest)/0.8)] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
                     >
-                      <div className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:animate-[shimmer_1.5s_infinite]" />
-                      <span className="relative z-10 flex items-center">
-                        {isSubmitting ? (
-                          <>
-                            <Loader2 className="mr-3 h-6 w-6 animate-spin" />
-                            Submitting Application...
-                          </>
-                        ) : (
-                          "Send Application"
-                        )}
-                      </span>
+                      {isSubmitting ? (
+                        <>
+                          <Loader2 className="h-5 w-5 animate-spin" />
+                          Submitting…
+                        </>
+                      ) : (
+                        <>
+                          Send application
+                          <Send className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                        </>
+                      )}
                     </button>
                   </div>
                 </m.form>
@@ -452,5 +471,28 @@ export default function ApplicationModal({ isOpen, onClose, job }) {
         </div>
       </DialogContent>
     </Dialog>
+  );
+}
+
+/** Label + control + optional hint, styled like the contact form. */
+function Field({ id, label, required, hint, children }) {
+  return (
+    <div className="group space-y-1.5">
+      <Label
+        htmlFor={id}
+        className="ml-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground transition-colors group-focus-within:text-primary"
+      >
+        {label} {required && <span className="text-primary">*</span>}
+      </Label>
+      {children}
+      {hint && (
+        <p
+          id={`${id}-hint`}
+          className="ml-1 text-[11px] leading-snug text-muted-foreground"
+        >
+          {hint}
+        </p>
+      )}
+    </div>
   );
 }

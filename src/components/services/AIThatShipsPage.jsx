@@ -88,7 +88,7 @@ function IconBlock({
 function Hero({ hub }) {
   const proof = hub.caseStudy?.stats?.slice(0, 3) ?? [];
   return (
-    <section className="relative flex w-full flex-col border-y border-[#1b2b36] lg:min-h-[calc(100vh-80px)]">
+    <section className="relative flex w-full flex-col border-y border-[#1b2b36] lg:min-h-[calc(var(--fit-vh)-80px)]">
       <div className="relative flex w-full flex-1 flex-col overflow-hidden lg:flex-row">
         {/* Left: copy */}
         <div
@@ -114,7 +114,7 @@ function Hero({ hub }) {
 
           <div className="relative z-10 mx-auto w-full max-w-[850px] px-5 py-12 sm:px-6 lg:ml-auto lg:mr-0 lg:py-12 lg:pl-10 lg:pr-10 xl:pl-16 lg-short:py-8">
             <nav aria-label="Breadcrumb" className="mb-4 lg-short:mb-2">
-              <ol className="flex flex-wrap items-center gap-1.5 text-[12px] font-bold uppercase tracking-widest text-[#1b2b36]/60">
+              <ol className="flex flex-wrap items-center gap-1.5 text-[12px] font-bold uppercase tracking-widest text-[#1b2b36]/80">
                 <li>
                   <Link
                     href="/"
@@ -189,7 +189,7 @@ function Hero({ hub }) {
                     </span>
                   </div>
                 ))}
-                <span className="col-span-3 text-[10px] font-bold uppercase tracking-widest text-[#1b2b36]/50 sm:ml-auto sm:self-end">
+                <span className="col-span-3 text-[10px] font-bold uppercase tracking-widest text-[#1b2b36]/75 sm:ml-auto sm:self-end">
                   IT helpdesk AI · case study
                 </span>
               </div>
@@ -228,7 +228,7 @@ function Hero({ hub }) {
                   className="absolute -left-2 top-8 z-20 flex items-center gap-2 border-2 border-[#1b2b36] bg-[#A8D5BA] px-3 py-2 shadow-[4px_4px_0_0_#1b2b36] sm:-left-6 sm:top-12 sm:px-4"
                 >
                   <LockClosedIcon className="h-4 w-4 text-[#1b2b36]" />
-                  <span className="text-[9px] font-black uppercase tracking-widest text-[#1b2b36] sm:text-xs">
+                  <span className="text-[10px] font-black uppercase tracking-widest text-[#1b2b36] sm:text-xs">
                     Permission-aware
                   </span>
                 </motion.div>
@@ -239,7 +239,7 @@ function Hero({ hub }) {
                   className="absolute -right-2 bottom-8 z-20 flex items-center gap-2 border-2 border-[#1b2b36] bg-white px-3 py-2 shadow-[4px_4px_0_0_#1b2b36] sm:-right-6 sm:bottom-12 sm:px-4"
                 >
                   <RocketLaunchIcon className="h-4 w-4 text-emerald-600" />
-                  <span className="text-[9px] font-black uppercase tracking-widest text-[#1b2b36] sm:text-xs">
+                  <span className="text-[10px] font-black uppercase tracking-widest text-[#1b2b36] sm:text-xs">
                     Live in production
                   </span>
                 </motion.div>
@@ -279,7 +279,7 @@ const FAILURES = [
 function Problem({ hub }) {
   const { title, cards } = hub.situation;
   return (
-    <section className="relative flex flex-col justify-center border-t-8 border-[#1b2b36] bg-white py-16 lg:min-h-[calc(100vh-80px)] lg:py-12 lg-short:py-8">
+    <section className="relative flex flex-col justify-center border-t-8 border-[#1b2b36] bg-white py-16 lg:min-h-[calc(var(--fit-vh)-80px)] lg:py-12 lg-short:py-8">
       <div className={CONTAINER}>
         {/* Header row: heading left, intro right */}
         <div className="mb-10 grid grid-cols-1 gap-6 lg:mb-12 lg:grid-cols-12 lg:items-end lg-short:mb-7">
@@ -320,7 +320,7 @@ function Problem({ hub }) {
                     <f.icon className="h-7 w-7" />
                   </span>
                   <span
-                    className={`text-4xl font-black leading-none tracking-tighter ${f.dark ? "text-white/15" : "text-[#1b2b36]/10"}`}
+                    className={`text-4xl font-black leading-none tracking-tighter ${f.dark ? "text-white/60" : "text-[#1b2b36]/60"}`}
                   >
                     {String(i + 1).padStart(2, "0")}
                   </span>
@@ -392,7 +392,7 @@ function Pillars({ hub }) {
       <div className={CONTAINER}>
         <div className="mb-8 flex flex-col justify-between gap-5 border-b-4 border-emerald-700 pb-5 md:flex-row md:items-end">
           <div className="max-w-2xl">
-            <p className="mb-3 inline-block border border-emerald-700/30 bg-emerald-700/10 px-3 py-1.5 text-xs font-black uppercase tracking-[0.3em] text-emerald-700 lg:text-sm">
+            <p className="mb-3 inline-block border border-emerald-700/30 bg-emerald-700/10 px-3 py-1.5 text-xs font-black uppercase tracking-[0.3em] text-emerald-800 lg:text-sm">
               [ What&apos;s included ]
             </p>
             <h2 className={H2}>{title}</h2>
@@ -422,7 +422,7 @@ function Pillars({ hub }) {
                   />
                   <span
                     aria-hidden="true"
-                    className="font-mono text-[2.2rem] font-black leading-none tracking-tighter text-[#1b2b36]/[0.07]"
+                    className="font-mono text-[2.2rem] font-black leading-none tracking-tighter text-[#1b2b36]/60"
                   >
                     {it.code}
                   </span>
@@ -532,7 +532,7 @@ function ShipFlowVisual() {
                   {n.tag}
                 </span>
                 {n.live && (
-                  <span className="flex items-center gap-1 text-[10px] font-black uppercase tracking-widest text-emerald-600">
+                  <span className="flex items-center gap-1 text-[10px] font-black uppercase tracking-widest text-emerald-700">
                     <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500 motion-reduce:animate-none" />
                     Live
                   </span>
@@ -601,7 +601,7 @@ function Approach({ hub }) {
                   className={`flex flex-col p-6 lg:p-7 ${i > 0 ? "border-t-4 border-[#1b2b36] lg:border-l-4 lg:border-t-0" : ""}`}
                 >
                   <div className="mb-6 flex items-center justify-between">
-                    <span className="text-5xl font-black leading-none tracking-tighter text-[#1b2b36]/15">
+                    <span className="text-5xl font-black leading-none tracking-tighter text-[#1b2b36]/60">
                       {String(i + 1).padStart(2, "0")}
                     </span>
                     <IconBlock icon={Icon} bg={tones[i]} size="h-12 w-12" />

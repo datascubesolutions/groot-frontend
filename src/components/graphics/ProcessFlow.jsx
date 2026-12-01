@@ -39,7 +39,7 @@ export const ProcessFlow = () => {
             >
               {/* Connector arrow */}
               {index < steps.length - 1 && (
-                <div className="absolute -right-6 top-1/2 hidden -translate-y-1/2 text-muted-foreground/50 md:block">
+                <div className="absolute -right-6 top-1/2 hidden -translate-y-1/2 text-muted-foreground md:block">
                   →
                 </div>
               )}
@@ -50,7 +50,7 @@ export const ProcessFlow = () => {
                   className={`absolute -left-2 -top-2 z-10 flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold ${
                     step.color === "primary"
                       ? "bg-primary text-primary-foreground"
-                      : "bg-teal text-accent-foreground"
+                      : "bg-teal text-foreground"
                   }`}
                 >
                   {step.id}

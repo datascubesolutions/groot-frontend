@@ -55,7 +55,7 @@ const StrategyMockup = () => {
               <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-700">
                 Phase 01 • 90 Days
               </span>
-              <span className="text-[10px] text-slate-500 font-semibold">
+              <span className="text-[10px] text-slate-600 font-semibold">
                 100%
               </span>
             </div>
@@ -76,10 +76,10 @@ const StrategyMockup = () => {
           </div>
           <div className="flex-1 bg-white/60 border border-slate-100 shadow-sm rounded-lg p-3 transition-colors group-hover:bg-white group-hover:border-emerald-200">
             <div className="flex justify-between items-center mb-1">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-600">
                 Phase 02 • 180 Days
               </span>
-              <span className="text-[10px] text-slate-500 font-semibold">
+              <span className="text-[10px] text-slate-600 font-semibold">
                 In Progress
               </span>
             </div>
@@ -96,11 +96,11 @@ const StrategyMockup = () => {
           </div>
           <div className="flex-1 bg-slate-50/50 border border-slate-100 rounded-lg p-3">
             <div className="flex justify-between items-center mb-1">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-600">
                 Phase 03 • 12 Months
               </span>
             </div>
-            <div className="text-sm font-semibold text-slate-500">
+            <div className="text-sm font-semibold text-slate-600">
               Advanced Analytics
             </div>
           </div>
@@ -123,7 +123,7 @@ const StrategyMockup = () => {
 
 export default function CTASection() {
   return (
-    <section className="relative flex flex-col justify-center overflow-hidden bg-[#f0f7f4] py-16 lg:py-20 lg:min-h-[calc(100vh-80px)]">
+    <section className="relative flex flex-col justify-center overflow-hidden bg-[#f0f7f4] py-16 lg:py-20 lg:min-h-[calc(var(--fit-vh)-80px)]">
       {/* Subtle grid pattern */}
       <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#80808010_1px,transparent_1px),linear-gradient(to_bottom,#80808010_1px,transparent_1px)] bg-[size:40px_40px]" />
 

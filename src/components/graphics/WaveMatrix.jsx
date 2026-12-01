@@ -87,7 +87,7 @@ export const WaveMatrix = () => {
                         }`}
                       />
                       <div className="absolute inset-0 flex items-center justify-center">
-                        <span className="text-xs text-muted-foreground">
+                        <span className="text-xs text-foreground/80">
                           Add Matrix +
                         </span>
                       </div>

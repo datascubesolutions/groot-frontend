@@ -25,7 +25,7 @@ const fadeIn = {
 };
 
 const SECTION =
-  "relative flex flex-col justify-center py-14 lg:min-h-[calc(100vh-80px)] lg:py-10 lg-short:py-6";
+  "relative flex flex-col justify-center py-14 lg:min-h-[calc(var(--fit-vh)-80px)] lg:py-10 lg-short:py-6";
 const CONTAINER =
   "container relative z-10 mx-auto w-full max-w-[1320px] px-5 sm:px-8";
 const EYEBROW =
@@ -41,7 +41,7 @@ const SECONDARY_BTN =
 
 function BlueprintVisual() {
   return (
-    <div className="relative aspect-square w-full max-w-[min(360px,calc(100vh-300px))] border-[3px] border-foreground bg-card shadow-[10px_10px_0_0_hsl(var(--emerald-600)/0.2)]">
+    <div className="relative aspect-square w-full max-w-[min(360px,calc(var(--fit-vh)-300px))] border-[3px] border-foreground bg-card shadow-[10px_10px_0_0_hsl(var(--emerald-600)/0.2)]">
       <Image
         src="/fabric_foundation_blueprint.png"
         alt=""

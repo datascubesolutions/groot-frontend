@@ -11,7 +11,7 @@ const EnterpriseHeroSection = () => {
       </div>
 
       <div className="container relative z-10 mx-auto px-6">
-        <div className="flex min-h-[calc(100vh-5rem)] flex-col items-center justify-between gap-12 py-20 md:py-24 lg:flex-row">
+        <div className="flex min-h-[calc(var(--fit-vh)-5rem)] flex-col items-center justify-between gap-12 py-20 md:py-24 lg:flex-row">
           {/* Content */}
           <div className="max-w-2xl flex-1">
             <div className="section-label animate-fade-in mb-6">

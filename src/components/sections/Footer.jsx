@@ -39,11 +39,11 @@ export function Footer() {
   return (
     <footer className="bg-charcoal py-12 text-birch md:py-16">
       <div className="container mx-auto px-6 sm:px-8 lg:px-12">
-        <div className="mb-12 grid items-start gap-12 md:mb-16 md:grid-cols-2 md:gap-16 lg:grid-cols-5">
+        <div className="mb-12 grid items-start gap-12 md:mb-16 xl:grid-cols-[minmax(0,1fr)_auto] xl:gap-16">
           {/* Brand — top-aligned with Services / Company / Resources headings */}
-          <div className="min-w-0 lg:col-span-2">
+          <div className="min-w-0">
             <ScrollReveal>
-              <div className="mb-3 flex items-start">
+              <div className="mb-5 flex items-start">
                 <GrootLogoLight />
               </div>
               <p className="mb-6 max-w-sm text-birch/70 md:mb-8">
@@ -80,86 +80,88 @@ export function Footer() {
             </ScrollReveal>
           </div>
 
-          {/* Links */}
-          <div className="min-w-0">
-            <ScrollReveal delay={0.1}>
-              <h4 className="mb-4 font-semibold md:mb-5">Services</h4>
-              <ul className="space-y-3">
-                {FOOTER_LINKS.services.map((link) => {
-                  const Icon = FOOTER_ICONS[link.label];
-                  return (
-                    <li key={link.label}>
-                      <Link
-                        href={link.href}
-                        className="group flex items-center gap-2 text-birch/70 transition-all hover:translate-x-1 hover:text-primary-bright"
-                      >
-                        {Icon && (
-                          <Icon
-                            size={16}
-                            className="text-primary-bright/70 transition-colors group-hover:text-primary-bright"
-                          />
-                        )}
-                        <span>{link.label}</span>
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
-            </ScrollReveal>
-          </div>
+          {/* Links — one container, one gap, so spacing between columns is equal */}
+          <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:w-fit sm:grid-cols-3 sm:gap-x-16 xl:gap-x-20">
+            <div className="col-span-2 min-w-0 sm:col-span-1">
+              <ScrollReveal delay={0.1}>
+                <h4 className="mb-4 font-semibold md:mb-5">Services</h4>
+                <ul className="space-y-3">
+                  {FOOTER_LINKS.services.map((link) => {
+                    const Icon = FOOTER_ICONS[link.label];
+                    return (
+                      <li key={link.label}>
+                        <Link
+                          href={link.href}
+                          className="group flex items-start gap-2 text-birch/70 transition-all hover:translate-x-1 hover:text-primary-bright sm:whitespace-nowrap"
+                        >
+                          {Icon && (
+                            <Icon
+                              size={16}
+                              className="mt-1 shrink-0 text-primary-bright/70 transition-colors group-hover:text-primary-bright"
+                            />
+                          )}
+                          <span>{link.label}</span>
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </ScrollReveal>
+            </div>
 
-          <div className="min-w-0">
-            <ScrollReveal delay={0.2}>
-              <h4 className="mb-4 font-semibold md:mb-5">Company</h4>
-              <ul className="space-y-3">
-                {FOOTER_LINKS.company.map((link) => {
-                  const Icon = FOOTER_ICONS[link.label];
-                  return (
-                    <li key={link.label}>
-                      <Link
-                        href={link.href}
-                        className="group flex items-center gap-2 text-birch/70 transition-all hover:translate-x-1 hover:text-primary-bright"
-                      >
-                        {Icon && (
-                          <Icon
-                            size={16}
-                            className="text-primary-bright/70 transition-colors group-hover:text-primary-bright"
-                          />
-                        )}
-                        <span>{link.label}</span>
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
-            </ScrollReveal>
-          </div>
+            <div className="min-w-0">
+              <ScrollReveal delay={0.2}>
+                <h4 className="mb-4 font-semibold md:mb-5">Company</h4>
+                <ul className="space-y-3">
+                  {FOOTER_LINKS.company.map((link) => {
+                    const Icon = FOOTER_ICONS[link.label];
+                    return (
+                      <li key={link.label}>
+                        <Link
+                          href={link.href}
+                          className="group flex items-start gap-2 text-birch/70 transition-all hover:translate-x-1 hover:text-primary-bright sm:whitespace-nowrap"
+                        >
+                          {Icon && (
+                            <Icon
+                              size={16}
+                              className="mt-1 shrink-0 text-primary-bright/70 transition-colors group-hover:text-primary-bright"
+                            />
+                          )}
+                          <span>{link.label}</span>
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </ScrollReveal>
+            </div>
 
-          <div className="min-w-0">
-            <ScrollReveal delay={0.3}>
-              <h4 className="mb-4 font-semibold md:mb-5">Resources</h4>
-              <ul className="space-y-3">
-                {FOOTER_LINKS.resources.map((link) => {
-                  const Icon = FOOTER_ICONS[link.label];
-                  return (
-                    <li key={link.label}>
-                      <Link
-                        href={link.href}
-                        className="group flex items-center gap-2 text-birch/70 transition-all hover:translate-x-1 hover:text-primary-bright"
-                      >
-                        {Icon && (
-                          <Icon
-                            size={16}
-                            className="text-primary-bright/70 transition-colors group-hover:text-primary-bright"
-                          />
-                        )}
-                        <span>{link.label}</span>
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
-            </ScrollReveal>
+            <div className="min-w-0">
+              <ScrollReveal delay={0.3}>
+                <h4 className="mb-4 font-semibold md:mb-5">Resources</h4>
+                <ul className="space-y-3">
+                  {FOOTER_LINKS.resources.map((link) => {
+                    const Icon = FOOTER_ICONS[link.label];
+                    return (
+                      <li key={link.label}>
+                        <Link
+                          href={link.href}
+                          className="group flex items-start gap-2 text-birch/70 transition-all hover:translate-x-1 hover:text-primary-bright sm:whitespace-nowrap"
+                        >
+                          {Icon && (
+                            <Icon
+                              size={16}
+                              className="mt-1 shrink-0 text-primary-bright/70 transition-colors group-hover:text-primary-bright"
+                            />
+                          )}
+                          <span>{link.label}</span>
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </ScrollReveal>
+            </div>
           </div>
         </div>
 
@@ -173,13 +175,13 @@ export function Footer() {
             <div className="flex gap-6 text-sm text-birch/60">
               <Link
                 href="/privacy"
-                className="transition-colors hover:text-primary-bright"
+                className="inline-flex items-center transition-colors hover:text-primary-bright"
               >
                 Privacy Policy
               </Link>
               <Link
                 href="/terms"
-                className="transition-colors hover:text-primary-bright"
+                className="inline-flex items-center transition-colors hover:text-primary-bright"
               >
                 Terms of Service
               </Link>
@@ -191,14 +193,14 @@ export function Footer() {
   );
 }
 
-/** Footer mark: larger than column titles but still `object-contain` + max-width so it stays crisp; grid uses `items-start` so columns stay top-aligned. */
+/** Footer mark: uses a tightly cropped copy of the logo so its left edge lines up with the footer text (the original SVG has ~33% blank padding on the left). */
 const GrootLogoLight = () => (
   <Image
-    src="/svg/logo.svg"
+    src="/svg/logo-tight.svg"
     alt="Groot Analytics Logo"
-    width={500}
-    height={180}
-    className="block h-16 w-auto max-w-[min(100%,19rem)] object-contain object-left opacity-100 brightness-0 invert sm:h-[4.5rem] sm:max-w-[min(100%,21rem)] md:h-20 md:max-w-[min(100%,24rem)] lg:h-24"
+    width={126}
+    height={50}
+    className="block h-9 w-auto object-contain object-left brightness-0 invert md:h-10"
   />
 );
 

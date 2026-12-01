@@ -11,7 +11,6 @@ import { siteConfig } from "@/config/site.config";
 import { METADATA } from "@/lib/constants";
 import { env } from "@/lib/env";
 import { Plus_Jakarta_Sans } from "next/font/google";
-import { Toaster } from "sonner";
 import "./accessibility.css";
 import "./globals.css";
 
@@ -115,7 +114,7 @@ export const viewport = {
 };
 
 import { PublicLayoutWrapper } from "@/components/layout/PublicLayoutWrapper";
-import { CookieConsent } from "@/components/ui";
+import DeferredGlobals from "@/components/layout/DeferredGlobals";
 import GoogleAnalytics from "@/components/analytics/GoogleAnalytics";
 import ScrollTracker from "@/components/analytics/ScrollTracker";
 import { Suspense } from "react";
@@ -151,8 +150,7 @@ export default function RootLayout({ children }) {
             </PublicLayoutWrapper>
           </div>
         </ErrorBoundary>
-        <Toaster position="top-right" richColors theme="dark" />
-        <CookieConsent />
+        <DeferredGlobals />
       </body>
     </html>
   );

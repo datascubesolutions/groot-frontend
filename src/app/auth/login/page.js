@@ -119,7 +119,7 @@ export default function LoginPage() {
         </div>
 
         {/* Footer Links - Inline (Spread) */}
-        <div className="absolute bottom-12 z-10 flex w-full justify-between px-12 text-xs font-medium uppercase tracking-widest text-gray-500">
+        <div className="absolute bottom-12 z-10 flex w-full justify-between px-12 text-xs font-medium uppercase tracking-widest text-gray-400">
           <span>© 2026 Groot Analytics</span>
           <div className="flex gap-6">
             <Link
@@ -260,7 +260,7 @@ export default function LoginPage() {
                 <span className="w-full border-t border-white/10" />
               </div>
               <div className="relative flex justify-center text-xs uppercase">
-                <span className="bg-[#0E1517] bg-transparent px-2 text-gray-500">
+                <span className="bg-[#0E1517] bg-transparent px-2 text-gray-400">
                   Or continue with
                 </span>
                 {/* Small hack for the bg color of "Or continue with" text to match container, but since container is glass, transparent is better, or just text-shadow */}

@@ -19,9 +19,12 @@ import {
   Calendar,
   CheckCircle2,
   Download,
+  Loader2,
+  Lock,
   Mail,
   TrendingUp,
 } from "lucide-react";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 // Question weights
@@ -276,7 +279,7 @@ const ScoreGauge = ({ score }) => {
   );
 };
 
-export function QuizFlow({ onComplete }) {
+export function QuizFlow({ onComplete, layout = "modal", onStepChange }) {
   const [step, setStep] = useState("intro"); // intro, questions, email, results
   const [currentQIndex, setCurrentQIndex] = useState(0);
   const [answers, setAnswers] = useState({});
@@ -293,6 +296,10 @@ export function QuizFlow({ onComplete }) {
     },
     []
   );
+
+  useEffect(() => {
+    onStepChange?.(step);
+  }, [step, onStepChange]);
 
   const currentQuestion = QUIZ_DATA[currentQIndex];
   const progress = ((currentQIndex + 1) / QUIZ_DATA.length) * 100;
@@ -603,92 +610,193 @@ export function QuizFlow({ onComplete }) {
     </div>
   );
 
+  const handleBackFromEmail = () => {
+    setShowNextStep(true);
+    setCurrentQIndex(QUIZ_DATA.length - 1);
+    setStep("questions");
+  };
+
   const renderEmailCapture = () => (
-    <div className="py-8 text-center">
-      <motion.div
-        initial={{ scale: 0.9 }}
-        animate={{ scale: 1 }}
-        transition={{ type: "spring", stiffness: 200, damping: 20 }}
-        className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-forest/5"
-      >
-        <Mail className="h-10 w-10 text-forest" />
-      </motion.div>
-
-      <motion.h2
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.2 }}
-        className="mb-3 text-3xl font-bold text-foreground"
-      >
-        Almost there!
-      </motion.h2>
-
-      <motion.p
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.3 }}
-        className="mx-auto mb-8 max-w-sm text-base text-muted-foreground"
-      >
-        Where should we send your results and personalized roadmap?
-      </motion.p>
-
-      <form onSubmit={handleEmailSubmit} className="mx-auto max-w-sm space-y-6">
-        <div className="space-y-2 text-left">
-          <Label
-            htmlFor="email"
-            className="ml-1 text-sm font-bold text-foreground/80"
-          >
-            Work Email
-          </Label>
-          <div className="relative">
-            <Input
-              id="email"
-              type="email"
-              placeholder="name@company.com"
-              required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="h-12 border-border pl-11 focus:border-forest focus:ring-forest/20"
-            />
-            <Mail className="absolute left-3.5 top-3.5 h-5 w-5 text-muted-foreground/70" />
+    <div className="py-1">
+      {/* Top bar: back + progress */}
+      <div className="mb-5 flex items-center justify-between gap-3">
+        <button
+          type="button"
+          onClick={handleBackFromEmail}
+          className="inline-flex items-center gap-1.5 text-sm font-semibold text-muted-foreground transition-colors hover:text-foreground"
+        >
+          <ArrowLeft className="h-4 w-4" />
+          Back
+        </button>
+        <div className="flex items-center gap-2.5">
+          <span className="text-[11px] font-bold uppercase tracking-widest text-forest">
+            {QUIZ_DATA.length}/{QUIZ_DATA.length} done
+          </span>
+          <div className="flex gap-1" aria-hidden>
+            {QUIZ_DATA.map((q, i) => (
+              <motion.span
+                key={q.id}
+                initial={{ scaleY: 0 }}
+                animate={{ scaleY: 1 }}
+                transition={{ delay: 0.04 * i }}
+                className="h-2 w-3 border-[1.5px] border-foreground bg-forest sm:w-4"
+              />
+            ))}
           </div>
         </div>
+      </div>
 
-        <div className="flex items-start gap-3 rounded-xl border border-border/60 bg-muted/30 p-4 text-left">
-          <input
-            type="checkbox"
-            id="sendPdf"
-            checked={sendPdf}
-            onChange={(e) => setSendPdf(e.target.checked)}
-            className="mt-1 h-5 w-5 rounded border-slate-300 text-forest focus:ring-forest"
-          />
-          <Label
-            htmlFor="sendPdf"
-            className="cursor-pointer select-none text-muted-foreground"
-          >
-            <span className="block text-sm font-bold text-foreground">
-              Send me the AI Roadmap PDF
-            </span>
-            <span className="text-xs text-muted-foreground">
-              Includes our 2026 data strategy guide.
-            </span>
-          </Label>
-        </div>
-
-        <Button
-          type="submit"
-          disabled={isSubmitting}
-          size="lg"
-          className="w-full rounded-xl bg-forest py-6 text-lg font-bold text-white shadow-xl shadow-forest/20 transition-all hover:-translate-y-0.5 hover:bg-forest/90"
-        >
-          {isSubmitting ? "Calculating Score..." : "Get My Score"}
-          {!isSubmitting && <ArrowRight className="ml-2 h-5 w-5" />}
-        </Button>
-
-        <p className="flex items-center justify-center gap-1 text-xs text-muted-foreground/70">
-          <CheckCircle2 className="h-3 w-3" /> No spam, we promise.
+      <motion.div
+        initial={{ opacity: 0, y: 8 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="mb-5"
+      >
+        <h2 className="text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
+          Almost there!
+        </h2>
+        <p className="mt-1.5 text-[15px] leading-relaxed text-muted-foreground">
+          Your score is ready. Tell us where to send it, with a roadmap built
+          on your answers.
         </p>
-      </form>
+      </motion.div>
+
+      <div className="grid gap-5 sm:grid-cols-[0.9fr_1.1fr] sm:items-stretch">
+        {/* Locked score teaser */}
+        <motion.div
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.08 }}
+          className="flex flex-col border-[3px] border-foreground bg-card p-4 shadow-[5px_5px_0_0_hsl(var(--forest))]"
+        >
+          <div className="flex items-center justify-between">
+            <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-muted-foreground">
+              Readiness score
+            </span>
+            <span className="inline-flex items-center gap-1 border-2 border-foreground bg-muted px-1.5 py-0.5 text-[10px] font-bold uppercase text-foreground">
+              <Lock className="h-3 w-3" /> Locked
+            </span>
+          </div>
+          <div className="mt-2 flex items-baseline gap-1">
+            <span
+              aria-hidden
+              className="select-none text-4xl font-black tabular-nums leading-none text-foreground blur-[6px]"
+            >
+              72
+            </span>
+            <span className="text-base font-semibold text-muted-foreground">
+              /100
+            </span>
+          </div>
+          <div className="mt-3 h-2.5 w-full border-2 border-foreground bg-muted">
+            <div className="h-full w-2/3 bg-forest/60 blur-[2px]" />
+          </div>
+          <ul className="mt-4 hidden space-y-2 sm:block">
+            {[
+              "Your maturity stage",
+              "The 3 gaps holding you back",
+              "Where to start first",
+            ].map((t) => (
+              <li
+                key={t}
+                className="flex items-start gap-2 text-[13px] font-medium leading-snug text-foreground/85"
+              >
+                <TrendingUp className="mt-0.5 h-3.5 w-3.5 shrink-0 text-forest" />
+                {t}
+              </li>
+            ))}
+          </ul>
+        </motion.div>
+
+        {/* Form */}
+        <motion.form
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.16 }}
+          onSubmit={handleEmailSubmit}
+          className="flex flex-col gap-3.5"
+        >
+          <div>
+            <Label
+              htmlFor="quiz-email"
+              className="mb-1.5 block text-sm font-bold text-foreground"
+            >
+              Work email
+            </Label>
+            <div className="group relative">
+              <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-muted-foreground transition-colors group-focus-within:text-forest" />
+              <Input
+                id="quiz-email"
+                type="email"
+                autoComplete="email"
+                placeholder="name@company.com"
+                required
+                autoFocus
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="h-12 rounded-none border-2 border-foreground bg-card pl-11 text-base text-foreground caret-forest shadow-[3px_3px_0_0_hsl(var(--foreground))] transition-all placeholder:text-muted-foreground/80 focus-visible:border-forest focus-visible:shadow-[4px_4px_0_0_hsl(var(--forest))] focus-visible:ring-0"
+              />
+            </div>
+          </div>
+
+          <label
+            htmlFor="sendPdf"
+            className={cn(
+              "flex cursor-pointer select-none items-center gap-3 border-2 px-3 py-2.5 transition-colors",
+              sendPdf
+                ? "border-forest bg-forest/5"
+                : "border-foreground/30 bg-card hover:border-foreground"
+            )}
+          >
+            <input
+              type="checkbox"
+              id="sendPdf"
+              checked={sendPdf}
+              onChange={(e) => setSendPdf(e.target.checked)}
+              className="peer sr-only"
+            />
+            <span
+              className={cn(
+                "flex h-5 w-5 shrink-0 items-center justify-center border-2 transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-forest peer-focus-visible:ring-offset-2",
+                sendPdf ? "border-forest bg-forest" : "border-foreground bg-card"
+              )}
+            >
+              {sendPdf && (
+                <CheckCircle2 className="h-3.5 w-3.5 text-white" strokeWidth={3} />
+              )}
+            </span>
+            <span className="min-w-0">
+              <span className="block text-sm font-bold leading-tight text-foreground">
+                Also send the AI Roadmap PDF
+              </span>
+              <span className="block text-xs text-muted-foreground">
+                Includes our 2026 data strategy guide
+              </span>
+            </span>
+          </label>
+
+          <Button
+            type="submit"
+            disabled={isSubmitting}
+            className="mt-auto h-12 w-full rounded-none border-2 border-foreground bg-forest text-base font-bold text-white shadow-[3px_3px_0_0_hsl(var(--foreground))] transition-all hover:-translate-y-0.5 hover:bg-forest hover:shadow-[5px_5px_0_0_hsl(var(--foreground))] active:translate-y-0 active:shadow-[1px_1px_0_0_hsl(var(--foreground))] disabled:opacity-80"
+          >
+            {isSubmitting ? (
+              <>
+                <Loader2 className="mr-2 h-5 w-5 animate-spin" />
+                Calculating score…
+              </>
+            ) : (
+              <>
+                Reveal my score
+                <ArrowRight className="ml-2 h-5 w-5" />
+              </>
+            )}
+          </Button>
+
+          <p className="flex items-center justify-center gap-1.5 text-xs text-muted-foreground">
+            <Lock className="h-3 w-3" /> No spam. One email with your results.
+          </p>
+        </motion.form>
+      </div>
     </div>
   );
 
@@ -697,6 +805,7 @@ export function QuizFlow({ onComplete }) {
       return {
         stage: "Foundation Gap",
         bucket: "Fabric-Ready Foundation",
+        href: "/microsoft/fabric",
         description:
           "Your data platform needs work before you can drive reliable insights or enable AI. You're not alone — most companies we work with start here.",
         issues: [
@@ -715,6 +824,7 @@ export function QuizFlow({ onComplete }) {
       return {
         stage: "Decision Gap",
         bucket: "Decision Intelligence Engine",
+        href: "/microsoft/power-bi",
         description:
           "You have a foundation, but you're not getting the insights and trust you need from your data. Leadership is still making decisions on gut feel.",
         issues: [
@@ -733,6 +843,7 @@ export function QuizFlow({ onComplete }) {
       return {
         stage: "AI Ready",
         bucket: "Production-Grade AI Foundry",
+        href: "/microsoft/ai-foundry",
         description:
           "Your foundation is solid — you're ahead of most. Now it's time to accelerate AI initiatives and get pilots into production.",
         issues: [
@@ -752,166 +863,156 @@ export function QuizFlow({ onComplete }) {
 
   const renderResults = () => {
     const rec = getRecommendation(score);
+    // On the full page there's room to lay the results out side by side so
+    // they fit one screen; in the popup they stay stacked.
+    const wide = layout === "page";
     return (
-      <div className="py-2 sm:py-6">
-        {/* Score Section */}
+      <div
+        className={cn(
+          "grid gap-6 py-1",
+          wide && "lg:grid-cols-[280px_1fr] lg:items-center lg:gap-10"
+        )}
+      >
+        {/* Score column */}
         <motion.div
-          className="relative mb-10 text-center"
+          className="flex flex-col items-center text-center"
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.5 }}
         >
-          <ScoreGauge score={score} />
-
+          <div className="w-full max-w-[280px]">
+            <ScoreGauge score={score} />
+          </div>
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.8 }}
-            className="mt-6 flex justify-center"
+            className="mt-4"
           >
             <div
               className={cn(
-                "inline-flex items-center gap-2.5 rounded-full border bg-opacity-70 px-5 py-2 text-base font-bold tracking-wide shadow-sm backdrop-blur-sm",
+                "inline-flex items-center gap-2 border-2 border-foreground px-4 py-1.5 text-sm font-bold tracking-wide",
                 rec.bgColor,
-                rec.borderColor,
                 rec.color
               )}
             >
               <span
-                className={cn(
-                  "h-2.5 w-2.5 rounded-full shadow-inner",
-                  rec.progressColor
-                )}
+                className={cn("h-2.5 w-2.5 rounded-full", rec.progressColor)}
               />
               {rec.stage}
             </div>
           </motion.div>
+          <p className="mt-4 text-xs text-muted-foreground">
+            Full analysis sent to{" "}
+            <span className="break-all font-bold text-foreground">{email}</span>
+          </p>
         </motion.div>
 
-        {/* Breakdown Card */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4 }}
-          className={cn(
-            "relative mb-8 overflow-hidden rounded-3xl border p-6 shadow-lg sm:p-8",
-            rec.bgColor,
-            rec.borderColor
-          )}
-        >
-          {/* Subtle pattern background */}
-          <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(0,0,0,0.02)_1px,transparent_1px),linear-gradient(to_bottom,rgba(0,0,0,0.02)_1px,transparent_1px)] bg-[size:32px_32px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]" />
-
-          <div className="relative z-10">
-            <h4 className="mb-4 flex items-center gap-2 text-lg font-bold text-foreground">
-              <span className="inline-block h-6 w-1 rounded-full bg-slate-900" />
+        {/* Details column */}
+        <div className="flex min-w-0 flex-col gap-4">
+          {/* Overview */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.3 }}
+            className="border-[3px] border-foreground bg-card p-4 sm:p-5"
+          >
+            <h4 className="mb-2 flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-foreground">
+              <span className="inline-block h-4 w-1 bg-forest" />
               Overview
             </h4>
-            <p className="mb-6 text-lg font-medium leading-relaxed text-foreground/80">
+            <p className="text-[15px] font-medium leading-relaxed text-foreground/80">
               {rec.description}
             </p>
-
-            <div className="rounded-2xl border border-white/50 bg-card/60 p-5 shadow-sm backdrop-blur-md">
-              <h4 className="mb-4 text-xs font-bold uppercase tracking-widest text-foreground opacity-80">
-                Key Improvements Required:
-              </h4>
-              <ul className="grid gap-3 sm:grid-cols-2">
-                {rec.issues.map((issue, i) => (
+            <div className="mt-4 border-t border-foreground/10 pt-3">
+              <h5 className="mb-2 text-[11px] font-bold uppercase tracking-widest text-muted-foreground">
+                Key improvements required
+              </h5>
+              <ul className="grid gap-2 sm:grid-cols-3">
+                {rec.issues.map((issue) => (
                   <li
-                    key={i}
-                    className="flex items-start gap-3 font-medium text-foreground/80"
+                    key={issue}
+                    className="flex items-start gap-2 text-sm font-semibold leading-snug text-foreground/85"
                   >
                     <CheckCircle2
-                      className={cn("mt-0.5 h-5 w-5 shrink-0", rec.color)}
+                      className={cn("mt-0.5 h-4 w-4 shrink-0", rec.color)}
                     />
                     {issue}
                   </li>
                 ))}
               </ul>
             </div>
-          </div>
-        </motion.div>
+          </motion.div>
 
-        {/* Recommendation Card */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.6 }}
-          className="group relative mb-8 overflow-hidden rounded-3xl bg-slate-900 p-6 text-white shadow-2xl ring-1 ring-border/50 sm:p-8"
-        >
-          {/* Animated Gradient Background */}
-          <div className="absolute inset-0 z-0 bg-gradient-to-br from-slate-900 via-forest to-slate-900" />
-          <div className="absolute right-0 top-0 p-8 opacity-10 transition-opacity duration-500 group-hover:opacity-20">
-            <TrendingUp size={140} />
-          </div>
-
-          <div className="relative z-10">
-            <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-start">
-              <div>
-                <h4 className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-emerald-400">
-                  <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" />
-                  Recommended Starting Point
+          {/* Recommendation */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.45 }}
+            className="relative overflow-hidden border-[3px] border-foreground bg-gradient-to-br from-slate-900 via-forest to-slate-900 p-4 text-white shadow-[6px_6px_0_0_hsl(var(--forest))] sm:p-5"
+          >
+            <TrendingUp
+              size={110}
+              className="pointer-events-none absolute -right-3 -top-3 opacity-10"
+            />
+            <div className="relative z-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+              <div className="min-w-0">
+                <h4 className="mb-1.5 flex items-center gap-2 text-[11px] font-bold uppercase tracking-widest text-emerald-400">
+                  <span className="h-2 w-2 rounded-full bg-emerald-400" />
+                  Recommended starting point
                 </h4>
-                <h3 className="mb-3 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+                <h3 className="mb-1.5 text-xl font-bold tracking-tight text-white sm:text-2xl">
                   {rec.bucket}
                 </h3>
-                <p className="mb-6 max-w-lg text-lg leading-relaxed text-slate-300 sm:mb-0">
+                <p className="text-sm leading-relaxed text-slate-300">
                   {rec.solution}
                 </p>
               </div>
-
-              <div className="w-full shrink-0 sm:w-auto">
-                <Button
-                  className="h-auto w-full rounded-xl bg-white px-4 py-4 text-sm font-bold text-forest shadow-lg transition-all hover:scale-105 hover:bg-forest/5 hover:text-forest/90 sm:w-auto sm:px-8 sm:py-6 sm:text-base"
-                  onClick={() =>
-                    (window.location.href =
-                      "/services/define-your-roadmap/maturity-assessment")
-                  }
-                >
-                  <span>Explore Solution</span>{" "}
-                  <ArrowRight className="ml-2 h-4 w-4 shrink-0 sm:h-5 sm:w-5" />
-                </Button>
-              </div>
+              <Link
+                href={rec.href}
+                className="inline-flex shrink-0 items-center justify-center gap-2 border-2 border-white bg-white px-5 py-3 text-sm font-bold text-forest transition-transform hover:-translate-y-0.5"
+              >
+                Explore solution
+                <ArrowRight className="h-4 w-4" />
+              </Link>
             </div>
-          </div>
-        </motion.div>
+          </motion.div>
 
-        {/* Action Buttons */}
-        <motion.div
-          className="mb-8 flex flex-col gap-4 sm:flex-row"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.8 }}
-        >
-          <a
-            href="/ai-roadmap.pdf"
-            download="Groot_Data_AI_Roadmap.pdf"
-            className="flex h-auto flex-1 items-center justify-center whitespace-normal break-words rounded-xl bg-forest py-4 text-center text-sm font-bold text-white shadow-xl shadow-forest/20 transition-all hover:-translate-y-1 hover:bg-forest hover:shadow-forest/40 sm:text-lg"
+          {/* Actions */}
+          <motion.div
+            className="grid gap-3 sm:grid-cols-2"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.6 }}
           >
-            <Download className="mr-2 h-5 w-5 shrink-0 sm:h-6 sm:w-6" />
-            <span>Download AI Roadmap</span>
-          </a>
-          <Button
-            variant="outline"
-            className="h-auto flex-1 whitespace-normal break-words rounded-xl border-2 border-border py-4 text-center text-sm font-bold text-foreground/80 transition-all hover:border-slate-300 hover:bg-muted/50 sm:text-lg"
-          >
-            <Calendar className="mr-2 h-5 w-5 shrink-0 sm:h-6 sm:w-6" />
-            <span>Book a 30-min Call</span>
-          </Button>
-        </motion.div>
-
-        <div className="border-t border-border/60 pt-6 text-center">
-          <p className="text-sm text-muted-foreground/70">
-            Full analysis sent to{" "}
-            <span className="font-bold text-foreground">{email}</span>
-          </p>
+            <a
+              href="/ai-roadmap.pdf"
+              download="Groot_Data_AI_Roadmap.pdf"
+              className="flex items-center justify-center gap-2 border-2 border-foreground bg-forest px-4 py-3 text-sm font-bold text-white shadow-[3px_3px_0_0_hsl(var(--foreground))] transition-all hover:-translate-y-0.5 hover:shadow-[5px_5px_0_0_hsl(var(--foreground))] sm:text-base"
+            >
+              <Download className="h-5 w-5 shrink-0" />
+              Download AI Roadmap
+            </a>
+            <Link
+              href="/contact"
+              className="flex items-center justify-center gap-2 border-2 border-foreground bg-card px-4 py-3 text-sm font-bold text-foreground shadow-[3px_3px_0_0_hsl(var(--foreground))] transition-all hover:-translate-y-0.5 hover:shadow-[5px_5px_0_0_hsl(var(--foreground))] sm:text-base"
+            >
+              <Calendar className="h-5 w-5 shrink-0" />
+              Book a 30-min call
+            </Link>
+          </motion.div>
         </div>
       </div>
     );
   };
 
   return (
-    <div className="mx-auto max-w-3xl">
+    <div
+      className={cn(
+        "mx-auto",
+        layout === "page" && step === "results" ? "max-w-none" : "max-w-3xl"
+      )}
+    >
       {/* Top-Mounted Premium Progress Bar */}
       {step === "questions" && (
         <div className="fixed left-0 right-0 top-0 z-50 h-[3px] bg-muted">

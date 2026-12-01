@@ -23,7 +23,7 @@ import Link from "next/link";
 import { useId, useState } from "react";
 
 const SECTION =
-  "relative flex flex-col justify-center py-16 lg:min-h-[calc(100vh-80px)] lg:py-12 lg-short:py-7";
+  "relative flex flex-col justify-center py-16 lg:min-h-[calc(var(--fit-vh)-80px)] lg:py-12 lg-short:py-7";
 const CONTAINER = "container relative z-10 mx-auto w-full max-w-[1400px] px-6";
 const H2 =
   "text-[2.25rem] font-black uppercase leading-[0.92] tracking-tighter md:text-[3rem] lg:text-[clamp(2.5rem,3.4vw,3.25rem)] lg-short:text-[2.4rem]";
@@ -216,7 +216,7 @@ export function DeliverablesSection({ title = "Deliverables", intro, items }) {
                 <span className="flex h-10 w-10 items-center justify-center border-2 border-foreground bg-emerald-50 text-emerald-700 transition-colors group-hover:bg-emerald-600 group-hover:text-white lg-short:h-9 lg-short:w-9">
                   <d.icon className="h-5 w-5" aria-hidden="true" />
                 </span>
-                <span className="font-mono text-2xl font-black text-foreground/25">
+                <span className="font-mono text-2xl font-black text-foreground/60">
                   0{i + 1}
                 </span>
               </div>

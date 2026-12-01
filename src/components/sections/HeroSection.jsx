@@ -1,7 +1,7 @@
 // @ts-nocheck
 "use client";
 
-import { SideParticles } from "@/components/animations/SideParticles";
+import { LazySideParticles as SideParticles } from "@/components/animations/LazySideParticles";
 import { Button } from "@/components/ui/Button";
 import { createMulberry32 } from "@/lib/prng";
 import { domAnimation, LazyMotion, m } from "framer-motion";
@@ -88,7 +88,7 @@ export function HeroSection({ content }) {
 
   return (
     <LazyMotion features={domAnimation} strict>
-      <section className="relative flex min-h-[100dvh] flex-col overflow-hidden pt-28 md:pt-20">
+      <section className="relative flex min-h-[var(--fit-dvh)] flex-col overflow-hidden pt-28 md:pt-20">
         {/* Background Elements */}
         <div className="absolute inset-0 bg-background">
           {/* Particles deferred until assembly completes to free main thread */}

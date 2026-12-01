@@ -33,7 +33,7 @@ export default function EnterpriseDataStrategy() {
       <HeroSection />
 
       {/* NEW PROBLEM SECTION REPLACEMENT */}
-      <section className="relative z-30 flex flex-col bg-muted/20 py-10 lg:py-12 lg:min-h-[calc(100vh-80px)] border-t-2 border-foreground overflow-hidden">
+      <section className="relative z-30 flex flex-col bg-muted/20 py-10 lg:py-12 lg:min-h-[calc(var(--fit-vh)-80px)] border-t-2 border-foreground overflow-hidden">
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808008_1px,transparent_1px),linear-gradient(to_bottom,#80808008_1px,transparent_1px)] bg-[size:24px_24px]"></div>
 
         <div className="container relative z-10 mx-auto max-w-[1536px] px-4 xl:px-8 2xl:px-12 pt-8 pb-4 flex flex-1 flex-col justify-center">
@@ -257,7 +257,7 @@ export default function EnterpriseDataStrategy() {
       </section>
 
       {/* Deliverables Section - Balanced Compact Grid */}
-      <section className="relative flex flex-col border-t-2 border-b-2 border-foreground bg-muted/20 py-10 lg:py-12 lg:min-h-[calc(100vh-80px)] overflow-hidden">
+      <section className="relative flex flex-col border-t-2 border-b-2 border-foreground bg-muted/20 py-10 lg:py-12 lg:min-h-[calc(var(--fit-vh)-80px)] overflow-hidden">
         {/* Subtle grid pattern background */}
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:40px_40px]" />
 
@@ -466,7 +466,7 @@ export default function EnterpriseDataStrategy() {
       </section>
 
       {/* Methodology Section - Twisted Horizontal Flow */}
-      <section className="relative flex flex-col overflow-hidden border-t-2 border-b-2 border-foreground bg-background py-10 lg:py-12 lg:min-h-[calc(100vh-80px)]">
+      <section className="relative flex flex-col overflow-hidden border-t-2 border-b-2 border-foreground bg-background py-10 lg:py-12 lg:min-h-[calc(var(--fit-vh)-80px)]">
         <div className="container relative z-10 mx-auto max-w-7xl px-4 xl:px-8 pt-8 pb-4 flex flex-1 flex-col justify-center">
           <div className="mb-6 flex flex-col justify-between gap-4 border-b-4 border-foreground pb-4 md:flex-row md:items-center shrink-0">
             <h3 className="mb-0 text-[clamp(1.5rem,4vw,3.5rem)] font-black uppercase leading-none tracking-tighter text-emerald-600">
@@ -518,7 +518,7 @@ export default function EnterpriseDataStrategy() {
       <CaseStudySection />
 
       {/* FAQ Section - High Impact Neo-Brutalist */}
-      <section className="relative flex flex-col justify-center overflow-hidden border-t-2 border-b-2 border-foreground bg-muted/20 py-10 lg:py-12 lg:min-h-[calc(100vh-80px)]">
+      <section className="relative flex flex-col justify-center overflow-hidden border-t-2 border-b-2 border-foreground bg-muted/20 py-10 lg:py-12 lg:min-h-[calc(var(--fit-vh)-80px)]">
         {/* Subtle grid pattern background */}
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808008_1px,transparent_1px),linear-gradient(to_bottom,#80808008_1px,transparent_1px)] bg-[size:40px_40px]" />
 
@@ -727,7 +727,7 @@ function FAQItem({ q, a, index = 0 }) {
         <div className="flex items-center gap-4">
           <span
             aria-hidden="true"
-            className="hidden text-3xl font-black text-emerald-600/30 sm:block"
+            className="hidden text-3xl font-black text-emerald-600 sm:block"
           >
             {num}
           </span>

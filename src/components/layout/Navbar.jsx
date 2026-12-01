@@ -99,7 +99,7 @@ export function Navbar() {
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden h-full items-center gap-5 lg:flex xl:gap-7">
+          <div className="hidden h-full items-center gap-4 lg:flex xl:gap-7">
             {NAV_LINKS.map((link) => {
               const Icon = MOBILE_ICONS[link.label];
               return (
@@ -110,12 +110,12 @@ export function Navbar() {
                 >
                   <Link
                     href={link.href}
-                    className={`group relative flex items-center gap-1.5 py-2 text-sm font-medium transition-colors duration-200 ${activeDropdown === link.label ? "text-forest" : "text-foreground/80 hover:text-forest"}`}
+                    className={`group relative flex items-center gap-1.5 whitespace-nowrap py-2 text-sm font-medium transition-colors duration-200 ${activeDropdown === link.label ? "text-forest" : "text-foreground/80 hover:text-forest"}`}
                   >
                     {Icon && (
                       <Icon
                         size={16}
-                        className="text-forest/80 transition-colors group-hover:text-forest"
+                        className="hidden text-forest/80 transition-colors group-hover:text-forest xl:block"
                       />
                     )}
                     <span>{link.label}</span>

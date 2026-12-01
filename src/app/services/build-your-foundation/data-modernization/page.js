@@ -33,7 +33,7 @@ export default function DataModernization() {
   return (
     <main className="relative min-h-screen overflow-x-hidden bg-background pt-20 selection:bg-emerald-500/30">
       {/* Hero Section */}
-      <section className="relative pt-4 pb-10 lg:pt-8 flex lg:min-h-[calc(100vh-80px)] items-center">
+      <section className="relative pt-4 pb-10 lg:pt-8 flex lg:min-h-[calc(var(--fit-vh)-80px)] items-center">
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808008_1px,transparent_1px),linear-gradient(to_bottom,#80808008_1px,transparent_1px)] bg-[size:64px_64px] pointer-events-none" />
 
         <div className="container w-full relative z-10 mx-auto max-w-[1536px] px-4 xl:px-8 2xl:px-12">

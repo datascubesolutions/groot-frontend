@@ -48,7 +48,7 @@ export default function ContactPage() {
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808020_1px,transparent_1px),linear-gradient(to_bottom,#80808020_1px,transparent_1px)] bg-[size:32px_32px] [mask-image:radial-gradient(ellipse_60%_60%_at_50%_50%,#000_70%,transparent_100%)]" />
       </div>
 
-      <div className="relative pb-16 pt-28 lg:flex lg:min-h-screen lg:flex-col lg:justify-center lg:pb-8 lg:pt-[96px] lg-short:pb-4 lg-short:pt-[90px]">
+      <div className="relative pb-16 pt-28 lg:flex lg:min-h-[var(--fit-vh)] lg:flex-col lg:justify-center lg:pb-8 lg:pt-[96px] lg-short:pb-4 lg-short:pt-[90px]">
         <div className="container relative mx-auto w-full px-6">
           <div className="relative z-10 mb-12 lg:mb-5 lg-short:mb-4">
             <h1 className="mb-6 text-[3.5rem] font-black uppercase leading-[0.9] tracking-tighter text-foreground sm:mb-8 sm:text-5xl md:text-[5rem] lg:mb-4 lg:text-[clamp(4rem,6vw,5.25rem)] lg-short:mb-3 lg-short:text-[3.5rem]">
@@ -112,7 +112,7 @@ export default function ContactPage() {
             <div className="relative lg:col-span-8">
               {/* Animation - Desktop: stands on the top edge of the form card,
                   sized from the viewport height so it never reaches the navbar */}
-              <div className="pointer-events-none absolute bottom-[calc(100%-70px)] right-8 z-20 hidden w-[clamp(240px,calc((100vh-600px)*1.33),380px)] select-none xl:block">
+              <div className="pointer-events-none absolute bottom-[calc(100%-70px)] right-8 z-20 hidden w-[clamp(240px,calc((var(--fit-vh)-600px)*1.33),380px)] select-none xl:block">
                 <ContactAnimation className="w-full" />
               </div>
               {/* Animation - Visible only on Mobile */}

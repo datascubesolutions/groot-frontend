@@ -56,7 +56,7 @@ function PipelineVisual() {
               </span>
               <div className="min-w-0 flex-1">
                 <p className="text-[13px] font-semibold text-slate-900">
-                  <span className="mr-1.5 font-mono text-[11px] text-slate-400">
+                  <span className="mr-1.5 font-mono text-[11px] text-slate-500">
                     0{i + 1}
                   </span>
                   {s.name}

@@ -35,7 +35,7 @@ const RULE = "border-[#D6CFBF]";
 const ACCENT = "text-[#B4400E]"; // terracotta, ≈5:1 on paper
 
 const SECTION =
-  "relative flex flex-col justify-center py-16 lg:min-h-[calc(100vh-80px)] lg:py-12 lg-short:py-7";
+  "relative flex flex-col justify-center py-16 lg:min-h-[calc(var(--fit-vh)-80px)] lg:py-12 lg-short:py-7";
 const CONTAINER = "relative z-10 mx-auto w-full max-w-[1320px] px-5 sm:px-8";
 const KICKER = `mb-4 flex items-center gap-3 text-[12px] font-semibold uppercase tracking-[0.22em] ${ACCENT} lg-short:mb-3`;
 const DISPLAY = `font-serif font-normal tracking-[-0.02em] ${INK}`;
