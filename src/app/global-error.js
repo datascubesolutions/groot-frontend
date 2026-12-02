@@ -1,8 +1,8 @@
-// @ts-nocheck
 "use client";
 
 import { useEffect } from "react";
 
+/** @param {{ error: Error & { digest?: string }, reset: () => void }} props */
 export default function GlobalError({ error, reset }) {
   useEffect(() => {
     // Log the error natively to the console or an APM system

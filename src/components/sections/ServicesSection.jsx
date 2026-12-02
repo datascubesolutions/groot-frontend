@@ -98,7 +98,10 @@ export function ServicesSection({ content }) {
                           y2="100%"
                         >
                           <stop offset="0%" stopColor="hsl(var(--primary))" />
-                          <stop offset="55%" stopColor="hsl(var(--primary-text))" />
+                          <stop
+                            offset="55%"
+                            stopColor="hsl(var(--primary-text))"
+                          />
                           <stop offset="100%" stopColor="hsl(var(--forest))" />
                         </linearGradient>
                       </defs>

@@ -13,7 +13,7 @@
  * and tightens on short screens (≤ 760px tall) via the `lg-short:` variant.
  */
 
-import { motion, useReducedMotion } from "framer-motion";
+import { m as motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, CheckCircle2, ChevronRight, Home } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";

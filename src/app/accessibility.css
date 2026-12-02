@@ -64,6 +64,13 @@ input[type="submit"] {
   min-width: 44px;
 }
 
+/* Links that are flex items (e.g. breadcrumbs) grow to the 44px tap height
+   above; centre their text so it lines up with the separators beside them. */
+nav[aria-label="Breadcrumb" i] a {
+  display: inline-flex;
+  align-items: center;
+}
+
 /* Print Styles */
 @media print {
   .no-print,

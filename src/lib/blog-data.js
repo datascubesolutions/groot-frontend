@@ -1,4 +1,3 @@
-// @ts-nocheck
 export const BLOG_POSTS = [
   {
     id: "1",

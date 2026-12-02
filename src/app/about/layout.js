@@ -1,4 +1,3 @@
-// @ts-nocheck
 export const metadata = {
   title: {
     absolute: "About Groot Analytics | Microsoft Fabric & Power BI Consulting",
@@ -9,6 +8,7 @@ export const metadata = {
     "Microsoft Fabric consulting, Power BI consulting, Azure data platform, analytics consulting",
 };
 
+/** @param {{ children: import("react").ReactNode }} props */
 export default function AboutLayout({ children }) {
   return <>{children}</>;
 }

@@ -1,4 +1,3 @@
-// @ts-nocheck
 export const animationConfig = {
   transition: {
     duration: 0.3,

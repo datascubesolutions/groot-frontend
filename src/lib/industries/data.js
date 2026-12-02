@@ -1,4 +1,3 @@
-// @ts-nocheck
 /**
  * Industries content — single source of truth for /industries and every
  * /industries/[slug] page (hub cards, detail pages, sitemap, metadata).
@@ -777,5 +776,7 @@ export const INDUSTRIES = [
   },
 ];
 
+/** @param {string} slug */
 export const getIndustry = (slug) => INDUSTRIES.find((i) => i.slug === slug);
+/** @param {string} slug */
 export const industryPath = (slug) => `/industries/${slug}`;

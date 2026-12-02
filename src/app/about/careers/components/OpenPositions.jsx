@@ -1,4 +1,3 @@
-// @ts-nocheck
 "use client";
 
 import { ArrowRight, Terminal } from "lucide-react";
@@ -109,7 +108,10 @@ const STYLES = {
   cardHeader:
     "mb-8 flex items-start justify-between gap-4 lg:mb-4 lg-short:mb-2.5",
   actionBlock: "relative z-10 flex shrink-0 items-center gap-3",
-  stretchedButton: "absolute inset-0 z-20 rounded-[2.5rem] focus:outline-none",
+  // Mouse/touch focus stays invisible; keyboard focus gets the site-wide
+  // teal outline (see accessibility.css) so the selected job card is visible.
+  stretchedButton:
+    "absolute inset-0 z-20 rounded-[2.5rem] focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[hsl(var(--groot-dark-primary))]",
   actionText:
     "hidden text-xs font-black text-muted-foreground uppercase tracking-widest group-hover:text-forest transition-colors 2xl:inline",
   actionButton:
@@ -118,9 +120,12 @@ const STYLES = {
 };
 
 export default function OpenPositions() {
-  const [selectedJob, setSelectedJob] = useState(null);
+  const [selectedJob, setSelectedJob] = useState(
+    /** @type {Record<string, any> | null} */ (null)
+  );
   const [isModalOpen, setIsModalOpen] = useState(false);
 
+  /** @param {Record<string, any>} job */
   const handleApply = (job) => {
     setSelectedJob(job);
     setIsModalOpen(true);

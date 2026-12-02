@@ -9,7 +9,7 @@ import { Label } from "@radix-ui/react-label";
 import {
   animate,
   AnimatePresence,
-  motion,
+  m as motion,
   useMotionValue,
   useTransform,
 } from "framer-motion";
@@ -280,6 +280,7 @@ const ScoreGauge = ({ score }) => {
 };
 
 export function QuizFlow({ onComplete, layout = "modal", onStepChange }) {
+  const IntroHeading = layout === "page" ? "h1" : "h2";
   const [step, setStep] = useState("intro"); // intro, questions, email, results
   const [currentQIndex, setCurrentQIndex] = useState(0);
   const [answers, setAnswers] = useState({});
@@ -388,9 +389,10 @@ export function QuizFlow({ onComplete, layout = "modal", onStepChange }) {
             transition={{ duration: 0.5, delay: 0.1 }}
             className="mb-4"
           >
-            <h2 className="mb-2 text-[2rem] font-extrabold tracking-tight text-foreground sm:text-4xl md:text-[2.75rem]">
+            {/* The page's main heading on /assessment; a section heading in the modal. */}
+            <IntroHeading className="mb-2 text-[2rem] font-extrabold tracking-tight text-foreground sm:text-4xl md:text-[2.75rem]">
               Get Your <span className="text-forest">Data Readiness Score</span>
-            </h2>
+            </IntroHeading>
           </motion.div>
 
           <motion.p
@@ -655,8 +657,8 @@ export function QuizFlow({ onComplete, layout = "modal", onStepChange }) {
           Almost there!
         </h2>
         <p className="mt-1.5 text-[15px] leading-relaxed text-muted-foreground">
-          Your score is ready. Tell us where to send it, with a roadmap built
-          on your answers.
+          Your score is ready. Tell us where to send it, with a roadmap built on
+          your answers.
         </p>
       </motion.div>
 
@@ -757,11 +759,16 @@ export function QuizFlow({ onComplete, layout = "modal", onStepChange }) {
             <span
               className={cn(
                 "flex h-5 w-5 shrink-0 items-center justify-center border-2 transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-forest peer-focus-visible:ring-offset-2",
-                sendPdf ? "border-forest bg-forest" : "border-foreground bg-card"
+                sendPdf
+                  ? "border-forest bg-forest"
+                  : "border-foreground bg-card"
               )}
             >
               {sendPdf && (
-                <CheckCircle2 className="h-3.5 w-3.5 text-white" strokeWidth={3} />
+                <CheckCircle2
+                  className="h-3.5 w-3.5 text-white"
+                  strokeWidth={3}
+                />
               )}
             </span>
             <span className="min-w-0">

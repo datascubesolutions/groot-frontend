@@ -291,7 +291,7 @@ export default function ContactDetailsPage() {
                 <p className="mb-3 block text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                   Message
                 </p>
-                <div className="whitespace-pre-wrap rounded-xl border border-border/50 bg-muted/30 p-5 font-serif leading-relaxed text-foreground/90">
+                <div className="whitespace-pre-wrap rounded-xl border border-border/50 bg-muted/30 p-5 leading-relaxed text-foreground/90">
                   {contact.message}
                 </div>
               </div>

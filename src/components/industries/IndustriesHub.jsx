@@ -12,7 +12,7 @@
  */
 
 import { INDUSTRIES, industryPath, RESULTS } from "@/lib/industries/data";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m as motion } from "framer-motion";
 import {
   ArrowRight,
   ArrowUpRight,

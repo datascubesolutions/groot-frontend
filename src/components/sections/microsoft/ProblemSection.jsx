@@ -1,5 +1,5 @@
-// src/components/sections/microsoft/ProblemSection.jsx
 // @ts-nocheck
+// src/components/sections/microsoft/ProblemSection.jsx
 "use client";
 import { useState } from "react";
 import {

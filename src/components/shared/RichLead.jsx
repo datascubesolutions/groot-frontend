@@ -1,5 +1,5 @@
-// src/components/shared/RichLead.jsx
 // @ts-nocheck
+// src/components/shared/RichLead.jsx
 
 /** Longest phrase we bold; anything longer reads as a heavy block, not a takeaway. */
 const MAX = 90;

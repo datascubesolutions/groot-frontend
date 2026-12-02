@@ -1,9 +1,9 @@
-// @ts-nocheck
 /**
  * Central site branding and asset paths.
  * Set NEXT_PUBLIC_SITE_* in production so titles, OG, manifest, and JSON-LD
  * match your live domain after DNS.
  */
+/** @param {unknown} value */
 function trimEnv(value) {
   return typeof value === "string" ? value.trim() : "";
 }
@@ -11,7 +11,9 @@ function trimEnv(value) {
 const displayName =
   trimEnv(process.env.NEXT_PUBLIC_SITE_DISPLAY_NAME) || "Groot Analytics";
 
-const alternateNames = trimEnv(process.env.NEXT_PUBLIC_SITE_ALTERNATE_NAMES || "")
+const alternateNames = trimEnv(
+  process.env.NEXT_PUBLIC_SITE_ALTERNATE_NAMES || ""
+)
   .split(",")
   .map((s) => s.trim())
   .filter(Boolean);

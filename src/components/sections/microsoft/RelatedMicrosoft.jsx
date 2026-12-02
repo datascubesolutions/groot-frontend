@@ -1,5 +1,5 @@
-// src/components/sections/microsoft/RelatedMicrosoft.jsx
 // @ts-nocheck
+// src/components/sections/microsoft/RelatedMicrosoft.jsx
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { LOGOS } from "./logos";

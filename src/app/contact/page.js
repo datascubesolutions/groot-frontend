@@ -40,7 +40,7 @@ const ContactInfoItem = ({ icon: Icon, label, value, delay }) => (
 
 export default function ContactPage() {
   return (
-    <main className="relative min-h-screen overflow-hidden bg-background">
+    <div className="relative min-h-screen overflow-hidden bg-background">
       {/* Background Decor */}
       <div className="pointer-events-none absolute inset-0">
         <div className="absolute right-0 top-0 h-[800px] w-[800px] -translate-y-1/2 translate-x-1/2 animate-pulse rounded-full bg-emerald-500/10 blur-3xl" />
@@ -90,9 +90,9 @@ export default function ContactPage() {
               {/* What Happens Next Card */}
               <div className="group relative mt-12 overflow-hidden rounded-[2rem] border border-border bg-card/80 p-6 shadow-xl backdrop-blur-sm transition-all duration-500 hover:border-emerald-500/30 hover:shadow-[0_0_30px_rgba(52,211,153,0.15)] sm:p-8 lg:mt-0 lg:p-6 lg-short:p-5">
                 <div className="absolute inset-0 bg-emerald-500/5 blur-[80px] transition-all duration-700 group-hover:bg-emerald-500/10" />
-                <h3 className="relative mb-6 text-2xl font-bold text-foreground lg:mb-4 lg-short:mb-3 lg-short:text-xl">
+                <h2 className="relative mb-6 text-2xl font-bold text-foreground lg:mb-4 lg-short:mb-3 lg-short:text-xl">
                   What Happens Next
-                </h3>
+                </h2>
                 <ol className="relative list-decimal space-y-4 pl-5 font-medium leading-relaxed text-muted-foreground lg:space-y-2 lg:leading-snug lg-short:space-y-1.5 lg-short:text-sm">
                   <li className="pl-2">We respond within one business day</li>
                   <li className="pl-2">
@@ -124,6 +124,6 @@ export default function ContactPage() {
           </div>
         </div>
       </div>
-    </main>
+    </div>
   );
 }

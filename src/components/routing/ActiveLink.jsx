@@ -1,4 +1,3 @@
-// @ts-nocheck
 "use client";
 
 import Link from "next/link";
@@ -17,6 +16,7 @@ import { isActiveRoute } from "@/lib/routes";
  *   Home
  * </ActiveLink>
  */
+/** @param {Omit<import("react").ComponentProps<typeof Link>, "href"> & { href: string, activeClassName?: string, exact?: boolean }} props */
 export default function ActiveLink({
   href,
   children,

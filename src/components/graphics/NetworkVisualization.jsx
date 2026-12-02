@@ -1,7 +1,6 @@
-// @ts-nocheck
 "use client";
 
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import {
   BarChart3,
   Brain,
@@ -48,6 +47,7 @@ const connections = [
   { from: 5, to: 6 },
 ];
 
+/** @param {number} id */
 const getNodePosition = (id) => {
   const node = nodes.find((n) => n.id === id);
   return node ? { x: node.x, y: node.y } : { x: 0, y: 0 };

@@ -179,9 +179,7 @@ export function AdminSidebar() {
                   size={20}
                   className={cn(
                     "relative z-10 transition-colors duration-300",
-                    isActive
-                      ? "text-primary"
-                      : "group-hover:text-white"
+                    isActive ? "text-primary" : "group-hover:text-white"
                   )}
                 />
                 <span className="relative z-10">{item.title}</span>

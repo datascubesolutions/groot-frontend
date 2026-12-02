@@ -3,7 +3,7 @@
 
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { Button } from "@/components/ui/Button";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { ChevronRight } from "lucide-react";
 import Link from "next/link";
 import {
@@ -34,7 +34,7 @@ const staggerContainer = {
 
 export default function DataIntegration() {
   return (
-    <main className="relative min-h-screen overflow-x-hidden bg-background pt-20 selection:bg-emerald-500/30">
+    <div className="relative min-h-screen overflow-x-hidden bg-background pt-20 selection:bg-emerald-500/30">
       <div className="container mx-auto max-w-7xl px-6 pt-2 lg-short:pt-0 relative z-20">
         <Breadcrumb
           items={[
@@ -149,6 +149,6 @@ export default function DataIntegration() {
       <CaseStudiesSection />
       <FaqSection />
       <CtaSection />
-    </main>
+    </div>
   );
 }

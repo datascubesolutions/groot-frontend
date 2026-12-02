@@ -3,9 +3,10 @@
 
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m as motion } from "framer-motion";
 import { AlertCircle, CheckCircle2, Loader2, Send } from "lucide-react";
 import { useEffect, useState } from "react";
+import { toast } from "sonner";
 
 import { SERVICE_PRESETS } from "@/lib/servicePresets";
 import { leadContextSummary } from "@/components/sections/microsoft/leadContext";
@@ -19,6 +20,7 @@ const InputGroup = ({
   error,
   placeholder,
   required = false,
+  autoComplete,
 }) => (
   <div className="group space-y-1.5">
     <label
@@ -41,6 +43,7 @@ const InputGroup = ({
         value={value}
         onChange={onChange}
         placeholder={placeholder}
+        autoComplete={autoComplete}
         aria-required={required}
         aria-invalid={!!error}
         aria-describedby={error ? `${name}-error` : undefined}
@@ -240,6 +243,9 @@ export function ContactForm() {
     if (!formData.message.trim()) newErrors.message = "Message is required";
 
     setErrors(newErrors);
+    // Move keyboard/screen-reader focus to the first field that needs fixing.
+    const firstInvalid = Object.keys(newErrors)[0];
+    if (firstInvalid) document.getElementById(firstInvalid)?.focus();
     return Object.keys(newErrors).length === 0;
   };
 
@@ -298,7 +304,12 @@ export function ContactForm() {
       });
     } catch (error) {
       console.error("Submission error:", error);
-      // Optionally set a general error state here to show to user
+      // Previously failures were silent: the spinner stopped and the visitor
+      // could assume the message went through. The form keeps their input.
+      toast.error("We couldn't send your message.", {
+        description:
+          "Please try again in a moment, or email hello@grootanalytics.com.",
+      });
     } finally {
       setIsSubmitting(false);
     }
@@ -350,6 +361,7 @@ export function ContactForm() {
         <InputGroup
           label="Full Name"
           name="name"
+          autoComplete="name"
           placeholder="Jane Smith"
           value={formData.name}
           onChange={handleChange}
@@ -359,6 +371,7 @@ export function ContactForm() {
         <InputGroup
           label="Email Address"
           name="email"
+          autoComplete="email"
           type="email"
           placeholder="jane@company.com"
           value={formData.email}
@@ -370,6 +383,7 @@ export function ContactForm() {
         <InputGroup
           label="Phone Number"
           name="phone"
+          autoComplete="tel"
           type="tel"
           placeholder="+1 (555) 000-0000"
           value={formData.phone}
@@ -380,6 +394,7 @@ export function ContactForm() {
         <InputGroup
           label="Company Name"
           name="company"
+          autoComplete="organization"
           placeholder="Your Company Ltd."
           value={formData.company}
           onChange={handleChange}
@@ -387,6 +402,7 @@ export function ContactForm() {
         <InputGroup
           label="Job Title"
           name="jobTitle"
+          autoComplete="organization-title"
           placeholder="e.g. CTO, Product Manager"
           value={formData.jobTitle}
           onChange={handleChange}

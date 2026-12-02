@@ -1,7 +1,6 @@
-// @ts-nocheck
 "use client";
 
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { Target, TrendingUp, Sparkles } from "lucide-react";
 
 const waves = [
@@ -22,10 +21,15 @@ export const WaveMatrix = () => {
       <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-lg">
         {/* Header */}
         <div className="bg-charcoal p-4 text-white">
-          <div className="grid grid-cols-4 gap-2 text-center">
-            <div className="text-sm font-medium opacity-70">Initiative</div>
+          <div className="grid grid-cols-[minmax(0,1.3fr)_repeat(3,minmax(0,1fr))] gap-2 text-center">
+            <div className="text-left text-xs font-medium opacity-70 sm:text-sm">
+              Initiative
+            </div>
             {waves.map((wave) => (
-              <div key={wave.label} className="text-sm font-semibold">
+              <div
+                key={wave.label}
+                className="text-xs font-semibold sm:text-sm"
+              >
                 {wave.label}
               </div>
             ))}
@@ -53,14 +57,14 @@ export const WaveMatrix = () => {
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: rowIndex * 0.2 }}
-                className="grid grid-cols-4 items-center gap-2"
+                className="grid grid-cols-[minmax(0,1.3fr)_repeat(3,minmax(0,1fr))] items-center gap-2"
               >
                 {/* Row label */}
-                <div className="flex items-center gap-2">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10">
+                <div className="flex min-w-0 items-center gap-2">
+                  <div className="hidden h-8 w-8 shrink-0 items-center sm:flex justify-center rounded-lg bg-primary/10">
                     <Icon className="h-4 w-4 text-primary" />
                   </div>
-                  <span className="text-xs font-medium text-foreground">
+                  <span className="text-xs font-medium leading-tight text-foreground">
                     {row.label}
                   </span>
                 </div>
@@ -87,7 +91,7 @@ export const WaveMatrix = () => {
                         }`}
                       />
                       <div className="absolute inset-0 flex items-center justify-center">
-                        <span className="text-xs text-foreground/80">
+                        <span className="px-1 text-center text-[11px] leading-tight text-foreground/80 sm:text-xs">
                           Add Matrix +
                         </span>
                       </div>

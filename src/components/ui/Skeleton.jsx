@@ -1,8 +1,8 @@
-// @ts-nocheck
 "use client";
 
 import { cn } from "@/lib/utils";
 
+/** @param {import("react").HTMLAttributes<HTMLDivElement>} props */
 function Skeleton({ className, ...props }) {
   return (
     <div

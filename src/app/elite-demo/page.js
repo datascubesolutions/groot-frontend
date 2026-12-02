@@ -23,6 +23,8 @@ const CultureSection = lazy(
 export const metadata = {
   title: "Groot Analytics - Elite Demo",
   description: "Elite demo sections backup.",
+  // Internal backup of retired sections: keep it out of search results.
+  robots: { index: false, follow: false },
 };
 
 export default function EliteDemoPage() {

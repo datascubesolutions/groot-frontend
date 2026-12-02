@@ -1,4 +1,3 @@
-// @ts-nocheck
 "use client";
 
 import { Breadcrumb } from "@/components/ui/Breadcrumb";

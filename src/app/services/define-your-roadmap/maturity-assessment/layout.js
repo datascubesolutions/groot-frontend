@@ -1,4 +1,3 @@
-// @ts-nocheck
 import { generateBreadcrumbSchema, generateRouteMetadata } from "@/lib/seo";
 
 // Sets canonical, Open Graph and Twitter tags for this route
@@ -17,6 +16,7 @@ const breadcrumbSchema = generateBreadcrumbSchema([
   },
 ]);
 
+/** @param {{ children: import("react").ReactNode }} props */
 export default function Layout({ children }) {
   return (
     <>

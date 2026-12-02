@@ -1,8 +1,8 @@
-// @ts-nocheck
 "use client";
 
 import { BlogCard } from "./BlogCard";
 
+/** @param {{ posts: Array<Record<string, any>> }} props */
 export function RelatedPosts({ posts }) {
   if (!posts || posts.length === 0) return null;
 

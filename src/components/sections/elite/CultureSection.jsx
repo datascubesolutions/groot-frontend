@@ -1,4 +1,3 @@
-// @ts-nocheck
 "use client";
 
 import {
@@ -8,25 +7,10 @@ import {
   Play,
   Users,
 } from "lucide-react";
-import dynamic from "next/dynamic";
+import LazyLottie from "@/components/ui/LazyLottie";
 import Link from "next/link";
-import { Suspense, useEffect, useState } from "react"; // Added useState, useEffect, Suspense
-
-// Lazy load Lottie component
-const ClientLottie = dynamic(() => import("@/components/ui/ClientLottie"), {
-  ssr: false,
-});
 
 const CultureSection = () => {
-  const [assistantBotAnimation, setAssistantBotAnimation] = useState(null);
-
-  useEffect(() => {
-    fetch("/lottie/json/Assistant-Bot.json")
-      .then((res) => res.json())
-      .then((data) => setAssistantBotAnimation(data))
-      .catch((err) => console.error("Failed to load animation:", err));
-  }, []);
-
   return (
     <section className="relative overflow-hidden bg-mint/40 py-20 md:py-24">
       {/* Decorative Grid Pattern */}
@@ -76,7 +60,7 @@ const CultureSection = () => {
 
               {/* Content */}
               <div className="relative z-10 mt-auto pt-24">
-                <h3 className="mb-4 font-serif text-2xl font-semibold leading-tight text-white lg:text-3xl">
+                <h3 className="mb-4 text-2xl font-semibold leading-tight text-white lg:text-3xl">
                   Groot Analytics
                 </h3>
                 <p className="mb-6 max-w-lg text-base leading-relaxed text-white/80 lg:text-lg">
@@ -104,21 +88,10 @@ const CultureSection = () => {
             <div className="group relative overflow-hidden rounded-3xl border border-border/50 bg-card shadow-lg">
               <div className="relative h-56 overflow-hidden bg-gradient-to-br from-primary/20 via-mint to-accent/10">
                 {/* Assistant Bot Animation */}
-                <Suspense
-                  fallback={
-                    <div className="absolute inset-0 flex items-center justify-center">
-                      <div className="absolute left-1/4 top-1/2 h-32 w-32 rounded-full border border-forest/30" />
-                      <div className="absolute right-1/4 top-1/2 h-24 w-24 rounded-full border border-forest/30" />
-                    </div>
-                  }
-                >
-                  <ClientLottie
-                    animationData={assistantBotAnimation}
-                    className="h-full w-full scale-125"
-                    loop={true}
-                    autoplay={true}
-                  />
-                </Suspense>
+                <LazyLottie
+                  src="/lottie/assistant-bot.json"
+                  className="h-full w-full scale-125"
+                />
 
                 {/* Play Button Overlay */}
                 <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-t from-black/20 to-transparent">
@@ -144,7 +117,7 @@ const CultureSection = () => {
               </div>
 
               <div className="p-6">
-                <h3 className="mb-2 font-serif text-lg font-semibold text-foreground">
+                <h3 className="mb-2 text-lg font-semibold text-foreground">
                   Ontologies and Agentic AI
                 </h3>
                 <a
@@ -169,7 +142,7 @@ const CultureSection = () => {
                   <Users className="h-7 w-7 text-accent" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <h3 className="mb-2 font-serif text-lg font-semibold text-foreground">
+                  <h3 className="mb-2 text-lg font-semibold text-foreground">
                     Family Day Program
                   </h3>
                   <p className="mb-4 text-sm leading-relaxed text-muted-foreground">

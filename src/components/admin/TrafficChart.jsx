@@ -1,4 +1,3 @@
-// @ts-nocheck
 "use client";
 
 import {
@@ -11,6 +10,7 @@ import {
   ResponsiveContainer,
 } from "recharts";
 
+/** @param {{ trends?: Array<Record<string, any>> }} props */
 export default function TrafficChart({ trends }) {
   if (!trends || trends.length === 0) {
     return (

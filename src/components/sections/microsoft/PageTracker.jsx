@@ -1,5 +1,4 @@
 // src/components/sections/microsoft/PageTracker.jsx
-// @ts-nocheck
 "use client";
 import { trackEvent } from "@/lib/analytics";
 import { useEffect } from "react";
@@ -10,11 +9,15 @@ import { useEffect } from "react";
  * downloads) with its label, destination and section. Goes through the site's
  * consent-aware analytics layer; renders nothing.
  */
+/** @param {{ page: string }} props */
 export function PageTracker({ page }) {
   useEffect(() => {
     const main = document.querySelector("main") || document.body;
+    /** @param {MouseEvent} e */
     const onClick = (e) => {
-      const el = e.target.closest?.("a, button");
+      const el = /** @type {Element | null} */ (e.target)?.closest?.(
+        "a, button"
+      );
       if (!el || !main.contains(el)) return;
       const section = el.closest("section");
       trackEvent("ms_click", {

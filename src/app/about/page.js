@@ -2,7 +2,7 @@
 "use client";
 
 import { Button } from "@/components/ui/Button";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m as motion } from "framer-motion";
 import { ArrowRight, Database, Network, Zap } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -119,7 +119,7 @@ export default function AboutPage() {
   ];
 
   return (
-    <main className="min-h-screen overflow-x-clip bg-background pt-20 font-sans selection:bg-forest/30">
+    <div className="min-h-screen overflow-x-clip bg-background pt-20 font-sans selection:bg-forest/30">
       {/* 1. The Monolith Hero (50/50 Split) */}
       <section className="relative flex min-h-[calc(var(--fit-vh)-60px)] flex-col border-b-[8px] border-foreground bg-[#0c1214] lg:flex-row">
         {/* Left - Engineering Core */}
@@ -252,7 +252,7 @@ export default function AboutPage() {
                 Microsoft Fabric — a structure designed so that when the next
                 acquisition closes, plugging in their data takes weeks, not
                 months.{" "}
-                <span className="inline-block -skew-x-6 bg-foreground px-2 py-0.5 leading-none text-background shadow-[4px_4px_0_hsl(var(--forest))]">
+                <span className="mt-2 inline-block -skew-x-6 bg-foreground px-3 py-1.5 leading-snug text-background shadow-[4px_4px_0_hsl(var(--forest))]">
                   The first portfolio company is the hardest. The second is
                   faster. By the third, it&apos;s a repeatable process.
                 </span>
@@ -269,7 +269,7 @@ export default function AboutPage() {
                 problem is the same: data scattered across systems that needs to
                 be unified, governed, and useful. We bring it together on the
                 Microsoft stack, layer in AI where it adds value, and{" "}
-                <span className="inline-block border-2 border-forest-foreground/20 bg-forest px-2 py-0.5 leading-none text-forest-foreground">
+                <span className="mt-2 inline-block border-2 border-forest-foreground/20 bg-forest px-3 py-1.5 leading-snug text-forest-foreground">
                   get it done faster than the typical consulting timeline.
                 </span>
               </p>
@@ -484,6 +484,6 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

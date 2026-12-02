@@ -1,37 +1,9 @@
-// @ts-nocheck
 "use client";
 
-import { motion } from "framer-motion";
-import dynamic from "next/dynamic";
-import { useEffect, useState } from "react";
-
-const ClientLottie = dynamic(() => import("@/components/ui/ClientLottie"), {
-  ssr: false,
-});
+import { m as motion } from "framer-motion";
+import LazyLottie from "@/components/ui/LazyLottie";
 
 export function BlogPageHeader() {
-  // The animation (~430KB JSON) is only shown on large screens, so load it
-  // on demand instead of bundling it into the page for every visitor.
-  const [blogAnimation, setBlogAnimation] = useState(null);
-
-  useEffect(() => {
-    const mql = window.matchMedia("(min-width: 960px)");
-    let cancelled = false;
-    const load = () => {
-      if (!mql.matches) return;
-      mql.removeEventListener("change", load);
-      import("@/lottie/blog.json").then((mod) => {
-        if (!cancelled) setBlogAnimation(mod.default);
-      });
-    };
-    load();
-    mql.addEventListener("change", load);
-    return () => {
-      cancelled = true;
-      mql.removeEventListener("change", load);
-    };
-  }, []);
-
   return (
     <header className="relative w-full overflow-hidden pb-5 pt-24 md:pb-6 md:pt-[104px] lg-short:pb-3 lg-short:pt-[92px]">
       {/* Subtle Gradient Background */}
@@ -68,12 +40,12 @@ export function BlogPageHeader() {
           <div className="hidden items-center justify-end lg:flex lg-short:hidden">
             <div className="relative aspect-square w-[170px] xl:w-[190px]">
               <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-primary/20 to-transparent opacity-30 blur-[80px]" />
-              {blogAnimation && (
-                <ClientLottie
-                  animationData={blogAnimation}
-                  className="relative z-10 h-full w-full"
-                />
-              )}
+              {/* Hidden (display:none) below lg, so it is never in view there
+                  and the JSON is never downloaded on small screens. */}
+              <LazyLottie
+                src="/lottie/blog.json"
+                className="relative z-10 h-full w-full"
+              />
             </div>
           </div>
         </div>

@@ -84,7 +84,7 @@ export function Footer() {
           <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:w-fit sm:grid-cols-3 sm:gap-x-16 xl:gap-x-20">
             <div className="col-span-2 min-w-0 sm:col-span-1">
               <ScrollReveal delay={0.1}>
-                <h4 className="mb-4 font-semibold md:mb-5">Services</h4>
+                <h2 className="mb-4 font-semibold md:mb-5">Services</h2>
                 <ul className="space-y-3">
                   {FOOTER_LINKS.services.map((link) => {
                     const Icon = FOOTER_ICONS[link.label];
@@ -111,7 +111,7 @@ export function Footer() {
 
             <div className="min-w-0">
               <ScrollReveal delay={0.2}>
-                <h4 className="mb-4 font-semibold md:mb-5">Company</h4>
+                <h2 className="mb-4 font-semibold md:mb-5">Company</h2>
                 <ul className="space-y-3">
                   {FOOTER_LINKS.company.map((link) => {
                     const Icon = FOOTER_ICONS[link.label];
@@ -138,7 +138,7 @@ export function Footer() {
 
             <div className="min-w-0">
               <ScrollReveal delay={0.3}>
-                <h4 className="mb-4 font-semibold md:mb-5">Resources</h4>
+                <h2 className="mb-4 font-semibold md:mb-5">Resources</h2>
                 <ul className="space-y-3">
                   {FOOTER_LINKS.resources.map((link) => {
                     const Icon = FOOTER_ICONS[link.label];

@@ -3,7 +3,7 @@
 
 import { Button } from "@/components/ui/Button";
 import { NAV_LINKS, SERVICE_CATEGORIES } from "@/lib/constants/navigation";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m as motion } from "framer-motion";
 import {
   ChevronDown,
   Menu,
@@ -66,10 +66,19 @@ export function Navbar() {
   };
 
   useEffect(() => {
+    // Only touch React state when the 20px threshold is actually crossed,
+    // not on every scroll event, so the navbar doesn't re-render while
+    // scrolling.
+    let scrolled = window.scrollY > 20;
+    setIsScrolled(scrolled);
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+      const next = window.scrollY > 20;
+      if (next !== scrolled) {
+        scrolled = next;
+        setIsScrolled(next);
+      }
     };
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -86,13 +95,21 @@ export function Navbar() {
       initial={{ y: -100 }}
       animate={{ y: 0 }}
       transition={{ duration: 0.6, ease: "easeOut" }}
-      className={`fixed left-0 right-0 top-0 z-50 transition-all duration-300 ${
-        isScrolled || activeDropdown ? "glass shadow-md" : "bg-transparent"
+      // No backdrop-blur here: a blurred fixed header forces the browser to
+      // re-blur everything under it on every scroll frame. A near-opaque
+      // background looks the same and costs nothing to composite.
+      className={`fixed left-0 right-0 top-0 z-50 border-b transition-[background-color,border-color,box-shadow] duration-300 ${
+        isScrolled || activeDropdown
+          ? "border-border/50 bg-background/95 shadow-md"
+          : "border-transparent bg-transparent"
       }`}
       onMouseLeave={handleMouseLeave}
     >
       <div className="container mx-auto px-6 sm:px-8 lg:px-12">
-        <nav className="flex h-16 items-center justify-between md:h-20">
+        <nav
+          aria-label="Main"
+          className="flex h-16 items-center justify-between md:h-20"
+        >
           {/* Logo */}
           <Link href="/" className="z-50 -ml-2 flex items-center gap-2">
             <GrootLogo />

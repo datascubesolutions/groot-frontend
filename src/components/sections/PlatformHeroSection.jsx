@@ -1,8 +1,7 @@
-// @ts-nocheck
 "use client";
 
 import { NetworkVisualization } from "@/components/graphics/NetworkVisualization";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { CheckCircle2, ChevronRight, Sparkles } from "lucide-react";
 import Link from "next/link";
 
@@ -29,6 +28,7 @@ export const PlatformHeroSection = () => {
       <div className="container relative z-10 mx-auto px-6">
         {/* Breadcrumb */}
         <motion.nav
+          aria-label="Breadcrumb"
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
@@ -72,7 +72,7 @@ export const PlatformHeroSection = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3 }}
             >
-              <h1 className="mb-6 font-serif text-4xl leading-[1.1] text-foreground md:text-5xl lg:text-6xl xl:text-7xl">
+              <h1 className="mb-6 text-4xl leading-[1.1] text-foreground md:text-5xl lg:text-6xl xl:text-7xl">
                 Powered by <span className="text-primary">Math</span>.
                 <br />
                 Fueled by <span className="text-primary">Curiosity</span>.

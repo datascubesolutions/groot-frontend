@@ -1,4 +1,3 @@
-// @ts-nocheck
 import { IndustriesHub } from "@/components/industries/IndustriesHub";
 import { generateBreadcrumbSchema, generateRouteMetadata } from "@/lib/seo";
 

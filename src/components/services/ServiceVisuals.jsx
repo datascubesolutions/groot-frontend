@@ -12,7 +12,7 @@
  * Palette: navy #1b2b36, deep green #0A2518, emerald, mint #e6f0eb, #A8D5BA.
  */
 
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import {
   ArrowRight,
   BadgeCheck,

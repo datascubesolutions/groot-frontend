@@ -9,7 +9,7 @@
  */
 
 import { Button } from "@/components/ui/Button";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import {
   Activity,
   ArrowRight,
@@ -394,9 +394,9 @@ const Panel = ({ children }) => (
 );
 const Head = ({ icon: Icon, title, tag }) => (
   <div className="mb-1 flex items-center justify-between">
-    <h4 className="flex items-center gap-2 text-sm font-semibold text-slate-800">
+    <h3 className="flex items-center gap-2 text-sm font-semibold text-slate-800">
       <Icon className="h-4 w-4 text-[#0067B8]" /> {title}
-    </h4>
+    </h3>
     {tag && (
       <span className="rounded-md border border-blue-100 bg-blue-50 px-2 py-1 font-mono text-xs text-[#0067B8]">
         {tag}

@@ -1,7 +1,6 @@
-// @ts-nocheck
 "use client";
 
-import { motion, useScroll, useTransform } from "framer-motion";
+import { m as motion, useScroll, useTransform } from "framer-motion";
 import { BrainCircuit, DatabaseZap, LineChart, ScanSearch } from "lucide-react";
 import { useRef } from "react";
 
@@ -69,7 +68,7 @@ export const ProcessTimelineSection = () => {
         {/* Desktop / Sticky Content */}
         <motion.div style={{ opacity }} className="w-full">
           <div className="container relative z-20 mx-auto mb-12 px-6">
-            <h2 className="font-serif text-4xl font-bold text-foreground md:text-5xl">
+            <h2 className="text-4xl font-bold text-foreground md:text-5xl">
               <span className="animate-gradient bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">
                 Neural Process
               </span>
@@ -92,6 +91,7 @@ export const ProcessTimelineSection = () => {
   );
 };
 
+/** @param {{ step: Record<string, any> }} props */
 const Card = ({ step }) => {
   return (
     <div className="group relative h-[50vh] w-[85vw] shrink-0 overflow-hidden rounded-3xl border border-white/10 bg-white/5 backdrop-blur-xl transition-colors duration-500 hover:border-primary/30 md:w-[45vw] lg:w-[30vw]">
@@ -107,7 +107,7 @@ const Card = ({ step }) => {
           <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-white/10 bg-white/5">
             <step.icon className="h-7 w-7" style={{ color: step.color }} />
           </div>
-          <span className="font-serif text-6xl font-bold tabular-nums opacity-10">
+          <span className="text-6xl font-bold tabular-nums opacity-10">
             {step.id}
           </span>
         </div>

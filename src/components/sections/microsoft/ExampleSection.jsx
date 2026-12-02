@@ -1,5 +1,5 @@
-// src/components/sections/microsoft/ExampleSection.jsx
 // @ts-nocheck
+// src/components/sections/microsoft/ExampleSection.jsx
 "use client";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import Link from "next/link";

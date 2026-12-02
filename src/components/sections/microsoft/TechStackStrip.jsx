@@ -1,5 +1,5 @@
-// src/components/sections/microsoft/TechStackStrip.jsx
 // @ts-nocheck
+// src/components/sections/microsoft/TechStackStrip.jsx
 import { CONTAINER } from "./styles";
 import { LOGOS, PAGE_STACK } from "./logos";
 

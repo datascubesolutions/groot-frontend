@@ -1,7 +1,7 @@
 "use client";
 
 import { Button } from "@/components/ui/Button";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { ArrowUpRight, BarChart, ChevronRight, Target } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -46,12 +46,18 @@ export default function HeroSection() {
 
             {/* Background typographic elements to fill space */}
             <div className="absolute top-10 -left-10 z-0 select-none opacity-[0.04] pointer-events-none overflow-hidden">
-              <span aria-hidden="true" className="text-[10rem] lg:text-[14rem] font-black uppercase leading-none text-[#1b2b36] whitespace-nowrap">
+              <span
+                aria-hidden="true"
+                className="text-[10rem] lg:text-[14rem] font-black uppercase leading-none text-[#1b2b36] whitespace-nowrap"
+              >
                 ALIGN
               </span>
             </div>
             <div className="absolute bottom-10 right-0 z-0 select-none opacity-[0.04] pointer-events-none overflow-hidden">
-              <span aria-hidden="true" className="text-[10rem] lg:text-[14rem] font-black uppercase leading-none text-[#1b2b36] whitespace-nowrap">
+              <span
+                aria-hidden="true"
+                className="text-[10rem] lg:text-[14rem] font-black uppercase leading-none text-[#1b2b36] whitespace-nowrap"
+              >
                 EXECUTE
               </span>
             </div>
@@ -169,6 +175,7 @@ export default function HeroSection() {
                       src="/images/data-strategy/hero_data_strategy.png"
                       alt="Data Strategy Roadmapping"
                       fill
+                      sizes="(min-width: 1024px) 50vw, 100vw"
                       className="object-cover"
                       priority
                     />

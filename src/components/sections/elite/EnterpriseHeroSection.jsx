@@ -1,4 +1,3 @@
-// @ts-nocheck
 import { ArrowRight, Shield, TrendingUp, Zap } from "lucide-react";
 
 const EnterpriseHeroSection = () => {
@@ -55,9 +54,7 @@ const EnterpriseHeroSection = () => {
                   <TrendingUp className="h-6 w-6 text-forest" />
                 </div>
                 <div>
-                  <div className="font-serif text-2xl font-bold text-foreground">
-                    10x
-                  </div>
+                  <div className="text-2xl font-bold text-foreground">10x</div>
                   <div className="text-sm text-muted-foreground">
                     Faster Insights
                   </div>
@@ -68,7 +65,7 @@ const EnterpriseHeroSection = () => {
                   <Shield className="h-6 w-6 text-forest" />
                 </div>
                 <div>
-                  <div className="font-serif text-2xl font-bold text-foreground">
+                  <div className="text-2xl font-bold text-foreground">
                     Secure
                   </div>
                   <div className="text-sm text-muted-foreground">By Design</div>
@@ -79,7 +76,7 @@ const EnterpriseHeroSection = () => {
                   <Zap className="h-6 w-6 text-forest" />
                 </div>
                 <div>
-                  <div className="font-serif text-2xl font-bold text-foreground">
+                  <div className="text-2xl font-bold text-foreground">
                     Rapid
                   </div>
                   <div className="text-sm text-muted-foreground">
@@ -128,21 +125,15 @@ const EnterpriseHeroSection = () => {
 
                 <div className="grid grid-cols-3 gap-4">
                   <div className="rounded-lg bg-secondary p-3 text-center">
-                    <div className="font-serif text-xl font-bold text-forest">
-                      +300%
-                    </div>
+                    <div className="text-xl font-bold text-forest">+300%</div>
                     <div className="text-xs text-muted-foreground">Scale</div>
                   </div>
                   <div className="rounded-lg bg-secondary p-3 text-center">
-                    <div className="font-serif text-xl font-bold text-accent">
-                      -40%
-                    </div>
+                    <div className="text-xl font-bold text-accent">-40%</div>
                     <div className="text-xs text-muted-foreground">Costs</div>
                   </div>
                   <div className="rounded-lg bg-secondary p-3 text-center">
-                    <div className="font-serif text-xl font-bold text-primary">
-                      99.9%
-                    </div>
+                    <div className="text-xl font-bold text-primary">99.9%</div>
                     <div className="text-xs text-muted-foreground">Uptime</div>
                   </div>
                 </div>

@@ -2,7 +2,7 @@
 "use client";
 
 import { createMulberry32 } from "@/lib/prng";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { BarChart2, Briefcase, Database, FileText, Target } from "lucide-react";
 import { useMemo } from "react";
 

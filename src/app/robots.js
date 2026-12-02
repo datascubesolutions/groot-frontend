@@ -1,4 +1,3 @@
-// @ts-nocheck
 import { siteConfig } from "@/config/site.config";
 import { env } from "@/lib/env";
 
@@ -21,7 +20,7 @@ export default function robots() {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/api/", "/admin/", "/auth/", "/print/"],
+        disallow: ["/api/", "/admin/", "/auth/", "/print/", "/elite-demo"],
       },
     ],
     sitemap: `${baseUrl}/sitemap.xml`,

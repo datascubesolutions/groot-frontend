@@ -1,4 +1,3 @@
-// @ts-nocheck
 import { ArrowRight, Sparkles, TrendingUp, Zap } from "lucide-react";
 
 const EliteCTASection = () => {
@@ -32,7 +31,7 @@ const EliteCTASection = () => {
                 </span>
               </div>
 
-              <h2 className="mb-6 font-serif text-4xl font-semibold leading-[1.1] tracking-tight text-foreground md:text-5xl lg:text-6xl">
+              <h2 className="mb-6 text-4xl font-semibold leading-[1.1] tracking-tight text-foreground md:text-5xl lg:text-6xl">
                 It&apos;s Time to{" "}
                 <span className="relative bg-gradient-to-r from-[hsl(168,76%,40%)] to-[hsl(142,71%,38%)] bg-clip-text text-transparent">
                   Do the Math.

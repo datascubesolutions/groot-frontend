@@ -1,5 +1,4 @@
 // src/components/sections/microsoft/RichTitle.jsx
-// @ts-nocheck
 import { ACCENT_TEXT, ACCENT_TEXT_DARK } from "./styles";
 
 /**
@@ -7,6 +6,7 @@ import { ACCENT_TEXT, ACCENT_TEXT_DARK } from "./styles";
  * "Same Question. Too Many Answers." → accent on "Too Many Answers."
  * Otherwise the last two words get the accent ("Ten Weeks to Governed Data").
  */
+/** @param {{ children: import("react").ReactNode, dark?: boolean }} props */
 export function RichTitle({ children, dark = false }) {
   const text = typeof children === "string" ? children : null;
   if (!text) return children;

@@ -1,4 +1,3 @@
-// @ts-nocheck
 export const metadata = {
   title: {
     absolute:
@@ -9,6 +8,7 @@ export const metadata = {
   keywords: "contact Microsoft Fabric consultant, Power BI consulting",
 };
 
+/** @param {{ children: import("react").ReactNode }} props */
 export default function ContactLayout({ children }) {
   return children;
 }

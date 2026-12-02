@@ -1,19 +1,27 @@
-// @ts-nocheck
 "use client";
 
 import Script from "next/script";
 import { usePathname, useSearchParams } from "next/navigation";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { pageview } from "@/lib/analytics";
 
+/** @param {{ GA_MEASUREMENT_ID?: string }} props */
 export default function GoogleAnalytics({ GA_MEASUREMENT_ID }) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
+  // The inline gtag("config") below already records the landing page view;
+  // only client-side navigations after that need an explicit page view.
+  const isFirstView = useRef(true);
 
   useEffect(() => {
+    if (isFirstView.current) {
+      isFirstView.current = false;
+      return;
+    }
     if (pathname && GA_MEASUREMENT_ID) {
       const url =
-        pathname + (searchParams?.toString() ? `?${searchParams.toString()}` : "");
+        pathname +
+        (searchParams?.toString() ? `?${searchParams.toString()}` : "");
       pageview(url, GA_MEASUREMENT_ID);
     }
   }, [pathname, searchParams, GA_MEASUREMENT_ID]);

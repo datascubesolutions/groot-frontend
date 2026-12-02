@@ -1,7 +1,7 @@
-// src/components/sections/microsoft/FAQSection.jsx
 // @ts-nocheck
+// src/components/sections/microsoft/FAQSection.jsx
 "use client";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m as motion } from "framer-motion";
 import { ArrowRight, Download, FileText, Minus, Plus } from "lucide-react";
 import Link from "next/link";
 import { trackEvent } from "@/lib/analytics";

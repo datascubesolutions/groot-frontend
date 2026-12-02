@@ -1,5 +1,5 @@
-// src/components/sections/microsoft/ProofStrip.jsx
 // @ts-nocheck
+// src/components/sections/microsoft/ProofStrip.jsx
 import { ArrowDown, TrendingUp } from "lucide-react";
 import { CONTAINER } from "./styles";
 

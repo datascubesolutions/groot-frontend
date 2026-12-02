@@ -1,5 +1,3 @@
-// @ts-nocheck
-
 export function HeroSkeleton() {
   return (
     <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-background pt-20">

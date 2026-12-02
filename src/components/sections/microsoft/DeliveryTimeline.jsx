@@ -1,7 +1,7 @@
-// src/components/sections/microsoft/DeliveryTimeline.jsx
 // @ts-nocheck
+// src/components/sections/microsoft/DeliveryTimeline.jsx
 "use client";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { CheckCircle2, ShieldCheck } from "lucide-react";
 import { RichLead } from "@/components/shared/RichLead";
 import { RichTitle } from "./RichTitle";

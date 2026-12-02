@@ -1,4 +1,3 @@
-// @ts-nocheck
 /**
  * Section Components Index
  *

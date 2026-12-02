@@ -1,4 +1,3 @@
-// @ts-nocheck
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 
 export const metadata = {
@@ -8,7 +7,7 @@ export const metadata = {
 
 export default function TermsPage() {
   return (
-    <main className="pt-20">
+    <div className="pt-20">
       <Breadcrumb items={[{ label: "Terms of Service", href: "/terms" }]} />
 
       <section className="py-24">
@@ -94,6 +93,6 @@ export default function TermsPage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

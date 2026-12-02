@@ -1,13 +1,21 @@
-// @ts-nocheck
 "use client";
 
 import { createContext, useContext, useState } from "react";
 
-const AdminContext = createContext({
-  sidebarOpen: false,
-  setSidebarOpen: () => {},
-});
+/**
+ * @typedef {Object} AdminContextValue
+ * @property {boolean} sidebarOpen
+ * @property {import("react").Dispatch<import("react").SetStateAction<boolean>>} setSidebarOpen
+ */
 
+const AdminContext = createContext(
+  /** @type {AdminContextValue} */ ({
+    sidebarOpen: false,
+    setSidebarOpen: () => {},
+  })
+);
+
+/** @param {{ children: import("react").ReactNode }} props */
 export function AdminProvider({ children }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
 

@@ -15,7 +15,7 @@
  */
 
 import { Button } from "@/components/ui/Button";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m as motion } from "framer-motion";
 import {
   ArrowRight,
   ChevronRight,
@@ -114,12 +114,18 @@ export function ServiceHero({
             style={DIAGONAL_BG}
           />
           <div className="pointer-events-none absolute -left-10 top-10 z-0 select-none overflow-hidden opacity-[0.04]">
-            <span aria-hidden="true" className="whitespace-nowrap text-[10rem] font-black uppercase leading-none text-[#1b2b36] lg:text-[14rem]">
+            <span
+              aria-hidden="true"
+              className="whitespace-nowrap text-[10rem] font-black uppercase leading-none text-[#1b2b36] lg:text-[14rem]"
+            >
               {watermarks[0]}
             </span>
           </div>
           <div className="pointer-events-none absolute bottom-10 right-0 z-0 select-none overflow-hidden opacity-[0.04]">
-            <span aria-hidden="true" className="whitespace-nowrap text-[10rem] font-black uppercase leading-none text-[#1b2b36] lg:text-[14rem]">
+            <span
+              aria-hidden="true"
+              className="whitespace-nowrap text-[10rem] font-black uppercase leading-none text-[#1b2b36] lg:text-[14rem]"
+            >
               {watermarks[1]}
             </span>
           </div>
@@ -480,7 +486,7 @@ function CaseStudyPanel({ study, index }) {
         <div className="relative">
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute -left-1 -top-8 select-none font-serif text-[6rem] leading-none text-emerald-500/20"
+            className="pointer-events-none absolute -left-1 -top-8 select-none text-[6rem] leading-none text-emerald-500/20"
           >
             &ldquo;
           </span>
@@ -675,9 +681,9 @@ export function ServiceFAQ({ description, faqs }) {
                     />
                   </div>
                   <div className="flex flex-col">
-                    <h4 className="mb-1 text-lg font-black uppercase tracking-widest text-slate-900">
+                    <h3 className="mb-1 text-lg font-black uppercase tracking-widest text-slate-900">
                       {faqs.length} Key Questions
-                    </h4>
+                    </h3>
                     <p className="text-sm font-bold text-slate-600">
                       Everything you need to know before we begin.
                     </p>

@@ -1,5 +1,5 @@
-// src/components/sections/microsoft/MicrosoftCTA.jsx
 // @ts-nocheck
+// src/components/sections/microsoft/MicrosoftCTA.jsx
 "use client";
 import { InlineLeadForm } from "./InlineLeadForm";
 import { CONTAINER } from "./styles";

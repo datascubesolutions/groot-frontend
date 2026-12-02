@@ -1,4 +1,3 @@
-// @ts-nocheck
 /**
  * Simple heuristic to check if text is likely English.
  * Uses a list of common English stop words.

@@ -1,4 +1,3 @@
-// @ts-nocheck
 /**
  * SEO Components Index
  *

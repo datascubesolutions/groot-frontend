@@ -1,4 +1,3 @@
-// @ts-nocheck
 "use client";
 
 import * as React from "react";
@@ -30,6 +29,7 @@ const badgeVariants = cva(
   }
 );
 
+/** @param {import("react").HTMLAttributes<HTMLDivElement> & import("class-variance-authority").VariantProps<typeof badgeVariants>} props */
 function Badge({ className, variant, ...props }) {
   return (
     <div className={cn(badgeVariants({ variant }), className)} {...props} />

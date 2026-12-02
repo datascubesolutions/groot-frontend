@@ -13,7 +13,7 @@ export default function AssessmentPage() {
   const wide = step === "results";
 
   return (
-    <main className="min-h-screen bg-background pb-6 pt-[72px] md:pt-[88px]">
+    <div className="min-h-screen bg-background pb-6 pt-[72px] md:pt-[88px]">
       <div className="container mx-auto px-2 sm:px-5">
         <div
           className={cn(
@@ -49,6 +49,6 @@ export default function AssessmentPage() {
           </div>
         </div>
       </div>
-    </main>
+    </div>
   );
 }

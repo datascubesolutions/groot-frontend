@@ -93,11 +93,11 @@ const TestimonialsSection = () => {
               className={`duration-400 relative transition-all ${isAnimating ? "translate-y-4 opacity-0" : "translate-y-0 opacity-100"}`}
             >
               {/* Decorative Quote Mark */}
-              <div className="pointer-events-none absolute -left-2 -top-4 select-none font-serif text-[120px] leading-none text-primary/15">
+              <div className="pointer-events-none absolute -left-2 -top-4 select-none text-[120px] leading-none text-primary/15">
                 &quot;
               </div>
 
-              <blockquote className="relative z-10 pr-8 font-serif text-2xl leading-snug text-foreground md:text-3xl lg:text-4xl">
+              <blockquote className="relative z-10 pr-8 text-2xl leading-snug text-foreground md:text-3xl lg:text-4xl">
                 {activeTestimonial.quote}
               </blockquote>
 

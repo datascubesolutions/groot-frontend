@@ -1,7 +1,6 @@
-// @ts-nocheck
 "use client";
 
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
 import {
@@ -65,7 +64,7 @@ export const PlatformSection = () => {
           transition={{ duration: 0.6 }}
           className="mx-auto mb-16 max-w-4xl text-center md:mb-20"
         >
-          <h2 className="mb-6 font-serif text-3xl leading-tight text-foreground md:text-4xl lg:text-5xl">
+          <h2 className="mb-6 text-3xl leading-tight text-foreground md:text-4xl lg:text-5xl">
             The <span className="text-primary">Enquiry Engine</span> is Your
             Enabling Platform
           </h2>

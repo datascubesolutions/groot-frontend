@@ -3,10 +3,7 @@ const fs = require("fs");
 const path = require("path");
 
 /** Canonical favicon artwork: dark rounded tile + mark (not the legacy white-only SVG). */
-const SOURCE_SVG = path.join(
-  __dirname,
-  "public/svg/image2vector (2).svg",
-);
+const SOURCE_SVG = path.join(__dirname, "public/svg/image2vector (2).svg");
 const PUBLIC_SVG_FAVICON = path.join(__dirname, "public/svg/favicon.svg");
 
 async function generate() {
@@ -33,7 +30,10 @@ async function generate() {
 
   const publicDir = path.join(__dirname, "public");
   for (const [filename, size] of Object.entries(sizes)) {
-    await sharp(background).resize(size, size).png().toFile(path.join(publicDir, filename));
+    await sharp(background)
+      .resize(size, size)
+      .png()
+      .toFile(path.join(publicDir, filename));
     console.log(`Generated ${filename}`);
   }
 

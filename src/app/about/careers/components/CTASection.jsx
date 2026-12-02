@@ -1,4 +1,3 @@
-// @ts-nocheck
 "use client";
 
 import { m, useReducedMotion } from "framer-motion";
@@ -46,7 +45,7 @@ const STYLES = {
   actionLabel:
     "text-xs font-bold uppercase tracking-widest text-muted-foreground mb-1",
   actionEmail:
-    "text-xl md:text-2xl font-bold text-foreground group-hover:text-primary transition-colors duration-300 break-all",
+    "text-lg sm:text-xl md:text-2xl font-bold text-foreground group-hover:text-primary transition-colors duration-300 [overflow-wrap:anywhere]",
   trustLine:
     "mt-16 pt-8 border-t border-border/60 flex items-center gap-6 lg:mt-10 lg:pt-6 lg-short:mt-6 lg-short:pt-4",
   trustIconWrapper:

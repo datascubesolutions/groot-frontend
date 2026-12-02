@@ -1,7 +1,7 @@
 // @ts-nocheck
 "use client";
 
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import {
   Activity,
   AlertCircle,
@@ -73,14 +73,14 @@ export default function EnterpriseDataStrategy() {
                 </h4>
                 <div className="mb-4 relative z-10">
                   <p className="text-[12px] lg:text-[13px] font-semibold text-slate-600 leading-relaxed">
-                    You have a slide deck titled "Data Strategy" on SharePoint.
-                    It describes a "data-driven culture" and lists "key
-                    initiatives."
+                    You have a slide deck titled &quot;Data Strategy&quot; on
+                    SharePoint. It describes a &quot;data-driven culture&quot;
+                    and lists &quot;key initiatives.&quot;
                   </p>
                 </div>
                 <div className="mb-4 relative z-10">
                   <h5 className="text-[9px] font-bold uppercase tracking-widest text-slate-500 mb-2">
-                    What's Missing
+                    What&apos;s Missing
                   </h5>
                   <ul className="space-y-1.5">
                     <li className="flex items-start gap-2">
@@ -113,7 +113,7 @@ export default function EnterpriseDataStrategy() {
                     </strong>
                     <p className="text-[12px] lg:text-[13px] font-bold text-slate-900 leading-snug">
                       When a new Power BI project starts, nobody references it.
-                      The strategy exists. Execution doesn't.
+                      The strategy exists. Execution doesn&apos;t.
                     </p>
                   </div>
                 </div>
@@ -178,9 +178,9 @@ export default function EnterpriseDataStrategy() {
                       The Reality
                     </strong>
                     <p className="text-[12px] lg:text-[13px] font-bold text-slate-900 leading-snug">
-                      Nobody has a framework for deciding "this first, that
-                      later, this never." You do a little bit of everything and
-                      achieve nothing.
+                      Nobody has a framework for deciding &quot;this first, that
+                      later, this never.&quot; You do a little bit of everything
+                      and achieve nothing.
                     </p>
                   </div>
                 </div>
@@ -208,7 +208,8 @@ export default function EnterpriseDataStrategy() {
                 <div className="mb-4 relative z-10">
                   <p className="text-[12px] lg:text-[13px] font-semibold text-slate-600 leading-relaxed">
                     You know you need Microsoft Fabric. But the CFO wants
-                    numbers. What's the ROI? What's the cost of inaction?
+                    numbers. What&apos;s the ROI? What&apos;s the cost of
+                    inaction?
                   </p>
                 </div>
                 <div className="mb-4 relative z-10">
@@ -576,9 +577,9 @@ export default function EnterpriseDataStrategy() {
                       />
                     </div>
                     <div className="flex flex-col">
-                      <h4 className="text-[13px] font-black uppercase tracking-widest text-slate-900 mb-0.5">
+                      <h3 className="text-[13px] font-black uppercase tracking-widest text-slate-900 mb-0.5">
                         3 KEY QUESTIONS
-                      </h4>
+                      </h3>
                       <p className="text-[11px] font-bold text-slate-600">
                         Everything you need to know.
                       </p>

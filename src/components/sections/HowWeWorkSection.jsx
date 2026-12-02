@@ -1,7 +1,6 @@
-// @ts-nocheck
 "use client";
 
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { FileSearch, PackageCheck, Users, Workflow } from "lucide-react";
 
 const phases = [
@@ -24,7 +23,7 @@ const phases = [
     icon: Users,
     tagline: "Governed from day one.",
     activities: [
-      "Deploy Azure Fabric & Purview",
+      "Deploy Microsoft Fabric & Purview",
       "Establish governance & security framework",
       "Stand up first production pipelines",
     ],
@@ -204,7 +203,7 @@ export function HowWeWorkSection() {
               <div className="group relative overflow-hidden rounded-[2rem] border border-border/60 bg-card p-6 shadow-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-primary/5 sm:p-8">
                 {/* Top accent */}
                 <div className="absolute left-0 top-0 h-1.5 w-full bg-gradient-to-r from-forest via-primary to-forest opacity-80" />
-                
+
                 <div className="mb-6 flex items-center gap-5">
                   {/* Icon */}
                   <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-primary/10 shadow-sm ring-1 ring-primary/20">

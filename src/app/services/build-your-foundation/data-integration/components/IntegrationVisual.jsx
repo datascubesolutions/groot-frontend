@@ -8,7 +8,7 @@
  * Teams alerting within minutes, and the four delivery phases.
  */
 
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { Bell, Check, RotateCw } from "lucide-react";
 
 const RUNS = [

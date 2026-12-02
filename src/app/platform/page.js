@@ -1,4 +1,3 @@
-// @ts-nocheck
 /**
  * Platform Page
  *
@@ -19,14 +18,14 @@ export const metadata = {
 export default function PlatformPage() {
   return (
     <div className="min-h-screen bg-background">
-      <main>
+      <div>
         <PlatformHeroSection />
         <PlatformSection />
 
         {productData.map((product, index) => (
           <ProductSection key={product.title} {...product} />
         ))}
-      </main>
+      </div>
     </div>
   );
 }

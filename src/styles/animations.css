@@ -242,6 +242,31 @@
   animation: accordionUp 0.2s ease-out;
 }
 
+/*
+ * Client logo marquee. Pure CSS transform animation so it runs on the
+ * compositor thread and never stutters when the main thread is busy
+ * (scrolling, hydration, particles, video decode).
+ */
+@keyframes logoMarquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-logo-marquee {
+  animation: logoMarquee var(--marquee-duration, 20s) linear infinite;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+/* Paused while the strip is off screen (set by an IntersectionObserver). */
+[data-offscreen="true"] .animate-logo-marquee {
+  animation-play-state: paused;
+}
+
 /* Reduced motion support */
 @media (prefers-reduced-motion: reduce) {
   *,

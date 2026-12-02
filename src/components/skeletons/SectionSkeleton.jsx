@@ -1,4 +1,3 @@
-// @ts-nocheck
 export function SectionSkeleton({ className = "min-h-[400px]" }) {
   return (
     <div className={`w-full animate-pulse bg-background py-20 ${className}`}>

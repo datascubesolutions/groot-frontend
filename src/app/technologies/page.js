@@ -1,4 +1,3 @@
-// @ts-nocheck
 import { TechStackVisualizer } from "@/components/sections/TechStackVisualizer";
 import { ToolsSection } from "@/components/sections/ToolsSection";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
@@ -12,7 +11,7 @@ export const metadata = {
 
 export default function TechnologiesPage() {
   return (
-    <main className="pt-20">
+    <div className="pt-20">
       <Breadcrumb items={[{ label: "Technologies", href: "/technologies" }]} />
 
       {/* Hero Section */}
@@ -85,10 +84,11 @@ export default function TechnologiesPage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }
 
+/** @param {{ title: string, desc: string }} props */
 function SelectionCard({ title, desc }) {
   return (
     <div className="rounded-xl border border-border bg-background p-6">

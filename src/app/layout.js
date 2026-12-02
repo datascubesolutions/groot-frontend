@@ -1,4 +1,3 @@
-// @ts-nocheck
 import ErrorBoundary from "@/components/errors/ErrorBoundary";
 import { Navbar } from "@/components/layout";
 import Footer from "@/components/sections/Footer";
@@ -32,7 +31,7 @@ export const metadata = {
   description: METADATA.DESCRIPTION,
   applicationName: siteConfig.name,
   category: "technology",
-  referrer: "origin-when-cross-origin",
+  referrer: "strict-origin-when-cross-origin",
   formatDetection: {
     email: false,
     address: false,
@@ -115,10 +114,12 @@ export const viewport = {
 
 import { PublicLayoutWrapper } from "@/components/layout/PublicLayoutWrapper";
 import DeferredGlobals from "@/components/layout/DeferredGlobals";
+import MotionProvider from "@/components/layout/MotionProvider";
 import GoogleAnalytics from "@/components/analytics/GoogleAnalytics";
 import ScrollTracker from "@/components/analytics/ScrollTracker";
 import { Suspense } from "react";
 
+/** @param {{ children: import("react").ReactNode }} props */
 export default function RootLayout({ children }) {
   return (
     <html lang="en" suppressHydrationWarning>
@@ -138,17 +139,31 @@ export default function RootLayout({ children }) {
         </Suspense>
         <ScrollTracker />
         <ErrorBoundary>
-          <div className="flex min-h-screen flex-col">
-            <PublicLayoutWrapper>
-              <Navbar />
-            </PublicLayoutWrapper>
+          <MotionProvider>
+            <a
+              href="#main-content"
+              className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-background focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-foreground focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-forest"
+            >
+              Skip to main content
+            </a>
+            <div className="flex min-h-screen flex-col">
+              <PublicLayoutWrapper>
+                <Navbar />
+              </PublicLayoutWrapper>
 
-            <main className="flex-1">{children}</main>
+              <main
+                id="main-content"
+                tabIndex={-1}
+                className="flex-1 outline-none"
+              >
+                {children}
+              </main>
 
-            <PublicLayoutWrapper>
-              <Footer />
-            </PublicLayoutWrapper>
-          </div>
+              <PublicLayoutWrapper>
+                <Footer />
+              </PublicLayoutWrapper>
+            </div>
+          </MotionProvider>
         </ErrorBoundary>
         <DeferredGlobals />
       </body>

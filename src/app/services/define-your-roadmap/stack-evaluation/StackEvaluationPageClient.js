@@ -1,7 +1,7 @@
 // @ts-nocheck
 "use client";
 
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import {
   AlertTriangle,
   Braces,
@@ -20,7 +20,7 @@ const fadeIn = {
 
 export default function StackEvaluationPageClient() {
   return (
-    <main className="relative min-h-screen overflow-x-hidden bg-background pt-20 selection:bg-cyan-500/30">
+    <div className="relative min-h-screen overflow-x-hidden bg-background pt-20 selection:bg-cyan-500/30">
       <HeroSection />
 
       {/* NEW PROBLEM SECTION REPLACEMENT */}
@@ -60,7 +60,7 @@ export default function StackEvaluationPageClient() {
               <ShieldAlert className="mb-5 h-10 w-10 lg:h-12 lg:w-12 text-rose-500 relative z-10" />
 
               <h4 className="mb-3 text-xl lg:text-2xl font-black uppercase leading-[1] tracking-tight relative z-10 text-slate-900">
-                The "Hello World" Demo
+                The &quot;Hello World&quot; Demo
               </h4>
 
               <div className="mb-5 relative z-10">
@@ -80,8 +80,8 @@ export default function StackEvaluationPageClient() {
                       Missing Proof
                     </strong>
                     <p className="text-[13px] lg:text-sm font-bold text-slate-900 leading-snug">
-                      Without testing your specific constraints, you're buying a
-                      promise, not a solution.
+                      Without testing your specific constraints, you&apos;re
+                      buying a promise, not a solution.
                     </p>
                   </div>
                 </div>
@@ -109,7 +109,7 @@ export default function StackEvaluationPageClient() {
 
               <div className="mb-5 relative z-10">
                 <p className="text-[13px] lg:text-sm font-semibold text-slate-600 leading-relaxed">
-                  Compute curves are intentionally complicated. It's nearly
+                  Compute curves are intentionally complicated. It&apos;s nearly
                   impossible to map your expected daily data processing volume
                   to actual dollars without standing up the architecture and
                   running your specific workloads.
@@ -390,7 +390,7 @@ export default function StackEvaluationPageClient() {
 
       {/* Related Services and Extreme CTA Section */}
       <NextStepsSection />
-    </main>
+    </div>
   );
 }
 

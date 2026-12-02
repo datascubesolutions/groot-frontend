@@ -91,8 +91,8 @@ export default function ApplicationsPage() {
             <div>
               <h3 className="font-semibold text-white">Delete Application?</h3>
               <p className="mt-1 text-sm text-gray-400">
-                This action cannot be undone. This application will be permanently
-                removed.
+                This action cannot be undone. This application will be
+                permanently removed.
               </p>
             </div>
           </div>
@@ -144,9 +144,7 @@ export default function ApplicationsPage() {
       header: "ROLE",
       accessorKey: "role",
       cell: (row) => (
-        <span className="text-sm font-medium text-gray-300">
-          {row.role}
-        </span>
+        <span className="text-sm font-medium text-gray-300">{row.role}</span>
       ),
     },
     {
@@ -165,10 +163,13 @@ export default function ApplicationsPage() {
       cell: (row) => (
         <span
           className={`rounded-full border border-opacity-50 px-3 py-1 text-[11px] font-bold uppercase tracking-wider ${
-            row.status === "NEW" ? "border-amber-500/50 text-amber-400 bg-amber-500/10" :
-            row.status === "REVIEWING" ? "border-blue-500/50 text-blue-400 bg-blue-500/10" :
-            row.status === "HIRED" ? "border-emerald-500/50 text-emerald-400 bg-emerald-500/10" :
-            "border-gray-500/50 text-gray-400 bg-gray-500/10"
+            row.status === "NEW"
+              ? "border-amber-500/50 text-amber-400 bg-amber-500/10"
+              : row.status === "REVIEWING"
+                ? "border-blue-500/50 text-blue-400 bg-blue-500/10"
+                : row.status === "HIRED"
+                  ? "border-emerald-500/50 text-emerald-400 bg-emerald-500/10"
+                  : "border-gray-500/50 text-gray-400 bg-gray-500/10"
           }`}
         >
           {row.status}

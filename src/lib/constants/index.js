@@ -1,4 +1,3 @@
-// @ts-nocheck
 import { siteConfig } from "@/config/site.config";
 
 export const METADATA = {

@@ -10,7 +10,7 @@ import NextStepsSection from "./NextStepsSection";
 
 export default function MaturityAssessmentClient() {
   return (
-    <main className="relative min-h-screen overflow-x-hidden bg-background pt-20 selection:bg-forest/30">
+    <div className="relative min-h-screen overflow-x-hidden bg-background pt-20 selection:bg-forest/30">
       <HeroSection />
       <ProblemSection />
       <DeliverablesSection />
@@ -18,6 +18,6 @@ export default function MaturityAssessmentClient() {
       <CaseStudySection />
       <FAQSection />
       <NextStepsSection />
-    </main>
+    </div>
   );
 }

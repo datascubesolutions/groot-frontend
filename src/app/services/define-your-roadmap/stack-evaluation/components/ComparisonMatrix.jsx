@@ -1,4 +1,3 @@
-// @ts-nocheck
 "use client";
 
 import { CheckCircle2, ServerCog, Cpu, Braces } from "lucide-react";

@@ -1,4 +1,3 @@
-// @ts-nocheck
 "use client";
 
 import { ArrowUpRight } from "lucide-react";
@@ -10,6 +9,7 @@ import { useState } from "react";
 // go through the Next image optimizer (right-sized AVIF/WebP instead of the
 // full-size original); anything else falls back to being served as-is.
 const OPTIMIZABLE_HOSTS = ["images.unsplash.com", "res.cloudinary.com"];
+/** @param {string | null | undefined} src */
 const canOptimize = (src) => {
   if (!src) return false;
   if (src.startsWith("/")) return true;
@@ -20,6 +20,7 @@ const canOptimize = (src) => {
   }
 };
 
+/** @param {{ post: Record<string, any> }} props */
 export function BlogCard({ post }) {
   const [imgError, setImgError] = useState(false);
   const showPlaceholder = !post.image || imgError;

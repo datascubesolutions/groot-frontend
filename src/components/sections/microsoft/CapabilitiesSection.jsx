@@ -1,7 +1,7 @@
-// src/components/sections/microsoft/CapabilitiesSection.jsx
 // @ts-nocheck
+// src/components/sections/microsoft/CapabilitiesSection.jsx
 "use client";
-import { motion, useReducedMotion } from "framer-motion";
+import { m as motion, useReducedMotion } from "framer-motion";
 import {
   Box,
   CheckCircle2,

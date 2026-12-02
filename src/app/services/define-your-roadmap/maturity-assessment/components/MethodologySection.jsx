@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 
 const fadeIn = {
   hidden: { opacity: 0, y: 20 },
@@ -66,10 +66,10 @@ function MethodPanel({ step, week, title, desc, color }) {
       </div>
 
       <div className="relative z-10 flex flex-1 flex-col p-6 transition-transform duration-500 group-hover/panel:-translate-y-2 md:p-10">
-        <h4 className="mb-6 pr-4 text-2xl font-black uppercase leading-[0.9] tracking-tight">
+        <h4 className="mb-6 pr-4 text-2xl font-black uppercase leading-[0.9] tracking-tight lg:min-h-[1.8em]">
           {title}
         </h4>
-        <p className="mt-auto text-base font-bold leading-relaxed text-foreground/70">
+        <p className="text-base font-bold leading-relaxed text-foreground/70">
           {desc}
         </p>
       </div>

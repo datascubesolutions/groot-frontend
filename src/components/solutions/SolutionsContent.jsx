@@ -14,7 +14,7 @@
 
 import { INDUSTRIES } from "@/lib/industries/data";
 import { OUTCOMES, SOLUTIONS, SOLUTION_FAQS } from "@/lib/solutions/data";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m as motion } from "framer-motion";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -38,7 +38,7 @@ const SECTION =
   "relative flex flex-col justify-center py-16 lg:min-h-[calc(var(--fit-vh)-80px)] lg:py-12 lg-short:py-7";
 const CONTAINER = "relative z-10 mx-auto w-full max-w-[1320px] px-5 sm:px-8";
 const KICKER = `mb-4 flex items-center gap-3 text-[12px] font-semibold uppercase tracking-[0.22em] ${ACCENT} lg-short:mb-3`;
-const DISPLAY = `font-serif font-normal tracking-[-0.02em] ${INK}`;
+const DISPLAY = `font-semibold tracking-[-0.02em] ${INK}`;
 const H2 = `${DISPLAY} text-[2.3rem] leading-[1.05] sm:text-[2.8rem] lg:text-[clamp(2.6rem,3.6vw,3.5rem)] lg-short:text-[2.4rem]`;
 const LINK_U = `underline decoration-[#B4400E] decoration-2 underline-offset-[6px] hover:text-[#B4400E]`;
 
@@ -174,7 +174,7 @@ function Hero({ onPick }) {
                     </span>
                     <span className="min-w-0">
                       <span
-                        className={`block font-serif text-[1.7rem] leading-none tabular-nums lg-short:text-[1.55rem] ${i === 0 ? ACCENT : INK}`}
+                        className={`block text-[1.7rem] leading-none tabular-nums lg-short:text-[1.55rem] ${i === 0 ? ACCENT : INK}`}
                       >
                         {o.value}
                       </span>
@@ -253,7 +253,7 @@ function Finder({ active, setActive }) {
                       {item.short}
                     </span>
                     <span
-                      className={`pr-3 font-serif text-[15px] tabular-nums ${on ? ACCENT : MUTED}`}
+                      className={`pr-3 text-[15px] tabular-nums ${on ? ACCENT : MUTED}`}
                     >
                       {item.proof.metric}
                     </span>
@@ -266,7 +266,7 @@ function Finder({ active, setActive }) {
           {/* Spread */}
           <div className="lg:col-span-8">
             <AnimatePresence mode="wait">
-              <motion.article
+              <motion.div
                 key={s.id}
                 id={`${tabsId}-panel`}
                 role="tabpanel"
@@ -307,7 +307,7 @@ function Finder({ active, setActive }) {
                       {s.symptoms.map((x) => (
                         <li
                           key={x}
-                          className={`font-serif text-[17px] italic leading-snug ${INK} lg-short:text-[15px]`}
+                          className={`text-[17px] italic leading-snug ${INK} lg-short:text-[15px]`}
                         >
                           “{x}”
                         </li>
@@ -343,7 +343,7 @@ function Finder({ active, setActive }) {
                       The proof
                     </p>
                     <p
-                      className={`font-serif text-[3.2rem] leading-none tabular-nums ${ACCENT} lg-short:text-[2.6rem]`}
+                      className={`text-[3.2rem] leading-none tabular-nums ${ACCENT} lg-short:text-[2.6rem]`}
                     >
                       {s.proof.metric}
                     </p>
@@ -356,7 +356,7 @@ function Finder({ active, setActive }) {
                         className={`mt-3 border-t ${RULE} pt-3 text-[13px] ${MUTED} lg-short:mt-2 lg-short:pt-2`}
                       >
                         <span
-                          className={`mr-1.5 font-serif text-[1.15rem] tabular-nums ${INK}`}
+                          className={`mr-1.5 text-[1.15rem] tabular-nums ${INK}`}
                         >
                           {st.value}
                         </span>
@@ -400,7 +400,7 @@ function Finder({ active, setActive }) {
                     ))}
                   </p>
                 </footer>
-              </motion.article>
+              </motion.div>
             </AnimatePresence>
           </div>
         </div>
@@ -540,7 +540,7 @@ function Industries() {
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <span
-                  className={`font-serif text-[1.3rem] leading-tight ${INK} transition-colors group-hover:text-[#B4400E] lg-short:text-[1.15rem]`}
+                  className={`text-[1.3rem] leading-tight ${INK} transition-colors group-hover:text-[#B4400E] lg-short:text-[1.15rem]`}
                 >
                   {ind.name}
                 </span>
@@ -550,9 +550,7 @@ function Industries() {
                 />
                 {ind.stat ? (
                   <span className="whitespace-nowrap text-right">
-                    <span
-                      className={`font-serif text-[1.15rem] tabular-nums ${ACCENT}`}
-                    >
+                    <span className={`text-[1.15rem] tabular-nums ${ACCENT}`}>
                       {ind.stat.value}
                     </span>
                     <span
@@ -706,7 +704,7 @@ function Engagement() {
                         className="flex w-full items-start justify-between gap-4 py-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B4400E] lg-short:py-3"
                       >
                         <span
-                          className={`font-serif text-[1.15rem] leading-snug ${isOpen ? ACCENT : INK}`}
+                          className={`text-[1.15rem] leading-snug ${isOpen ? ACCENT : INK}`}
                         >
                           {f.question}
                         </span>
@@ -760,7 +758,7 @@ function CTA() {
           <p className="mb-4 flex items-center gap-3 text-[12px] font-semibold uppercase tracking-[0.22em] text-[#F0A27A]">
             <span className="h-px w-8 bg-current opacity-60" /> Next step
           </p>
-          <h2 className="font-serif text-[2.6rem] font-normal leading-[1.02] tracking-[-0.02em] sm:text-[3.6rem] lg:text-[4.4rem]">
+          <h2 className="text-[2.6rem] font-semibold leading-[1.02] tracking-[-0.02em] sm:text-[3.6rem] lg:text-[4.4rem]">
             Bring us the problem.
             <br />
             <span className="text-[#F0A27A]">We&apos;ll bring the plan.</span>

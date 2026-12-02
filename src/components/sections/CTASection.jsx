@@ -1,9 +1,8 @@
-// @ts-nocheck
 "use client";
 
 import { Button } from "@/components/ui/Button";
 import { createMulberry32 } from "@/lib/prng";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { ArrowRight, Calendar, Mail } from "lucide-react";
 import Link from "next/link";
 import { useMemo } from "react";

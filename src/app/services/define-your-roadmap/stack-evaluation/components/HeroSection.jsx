@@ -1,7 +1,7 @@
 "use client";
 
 import { Button } from "@/components/ui/Button";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { ArrowUpRight, BarChart, ChevronRight, Target } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -36,16 +36,22 @@ export default function HeroSection() {
             <div
               className="absolute inset-0 pointer-events-none z-0 opacity-40"
               style={{
-                backgroundImage: `repeating-linear-gradient(45deg, #A8D5BA 0, #A8D5BA 1px, transparent 1px, transparent 80px), repeating-linear-gradient(-45deg, #A8D5BA 0, #A8D5BA 1px, transparent 1px, transparent 80px)`
+                backgroundImage: `repeating-linear-gradient(45deg, #A8D5BA 0, #A8D5BA 1px, transparent 1px, transparent 80px), repeating-linear-gradient(-45deg, #A8D5BA 0, #A8D5BA 1px, transparent 1px, transparent 80px)`,
               }}
             />
             <div className="absolute top-10 -left-10 z-0 select-none opacity-[0.04] pointer-events-none overflow-hidden">
-              <span aria-hidden="true" className="text-[10rem] lg:text-[14rem] font-black uppercase leading-none text-[#1b2b36] whitespace-nowrap">
+              <span
+                aria-hidden="true"
+                className="text-[10rem] lg:text-[14rem] font-black uppercase leading-none text-[#1b2b36] whitespace-nowrap"
+              >
                 EVALUATE
               </span>
             </div>
             <div className="absolute bottom-10 right-0 z-0 select-none opacity-[0.04] pointer-events-none overflow-hidden">
-              <span aria-hidden="true" className="text-[10rem] lg:text-[14rem] font-black uppercase leading-none text-[#1b2b36] whitespace-nowrap">
+              <span
+                aria-hidden="true"
+                className="text-[10rem] lg:text-[14rem] font-black uppercase leading-none text-[#1b2b36] whitespace-nowrap"
+              >
                 DECIDE
               </span>
             </div>
@@ -57,42 +63,75 @@ export default function HeroSection() {
                 variants={staggerContainer}
                 className="relative z-10"
               >
-                <motion.div variants={fadeIn} className="mb-8 flex items-center gap-3 text-[11px] font-bold tracking-[0.2em] text-[#1b2b36] sm:text-sm lg:text-[15px]">
+                <motion.div
+                  variants={fadeIn}
+                  className="mb-8 flex items-center gap-3 text-[11px] font-bold tracking-[0.2em] text-[#1b2b36] sm:text-sm lg:text-[15px]"
+                >
                   <div className="h-3 w-3 bg-[#A8D5BA]"></div>
                   FACTS OVER FRICTION • OBJECTIVE TESTING
                 </motion.div>
 
-                <motion.h1 variants={fadeIn} className="mb-6 text-[2rem] font-black uppercase leading-[0.95] tracking-tight text-[#1b2b36] sm:text-[3rem] lg:text-[4rem] xl:text-[4.2rem] 2xl:text-[4.5rem]">
-                  Evaluate.<br />Compare.<br />Decide.
+                <motion.h1
+                  variants={fadeIn}
+                  className="mb-6 text-[2rem] font-black uppercase leading-[0.95] tracking-tight text-[#1b2b36] sm:text-[3rem] lg:text-[4rem] xl:text-[4.2rem] 2xl:text-[4.5rem]"
+                >
+                  Evaluate.
+                  <br />
+                  Compare.
+                  <br />
+                  Decide.
                 </motion.h1>
 
-                <motion.p variants={fadeIn} className="mb-8 max-w-[650px] text-base leading-relaxed text-[#1b2b36] sm:text-lg lg:text-2xl xl:text-[1.75rem] xl:leading-[1.6]">
-                  Vendor sales pitches won't tell you how a tool integrates with <span className="font-bold text-[#1b2b36]">your</span> specific source systems. We prove which platform fits your data constraints, latency requirements, and budget through hands-on technical PoCs.
+                <motion.p
+                  variants={fadeIn}
+                  className="mb-8 max-w-[650px] text-base leading-relaxed text-[#1b2b36] sm:text-lg lg:text-2xl xl:text-[1.75rem] xl:leading-[1.6]"
+                >
+                  Vendor sales pitches won&apos;t tell you how a tool integrates
+                  with <span className="font-bold text-[#1b2b36]">your</span>{" "}
+                  specific source systems. We prove which platform fits your
+                  data constraints, latency requirements, and budget through
+                  hands-on technical PoCs.
                 </motion.p>
 
                 <motion.div variants={fadeIn}>
                   <Link href="/contact?service=stack-evaluation" passHref>
                     <Button className="h-14 lg:h-16 rounded-none bg-[#1b2b36] hover:bg-[#1b2b36]/90 px-8 sm:px-12 lg:px-14 text-xs sm:text-sm lg:text-base font-bold uppercase tracking-widest text-white shadow-none border-none">
-                      Initiate Evaluation <ChevronRight className="ml-3 h-5 w-5" />
+                      Initiate Evaluation{" "}
+                      <ChevronRight className="ml-3 h-5 w-5" />
                     </Button>
                   </Link>
                 </motion.div>
 
-                <motion.div variants={fadeIn} className="mt-12 flex flex-col gap-6 sm:mt-16 sm:flex-row sm:gap-10 border-t-2 border-[#1b2b36]/20 pt-8 relative z-20">
+                <motion.div
+                  variants={fadeIn}
+                  className="mt-12 flex flex-col gap-6 sm:mt-16 sm:flex-row sm:gap-10 border-t-2 border-[#1b2b36]/20 pt-8 relative z-20"
+                >
                   <div className="flex flex-col gap-1 sm:gap-2">
                     <Target className="h-5 w-5 sm:h-6 sm:w-6 text-[#1b2b36]" />
-                    <span className="text-2xl font-black text-[#1b2b36] lg:text-3xl">100%</span>
-                    <span className="text-[10px] font-bold uppercase tracking-widest text-[#1b2b36]/70 sm:text-xs">System Agnostic</span>
+                    <span className="text-2xl font-black text-[#1b2b36] lg:text-3xl">
+                      100%
+                    </span>
+                    <span className="text-[10px] font-bold uppercase tracking-widest text-[#1b2b36]/70 sm:text-xs">
+                      System Agnostic
+                    </span>
                   </div>
                   <div className="flex flex-col gap-1 sm:gap-2">
                     <BarChart className="h-5 w-5 sm:h-6 sm:w-6 text-[#1b2b36]" />
-                    <span className="text-2xl font-black text-[#1b2b36] lg:text-3xl">3</span>
-                    <span className="text-[10px] font-bold uppercase tracking-widest text-[#1b2b36]/70 sm:text-xs">Major Platforms</span>
+                    <span className="text-2xl font-black text-[#1b2b36] lg:text-3xl">
+                      3
+                    </span>
+                    <span className="text-[10px] font-bold uppercase tracking-widest text-[#1b2b36]/70 sm:text-xs">
+                      Major Platforms
+                    </span>
                   </div>
                   <div className="flex flex-col gap-1 sm:gap-2">
                     <ArrowUpRight className="h-5 w-5 sm:h-6 sm:w-6 text-[#1b2b36]" />
-                    <span className="text-2xl font-black text-[#1b2b36] lg:text-3xl">PoC</span>
-                    <span className="text-[10px] font-bold uppercase tracking-widest text-[#1b2b36]/70 sm:text-xs">Driven Results</span>
+                    <span className="text-2xl font-black text-[#1b2b36] lg:text-3xl">
+                      PoC
+                    </span>
+                    <span className="text-[10px] font-bold uppercase tracking-widest text-[#1b2b36]/70 sm:text-xs">
+                      Driven Results
+                    </span>
                   </div>
                 </motion.div>
               </motion.div>
@@ -103,7 +142,7 @@ export default function HeroSection() {
             <div
               className="absolute inset-0 pointer-events-none z-0 opacity-50"
               style={{
-                backgroundImage: `repeating-linear-gradient(45deg, #A8D5BA 0, #A8D5BA 1px, transparent 1px, transparent 80px), repeating-linear-gradient(-45deg, #A8D5BA 0, #A8D5BA 1px, transparent 1px, transparent 80px)`
+                backgroundImage: `repeating-linear-gradient(45deg, #A8D5BA 0, #A8D5BA 1px, transparent 1px, transparent 80px), repeating-linear-gradient(-45deg, #A8D5BA 0, #A8D5BA 1px, transparent 1px, transparent 80px)`,
               }}
             />
 
@@ -120,6 +159,7 @@ export default function HeroSection() {
                       src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&q=80&w=2670"
                       alt="Cloud Infrastructure and Servers"
                       fill
+                      sizes="(min-width: 1024px) 50vw, 100vw"
                       className="object-cover contrast-125 grayscale-[40%]"
                       priority
                     />

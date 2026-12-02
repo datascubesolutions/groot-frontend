@@ -1,7 +1,7 @@
 "use client";
 
 import { Button } from "@/components/ui/Button";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import {
   CheckCircle2,
   ChevronRight,
@@ -344,7 +344,7 @@ export default function NextStepsSection({
 
           {/* Right Column - Content Card */}
           <div className="relative w-full lg:w-[55%] rounded-[2.5rem] border border-white/80 bg-white/95 p-8 shadow-[0_16px_60px_rgba(0,0,0,0.04)] backdrop-blur-xl sm:p-10 md:p-12 lg:p-14">
-            <h2 className="mb-2 font-serif text-[2.5rem] font-bold leading-[1.05] tracking-tight text-[#0a3622] sm:text-5xl lg:text-[3.25rem]">
+            <h2 className="mb-2 text-[2.5rem] font-bold leading-[1.05] tracking-tight text-[#0a3622] sm:text-5xl lg:text-[3.25rem]">
               {headline}
             </h2>
             <h3 className="mb-6 text-[1.1rem] font-medium tracking-tight text-slate-800 sm:text-[1.25rem]">
@@ -379,7 +379,7 @@ export default function NextStepsSection({
 
               {/* Tagline slot */}
               <div className="flex items-start pl-4 py-2">
-                <p className="text-[1.15rem] font-serif italic text-slate-800 leading-snug">
+                <p className="text-[1.15rem] italic text-slate-800 leading-snug">
                   {resolvedTagline}
                 </p>
               </div>
@@ -411,9 +411,10 @@ export default function NextStepsSection({
               </div>
               <div className="flex flex-wrap items-center gap-5 sm:gap-8 pl-0 sm:pl-2">
                 <div className="flex items-center gap-2 opacity-90 hover:opacity-100 transition-opacity">
+                  {/* eslint-disable-next-line @next/next/no-img-element -- small SVG icon; the visible label names it */}
                   <img
                     src="/svg/fabric_48_color.svg"
-                    alt="Fabric"
+                    alt=""
                     className="h-6 sm:h-8"
                   />
                   <span className="text-slate-800 text-sm sm:text-base font-semibold">
@@ -421,11 +422,8 @@ export default function NextStepsSection({
                   </span>
                 </div>
                 <div className="flex items-center gap-2 opacity-90 hover:opacity-100 transition-opacity">
-                  <img
-                    src="/svg/azure-2.svg"
-                    alt="Azure"
-                    className="h-6 sm:h-8"
-                  />
+                  {/* eslint-disable-next-line @next/next/no-img-element -- small SVG icon; the visible label names it */}
+                  <img src="/svg/azure-2.svg" alt="" className="h-6 sm:h-8" />
                   <span className="text-slate-800 text-sm sm:text-base font-semibold">
                     Azure
                   </span>

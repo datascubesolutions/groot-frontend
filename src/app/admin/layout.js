@@ -1,4 +1,3 @@
-// @ts-nocheck
 "use client";
 
 import { AdminHeader } from "@/components/admin/AdminHeader";
@@ -7,6 +6,7 @@ import { useAdminAuth } from "@/hooks/useAdminAuth";
 import { Toaster } from "sonner";
 import { AdminProvider } from "./context";
 
+/** @param {{ children: import("react").ReactNode }} props */
 export default function AdminLayout({ children }) {
   const isAuthed = useAdminAuth();
 

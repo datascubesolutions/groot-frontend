@@ -1,14 +1,8 @@
-// @ts-nocheck
 "use client";
 
 import { domAnimation, LazyMotion, m } from "framer-motion";
 import { Bot, Database, GitMerge } from "lucide-react";
-import dynamic from "next/dynamic";
-import { useEffect, useState } from "react";
-
-const ClientLottie = dynamic(() => import("@/components/ui/ClientLottie"), {
-  ssr: false,
-});
+import LazyLottie from "@/components/ui/LazyLottie";
 
 const painPoints = [
   {
@@ -44,15 +38,8 @@ const itemVariants = {
   visible: { opacity: 1, y: 0 },
 };
 
+/** @param {{ content?: Record<string, any> }} props */
 export function PainPointsSection({ content }) {
-  const [questionAnimation, setQuestionAnimation] = useState(null);
-
-  useEffect(() => {
-    import("@/lottie/question.json").then((mod) =>
-      setQuestionAnimation(mod.default)
-    );
-  }, []);
-
   const heading = content?.sectionHeading || "Sound familiar?";
 
   return (
@@ -79,19 +66,10 @@ export function PainPointsSection({ content }) {
                   className="mb-10 md:mb-12"
                 >
                   <div className="mb-6 flex items-start gap-4 md:mb-8">
-                    {questionAnimation && (
-                      <div
-                        className="h-20 w-20 shrink-0 md:h-24 md:w-24"
-                        aria-hidden="true"
-                      >
-                        <ClientLottie
-                          animationData={questionAnimation}
-                          className="h-full w-full"
-                          loop={true}
-                          autoplay={true}
-                        />
-                      </div>
-                    )}
+                    <LazyLottie
+                      src="/lottie/question.json"
+                      className="h-20 w-20 shrink-0 md:h-24 md:w-24"
+                    />
                     <div>
                       <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-forest">
                         System diagnostics

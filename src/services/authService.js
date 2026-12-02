@@ -89,6 +89,11 @@ export const authService = {
 
   /** Clear all session data and return to login. */
   logout: () => {
+    // Clear the httpOnly session cookie too; keepalive lets the request finish
+    // even though we navigate away immediately.
+    fetch("/api/auth/logout", { method: "POST", keepalive: true }).catch(
+      () => {}
+    );
     localStorage.removeItem(AUTH_KEYS.TOKEN);
     localStorage.removeItem(AUTH_KEYS.USER);
     localStorage.removeItem(AUTH_KEYS.RESPONSE);

@@ -1,4 +1,3 @@
-// @ts-nocheck
 // src/components/sections/microsoft/leadContext.js
 // Carries what a visitor told us on a Microsoft page (the problems they marked
 // "That's us", their cost estimate) into the contact forms, so the first sales
@@ -16,6 +15,7 @@ export function readLeadContext() {
   }
 }
 
+/** @param {Record<string, any>} patch */
 export function updateLeadContext(patch) {
   try {
     const next = { ...readLeadContext(), ...patch };
@@ -25,6 +25,7 @@ export function updateLeadContext(patch) {
   }
 }
 
+/** @param {number} n */
 const money = (n) =>
   "$" + Math.round(n).toLocaleString("en-US", { maximumFractionDigits: 0 });
 

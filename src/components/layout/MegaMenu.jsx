@@ -6,7 +6,7 @@ import {
   SERVICE_CATEGORIES,
   SOLUTION_CATEGORIES,
 } from "@/lib/constants/navigation";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { ChevronRight } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
@@ -71,7 +71,7 @@ export function MegaMenu({ isOpen, onClose, menuType = "Services" }) {
                       </span>
                       <ChevronRight
                         size={16}
-                        className={`transition-all duration-200 ${isActive ? "opacity-100" : "-translate-x-2 opacity-0 group-hover:translate-x-0 group-hover:opacity-50"}`}
+                        className={`transition-all duration-200 ${isActive ? "opacity-100" : "text-foreground/30 group-hover:translate-x-0.5 group-hover:text-forest"}`}
                       />
                     </div>
                   );
@@ -110,7 +110,16 @@ export function MegaMenu({ isOpen, onClose, menuType = "Services" }) {
                           className="group relative flex flex-col gap-1 overflow-hidden rounded-xl border border-transparent px-3.5 py-3 transition-colors hover:border-border/50 hover:bg-muted/40"
                         >
                           <div className="flex items-center gap-3">
-                            <div className="h-2 w-2 shrink-0 rounded-[3px] bg-forest/20 transition-all duration-300 group-hover:rotate-45 group-hover:bg-forest" />
+                            <span
+                              aria-hidden="true"
+                              className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-forest/10 text-forest ring-1 ring-forest/25 transition-all duration-300 group-hover:bg-forest group-hover:text-forest-foreground group-hover:ring-forest"
+                            >
+                              <ChevronRight
+                                size={12}
+                                strokeWidth={3}
+                                className="transition-transform duration-300 group-hover:translate-x-px"
+                              />
+                            </span>
                             <span className="line-clamp-1 text-sm font-bold text-foreground/80 transition-colors group-hover:text-foreground">
                               {sub.title}
                             </span>
@@ -190,6 +199,7 @@ export function MegaMenu({ isOpen, onClose, menuType = "Services" }) {
                     src="/svg/Groot%20final%20logo.png"
                     alt="Groot Analytics"
                     fill
+                    sizes="(min-width: 1024px) 25vw, 100vw"
                     className="pointer-events-none scale-[2.2] object-contain opacity-80 brightness-0 drop-shadow-md dark:invert-0"
                   />
                 </div>

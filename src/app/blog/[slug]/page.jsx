@@ -12,6 +12,22 @@ import { generateArticleSchema, generateBreadcrumbSchema } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { cache } from "react";
 
+// ─── Static generation ───────────────────────────────────────────────────────
+
+// Pre-render every known post at build time and refresh them in the
+// background (ISR); posts published later are rendered on first request and
+// then cached, instead of every visit being server-rendered.
+export const revalidate = 300;
+
+export async function generateStaticParams() {
+  const internal = await fetchInternalBlogList();
+  const slugs = new Set([
+    ...BLOG_POSTS.map((p) => p.slug),
+    ...internal.map((p) => p.slug ?? p.id),
+  ]);
+  return [...slugs].filter(Boolean).map((slug) => ({ slug: String(slug) }));
+}
+
 // ─── Metadata ────────────────────────────────────────────────────────────────
 
 export async function generateMetadata({ params }) {

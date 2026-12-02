@@ -1,4 +1,3 @@
-// @ts-nocheck
 /**
  * Routing Components Index
  *

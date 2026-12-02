@@ -49,7 +49,7 @@ export default function ApplicationDetailPage({ params }) {
   // Use React.use() to unwrap params
   const unwrappedParams = use(params);
   const id = unwrappedParams.id;
-  
+
   const [data, setData] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -81,7 +81,9 @@ export default function ApplicationDetailPage({ params }) {
               Applications
             </Link>
             <ChevronRight size={14} className="mx-2" />
-            <span className="text-gray-300">Application #{id.split("-")[1]}</span>
+            <span className="text-gray-300">
+              Application #{id.split("-")[1]}
+            </span>
           </div>
           <h1 className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
             {data.firstName} {data.lastName}
@@ -89,10 +91,13 @@ export default function ApplicationDetailPage({ params }) {
           <div className="flex items-center gap-3 pt-1">
             <span
               className={`rounded-full border border-opacity-50 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider ${
-                data.status === "NEW" ? "border-amber-500/50 text-amber-400 bg-amber-500/10" :
-                data.status === "REVIEWING" ? "border-blue-500/50 text-blue-400 bg-blue-500/10" :
-                data.status === "HIRED" ? "border-emerald-500/50 text-emerald-400 bg-emerald-500/10" :
-                "border-gray-500/50 text-gray-400 bg-gray-500/10"
+                data.status === "NEW"
+                  ? "border-amber-500/50 text-amber-400 bg-amber-500/10"
+                  : data.status === "REVIEWING"
+                    ? "border-blue-500/50 text-blue-400 bg-blue-500/10"
+                    : data.status === "HIRED"
+                      ? "border-emerald-500/50 text-emerald-400 bg-emerald-500/10"
+                      : "border-gray-500/50 text-gray-400 bg-gray-500/10"
               }`}
             >
               {data.status}
@@ -136,7 +141,7 @@ export default function ApplicationDetailPage({ params }) {
               </div>
               <div className="space-y-3">
                 <h3 className="text-sm font-bold uppercase tracking-widest text-gray-500">
-                  A Data Project You're Proud Of
+                  A Data Project You&apos;re Proud Of
                 </h3>
                 <div className="rounded-xl border border-white/5 bg-white/[0.02] p-5">
                   <p className="text-sm leading-relaxed text-gray-300">
@@ -213,7 +218,9 @@ export default function ApplicationDetailPage({ params }) {
                   <p className="truncate text-sm font-bold text-white">
                     {data.resumeFile}
                   </p>
-                  <p className="text-xs font-medium text-gray-400">PDF Document</p>
+                  <p className="text-xs font-medium text-gray-400">
+                    PDF Document
+                  </p>
                 </div>
                 <button className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/10 text-white transition-colors hover:bg-white/20">
                   <Download size={16} />

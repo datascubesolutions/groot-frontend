@@ -1,4 +1,3 @@
-// @ts-nocheck
 export const metadata = {
   title: {
     absolute: "Careers at Groot Analytics | Microsoft Fabric & Power BI Jobs",
@@ -9,6 +8,7 @@ export const metadata = {
     "Microsoft Fabric jobs, Power BI developer jobs, Azure data engineer jobs, remote data engineering",
 };
 
+/** @param {{ children: import("react").ReactNode }} props */
 export default function CareersLayout({ children }) {
   return <>{children}</>;
 }

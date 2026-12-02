@@ -9,7 +9,7 @@
  * the "migrate → validate → parallel run → cutover" wave loop.
  */
 
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { ArrowRight, Check } from "lucide-react";
 
 const STATUS = {

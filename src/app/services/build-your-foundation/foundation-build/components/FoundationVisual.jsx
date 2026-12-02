@@ -9,7 +9,7 @@
  * developer writes to Prod, and the four 2-week phases.
  */
 
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { Check, Lock } from "lucide-react";
 
 const ENVS = ["Dev", "Test", "Prod"];

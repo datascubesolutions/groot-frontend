@@ -1,4 +1,3 @@
-// @ts-nocheck
 /**
  * Container Component
  *
@@ -18,6 +17,7 @@ import { CONTAINER_MAX_WIDTH } from "@/lib/constants";
  * @property {string} [maxWidth] - Custom max-width value
  */
 
+/** @param {ContainerProps} props */
 function Container({
   children,
   className = "",

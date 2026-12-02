@@ -140,7 +140,9 @@ export async function GET(req) {
       }),
       analyticsDataClient.runReport({
         property: `properties/${propertyId}`,
-        dateRanges: [{ startDate: `${normalizedDays}daysAgo`, endDate: "today" }],
+        dateRanges: [
+          { startDate: `${normalizedDays}daysAgo`, endDate: "today" },
+        ],
         dimensions: [{ name: "country" }],
         metrics: [{ name: "sessions" }],
         orderBys: [{ metric: { metricName: "sessions" }, desc: true }],
@@ -232,8 +234,9 @@ export async function GET(req) {
 
     const countryOptions = [
       "all",
-      ...(countryOptionsResponse.rows?.map((row) => row.dimensionValues[0].value) ||
-        []),
+      ...(countryOptionsResponse.rows?.map(
+        (row) => row.dimensionValues[0].value
+      ) || []),
     ];
 
     return NextResponse.json(

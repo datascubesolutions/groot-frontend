@@ -1,4 +1,3 @@
-// @ts-nocheck
 import { generateBreadcrumbSchema, generateRouteMetadata } from "@/lib/seo";
 import StackEvaluationPageClient from "./StackEvaluationPageClient";
 

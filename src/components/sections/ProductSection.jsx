@@ -2,7 +2,7 @@
 "use client";
 
 import { Button } from "@/components/ui/Button";
-import { motion, useInView } from "framer-motion";
+import { m as motion, useInView } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { useRef } from "react";
 
@@ -34,7 +34,7 @@ export const ProductSection = ({
             transition={{ duration: 0.6 }}
             className={contentOrder}
           >
-            <h2 className="mb-6 font-serif text-3xl leading-tight text-foreground md:text-4xl lg:text-5xl">
+            <h2 className="mb-6 text-3xl leading-tight text-foreground md:text-4xl lg:text-5xl">
               {title}
               <sup className="text-2xl text-primary">{trademark}</sup>
             </h2>
@@ -86,7 +86,7 @@ export const ProductSection = ({
           transition={{ duration: 0.6, delay: 0.4 }}
           className="mt-20 md:mt-24"
         >
-          <h3 className="mb-12 text-center font-serif text-2xl text-foreground md:mb-16 md:text-3xl">
+          <h3 className="mb-12 text-center text-2xl text-foreground md:mb-16 md:text-3xl">
             How does {title} support the analytics value chain?
           </h3>
           <div className="grid gap-6 md:grid-cols-2 md:gap-8 lg:grid-cols-3">

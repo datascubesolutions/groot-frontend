@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { Activity, AlertCircle, Target } from "lucide-react";
 
 export default function ProblemSection() {
@@ -8,7 +8,6 @@ export default function ProblemSection() {
     <section className="relative z-30 border-t-8 border-foreground bg-background py-12 lg:py-24">
       <div className="container mx-auto max-w-7xl px-6">
         <div className="grid grid-cols-1 gap-16 lg:grid-cols-12 lg:gap-12">
-          
           {/* Header Area */}
           <div className="flex flex-col justify-start lg:col-span-5">
             <div className="lg:sticky lg:top-32">
@@ -20,7 +19,9 @@ export default function ProblemSection() {
                 The Cost of <br /> Assuming <br /> Readiness.
               </h3>
               <p className="mb-8 text-xl font-bold leading-relaxed text-foreground/80">
-                Most organizations drastically overestimate their data maturity. When you build advanced analytics on a fractured foundation, the results are predictably chaotic.
+                Most organizations drastically overestimate their data maturity.
+                When you build advanced analytics on a fractured foundation, the
+                results are predictably chaotic.
               </p>
               <div className="border-l-[4px] border-forest bg-muted/40 p-6">
                 <p className="text-sm font-bold uppercase tracking-wider text-muted-foreground">
@@ -48,7 +49,9 @@ export default function ProblemSection() {
                 </h4>
               </div>
               <p className="text-lg font-bold leading-relaxed text-foreground/80">
-                Your Data Factory pipeline fails every Monday due to unhandled schema changes. There are no drift detection, no quality rules, and no proactive alerting. You find out when Finance calls.
+                Your Data Factory pipeline fails every Monday due to unhandled
+                schema changes. There are no drift detection, no quality rules,
+                and no proactive alerting. You find out when Finance calls.
               </p>
             </motion.div>
 
@@ -68,7 +71,10 @@ export default function ProblemSection() {
                 </h4>
               </div>
               <p className="text-lg font-bold leading-relaxed text-background/90">
-                You need to join Salesforce with ERP orders. But the same customer appears 47 different ways across systems. Your data team spends days building fuzzy matches that are "good enough."
+                You need to join Salesforce with ERP orders. But the same
+                customer appears 47 different ways across systems. Your data
+                team spends days building fuzzy matches that are &quot;good
+                enough.&quot;
               </p>
             </motion.div>
 
@@ -88,7 +94,10 @@ export default function ProblemSection() {
                 </h4>
               </div>
               <p className="text-lg font-bold leading-relaxed text-foreground/80">
-                Finance asks why the executive dashboard doesn't match the sales report. Both are "correct", but there's no canonical definition documented in your semantic model. Nobody trusts the numbers.
+                Finance asks why the executive dashboard doesn&apos;t match the
+                sales report. Both are &quot;correct&quot;, but there&apos;s no
+                canonical definition documented in your semantic model. Nobody
+                trusts the numbers.
               </p>
             </motion.div>
           </div>

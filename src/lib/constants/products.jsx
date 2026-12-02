@@ -1,4 +1,3 @@
-// @ts-nocheck
 import { DecisionMatrix } from "@/components/graphics/DecisionMatrix";
 import { ProcessFlow } from "@/components/graphics/ProcessFlow";
 import { UniverseNetwork } from "@/components/graphics/UniverseNetwork";

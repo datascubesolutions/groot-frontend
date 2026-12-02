@@ -1,7 +1,7 @@
 // @ts-nocheck
 "use client";
 
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import {
   Activity,
   AlertCircle,
@@ -88,13 +88,14 @@ export default function MaturityAssessment() {
               <div className="mb-5 relative z-10">
                 <p className="text-[13px] lg:text-sm font-semibold text-slate-600 leading-relaxed">
                   Your Data Factory pipeline crashes. Someone added a new
-                  customer type in the ERP, and your pipeline doesn't handle it.
+                  customer type in the ERP, and your pipeline doesn&apos;t
+                  handle it.
                 </p>
               </div>
 
               <div className="mb-5 relative z-10">
                 <h5 className="text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-3">
-                  What's Missing
+                  What&apos;s Missing
                 </h5>
                 <ul className="space-y-2.5">
                   <li className="flex items-start gap-3">
@@ -126,8 +127,8 @@ export default function MaturityAssessment() {
                       The Reality
                     </strong>
                     <p className="text-[13px] lg:text-sm font-bold text-slate-900 leading-snug">
-                      You find out it's broken only when Finance calls asking
-                      why the Power BI dashboard is blank.
+                      You find out it&apos;s broken only when Finance calls
+                      asking why the Power BI dashboard is blank.
                     </p>
                   </div>
                 </div>
@@ -156,8 +157,8 @@ export default function MaturityAssessment() {
               <div className="mb-5 relative z-10">
                 <p className="text-[13px] lg:text-sm font-semibold text-slate-600 leading-relaxed">
                   You need to join customers from Salesforce with orders from
-                  your ERP. Except they don't match, and there's no master data
-                  management.
+                  your ERP. Except they don&apos;t match, and there&apos;s no
+                  master data management.
                 </p>
               </div>
 
@@ -169,13 +170,13 @@ export default function MaturityAssessment() {
                   <li className="flex items-start gap-3">
                     <AlertCircle className="h-4 w-4 text-amber-500 shrink-0 mt-0.5" />
                     <span className="text-[13px] font-bold text-slate-800">
-                      Salesforce uses "AccountID"
+                      Salesforce uses &quot;AccountID&quot;
                     </span>
                   </li>
                   <li className="flex items-start gap-3">
                     <AlertCircle className="h-4 w-4 text-amber-500 shrink-0 mt-0.5" />
                     <span className="text-[13px] font-bold text-slate-800">
-                      ERP uses "CustomerNumber"
+                      ERP uses &quot;CustomerNumber&quot;
                     </span>
                   </li>
                   <li className="flex items-start gap-3">
@@ -195,8 +196,9 @@ export default function MaturityAssessment() {
                       The Reality
                     </strong>
                     <p className="text-[13px] lg:text-sm font-bold text-slate-900 leading-snug">
-                      Your Engineer spent days building a fuzzy match that's 85%
-                      accurate. Everyone pretends that's good enough.
+                      Your Engineer spent days building a fuzzy match
+                      that&apos;s 85% accurate. Everyone pretends that&apos;s
+                      good enough.
                     </p>
                   </div>
                 </div>
@@ -225,7 +227,7 @@ export default function MaturityAssessment() {
               <div className="mb-5 relative z-10">
                 <p className="text-[13px] lg:text-sm font-semibold text-slate-600 leading-relaxed">
                   Finance asks why the revenue number in the executive Power BI
-                  dashboard doesn't match the revenue in the sales report.
+                  dashboard doesn&apos;t match the revenue in the sales report.
                 </p>
               </div>
 
@@ -263,7 +265,7 @@ export default function MaturityAssessment() {
                       The Reality
                     </strong>
                     <p className="text-[13px] lg:text-sm font-bold text-slate-900 leading-snug">
-                      Neither report is wrong, but there's no canonical
+                      Neither report is wrong, but there&apos;s no canonical
                       definition documented anywhere in your semantic model.
                     </p>
                   </div>
@@ -594,9 +596,9 @@ export default function MaturityAssessment() {
                       />
                     </div>
                     <div className="flex flex-col">
-                      <h4 className="text-lg font-black uppercase tracking-widest text-slate-900 mb-1">
+                      <h3 className="text-lg font-black uppercase tracking-widest text-slate-900 mb-1">
                         3 KEY QUESTIONS
-                      </h4>
+                      </h3>
                       <p className="text-sm font-bold text-slate-600">
                         Everything you need to know before we begin.
                       </p>

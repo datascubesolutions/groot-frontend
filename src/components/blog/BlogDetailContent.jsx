@@ -5,7 +5,7 @@ import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { sanitizeHtml } from "@/lib/sanitize";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { m as motion, useScroll, useTransform } from "framer-motion";
 import {
   ArrowLeft,
   ArrowUpRight,
@@ -603,9 +603,9 @@ function BlogDetailView({ post, relatedPosts }) {
                     <p className="mb-1.5 text-[11px] font-bold uppercase tracking-[0.15em] text-muted-foreground">
                       Written by
                     </p>
-                    <h4 className="text-lg font-bold text-foreground">
+                    <h2 className="text-lg font-bold text-foreground">
                       {post.author.name}
-                    </h4>
+                    </h2>
                     <p className="text-sm font-medium text-primary">
                       {post.author.role}
                     </p>
@@ -681,7 +681,7 @@ function BlogDetailView({ post, relatedPosts }) {
           </div>
 
           {/* ── Sidebar ── */}
-          <aside className="hidden lg:col-span-4 lg:block">
+          <div className="hidden lg:col-span-4 lg:block">
             <div className="sticky top-24 space-y-6">
               <div
                 className="rounded-2xl p-6"
@@ -830,7 +830,7 @@ function BlogDetailView({ post, relatedPosts }) {
                 </div>
               </div>
             </div>
-          </aside>
+          </div>
         </div>
 
         {/* Related Posts */}

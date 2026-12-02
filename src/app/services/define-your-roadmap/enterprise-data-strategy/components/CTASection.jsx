@@ -1,7 +1,7 @@
 "use client";
 
 import { Button } from "@/components/ui/Button";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import {
   ArrowUpRight,
   BarChart3,
@@ -155,9 +155,9 @@ export default function CTASection() {
             </h2>
 
             <p className="mb-10 text-[1.1rem] leading-relaxed text-slate-700 max-w-xl font-medium">
-              You don't need another vision deck. You need a Microsoft Fabric
-              strategy that aligns stakeholders, justifies investment, and
-              guides implementation.
+              You don&apos;t need another vision deck. You need a Microsoft
+              Fabric strategy that aligns stakeholders, justifies investment,
+              and guides implementation.
             </p>
 
             {/* Features Grid */}
@@ -168,9 +168,9 @@ export default function CTASection() {
                     className="w-4 h-4 text-[#1b3d2f]"
                     strokeWidth={2.5}
                   />
-                  <h4 className="text-[11px] font-bold uppercase tracking-wider text-slate-900">
+                  <h3 className="text-[11px] font-bold uppercase tracking-wider text-slate-900">
                     Executive-Ready
-                  </h4>
+                  </h3>
                 </div>
                 <p className="text-[12px] text-slate-600 leading-snug pl-6">
                   Clear financial models and business cases for CFO approval.
@@ -182,9 +182,9 @@ export default function CTASection() {
                     className="w-4 h-4 text-[#1b3d2f]"
                     strokeWidth={2.5}
                   />
-                  <h4 className="text-[11px] font-bold uppercase tracking-wider text-slate-900">
+                  <h3 className="text-[11px] font-bold uppercase tracking-wider text-slate-900">
                     Actionable Roadmap
-                  </h4>
+                  </h3>
                 </div>
                 <p className="text-[12px] text-slate-600 leading-snug pl-6">
                   90-day milestones and prioritized phases to ensure delivery.

@@ -1,4 +1,3 @@
-// @ts-nocheck
 "use client";
 
 import { Button } from "@/components/ui/Button";
@@ -6,6 +5,7 @@ import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
+/** @param {{ post: Record<string, any> }} props */
 export function FeaturedPost({ post }) {
   if (!post) return null;
 

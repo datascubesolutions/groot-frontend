@@ -1,7 +1,6 @@
-// @ts-nocheck
 "use client";
 
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 
 const columns = ["Problem List", "Source", "Produce", "Distribute", "Consume"];
 const rows = [
@@ -11,6 +10,7 @@ const rows = [
   { label: "Prediction - Risk Assessment", values: [0.8, 0.6, 0.4, 0.2, 0.1] },
 ];
 
+/** @param {any} value */
 const getStatusColor = (value) => {
   if (value >= 0.8) return "bg-teal";
   if (value >= 0.5) return "bg-primary";

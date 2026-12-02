@@ -1,5 +1,5 @@
-// src/components/sections/microsoft/InlineLeadForm.jsx
 // @ts-nocheck
+// src/components/sections/microsoft/InlineLeadForm.jsx
 "use client";
 import { trackConversion } from "@/lib/analytics";
 import { SERVICE_PRESETS } from "@/lib/servicePresets";

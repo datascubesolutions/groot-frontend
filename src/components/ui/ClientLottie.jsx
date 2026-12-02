@@ -25,7 +25,11 @@ export default function ClientLottie({
   const [container, setContainer] = useState(null);
 
   useEffect(() => {
-    if (!container || !autoplay || typeof IntersectionObserver === "undefined") {
+    if (
+      !container ||
+      !autoplay ||
+      typeof IntersectionObserver === "undefined"
+    ) {
       return;
     }
     const observer = new IntersectionObserver(([entry]) => {
@@ -45,9 +49,14 @@ export default function ClientLottie({
       className={className}
       loop={loop}
       autoplay={autoplay}
-      onDOMLoaded={() =>
-        setContainer(lottieRef.current?.animationContainerRef?.current ?? null)
-      }
+      onDOMLoaded={() => {
+        // Render only the frames the animation was authored with (e.g. 30fps)
+        // instead of interpolating extra in-between frames at the display's
+        // refresh rate: same frames the designer exported, about half the
+        // CPU work for 30fps files.
+        lottieRef.current?.setSubframe(false);
+        setContainer(lottieRef.current?.animationContainerRef?.current ?? null);
+      }}
     />
   );
 }

@@ -61,10 +61,14 @@ const nextConfig = {
   // Headers for security
   async headers() {
     const isProduction = process.env.NODE_ENV === "production";
+    // 'unsafe-eval' is only needed by the dev server (React Refresh / HMR).
+    // None of the site's Lottie files use expressions, so lottie-web never
+    // reaches its eval path in production.
+    const scriptEval = isProduction ? "" : " 'unsafe-eval'";
 
     const cspHeader = `
       default-src 'self';
-      script-src 'self' 'unsafe-eval' 'unsafe-inline' https://www.googletagmanager.com;
+      script-src 'self'${scriptEval} 'unsafe-inline' https://www.googletagmanager.com;
       style-src 'self' 'unsafe-inline';
       img-src 'self' blob: data: https://images.unsplash.com https://res.cloudinary.com https://*.google-analytics.com https://*.googletagmanager.com https://www.google.com;
       font-src 'self' data:;
@@ -88,8 +92,14 @@ const nextConfig = {
         value: "nosniff",
       },
       {
+        // The legacy XSS auditor is removed from modern browsers and could
+        // itself be abused; "0" is the current OWASP recommendation.
         key: "X-XSS-Protection",
-        value: "1; mode=block",
+        value: "0",
+      },
+      {
+        key: "Permissions-Policy",
+        value: "camera=(), microphone=(), geolocation=(), interest-cohort=()",
       },
     ];
 
@@ -100,12 +110,17 @@ const nextConfig = {
         value: "on",
       },
       {
+        // Matches CSP frame-ancestors 'none' (older browsers only read this).
         key: "X-Frame-Options",
-        value: "SAMEORIGIN",
+        value: "DENY",
       },
       {
         key: "Referrer-Policy",
-        value: "origin-when-cross-origin",
+        value: "strict-origin-when-cross-origin",
+      },
+      {
+        key: "Strict-Transport-Security",
+        value: "max-age=63072000",
       },
     ];
 

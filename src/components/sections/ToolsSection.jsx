@@ -1,7 +1,6 @@
-// @ts-nocheck
 "use client";
 
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import Image from "next/image";
 
 // Asset Mapping – original positions, larger sizing for viewport
@@ -45,7 +44,7 @@ const tools = [
 
 export function ToolsSection() {
   return (
-    <section className="section-padding relative flex min-h-[680px] items-center justify-center overflow-visible bg-background font-sans md:min-h-[760px]">
+    <section className="section-padding relative flex min-h-[680px] items-center justify-center overflow-x-clip bg-background font-sans md:min-h-[760px]">
       {/* Ripple background – larger viewport */}
       <div className="pointer-events-none absolute left-1/2 top-1/2 z-0 flex h-[720px] w-[720px] -translate-x-1/2 -translate-y-1/2 items-center justify-center md:h-[800px] md:w-[800px] lg:h-[880px] lg:w-[880px]">
         {[0, 1, 2].map((index) => (

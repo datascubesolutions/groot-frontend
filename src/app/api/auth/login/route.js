@@ -1,19 +1,21 @@
-// @ts-nocheck
+import {
+  extractToken,
+  SESSION_COOKIE,
+  sessionCookieOptions,
+} from "@/lib/auth/session";
 import { NextResponse } from "next/server";
 
 const AUTH_LOGIN_URL =
   "https://us-central1-datascube-2b74e.cloudfunctions.net/auth_login";
 
+/** @param {Request} request */
 export async function POST(request) {
   let payload;
 
   try {
     payload = await request.json();
   } catch {
-    return NextResponse.json(
-      { message: "Invalid JSON body" },
-      { status: 400 },
-    );
+    return NextResponse.json({ message: "Invalid JSON body" }, { status: 400 });
   }
 
   try {
@@ -37,13 +39,21 @@ export async function POST(request) {
 
     const responseBody = parsed ?? { message: raw || "No response body" };
 
-    return NextResponse.json(responseBody, {
+    const response = NextResponse.json(responseBody, {
       status: upstreamResponse.status,
     });
+
+    // Mirror the session into an httpOnly cookie for the /admin gate in
+    // src/proxy.js. The response body is unchanged.
+    const token = upstreamResponse.ok ? extractToken(parsed) : null;
+    if (token) {
+      response.cookies.set(SESSION_COOKIE, token, sessionCookieOptions(token));
+    }
+    return response;
   } catch {
     return NextResponse.json(
       { message: "Unable to reach auth service" },
-      { status: 502 },
+      { status: 502 }
     );
   }
 }

@@ -197,6 +197,28 @@ function SortableTimelineItem({ id, step, index, onUpdate, onRemove }) {
           onChange={(e) => onUpdate(index, "description", e.target.value)}
           className="resize-none rounded border border-white/5 bg-transparent px-2 py-1 text-sm text-white/70 focus:border-white/20 focus:outline-none"
         />
+        <label className="flex flex-col gap-1 text-xs text-white/40">
+          Timing
+          <input
+            type="text"
+            value={step.subtitle ?? ""}
+            placeholder="e.g. Weeks 1–2 (blank = default)"
+            onChange={(e) => onUpdate(index, "subtitle", e.target.value)}
+            className="rounded border border-white/5 bg-transparent px-2 py-1 text-sm text-white/70 placeholder:text-white/25 focus:border-white/20 focus:outline-none"
+          />
+        </label>
+        <label className="flex flex-col gap-1 text-xs text-white/40">
+          Activities (one per line)
+          <textarea
+            rows="3"
+            value={(step.activities ?? []).join("\n")}
+            placeholder="Blank = default activities"
+            onChange={(e) =>
+              onUpdate(index, "activities", e.target.value.split("\n"))
+            }
+            className="resize-y rounded border border-white/5 bg-transparent px-2 py-1 text-sm text-white/70 placeholder:text-white/25 focus:border-white/20 focus:outline-none"
+          />
+        </label>
       </div>
     </div>
   );
@@ -277,6 +299,12 @@ export default function AdminHomePage() {
         num: "01",
         title: "Discover & Assess",
         description: "We learn your world first.",
+        subtitle: "Weeks 1–2",
+        activities: [
+          "Deep dive into your systems & data landscape",
+          "Map sources, flows, and ownership",
+          "Define clear success metrics & roadmap",
+        ],
       },
       {
         id: "2",
@@ -284,6 +312,12 @@ export default function AdminHomePage() {
         num: "02",
         title: "Build Foundation",
         description: "Governed from day one.",
+        subtitle: "Weeks 3–6",
+        activities: [
+          "Deploy Microsoft Fabric & Purview",
+          "Establish your governance & security framework",
+          "Stand up first production pipelines",
+        ],
       },
       {
         id: "3",
@@ -291,6 +325,12 @@ export default function AdminHomePage() {
         num: "03",
         title: "Enable & Scale",
         description: "Insight that drives decisions.",
+        subtitle: "Weeks 7–12",
+        activities: [
+          "Power BI dashboards your leadership trusts",
+          "Azure AI Foundry & Copilot integration",
+          "Hands-on user training & enablement",
+        ],
       },
       {
         id: "4",
@@ -298,6 +338,12 @@ export default function AdminHomePage() {
         num: "04",
         title: "Protect Your Investment",
         description: "Built to last.",
+        subtitle: "Ongoing",
+        activities: [
+          "Continuous monitoring & optimization",
+          "Data quality & lineage tracking",
+          "Expansion into new use cases",
+        ],
       },
     ],
   });
@@ -410,6 +456,9 @@ export default function AdminHomePage() {
     return () => {
       cancelled = true;
     };
+    // Load once on mount: the section values are only fallbacks for missing
+    // CMS fields; re-running on every edit would overwrite unsaved changes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // Tabs Configuration
@@ -455,7 +504,13 @@ export default function AdminHomePage() {
       },
       processTimeline: {
         ...processTimeline,
-        steps: processTimeline.steps.map(({ id, ...rest }) => rest),
+        steps: processTimeline.steps.map(({ id, ...rest }) => ({
+          ...rest,
+          subtitle: rest.subtitle?.trim() ?? "",
+          activities: (rest.activities ?? [])
+            .map((a) => a.trim())
+            .filter(Boolean),
+        })),
       },
       painPoints,
       dataReadiness,

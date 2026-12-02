@@ -205,7 +205,9 @@ export default function AnalyticsDashboard() {
                 className="relative rounded-2xl border border-border/60 bg-card/50 p-5 shadow-sm backdrop-blur-xl"
               >
                 <div className="flex items-center gap-4">
-                  <div className={`rounded-xl border p-2.5 ${kpi.bg} ${kpi.border}`}>
+                  <div
+                    className={`rounded-xl border p-2.5 ${kpi.bg} ${kpi.border}`}
+                  >
                     <kpi.icon className={`h-5 w-5 ${kpi.color}`} />
                   </div>
                   <div>

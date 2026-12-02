@@ -1,4 +1,3 @@
-// @ts-nocheck
 /**
  * useReducedMotion Hook
  *
@@ -17,6 +16,7 @@
 
 import { useSyncExternalStore } from "react";
 
+/** @param {() => void} callback */
 function subscribeReducedMotion(callback) {
   if (typeof window === "undefined") return () => {};
   const mq = window.matchMedia("(prefers-reduced-motion: reduce)");

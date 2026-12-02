@@ -15,12 +15,11 @@ export const pageview = (url, measurementId) => {
 };
 
 // Push standard GA4 custom events
+// gtag.js (unlike Google Tag Manager) ignores plain `{ event }` objects
+// pushed to dataLayer, so custom events must go through gtag("event", ...).
 export const trackEvent = (eventName, params = {}) => {
-  if (typeof window !== "undefined" && window.dataLayer) {
-    window.dataLayer.push({
-      event: eventName,
-      ...params,
-    });
+  if (typeof window !== "undefined" && window.gtag) {
+    window.gtag("event", eventName, params);
   }
 };
 

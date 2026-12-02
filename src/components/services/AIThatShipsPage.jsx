@@ -23,7 +23,7 @@ import {
   RocketLaunchIcon,
   WrenchScrewdriverIcon,
 } from "@heroicons/react/24/solid";
-import { motion, useReducedMotion } from "framer-motion";
+import { m as motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import {

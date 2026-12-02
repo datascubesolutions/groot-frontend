@@ -1,20 +1,30 @@
 // @ts-nocheck
 "use client";
 
-import { motion, useScroll, useTransform } from "framer-motion";
+import {
+  m as motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from "framer-motion";
 import { useEffect, useRef } from "react";
 
 export default function VideoScrollSection({ content }) {
   const sectionRef = useRef(null);
   const videoRef = useRef(null);
-  const backgroundVideoUrl = content?.backgroundVideoUrl || "/video/homepage-hero.mp4";
+  const backgroundVideoUrl =
+    content?.backgroundVideoUrl || "/video/homepage-hero.mp4";
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start start", "end end"],
   });
 
-  const scale = useTransform(scrollYProgress, [0, 1], [0.7, 1.12]);
+  const scrollScale = useTransform(scrollYProgress, [0, 1], [0.7, 1.12]);
+  // Reduced-motion users get a still frame at full size instead of an
+  // autoplaying, scroll-zooming video (WCAG 2.2.2 Pause, Stop, Hide).
+  const prefersReducedMotion = useReducedMotion();
+  const scale = prefersReducedMotion ? 1 : scrollScale;
 
   // IntersectionObserver: play/pause video when visible
   useEffect(() => {
@@ -23,8 +33,14 @@ export default function VideoScrollSection({ content }) {
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          video.play().catch(() => { });
+        if (entry?.isIntersecting) {
+          if (prefersReducedMotion) {
+            // Load enough to paint the first frame, but never play.
+            if (video.preload === "none") video.preload = "metadata";
+            video.pause();
+          } else {
+            video.play().catch(() => {});
+          }
         } else {
           video.pause();
         }
@@ -33,7 +49,7 @@ export default function VideoScrollSection({ content }) {
     );
     observer.observe(video);
     return () => observer.disconnect();
-  }, []);
+  }, [prefersReducedMotion]);
 
   return (
     <section
@@ -48,7 +64,7 @@ export default function VideoScrollSection({ content }) {
         <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-[linear-gradient(to_right,hsl(var(--border)/0.08)_1px,transparent_1px),linear-gradient(to_bottom,hsl(var(--border)/0.08)_1px,transparent_1px)] bg-[size:24px_24px] [mask-image:linear-gradient(to_bottom,black,transparent)]" />
 
         <motion.div
-          className="relative z-10 transform-gpu rounded-3xl border border-border/50 bg-background p-3 shadow-2xl will-change-transform md:rounded-[2rem] md:p-4"
+          className="relative z-10 transform-gpu rounded-3xl border border-border/50 bg-background p-3 shadow-xl will-change-transform md:rounded-[2rem] md:p-4"
           style={{
             scale,
             width: "90%",

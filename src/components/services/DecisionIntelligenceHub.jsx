@@ -14,7 +14,7 @@
  * All copy comes from src/lib/services/hubs.js and the sub-pages.
  */
 
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, m as motion, useReducedMotion } from "framer-motion";
 import {
   ArrowRight,
   CheckCircle2,
