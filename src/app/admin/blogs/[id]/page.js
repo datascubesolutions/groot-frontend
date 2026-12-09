@@ -857,18 +857,18 @@ export default function BlogDetailPage() {
           <div className="space-y-4 rounded-2xl border border-white/5 bg-[#111111] p-6">
             <div className="flex flex-wrap items-center gap-3">
               <span
-                className={`rounded-full border px-3 py-1 text-[11px] font-bold uppercase tracking-wider ${STATUS_COLORS[blog.status] || STATUS_COLORS.DRAFT}`}
+                className={`rounded-full border px-3 py-1 text-xs font-bold uppercase tracking-wider ${STATUS_COLORS[blog.status] || STATUS_COLORS.DRAFT}`}
               >
                 {blog.status || "DRAFT"}
               </span>
               {blog.isFeatured && (
-                <span className="flex items-center gap-1 rounded-full border border-amber-500/20 bg-amber-500/10 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-amber-400">
+                <span className="flex items-center gap-1 rounded-full border border-amber-500/20 bg-amber-500/10 px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-amber-400">
                   <Star size={12} className="fill-amber-400" />
                   Featured
                 </span>
               )}
               {blog.category && (
-                <span className="rounded-lg border border-primary/20 bg-primary/10 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-primary">
+                <span className="rounded-lg border border-primary/20 bg-primary/10 px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-primary">
                   {blog.category}
                 </span>
               )}

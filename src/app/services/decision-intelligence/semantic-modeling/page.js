@@ -38,7 +38,6 @@ export default function SemanticModeling() {
         description="The foundation underneath your dashboards. Consistent DAX measures, proper star schema, row-level security, Direct Lake performance. Every report gives the same answer."
         cta={{ label: "Schedule a Conversation", href: CONTACT }}
         visual={<StarSchemaVisual />}
-        watermarks={["MODEL", "TRUST"]}
       />
 
       <ServiceProblem

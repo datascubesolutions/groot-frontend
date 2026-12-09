@@ -56,10 +56,10 @@ function StatusMark({ status }) {
     );
   if (status === "scheduled")
     return (
-      <span className="h-4 w-4 shrink-0 border-2 border-foreground/25 bg-background" />
+      <span className="rounded-2xl h-4 w-4 shrink-0 border border-foreground/25 bg-background" />
     );
   return (
-    <span className="flex h-4 w-4 shrink-0 items-center justify-center border-2 border-amber-500 bg-amber-50">
+    <span className="flex h-4 w-4 shrink-0 items-center justify-center border border-amber-500 bg-amber-50">
       <span className="h-1.5 w-1.5 bg-amber-500" />
     </span>
   );
@@ -72,8 +72,8 @@ export function MigrationMap() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,hsl(var(--foreground)/0.04)_1px,transparent_1px),linear-gradient(to_bottom,hsl(var(--foreground)/0.04)_1px,transparent_1px)] bg-[size:24px_24px]"
       />
-      <div className="relative mb-4 flex items-baseline justify-between border-b-2 border-foreground pb-2 lg-short:mb-2.5">
-        <p className="text-[11px] font-black uppercase tracking-[0.2em] text-foreground">
+      <div className="relative mb-4 flex items-baseline justify-between border-b border-border pb-2 lg-short:mb-2.5">
+        <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-foreground">
           Example migration plan
         </p>
         <p className="font-mono text-[11px] font-semibold text-muted-foreground">
@@ -117,7 +117,7 @@ export function MigrationMap() {
                 aria-hidden="true"
               />
               <span
-                className={`flex min-w-0 items-center gap-2 border-2 px-2.5 py-1.5 lg-short:py-1 ${st.cls}`}
+                className={`flex min-w-0 items-center gap-2 border px-2.5 py-1.5 lg-short:py-1 ${st.cls}`}
               >
                 <StatusMark status={r.status} />
                 <span className="truncate text-[12px] font-bold text-foreground">
@@ -160,7 +160,7 @@ const PHASES = [
 export function MigrationPhases() {
   return (
     <div className="bg-card p-5 sm:p-6 lg:p-5 xl:p-6 lg-short:px-4 lg-short:py-3">
-      <p className="mb-3 text-[11px] font-black uppercase tracking-[0.2em] text-foreground lg-short:mb-2">
+      <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.2em] text-foreground lg-short:mb-2">
         Where the example plan stands
       </p>
       <ol className="space-y-2 lg-short:space-y-1.5">

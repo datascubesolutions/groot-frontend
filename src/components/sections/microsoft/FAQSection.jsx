@@ -51,7 +51,7 @@ export function FAQSection({
                 <FileText className="h-6 w-6" strokeWidth={1.75} />
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block text-[11px] font-bold uppercase tracking-[0.14em] text-[#0067B8]">
+                <span className="block text-xs font-bold uppercase tracking-[0.14em] text-[#0067B8]">
                   Free download
                 </span>
                 <span className="block text-[15px] font-semibold leading-snug text-slate-900">

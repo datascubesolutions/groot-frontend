@@ -12,16 +12,16 @@ import Link from "next/link";
 
 const MaturityMockup = () => {
   return (
-    <div className="relative w-full max-w-[480px] aspect-[1.65/1] rounded-2xl border border-white bg-gradient-to-br from-white/95 to-white/60 p-5 shadow-[0_20px_50px_rgba(0,0,0,0.07)] backdrop-blur-xl flex flex-col justify-between overflow-hidden">
+    <div className="relative w-full max-w-[480px] aspect-[1.65/1] rounded-2xl border border-white/20 bg-gradient-to-br from-white/95 to-white/60 p-5 shadow-[0_20px_50px_rgba(0,0,0,0.07)] backdrop-blur-xl flex flex-col justify-between overflow-hidden">
       {/* Background glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 bg-emerald-100 rounded-full blur-[40px] pointer-events-none" />
 
       {/* Header */}
       <div className="flex items-center justify-between z-10">
-        <span className="text-[10px] font-semibold text-slate-800">
+        <span className="text-xs font-semibold text-slate-800">
           Maturity Score
         </span>
-        <div className="flex items-center gap-2 text-[9px] text-slate-500 font-medium">
+        <div className="flex items-center gap-2 text-xs text-slate-500 font-medium">
           <div className="flex items-center gap-1.5">
             <span className="w-1.5 h-1.5 rounded-full bg-[#1b3d2f]"></span>3.8
           </div>
@@ -44,7 +44,7 @@ const MaturityMockup = () => {
 
           {/* Bar 1 */}
           <div className="flex flex-col gap-[1px] w-[18px] h-[30%] relative">
-            <div className="absolute -top-4 w-full text-center text-[9px] font-bold text-slate-800">
+            <div className="absolute -top-4 w-full text-center text-xs font-bold text-slate-800">
               2
             </div>
             <div
@@ -59,14 +59,14 @@ const MaturityMockup = () => {
               className="flex-1 w-full bg-[#1b3d2f] rounded-b-[2px]"
               style={{ opacity: 1 }}
             ></div>
-            <div className="absolute -bottom-5 w-full text-[8px] font-semibold text-slate-600 text-center bg-slate-100 rounded-sm py-0.5">
+            <div className="absolute -bottom-5 w-full text-xs font-semibold text-slate-600 text-center bg-slate-100 rounded-sm py-0.5">
               M
             </div>
           </div>
 
           {/* Bar 2 */}
           <div className="flex flex-col gap-[1px] w-[18px] h-[65%] relative">
-            <div className="absolute -top-4 w-full text-center text-[9px] font-bold text-slate-800">
+            <div className="absolute -top-4 w-full text-center text-xs font-bold text-slate-800">
               4
             </div>
             <div
@@ -89,14 +89,14 @@ const MaturityMockup = () => {
               className="flex-1 w-full bg-[#1b3d2f] rounded-b-[2px]"
               style={{ opacity: 1 }}
             ></div>
-            <div className="absolute -bottom-5 w-full text-[8px] font-semibold text-slate-600 text-center bg-slate-100 rounded-sm py-0.5">
+            <div className="absolute -bottom-5 w-full text-xs font-semibold text-slate-600 text-center bg-slate-100 rounded-sm py-0.5">
               A
             </div>
           </div>
 
           {/* Bar 3 */}
           <div className="flex flex-col gap-[1px] w-[18px] h-[50%] relative">
-            <div className="absolute -top-4 w-full text-center text-[9px] font-bold text-slate-800">
+            <div className="absolute -top-4 w-full text-center text-xs font-bold text-slate-800">
               3
             </div>
             <div
@@ -115,7 +115,7 @@ const MaturityMockup = () => {
               className="flex-1 w-full bg-[#1b3d2f] rounded-b-[2px]"
               style={{ opacity: 1 }}
             ></div>
-            <div className="absolute -bottom-5 w-full text-[8px] font-semibold text-slate-600 text-center bg-slate-100 rounded-sm py-0.5">
+            <div className="absolute -bottom-5 w-full text-xs font-semibold text-slate-600 text-center bg-slate-100 rounded-sm py-0.5">
               B
             </div>
           </div>
@@ -160,15 +160,13 @@ const MaturityMockup = () => {
               opacity="0.3"
             />
           </svg>
-          <div className="flex flex-col items-center mb-1 z-10 bg-white/80 px-4 py-1.5 rounded-full backdrop-blur-md shadow-[0_2px_10px_rgba(0,0,0,0.05)] border border-white">
+          <div className="flex flex-col items-center mb-1 z-10 bg-white/80 px-4 py-1.5 rounded-full backdrop-blur-md shadow-[0_2px_10px_rgba(0,0,0,0.05)] border border-white/20">
             <span className="text-[7px] font-semibold text-slate-500 mb-0.5">
               Maturity Score
             </span>
-            <span className="text-xl font-black text-slate-900 leading-none">
+            <span className="text-xl font-bold text-slate-900 leading-none">
               3.8
-              <span className="text-[10px] font-semibold text-slate-500">
-                /5
-              </span>
+              <span className="text-xs font-semibold text-slate-500">/5</span>
             </span>
           </div>
         </div>
@@ -183,7 +181,7 @@ const MaturityMockup = () => {
 
           {/* Bar 4 */}
           <div className="flex flex-col gap-[1px] w-[18px] h-[80%] relative">
-            <div className="absolute -top-4 w-full text-center text-[9px] font-bold text-slate-800">
+            <div className="absolute -top-4 w-full text-center text-xs font-bold text-slate-800">
               5
             </div>
             <div
@@ -210,14 +208,14 @@ const MaturityMockup = () => {
               className="flex-1 w-full bg-[#1b3d2f] rounded-b-[2px]"
               style={{ opacity: 0.9 }}
             ></div>
-            <div className="absolute -bottom-5 w-full text-[8px] font-semibold text-slate-600 text-center bg-slate-100 rounded-sm py-0.5">
+            <div className="absolute -bottom-5 w-full text-xs font-semibold text-slate-600 text-center bg-slate-100 rounded-sm py-0.5">
               5
             </div>
           </div>
 
           {/* Bar 5 */}
           <div className="flex flex-col gap-[1px] w-[18px] h-[50%] relative">
-            <div className="absolute -top-4 w-full text-center text-[9px] font-bold text-slate-800">
+            <div className="absolute -top-4 w-full text-center text-xs font-bold text-slate-800">
               3
             </div>
             <div
@@ -236,7 +234,7 @@ const MaturityMockup = () => {
               className="flex-1 w-full bg-[#1b3d2f] rounded-b-[2px]"
               style={{ opacity: 1 }}
             ></div>
-            <div className="absolute -bottom-5 w-full text-[8px] font-semibold text-slate-600 text-center bg-slate-100 rounded-sm py-0.5">
+            <div className="absolute -bottom-5 w-full text-xs font-semibold text-slate-600 text-center bg-slate-100 rounded-sm py-0.5">
               3
             </div>
           </div>
@@ -334,7 +332,7 @@ export default function NextStepsSection({
               <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#1b3d2f]/10 text-[#1b3d2f]">
                 <CircleHelp className="h-3.5 w-3.5" strokeWidth={2.5} />
               </span>
-              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-600">
+              <span className="text-xs font-bold uppercase tracking-[0.2em] text-slate-600">
                 {pillLabel}
               </span>
             </div>
@@ -360,14 +358,14 @@ export default function NextStepsSection({
               {resolvedTrustSignals.map((signal, i) => (
                 <div
                   key={i}
-                  className="flex flex-col gap-1.5 rounded-xl border border-white bg-gradient-to-br from-[#eef7f2] to-white/60 p-5 shadow-[0_4px_15px_rgba(0,0,0,0.02)] backdrop-blur-sm"
+                  className="flex flex-col gap-1.5 rounded-xl border border-white/20 bg-gradient-to-br from-[#eef7f2] to-white/60 p-5 shadow-[0_4px_15px_rgba(0,0,0,0.02)] backdrop-blur-sm"
                 >
                   <div className="flex items-center gap-2">
                     <CheckCircle2
                       className="h-4 w-4 text-slate-700"
                       strokeWidth={2.5}
                     />
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-slate-900">
+                    <span className="text-xs font-bold uppercase tracking-wider text-slate-900">
                       {signal.label}
                     </span>
                   </div>
@@ -405,7 +403,7 @@ export default function NextStepsSection({
             {/* Footer Logos */}
             <div className="mt-10 flex flex-wrap items-center gap-4 sm:gap-6 border-t border-slate-100 pt-6">
               <div className="flex flex-col justify-end">
-                <span className="text-[10px] font-medium italic text-slate-500 mb-0.5 text-left">
+                <span className="text-xs font-medium italic text-slate-500 mb-0.5 text-left">
                   In Partnership with...
                 </span>
               </div>

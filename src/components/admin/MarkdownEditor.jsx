@@ -388,11 +388,11 @@ export default function MarkdownEditor({
 
       {/* Footer hint */}
       <div className="flex items-center justify-between border-t border-white/5 bg-white/[0.02] px-4 py-2">
-        <p className="text-[11px] text-gray-600">
+        <p className="text-xs text-gray-600">
           Supports Markdown — **bold**, *italic*, # headings, - bullet lists, 1.
           numbered lists, `code`, [links](url)
         </p>
-        <p className="text-[11px] text-gray-600">
+        <p className="text-xs text-gray-600">
           {(value || "").length} characters
         </p>
       </div>

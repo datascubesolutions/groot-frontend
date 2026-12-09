@@ -19,7 +19,9 @@ const SideParticles = dynamic(
 /** @param {{ side?: "left" | "right", variant?: string }} props */
 export function LazySideParticles(props) {
   const isDesktop = useMediaQuery("(min-width: 1024px)");
-  const prefersReducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
+  const prefersReducedMotion = useMediaQuery(
+    "(prefers-reduced-motion: reduce)"
+  );
   if (!isDesktop || prefersReducedMotion) return null;
   return <SideParticles {...props} />;
 }

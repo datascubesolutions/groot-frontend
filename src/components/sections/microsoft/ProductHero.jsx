@@ -61,7 +61,7 @@ export function ProductHero({
           >
             <motion.p
               variants={fadeIn}
-              className="mb-5 inline-flex items-center gap-2 self-start rounded-full border border-blue-100 bg-white px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#0067B8] shadow-sm lg-short:mb-3"
+              className="mb-5 inline-flex items-center gap-2 self-start rounded-full border border-blue-100 bg-white px-3 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-[#0067B8] shadow-sm lg-short:mb-3"
             >
               {logo ? (
                 // eslint-disable-next-line @next/next/no-img-element
@@ -166,7 +166,7 @@ export function VisualCard({
             <p className="text-[14px] font-semibold leading-tight text-slate-900">
               {title}
             </p>
-            <p className="text-[11px] font-medium text-slate-500">{sub}</p>
+            <p className="text-xs font-medium text-slate-500">{sub}</p>
           </div>
         </div>
         {badge}
@@ -200,7 +200,7 @@ export function ProductBand({ id, label, items }) {
       <div className="container mx-auto max-w-[1320px] px-6 sm:px-8">
         <h2
           id={id}
-          className="mb-5 text-center text-[11px] font-bold uppercase tracking-[0.2em] text-[#0067B8]"
+          className="mb-5 text-center text-xs font-bold uppercase tracking-[0.2em] text-[#0067B8]"
         >
           {label}
         </h2>
@@ -237,7 +237,7 @@ function Chip({ state = "ok", children }) {
   const s = STATE[state] ?? STATE.ok;
   return (
     <span
-      className={`whitespace-nowrap rounded-md px-2 py-0.5 text-[11px] font-semibold ${s.cls}`}
+      className={`whitespace-nowrap rounded-md px-2 py-0.5 text-xs font-semibold ${s.cls}`}
     >
       {children}
     </span>
@@ -283,7 +283,7 @@ export function BenefitPreview({ spec }) {
                   {r.label}
                 </p>
                 {r.sub && (
-                  <p className="truncate text-[11px] text-slate-500">{r.sub}</p>
+                  <p className="truncate text-xs text-slate-500">{r.sub}</p>
                 )}
               </div>
               {r.value && <Chip state={r.state}>{r.value}</Chip>}
@@ -299,13 +299,13 @@ export function BenefitPreview({ spec }) {
               key={t.label}
               className="flex flex-col justify-center rounded-xl border border-slate-200 bg-white p-4 shadow-sm"
             >
-              <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">
+              <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
                 {t.label}
               </p>
               <p className="mt-1 text-[18px] font-bold tabular-nums text-slate-900">
                 {t.value}
               </p>
-              {t.sub && <p className="text-[11px] text-slate-500">{t.sub}</p>}
+              {t.sub && <p className="text-xs text-slate-500">{t.sub}</p>}
             </div>
           ))}
         </div>
@@ -316,7 +316,7 @@ export function BenefitPreview({ spec }) {
           {spec.steps.map((st, i) => (
             <div key={st.label} className="flex flex-1 items-center gap-1.5">
               <div
-                className={`flex-1 rounded-lg border px-2 py-3 text-center text-[11px] font-semibold ${
+                className={`flex-1 rounded-lg border px-2 py-3 text-center text-xs font-semibold ${
                   st.state === "ok"
                     ? "border-emerald-200 bg-emerald-50 text-emerald-800"
                     : st.state === "warn"
@@ -352,7 +352,7 @@ export function BenefitPreview({ spec }) {
                 {spec.sources.map((s) => (
                   <span
                     key={s}
-                    className="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-medium text-slate-600"
+                    className="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs font-medium text-slate-600"
                   >
                     {s}
                   </span>

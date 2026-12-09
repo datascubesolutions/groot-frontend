@@ -156,7 +156,7 @@ export function MegaMenu({ isOpen, onClose, menuType = "Services" }) {
                     <Link
                       href={activeCategory.href}
                       onClick={onClose}
-                      className="group inline-flex items-center gap-2 text-[10px] font-extrabold uppercase tracking-widest text-forest transition-colors hover:text-forest/80"
+                      className="group inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-forest transition-colors hover:text-forest/80"
                     >
                       Explore all {activeCategory.title}
                       <ChevronRight
@@ -203,7 +203,7 @@ export function MegaMenu({ isOpen, onClose, menuType = "Services" }) {
                     className="pointer-events-none scale-[2.2] object-contain opacity-80 brightness-0 drop-shadow-md dark:invert-0"
                   />
                 </div>
-                <h3 className="mb-2 w-full text-left text-[10px] font-bold uppercase tracking-[0.2em] text-forest">
+                <h3 className="mb-2 w-full text-left text-xs font-bold uppercase tracking-[0.2em] text-forest">
                   {title}
                 </h3>
                 <p className="w-full text-left text-xs font-semibold leading-relaxed text-muted-foreground">

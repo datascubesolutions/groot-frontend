@@ -38,7 +38,6 @@ export default function SelfServiceEnablement() {
         description="Enable your teams to build their own reports — without creating chaos. Governed self-service with certified datasets, Fabric workspace guardrails, and training."
         cta={{ label: "Schedule a Consultation", href: CONTACT }}
         visual={<GovernanceFlowVisual />}
-        watermarks={["ENABLE", "GOVERN"]}
       />
 
       <ServiceProblem

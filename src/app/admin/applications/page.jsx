@@ -162,7 +162,7 @@ export default function ApplicationsPage() {
       accessorKey: "status",
       cell: (row) => (
         <span
-          className={`rounded-full border border-opacity-50 px-3 py-1 text-[11px] font-bold uppercase tracking-wider ${
+          className={`rounded-full border border-opacity-50 px-3 py-1 text-xs font-bold uppercase tracking-wider ${
             row.status === "NEW"
               ? "border-amber-500/50 text-amber-400 bg-amber-500/10"
               : row.status === "REVIEWING"
@@ -231,7 +231,7 @@ export default function ApplicationsPage() {
             <Users size={18} />
           </div>
           <div>
-            <p className="mb-0.5 text-[10px] font-bold uppercase tracking-widest text-gray-400">
+            <p className="mb-0.5 text-xs font-bold uppercase tracking-widest text-gray-400">
               Total Applicants
             </p>
             <p className="text-2xl font-extrabold tracking-tight text-white">
@@ -244,7 +244,7 @@ export default function ApplicationsPage() {
             <Star size={18} />
           </div>
           <div>
-            <p className="mb-0.5 text-[10px] font-bold uppercase tracking-widest text-gray-400">
+            <p className="mb-0.5 text-xs font-bold uppercase tracking-widest text-gray-400">
               New (Needs Review)
             </p>
             <p className="text-2xl font-extrabold tracking-tight text-white">
@@ -257,7 +257,7 @@ export default function ApplicationsPage() {
             <Briefcase size={18} />
           </div>
           <div>
-            <p className="mb-0.5 text-[10px] font-bold uppercase tracking-widest text-gray-400">
+            <p className="mb-0.5 text-xs font-bold uppercase tracking-widest text-gray-400">
               In Progress
             </p>
             <p className="text-2xl font-extrabold tracking-tight text-white">

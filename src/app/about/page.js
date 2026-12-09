@@ -19,9 +19,9 @@ const fadeIn = {
 
 // Section title system: the same eyebrow + heading pattern on every section.
 const EYEBROW =
-  "mb-5 border-l-2 border-forest pl-4 font-mono text-xs font-bold uppercase tracking-[0.4em] text-foreground/75";
+  "mb-5 border-l border-forest pl-4 font-mono text-xs font-bold uppercase tracking-[0.4em] text-foreground/75";
 const H2 =
-  "text-5xl font-black uppercase leading-[0.9] tracking-tighter text-foreground md:text-6xl lg:text-7xl";
+  "text-5xl font-bold leading-[1.1] tracking-tight text-foreground md:text-6xl lg:text-7xl";
 
 const capabilities = [
   {
@@ -121,17 +121,9 @@ export default function AboutPage() {
   return (
     <div className="min-h-screen overflow-x-clip bg-background pt-20 font-sans selection:bg-forest/30">
       {/* 1. The Monolith Hero (50/50 Split) */}
-      <section className="relative flex min-h-[calc(var(--fit-vh)-60px)] flex-col border-b-[8px] border-foreground bg-[#0c1214] lg:flex-row">
+      <section className="relative flex min-h-[calc(var(--fit-vh)-60px)] flex-col border-b-[8px] border-border bg-[#0c1214] lg:flex-row">
         {/* Left - Engineering Core */}
         <div className="relative flex flex-col justify-center overflow-hidden px-8 py-32 text-white lg:w-1/2 lg:px-12 xl:px-20">
-          {/* Massive Watermark */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-[20%] top-1/2 origin-center -translate-y-1/2 rotate-90 transform select-none font-mono text-[10rem] font-black text-white/5 lg:rotate-0 lg:text-[18rem]"
-          >
-            GRT
-          </div>
-
           <motion.div
             initial={{ opacity: 0, x: -40 }}
             animate={{ opacity: 1, x: 0 }}
@@ -140,12 +132,12 @@ export default function AboutPage() {
           >
             <div className="mb-10 inline-flex items-center gap-4">
               <div className="h-1 w-12 bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.6)]"></div>
-              <span className="text-sm font-black uppercase tracking-[0.4em] text-emerald-400">
+              <span className="text-sm font-bold uppercase tracking-[0.4em] text-emerald-400">
                 Identity
               </span>
             </div>
 
-            <h1 className="mb-10 text-[3.5rem] font-black uppercase leading-[0.85] tracking-tighter drop-shadow-sm lg:text-[4rem] xl:text-[5rem] 2xl:text-[5.5rem]">
+            <h1 className="mb-10 text-[3.5rem] font-bold leading-[1.1] tracking-tight drop-shadow-sm lg:text-[4rem] xl:text-[5rem] 2xl:text-[5.5rem]">
               We Build Data <br />
               <span className="bg-gradient-to-r from-white to-white/40 bg-clip-text text-transparent">
                 Platforms
@@ -154,7 +146,7 @@ export default function AboutPage() {
               That Work.
             </h1>
 
-            <p className="border-l-[3px] border-emerald-400 pl-6 text-xl font-bold leading-relaxed text-white/70">
+            <p className="border-l border-emerald-400 pl-6 text-xl font-bold leading-relaxed text-white/70">
               Microsoft Fabric. Power BI. Azure. Helping companies unify their
               data and make better decisions.
             </p>
@@ -167,7 +159,7 @@ export default function AboutPage() {
             initial={{ opacity: 0, scale: 1.05 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.2, duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-            className="group absolute inset-0 transform-gpu overflow-hidden outline outline-1 outline-border will-change-[opacity,transform]"
+            className="group absolute inset-0 overflow-hidden outline outline-1 outline-border"
           >
             <Image
               src="/images/about/building_hq.png"
@@ -175,9 +167,9 @@ export default function AboutPage() {
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"
               priority
-              className="duration-[2s] ease-[cubic-bezier(0.19,1,0.22,1)] transform-gpu object-cover contrast-125 grayscale-[80%] transition-all will-change-[filter,transform] group-hover:scale-105 group-hover:grayscale-[50%]"
+              className="duration-[2s] ease-[cubic-bezier(0.19,1,0.22,1)] object-cover contrast-125 grayscale-[80%] transition-[transform,filter] group-hover:scale-105 group-hover:grayscale-[50%]"
             />
-            <div className="absolute inset-0 bg-forest/10 mix-blend-multiply" />
+            <div className="absolute inset-0 bg-forest/10" />
 
             {/* Reticle Overlays */}
             <div className="pointer-events-none absolute left-1/2 top-1/2 flex h-[300px] w-[300px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/20">
@@ -185,18 +177,12 @@ export default function AboutPage() {
               <div className="absolute h-[400px] w-[1px] bg-white/20"></div>
               <div className="h-4 w-4 rounded-full border border-white/60"></div>
             </div>
-
-            <div className="absolute bottom-8 right-8 rounded-md border border-white/20 bg-black/60 px-4 py-2 backdrop-blur-md">
-              <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-emerald-400">
-                + SYSTEM ALIGNED
-              </span>
-            </div>
           </motion.div>
         </div>
       </section>
 
       {/* 2. The Architectural Ledger (Origin Story) */}
-      <section className="relative border-b border-border/50 bg-background py-32 lg:py-48">
+      <section className="relative border-b border-border/50 bg-background py-16 md:py-20 lg:py-24">
         <div className="absolute right-10 top-0 h-full w-[1px] bg-border/50"></div>
         <div className="absolute right-20 top-0 hidden h-full w-[1px] bg-border/50 md:block"></div>
 
@@ -211,16 +197,16 @@ export default function AboutPage() {
             <div className="lg:sticky lg:top-32 lg:col-span-5">
               <p className={EYEBROW}>How We Got Here</p>
 
-              <h2 className="mb-8 text-3xl font-black leading-[1.1] tracking-tighter text-foreground/90 md:text-4xl lg:text-5xl">
+              <h2 className="mb-8 text-3xl font-bold leading-[1.1] tracking-tighter text-foreground/90 md:text-4xl lg:text-5xl">
                 Groot Analytics started with a pattern I kept seeing in{" "}
                 <span className="bg-gradient-to-r from-foreground to-foreground/65 bg-clip-text text-transparent">
                   private equity.
                 </span>
               </h2>
 
-              <p className="border-l-[3px] border-emerald-400 pl-6 text-xl font-bold leading-relaxed text-foreground/60 md:text-2xl">
+              <p className="border-l border-emerald-400 pl-6 text-xl font-bold leading-relaxed text-foreground/60 md:text-2xl">
                 Why does every engagement start from scratch? <br />
-                <span className="mt-2 inline-block font-black text-foreground">
+                <span className="mt-2 inline-block font-bold text-foreground">
                   That question became Groot Analytics.
                 </span>
               </p>
@@ -240,12 +226,12 @@ export default function AboutPage() {
                 Requirements get gathered. Platforms get evaluated. By the time
                 the dashboards are live, the PE firm has been flying blind for
                 two quarters.{" "}
-                <span className="font-black text-foreground">
+                <span className="font-bold text-foreground">
                   Decisions got made on gut feel and stale data.
                 </span>
               </p>
 
-              <div className="my-16 h-[2px] w-16 bg-border"></div>
+              <div className="my-10 h-[2px] w-16 bg-border"></div>
 
               <p className="mb-10 text-xl font-bold leading-relaxed text-foreground/80 md:text-2xl lg:text-3xl">
                 We start by building the PE firm&apos;s data foundation in
@@ -269,7 +255,7 @@ export default function AboutPage() {
                 problem is the same: data scattered across systems that needs to
                 be unified, governed, and useful. We bring it together on the
                 Microsoft stack, layer in AI where it adds value, and{" "}
-                <span className="mt-2 inline-block border-2 border-forest-foreground/20 bg-forest px-3 py-1.5 leading-snug text-forest-foreground">
+                <span className="mt-2 inline-block border border-forest-foreground/20 bg-forest px-3 py-1.5 leading-snug text-forest-foreground">
                   get it done faster than the typical consulting timeline.
                 </span>
               </p>
@@ -279,19 +265,19 @@ export default function AboutPage() {
       </section>
 
       {/* 3. The Expansion Bellows (Core Capabilities) */}
-      <section className="bg-background pb-40 pt-32">
+      <section className="bg-background py-16 md:py-20 lg:py-24">
         <div className="container mx-auto max-w-[1400px] px-6">
           <div className="mb-14 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
             <div>
               <p className={EYEBROW}>The Short Version</p>
               <h2 className={H2}>What We Do.</h2>
             </div>
-            <p className="max-w-md border-l-[3px] border-emerald-400 pl-6 text-xl font-bold leading-relaxed text-foreground/70 lg:mb-1">
+            <p className="max-w-md border-l border-emerald-400 pl-6 text-xl font-bold leading-relaxed text-foreground/70 lg:mb-1">
               We build data platforms and analytics on the Microsoft stack.
             </p>
           </div>
 
-          <div className="flex flex-col border-t-[3px] border-foreground">
+          <div className="flex flex-col border-t border-border">
             {capabilities.map((cap, index) => {
               const isActive = activeAccordion === index;
               return (
@@ -306,7 +292,7 @@ export default function AboutPage() {
                       ? "hsl(var(--foreground))"
                       : "hsl(var(--border))",
                   }}
-                  className={`group relative flex cursor-pointer flex-col justify-center overflow-hidden border-b-[3px] transition-colors duration-500`}
+                  className={`group relative flex cursor-pointer flex-col justify-center overflow-hidden border-b transition-colors duration-500`}
                   onMouseEnter={() => setActiveAccordion(index)}
                   onMouseLeave={() => setActiveAccordion(null)}
                 >
@@ -318,12 +304,12 @@ export default function AboutPage() {
                   <div className="relative z-10 flex w-full items-center justify-between px-6 py-10 lg:px-12">
                     <div className="flex w-full items-center gap-8 lg:w-2/3 lg:gap-16">
                       <span
-                        className={`font-mono text-2xl font-black transition-colors duration-500 ${isActive ? "text-forest" : "text-muted-foreground"}`}
+                        className={`font-mono text-2xl font-bold transition-colors duration-500 ${isActive ? "text-forest" : "text-muted-foreground"}`}
                       >
                         {cap.id}
                       </span>
                       <h3
-                        className={`text-3xl font-black uppercase tracking-tight transition-colors duration-500 lg:text-5xl ${isActive ? "text-foreground" : "text-foreground/70"}`}
+                        className={`text-3xl font-bold tracking-tight transition-colors duration-500 lg:text-5xl ${isActive ? "text-foreground" : "text-foreground/70"}`}
                       >
                         {cap.title}
                       </h3>
@@ -369,7 +355,7 @@ export default function AboutPage() {
       </section>
 
       {/* 4. The Swiss Index (The Experts) */}
-      <section className="border-y-2 border-border/80 bg-muted/20 py-32">
+      <section className="border-y border-border/80 bg-muted/20 py-16 md:py-20 lg:py-24">
         <div className="container mx-auto max-w-[1400px] px-6">
           <div className="grid grid-cols-1 gap-16 lg:grid-cols-12">
             <div className="lg:col-span-5">
@@ -388,7 +374,7 @@ export default function AboutPage() {
             </div>
 
             <div className="flex flex-col lg:col-span-7">
-              <div className="border-t-[3px] border-foreground">
+              <div className="border-t border-border">
                 {teamIndex.map((row, idx) => (
                   <div
                     key={idx}
@@ -403,7 +389,7 @@ export default function AboutPage() {
                       <span className="font-mono text-xs font-bold text-muted-foreground transition-colors duration-300 group-hover:text-emerald-400">
                         [{row.num}]
                       </span>
-                      <h3 className="text-2xl font-black uppercase tracking-tight text-foreground transition-all duration-500 group-hover:translate-x-2 group-hover:text-white lg:text-3xl">
+                      <h3 className="text-2xl font-bold tracking-tight text-foreground transition-all duration-500 group-hover:translate-x-2 group-hover:text-white lg:text-3xl">
                         {row.category}
                       </h3>
                     </div>
@@ -435,9 +421,9 @@ export default function AboutPage() {
       </section>
 
       {/* 5. Let's Talk */}
-      <section className="bg-background px-6 py-24 lg:py-32">
+      <section className="bg-background px-6 py-20 lg:py-28">
         <div className="container mx-auto max-w-[1400px]">
-          <div className="relative overflow-hidden border-[3px] border-foreground bg-forest text-forest-foreground shadow-[12px_12px_0_0_hsl(var(--foreground))]">
+          <div className="rounded-2xl relative overflow-clip border border-border bg-forest text-forest-foreground shadow-[0_18px_40px_-24px_rgba(15,23,42,0.28)]">
             {/* Texture: fine grid + concentric rings (a nod to the old lens) */}
             <div
               aria-hidden="true"
@@ -454,10 +440,10 @@ export default function AboutPage() {
 
             <div className="relative grid grid-cols-1 gap-10 p-8 sm:p-12 lg:grid-cols-12 lg:items-end lg:gap-16 lg:p-16">
               <div className="lg:col-span-7">
-                <p className="mb-5 border-l-2 border-emerald-300 pl-4 font-mono text-xs font-bold uppercase tracking-[0.4em] text-forest-foreground/70">
+                <p className="mb-5 border-l border-emerald-300 pl-4 font-mono text-xs font-bold uppercase tracking-[0.4em] text-forest-foreground/70">
                   Next Step
                 </p>
-                <h2 className="text-[3.5rem] font-black uppercase leading-[0.85] tracking-tighter sm:text-7xl lg:text-8xl">
+                <h2 className="text-[3.5rem] font-bold leading-[1.1] tracking-tight sm:text-7xl lg:text-8xl">
                   Let&apos;s Talk.
                 </h2>
               </div>
@@ -472,7 +458,7 @@ export default function AboutPage() {
                   asChild
                   variant="hero"
                   size="lg"
-                  className="h-auto w-full rounded-none border-[3px] border-forest-foreground bg-forest-foreground px-7 py-5 text-sm font-black uppercase tracking-[0.2em] text-forest shadow-[6px_6px_0_0_rgba(0,0,0,0.35)] transition-all duration-300 hover:translate-x-[3px] hover:translate-y-[3px] hover:shadow-none sm:w-auto sm:text-base"
+                  className="h-auto w-full rounded-2xl border border-forest-foreground bg-forest-foreground px-7 py-5 text-sm font-bold uppercase tracking-[0.2em] text-forest shadow-[0_18px_40px_-24px_rgba(15,23,42,0.28)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-forest-foreground/90 hover:text-forest hover:shadow-[0_24px_50px_-24px_rgba(15,23,42,0.35)] sm:w-auto sm:text-base"
                 >
                   <Link href="/contact">
                     Book a Conversation

@@ -20,8 +20,8 @@ import {
   Mail,
   MessageCircle,
   Share2,
-  Twitter,
 } from "lucide-react";
+import { XLogo } from "@/components/icons/XLogo";
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -130,7 +130,7 @@ function TableOfContents({ content }) {
       <div className="mb-4 flex items-center gap-2">
         <Hash className="h-3.5 w-3.5" style={{ color: "hsl(168, 64%, 51%)" }} />
         <span
-          className="text-[11px] font-bold uppercase tracking-[0.18em]"
+          className="text-xs font-bold uppercase tracking-[0.18em]"
           style={{ color: "hsl(200, 15%, 40%)" }}
         >
           On this page
@@ -181,8 +181,8 @@ function ShareButtons({ title, vertical = false }) {
 
   const items = [
     {
-      Icon: Twitter,
-      label: "Share on Twitter",
+      Icon: XLogo,
+      label: "Share on X",
       href: `https://twitter.com/intent/tweet?text=${encodeURIComponent(title)}`,
     },
     {
@@ -422,7 +422,7 @@ function BlogDetailView({ post, relatedPosts }) {
 
               <div className="mb-5">
                 <span
-                  className="inline-block rounded-full px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.15em]"
+                  className="inline-block rounded-full px-3.5 py-1 text-xs font-bold uppercase tracking-[0.15em]"
                   style={{
                     border: "1px solid hsl(168 64% 51% / 0.7)",
                     color: "hsl(168, 64%, 72%)",
@@ -514,7 +514,7 @@ function BlogDetailView({ post, relatedPosts }) {
             </div>
           </div>
           <div className="flex items-center gap-3">
-            <span className="hidden text-[11px] font-bold uppercase tracking-wider text-muted-foreground md:block">
+            <span className="hidden text-xs font-bold uppercase tracking-wider text-muted-foreground md:block">
               Share
             </span>
             <ShareButtons title={post.title} />
@@ -538,7 +538,7 @@ function BlogDetailView({ post, relatedPosts }) {
             {/* Tags */}
             <div className="mt-14 border-t border-border pt-8">
               <div className="flex flex-wrap items-center gap-2.5">
-                <span className="mr-2 text-[11px] font-bold uppercase tracking-[0.15em] text-muted-foreground">
+                <span className="mr-2 text-xs font-bold uppercase tracking-[0.15em] text-muted-foreground">
                   Topics
                 </span>
                 {(post.tags?.length > 0 ? post.tags : [post.category])
@@ -600,7 +600,7 @@ function BlogDetailView({ post, relatedPosts }) {
                     </div>
                   </div>
                   <div className="flex-1">
-                    <p className="mb-1.5 text-[11px] font-bold uppercase tracking-[0.15em] text-muted-foreground">
+                    <p className="mb-1.5 text-xs font-bold uppercase tracking-[0.15em] text-muted-foreground">
                       Written by
                     </p>
                     <h2 className="text-lg font-bold text-foreground">
@@ -616,7 +616,7 @@ function BlogDetailView({ post, relatedPosts }) {
                     </p>
                     <div className="mt-4 flex items-center gap-2">
                       {[
-                        { Icon: Twitter, label: "Follow on Twitter" },
+                        { Icon: XLogo, label: "Follow on X" },
                         { Icon: Linkedin, label: "Connect on LinkedIn" },
                       ].map(({ Icon, label }) => (
                         <button
@@ -649,7 +649,7 @@ function BlogDetailView({ post, relatedPosts }) {
                     <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10">
                       <Mail className="h-4 w-4 text-primary" />
                     </div>
-                    <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-primary">
+                    <span className="text-xs font-bold uppercase tracking-[0.18em] text-primary">
                       Newsletter
                     </span>
                   </div>
@@ -672,7 +672,7 @@ function BlogDetailView({ post, relatedPosts }) {
                       <ArrowUpRight className="ml-1.5 h-4 w-4" />
                     </Button>
                   </div>
-                  <p className="mt-3 text-[11px] text-muted-foreground">
+                  <p className="mt-3 text-xs text-muted-foreground">
                     No spam, ever. Unsubscribe anytime.
                   </p>
                 </div>
@@ -706,7 +706,7 @@ function BlogDetailView({ post, relatedPosts }) {
                     style={{ color: "hsl(168, 64%, 51%)" }}
                   />
                   <span
-                    className="text-[11px] font-bold uppercase tracking-[0.18em]"
+                    className="text-xs font-bold uppercase tracking-[0.18em]"
                     style={{ color: "hsl(200, 15%, 40%)" }}
                   >
                     Share article
@@ -765,7 +765,7 @@ function BlogDetailView({ post, relatedPosts }) {
                     style={{ color: "hsl(168, 64%, 51%)" }}
                   />
                   <span
-                    className="text-[11px] font-bold uppercase tracking-[0.18em]"
+                    className="text-xs font-bold uppercase tracking-[0.18em]"
                     style={{ color: "hsl(200, 15%, 40%)" }}
                   >
                     Join discussion
@@ -799,7 +799,7 @@ function BlogDetailView({ post, relatedPosts }) {
                 }}
               >
                 <span
-                  className="mb-3 block text-[11px] font-bold uppercase tracking-[0.18em]"
+                  className="mb-3 block text-xs font-bold uppercase tracking-[0.18em]"
                   style={{ color: "hsl(200, 15%, 40%)" }}
                 >
                   Related Topics

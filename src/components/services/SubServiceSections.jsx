@@ -22,11 +22,10 @@ import { ArrowRight, Check, ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { useId, useState } from "react";
 
-const SECTION =
-  "relative flex flex-col justify-center py-16 lg:min-h-[calc(var(--fit-vh)-80px)] lg:py-12 lg-short:py-7";
+const SECTION = "relative flex flex-col justify-center py-16 md:py-20 lg:py-24";
 const CONTAINER = "container relative z-10 mx-auto w-full max-w-[1400px] px-6";
 const H2 =
-  "text-[2.25rem] font-black uppercase leading-[0.92] tracking-tighter md:text-[3rem] lg:text-[clamp(2.5rem,3.4vw,3.25rem)] lg-short:text-[2.4rem]";
+  "text-[2.25rem] font-bold leading-[1.1] tracking-tight md:text-[3rem] lg:text-[clamp(2.5rem,3.4vw,3.25rem)] lg-short:text-[2.4rem]";
 
 const TONES = {
   rose: { bar: "bg-rose-500", text: "text-rose-700" },
@@ -84,7 +83,7 @@ export function ProblemSection({ title, intro, problems }) {
     <section className={`${SECTION} bg-muted/20`}>
       <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#80808008_1px,transparent_1px),linear-gradient(to_bottom,#80808008_1px,transparent_1px)] bg-[size:24px_24px]" />
       <div className={CONTAINER}>
-        <div className="border-b-[3px] border-foreground pb-1">
+        <div className="border-b border-border pb-1">
           <SectionHeader eyebrow="The problem" title={title} intro={intro} />
         </div>
         <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-3 lg-short:mt-5">
@@ -97,7 +96,7 @@ export function ProblemSection({ title, intro, problems }) {
                 whileInView="visible"
                 viewport={{ once: true, margin: "-60px" }}
                 variants={rise}
-                className="flex flex-col border-[3px] border-foreground bg-card shadow-[8px_8px_0_0_hsl(var(--foreground)/0.08)]"
+                className="rounded-2xl flex flex-col border border-border bg-card shadow-[0_18px_40px_-24px_rgba(15,23,42,0.28)]"
               >
                 <div className={`h-1.5 ${tone.bar}`} aria-hidden="true" />
                 <div className="flex flex-1 flex-col p-6 lg-short:p-5">
@@ -113,7 +112,7 @@ export function ProblemSection({ title, intro, problems }) {
                   {p.stat && (
                     <>
                       <p
-                        className={`text-[2.5rem] font-black leading-none tracking-tighter ${tone.text} lg-short:text-[2rem]`}
+                        className={`text-[2.5rem] font-bold leading-none tracking-tighter ${tone.text} lg-short:text-[2rem]`}
                       >
                         {p.stat}
                       </p>
@@ -122,7 +121,7 @@ export function ProblemSection({ title, intro, problems }) {
                       </p>
                     </>
                   )}
-                  <h3 className="mb-2 text-xl font-black uppercase leading-[1.05] tracking-tight text-foreground lg-short:text-lg">
+                  <h3 className="mb-2 text-xl font-bold leading-[1.05] tracking-tight text-foreground lg-short:text-lg">
                     {p.title}
                   </h3>
                   <p className="text-[14px] font-semibold leading-relaxed text-muted-foreground lg-short:text-[13px] lg-short:leading-snug">
@@ -130,14 +129,14 @@ export function ProblemSection({ title, intro, problems }) {
                   </p>
                   {p.points && (
                     <div className="mt-4 lg-short:mt-3">
-                      <p className="mb-2 text-[11px] font-black uppercase tracking-[0.18em] text-foreground">
+                      <p className="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-foreground">
                         {p.points.label}
                       </p>
                       <ul className="flex flex-wrap gap-1.5">
                         {p.points.items.map((x) => (
                           <li
                             key={x}
-                            className="border-2 border-foreground/15 bg-background px-2 py-1 text-[12px] font-bold text-foreground"
+                            className="rounded-2xl border border-foreground/15 bg-background px-2 py-1 text-[12px] font-bold text-foreground"
                           >
                             {x}
                           </li>
@@ -147,7 +146,7 @@ export function ProblemSection({ title, intro, problems }) {
                   )}
                 </div>
                 {p.fix ? (
-                  <p className="flex items-center gap-2 border-t-[3px] border-foreground bg-emerald-50 px-6 py-3 text-[13px] font-bold text-emerald-900 lg-short:px-5 lg-short:py-2.5">
+                  <p className="flex items-center gap-2 border-t border-border bg-emerald-50 px-6 py-3 text-[13px] font-bold text-emerald-900 lg-short:px-5 lg-short:py-2.5">
                     <ArrowRight
                       className="h-4 w-4 shrink-0 text-emerald-700"
                       aria-hidden="true"
@@ -156,9 +155,9 @@ export function ProblemSection({ title, intro, problems }) {
                   </p>
                 ) : (
                   p.reality && (
-                    <div className="border-t-[3px] border-foreground bg-muted/50 px-6 py-3 lg-short:px-5 lg-short:py-2.5">
+                    <div className="border-t border-border bg-muted/50 px-6 py-3 lg-short:px-5 lg-short:py-2.5">
                       <p
-                        className={`mb-0.5 text-[11px] font-black uppercase tracking-[0.18em] ${tone.text}`}
+                        className={`mb-0.5 text-xs font-bold uppercase tracking-[0.18em] ${tone.text}`}
                       >
                         The reality
                       </p>
@@ -188,7 +187,7 @@ export function DeliverablesSection({ title = "Deliverables", intro, items }) {
         : "md:grid-cols-2 lg:grid-cols-4";
   return (
     <section
-      className={`${SECTION} border-y-[8px] border-foreground bg-background`}
+      className={`${SECTION} border-y-[8px] border-border bg-background`}
     >
       <div className={CONTAINER}>
         <SectionHeader
@@ -196,7 +195,7 @@ export function DeliverablesSection({ title = "Deliverables", intro, items }) {
           title={title}
           aside={
             intro && (
-              <p className="border-l-[4px] border-emerald-600 pl-5 text-[15px] font-semibold leading-relaxed text-muted-foreground lg:col-span-5">
+              <p className="border-l border-emerald-600 pl-5 text-[15px] font-semibold leading-relaxed text-muted-foreground lg:col-span-5">
                 {intro}
               </p>
             )
@@ -210,18 +209,18 @@ export function DeliverablesSection({ title = "Deliverables", intro, items }) {
               whileInView="visible"
               viewport={{ once: true }}
               variants={rise}
-              className="group flex flex-col border-[3px] border-foreground bg-card shadow-[6px_6px_0_0_hsl(var(--emerald-600)/0.25)] transition-[box-shadow,transform] duration-300 hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[3px_3px_0_0_hsl(var(--emerald-600)/0.4)]"
+              className="rounded-2xl group flex flex-col border border-border bg-card shadow-[0_18px_40px_-24px_rgba(15,23,42,0.28)] transition-[box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:shadow-[0_24px_50px_-24px_rgba(15,23,42,0.35)]"
             >
-              <div className="flex items-center justify-between border-b-[3px] border-foreground bg-muted/40 px-5 py-3 lg-short:py-2.5">
-                <span className="flex h-10 w-10 items-center justify-center border-2 border-foreground bg-emerald-50 text-emerald-700 transition-colors group-hover:bg-emerald-600 group-hover:text-white lg-short:h-9 lg-short:w-9">
+              <div className="flex items-center justify-between border-b border-border bg-muted/40 px-5 py-3 lg-short:py-2.5">
+                <span className="flex h-10 w-10 items-center justify-center border border-border bg-emerald-50 text-emerald-700 transition-colors group-hover:bg-emerald-600 group-hover:text-white lg-short:h-9 lg-short:w-9">
                   <d.icon className="h-5 w-5" aria-hidden="true" />
                 </span>
-                <span className="font-mono text-2xl font-black text-foreground/60">
+                <span className="font-mono text-2xl font-bold text-foreground/60">
                   0{i + 1}
                 </span>
               </div>
               <div className="flex flex-1 flex-col p-5 lg-short:p-4">
-                <h3 className="mb-2 text-lg font-black uppercase leading-[1.05] tracking-tight text-foreground">
+                <h3 className="mb-2 text-lg font-bold leading-[1.05] tracking-tight text-foreground">
                   {d.title}
                 </h3>
                 <p className="mb-4 text-[14px] font-semibold leading-relaxed text-muted-foreground lg-short:mb-3 lg-short:text-[13px] lg-short:leading-snug">
@@ -260,16 +259,16 @@ export function ProcessSection({ intro, weeks, steps }) {
           intro={intro}
         />
 
-        <div className="border-[3px] border-foreground bg-background shadow-[10px_10px_0_0_hsl(var(--foreground)/0.08)]">
-          <div className="hidden grid-cols-12 border-b-[3px] border-foreground lg:grid">
-            <div className="col-span-7 border-r-[3px] border-foreground px-5 py-2.5 text-[11px] font-black uppercase tracking-[0.2em] text-foreground">
+        <div className="rounded-2xl border border-border bg-background shadow-[0_18px_40px_-24px_rgba(15,23,42,0.28)]">
+          <div className="hidden grid-cols-12 border-b border-border lg:grid">
+            <div className="col-span-7 border-r border-border px-5 py-2.5 text-xs font-bold uppercase tracking-[0.2em] text-foreground">
               Phase
             </div>
             <div className="col-span-5 grid" style={cols}>
               {Array.from({ length: weeks }, (_, i) => (
                 <span
                   key={i}
-                  className="whitespace-nowrap border-r border-foreground/10 py-2.5 text-center font-mono text-[11px] font-bold text-muted-foreground last:border-r-0"
+                  className="whitespace-nowrap border-r border-foreground/10 py-2.5 text-center font-mono text-xs font-bold text-muted-foreground last:border-r-0"
                 >
                   {i % every === 0 ? `W${i + 1}` : ""}
                 </span>
@@ -281,18 +280,18 @@ export function ProcessSection({ intro, weeks, steps }) {
             {steps.map((s, i) => (
               <li
                 key={s.title}
-                className="grid grid-cols-1 border-b-2 border-foreground/10 last:border-b-0 lg:grid-cols-12"
+                className="grid grid-cols-1 border-b border-foreground/10 last:border-b-0 lg:grid-cols-12"
               >
-                <div className="col-span-7 flex gap-4 px-5 py-4 lg:border-r-[3px] lg:border-foreground lg:py-3 lg-short:py-2.5">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center bg-foreground font-mono text-sm font-black text-background">
+                <div className="col-span-7 flex gap-4 px-5 py-4 lg:border-r lg:border-border lg:py-3 lg-short:py-2.5">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center bg-foreground font-mono text-sm font-bold text-background">
                     {i + 1}
                   </span>
                   <div>
-                    <p className="text-[11px] font-black uppercase tracking-[0.2em] text-emerald-700">
+                    <p className="text-xs font-bold uppercase tracking-[0.2em] text-emerald-700">
                       {s.phase} · Week{" "}
                       {s.from === s.to ? s.from : `${s.from}–${s.to}`}
                     </p>
-                    <h3 className="text-lg font-black uppercase leading-tight tracking-tight text-foreground lg:text-xl">
+                    <h3 className="text-lg font-bold leading-tight tracking-tight text-foreground lg:text-xl">
                       {s.title}
                     </h3>
                     <p className="mt-0.5 text-[14px] font-semibold leading-snug text-muted-foreground lg-short:text-[13px]">
@@ -321,7 +320,7 @@ export function ProcessSection({ intro, weeks, steps }) {
                       delay: 0.1 + i * 0.12,
                       ease: "easeOut",
                     }}
-                    className="absolute top-1/2 h-7 origin-left -translate-y-1/2 border-2 border-foreground bg-emerald-500 shadow-[3px_3px_0_0_hsl(var(--foreground))]"
+                    className="rounded-2xl absolute top-1/2 h-7 origin-left -translate-y-1/2 border border-border bg-emerald-500 shadow-[0_18px_40px_-24px_rgba(15,23,42,0.28)]"
                     style={{
                       left: `calc(${((s.from - 1) / weeks) * 100}% + 4px)`,
                       width: `calc(${((s.to - s.from + 1) / weeks) * 100}% - 8px)`,
@@ -381,7 +380,7 @@ export function CaseStudiesSection({
                         : "border-background/25 text-background hover:border-background/60"
                     }`}
                   >
-                    <span className="block font-mono text-[11px] font-black">
+                    <span className="block font-mono text-xs font-bold">
                       {x.code}
                     </span>
                     <span className="block text-[13px] font-bold leading-tight">
@@ -409,10 +408,10 @@ export function CaseStudiesSection({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.25 }}
-            className="grid grid-cols-1 border-[3px] border-background/20 lg:grid-cols-12"
+            className="grid grid-cols-1 border border-background/20 lg:grid-cols-12"
           >
-            <div className="flex flex-col border-b-[3px] border-background/20 bg-background/[0.04] p-6 lg:col-span-4 lg:border-b-0 lg:border-r-[3px] lg-short:p-5">
-              <p className="mb-3 text-[11px] font-black uppercase tracking-[0.2em] text-emerald-400">
+            <div className="flex flex-col border-b border-background/20 bg-background/[0.04] p-6 lg:col-span-4 lg:border-b-0 lg:border-r lg-short:p-5">
+              <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-emerald-400">
                 Outcome
               </p>
               <dl
@@ -425,7 +424,7 @@ export function CaseStudiesSection({
                 {c.metrics.map((m) => (
                   <div
                     key={m.label}
-                    className="border-l-[4px] border-emerald-400 pl-4"
+                    className="border-l border-emerald-400 pl-4"
                   >
                     <dt className="sr-only">{m.label}</dt>
                     <dd
@@ -449,7 +448,7 @@ export function CaseStudiesSection({
               {c.industry && (
                 <Link
                   href={c.industry.href}
-                  className="mt-auto inline-flex items-center gap-2 pt-4 text-[13px] font-black uppercase tracking-wider text-background hover:text-emerald-400"
+                  className="mt-auto inline-flex items-center gap-2 pt-4 text-[13px] font-bold uppercase tracking-wider text-background hover:text-emerald-400"
                 >
                   {c.industry.label}{" "}
                   <ChevronRight className="h-4 w-4" aria-hidden="true" />
@@ -459,13 +458,13 @@ export function CaseStudiesSection({
 
             <div className="p-6 lg:col-span-8 lg:p-7 lg-short:p-5">
               {c.title && (
-                <h3 className="mb-4 text-[1.5rem] font-black uppercase leading-[1.05] tracking-tight text-emerald-400 lg:text-[1.75rem] lg-short:mb-3 lg-short:text-[1.35rem]">
+                <h3 className="mb-4 text-[1.5rem] font-bold leading-[1.05] tracking-tight text-emerald-400 lg:text-[1.75rem] lg-short:mb-3 lg-short:text-[1.35rem]">
                   {c.title}
                 </h3>
               )}
               <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg-short:gap-4">
                 <div>
-                  <p className="mb-2 text-[11px] font-black uppercase tracking-[0.2em] text-background">
+                  <p className="mb-2 text-xs font-bold uppercase tracking-[0.2em] text-background">
                     Situation
                   </p>
                   <p className="text-[14px] font-medium leading-relaxed text-background/80 lg-short:text-[13px] lg-short:leading-snug">
@@ -473,7 +472,7 @@ export function CaseStudiesSection({
                   </p>
                   {c.extra && (
                     <>
-                      <p className="mb-2 mt-5 text-[11px] font-black uppercase tracking-[0.2em] text-background lg-short:mt-3">
+                      <p className="mb-2 mt-5 text-xs font-bold uppercase tracking-[0.2em] text-background lg-short:mt-3">
                         {c.extra.label}
                       </p>
                       <ul className="space-y-1.5">
@@ -494,14 +493,14 @@ export function CaseStudiesSection({
                   )}
                   {c.tech?.length > 0 && (
                     <>
-                      <p className="mb-2 mt-5 text-[11px] font-black uppercase tracking-[0.2em] text-background lg-short:mt-3">
+                      <p className="mb-2 mt-5 text-xs font-bold uppercase tracking-[0.2em] text-background lg-short:mt-3">
                         Technical details
                       </p>
                       <ul className="flex flex-wrap gap-1.5">
                         {c.tech.map((t) => (
                           <li
                             key={t}
-                            className="border border-background/25 px-2 py-1 font-mono text-[11px] text-background/80"
+                            className="border border-background/25 px-2 py-1 font-mono text-xs text-background/80"
                           >
                             {t}
                           </li>
@@ -511,7 +510,7 @@ export function CaseStudiesSection({
                   )}
                 </div>
                 <div>
-                  <p className="mb-2 text-[11px] font-black uppercase tracking-[0.2em] text-background">
+                  <p className="mb-2 text-xs font-bold uppercase tracking-[0.2em] text-background">
                     What we built
                   </p>
                   <ul className="space-y-2.5 lg-short:space-y-1.5">
@@ -571,9 +570,9 @@ export function FaqSection({ faqs, related }) {
               <AccordionItem
                 key={f.q}
                 value={`item-${i}`}
-                className="border-[3px] border-foreground bg-card px-5"
+                className="rounded-2xl border border-border bg-card px-5"
               >
-                <AccordionTrigger className="py-5 text-left text-base font-black uppercase tracking-tight hover:no-underline lg:text-lg lg-short:py-4">
+                <AccordionTrigger className="py-5 text-left text-base font-bold tracking-tight hover:no-underline lg:text-lg lg-short:py-4">
                   {f.q}
                 </AccordionTrigger>
                 <AccordionContent className="pb-5 text-[15px] font-semibold leading-relaxed text-muted-foreground">
@@ -594,10 +593,10 @@ export function FaqSection({ faqs, related }) {
               <li key={r.href}>
                 <Link
                   href={r.href}
-                  className="group flex items-center justify-between gap-4 border-[3px] border-foreground bg-card px-5 py-4 shadow-[5px_5px_0_0_hsl(var(--foreground)/0.08)] transition-[box-shadow,transform] duration-300 hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_0_hsl(var(--emerald-600)/0.4)]"
+                  className="rounded-2xl group flex items-center justify-between gap-4 border border-border bg-card px-5 py-4 shadow-[0_18px_40px_-24px_rgba(15,23,42,0.28)] transition-[box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:shadow-[0_24px_50px_-24px_rgba(15,23,42,0.35)]"
                 >
                   <span>
-                    <span className="block text-lg font-black uppercase tracking-tight text-foreground">
+                    <span className="block text-lg font-bold tracking-tight text-foreground">
                       {r.title}
                     </span>
                     <span className="block text-[13px] font-semibold text-muted-foreground">
@@ -628,7 +627,7 @@ export function CtaSection({ title, text, cta, href, secondary }) {
         className={`${CONTAINER} grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end`}
       >
         <div className="lg:col-span-8">
-          <h2 className="text-[2.5rem] font-black uppercase leading-[0.9] tracking-tighter sm:text-[3.5rem] lg:text-[clamp(3.25rem,4.6vw,4.5rem)]">
+          <h2 className="text-[2.5rem] font-bold leading-[1.1] tracking-tight sm:text-[3.5rem] lg:text-[clamp(3.25rem,4.6vw,4.5rem)]">
             {title}
           </h2>
         </div>
@@ -638,7 +637,7 @@ export function CtaSection({ title, text, cta, href, secondary }) {
           </p>
           <Link
             href={href}
-            className="group inline-flex min-h-14 items-center gap-3 border-[3px] border-background bg-background px-6 py-3 text-xs font-black uppercase tracking-[0.15em] text-foreground shadow-[6px_6px_0_0_hsl(var(--emerald-600))] transition-[box-shadow,transform] duration-300 hover:translate-x-[3px] hover:translate-y-[3px] hover:shadow-none sm:text-sm"
+            className="rounded-full group inline-flex min-h-14 items-center gap-3 border border-background bg-background px-6 py-3 text-sm font-semibold text-foreground shadow-[0_18px_40px_-24px_rgba(15,23,42,0.28)] transition-[box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:shadow-[0_24px_50px_-24px_rgba(15,23,42,0.35)] sm:text-sm"
           >
             {cta}
             <ChevronRight
@@ -649,7 +648,7 @@ export function CtaSection({ title, text, cta, href, secondary }) {
           {secondary && (
             <Link
               href={secondary.href}
-              className="mt-5 block w-fit text-sm font-black uppercase tracking-[0.15em] text-background underline decoration-emerald-400 decoration-2 underline-offset-[6px] hover:text-emerald-400"
+              className="mt-5 block w-fit text-sm font-bold uppercase tracking-[0.15em] text-background underline decoration-emerald-400 decoration-2 underline-offset-[6px] hover:text-emerald-400"
             >
               {secondary.label}
             </Link>

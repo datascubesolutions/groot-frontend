@@ -1,6 +1,7 @@
 // @ts-nocheck
 import { NextRequest, NextResponse } from "next/server";
 import { BetaAnalyticsDataClient } from "@google-analytics/data";
+import { SESSION_COOKIE, verifySessionValue } from "@/lib/auth/session";
 
 function getMissingGaEnvVars() {
   const missing = [];
@@ -26,13 +27,16 @@ function getAnalyticsClient() {
 }
 
 export async function GET(req) {
+  // Site analytics are for signed-in admins only.
+  if (!(await verifySessionValue(req.cookies.get(SESSION_COOKIE)?.value))) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
   try {
     const missingEnv = getMissingGaEnvVars();
     if (missingEnv.length > 0) {
       return NextResponse.json(
         {
-          error: "Analytics API not configured. Missing environment variables.",
-          missing: missingEnv,
+          error: "Analytics API not configured.",
         },
         { status: 500 }
       );
@@ -45,8 +49,8 @@ export async function GET(req) {
     const days = parseInt(searchParams.get("days") || "30", 10);
     const country = searchParams.get("country") || "all";
     const device = searchParams.get("device") || "all";
-    const startDate = `${days}daysAgo`;
     const normalizedDays = [7, 30, 90, 365].includes(days) ? days : 30;
+    const startDate = `${normalizedDays}daysAgo`;
 
     const filters = [];
     if (country !== "all") {

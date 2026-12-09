@@ -32,8 +32,8 @@ export function FoundationBlueprint() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,hsl(var(--foreground)/0.04)_1px,transparent_1px),linear-gradient(to_bottom,hsl(var(--foreground)/0.04)_1px,transparent_1px)] bg-[size:24px_24px]"
       />
-      <div className="relative mb-3 flex items-baseline justify-between border-b-2 border-foreground pb-2 lg-short:mb-2">
-        <p className="text-[11px] font-black uppercase tracking-[0.2em] text-foreground">
+      <div className="relative mb-3 flex items-baseline justify-between border-b border-border pb-2 lg-short:mb-2">
+        <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-foreground">
           Example foundation blueprint
         </p>
         <p className="font-mono text-[11px] font-semibold text-muted-foreground">
@@ -49,7 +49,7 @@ export function FoundationBlueprint() {
             key={e}
             className={`flex items-center justify-center gap-1 border-2 py-1 text-[11px] font-black uppercase tracking-wider ${
               e === "Prod"
-                ? "border-foreground bg-foreground text-background"
+                ? "border-border bg-foreground text-background"
                 : "border-foreground/25 bg-background text-foreground"
             }`}
           >
@@ -61,7 +61,7 @@ export function FoundationBlueprint() {
         {LAYERS.map((l, li) => (
           <div key={l.name} className="contents">
             <span className="flex flex-col justify-center">
-              <span className="text-[12px] font-black uppercase text-foreground">
+              <span className="text-[12px] font-bold uppercase text-foreground">
                 {l.name}
               </span>
               <span className="text-[10px] font-semibold text-muted-foreground">
@@ -123,7 +123,7 @@ const PHASES = [
 export function FoundationPhases() {
   return (
     <div className="bg-card px-5 py-4 sm:px-6 lg:px-5 xl:px-6 lg-short:px-4 lg-short:py-3">
-      <p className="mb-3 text-[11px] font-black uppercase tracking-[0.2em] text-foreground lg-short:mb-2">
+      <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.2em] text-foreground lg-short:mb-2">
         Where the example build stands
       </p>
       <ol className="grid grid-cols-2 gap-x-3 gap-y-3 xl:grid-cols-4">

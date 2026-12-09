@@ -34,9 +34,9 @@ function Frame({ children, className = "" }) {
   return (
     <div
       aria-hidden="true"
-      className={`relative w-full border-2 border-[#1b2b36] bg-white p-2 lg:p-3 ${className}`}
+      className={`rounded-2xl relative w-full border border-border bg-white p-2 lg:p-3 ${className}`}
     >
-      <div className="relative w-full overflow-hidden border-2 border-[#1b2b36] bg-[#fbfdfc]">
+      <div className="rounded-2xl relative w-full overflow-hidden border border-border bg-[#fbfdfc]">
         {children}
       </div>
     </div>
@@ -46,14 +46,14 @@ function Frame({ children, className = "" }) {
 /** Window title bar used by the "app" mockups. */
 function TitleBar({ title, right }) {
   return (
-    <div className="flex items-center justify-between border-b-2 border-[#1b2b36] bg-[#1b2b36] px-3 py-2 text-white sm:px-4">
+    <div className="flex items-center justify-between border-b border-border bg-[#1b2b36] px-3 py-2 text-white sm:px-4">
       <div className="flex items-center gap-2">
         <span className="flex gap-1">
           <span className="h-2 w-2 rounded-full bg-rose-400" />
           <span className="h-2 w-2 rounded-full bg-amber-300" />
           <span className="h-2 w-2 rounded-full bg-emerald-400" />
         </span>
-        <span className="ml-1 text-[10px] font-black uppercase tracking-[0.2em] sm:text-[11px]">
+        <span className="ml-1 text-[10px] font-bold uppercase tracking-[0.2em] sm:text-[11px]">
           {title}
         </span>
       </div>
@@ -64,7 +64,7 @@ function TitleBar({ title, right }) {
 
 function LiveDot({ label = "Live" }) {
   return (
-    <span className="flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-widest text-emerald-300">
+    <span className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-emerald-300">
       <span className="relative flex h-1.5 w-1.5">
         <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
         <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400" />
@@ -161,12 +161,12 @@ export function ExecDashboardVisual() {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4 + i * 0.12 }}
-              className="flex flex-col border-2 border-[#1b2b36] bg-white p-2 sm:p-3"
+              className="rounded-2xl flex flex-col border border-border bg-white p-2 sm:p-3"
             >
-              <span className="text-[9px] font-black uppercase tracking-widest text-slate-500 sm:text-[10px]">
+              <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500 sm:text-[10px]">
                 {k.label}
               </span>
-              <span className="mt-1 text-lg font-black leading-none tracking-tight text-[#1b2b36] sm:text-2xl">
+              <span className="mt-1 text-lg font-bold leading-none tracking-tight text-[#1b2b36] sm:text-2xl">
                 {k.value}
               </span>
               <span
@@ -187,18 +187,18 @@ export function ExecDashboardVisual() {
 
         {/* Trend + regions */}
         <div className="grid grid-cols-5 gap-2 sm:gap-3">
-          <div className="col-span-3 border-2 border-[#1b2b36] bg-white p-2 sm:p-3">
+          <div className="rounded-2xl col-span-3 border border-border bg-white p-2 sm:p-3">
             <div className="mb-2 flex items-center justify-between">
-              <span className="text-[9px] font-black uppercase tracking-widest text-slate-500 sm:text-[10px]">
+              <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500 sm:text-[10px]">
                 Revenue vs Plan
               </span>
-              <span className="flex items-center gap-2 text-[9px] font-bold text-slate-500">
+              <span className="flex items-center gap-2 text-[10px] font-bold text-slate-500">
                 <span className="flex items-center gap-1">
                   <span className="h-1.5 w-3 bg-[#1b2b36]" />
                   Actual
                 </span>
                 <span className="flex items-center gap-1">
-                  <span className="h-0.5 w-3 border-t-2 border-dashed border-emerald-500" />
+                  <span className="h-0.5 w-3 border-t border-dashed border-emerald-500" />
                   Plan
                 </span>
               </span>
@@ -229,8 +229,8 @@ export function ExecDashboardVisual() {
               ))}
             </div>
           </div>
-          <div className="col-span-2 flex flex-col gap-1.5 border-2 border-[#1b2b36] bg-white p-2 sm:p-3">
-            <span className="mb-1 text-[9px] font-black uppercase tracking-widest text-slate-500 sm:text-[10px]">
+          <div className="rounded-2xl col-span-2 flex flex-col gap-1.5 border border-border bg-white p-2 sm:p-3">
+            <span className="mb-1 text-[10px] font-bold uppercase tracking-widest text-slate-500 sm:text-[10px]">
               Margin by Region
             </span>
             {[
@@ -239,7 +239,7 @@ export function ExecDashboardVisual() {
               ["APAC", 86],
             ].map(([r, v]) => (
               <div key={r} className="flex flex-col gap-0.5">
-                <div className="flex justify-between text-[9px] font-bold text-slate-600 sm:text-[10px]">
+                <div className="flex justify-between text-[10px] font-bold text-slate-600 sm:text-[10px]">
                   <span>{r}</span>
                   <span>{v}%</span>
                 </div>
@@ -268,10 +268,10 @@ export function ExecMobileVisual() {
       className="relative flex w-full max-w-[480px] items-end justify-center gap-4 py-2"
     >
       {/* Phone */}
-      <div className="relative w-[46%] min-w-[170px] rounded-[1.75rem] border-[3px] border-[#1b2b36] bg-[#1b2b36] p-1.5 shadow-[8px_8px_0_0_rgba(16,185,129,0.35)]">
+      <div className="relative w-[46%] min-w-[170px] rounded-[1.75rem] border border-border bg-[#1b2b36] p-1.5 shadow-[0_18px_40px_-24px_rgba(15,23,42,0.28)]">
         <div className="overflow-hidden rounded-[1.4rem] bg-[#fbfdfc]">
           <div className="flex items-center justify-between bg-[#0A2518] px-3 py-2 text-white">
-            <span className="text-[9px] font-black uppercase tracking-widest">
+            <span className="text-[10px] font-bold uppercase tracking-widest">
               Today
             </span>
             <LiveDot label="Live" />
@@ -284,24 +284,24 @@ export function ExecMobileVisual() {
             ].map(([l, v, d, up]) => (
               <div
                 key={l}
-                className="flex items-center justify-between border-2 border-[#1b2b36] bg-white px-2 py-1.5"
+                className="rounded-2xl flex items-center justify-between border border-border bg-white px-2 py-1.5"
               >
                 <div className="flex flex-col">
-                  <span className="text-[8px] font-black uppercase tracking-widest text-slate-500">
+                  <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">
                     {l}
                   </span>
-                  <span className="text-sm font-black leading-none text-[#1b2b36]">
+                  <span className="text-sm font-bold leading-none text-[#1b2b36]">
                     {v}
                   </span>
                 </div>
                 <span
-                  className={`text-[9px] font-bold ${up ? "text-emerald-700" : "text-rose-600"}`}
+                  className={`text-[10px] font-bold ${up ? "text-emerald-700" : "text-rose-600"}`}
                 >
                   {d}
                 </span>
               </div>
             ))}
-            <div className="mt-0.5 flex h-10 items-end gap-1 border-2 border-[#1b2b36] bg-white p-1.5">
+            <div className="rounded-2xl mt-0.5 flex h-10 items-end gap-1 border border-border bg-white p-1.5">
               {[40, 55, 48, 66, 60, 78, 90].map((b, i) => (
                 <div
                   key={i}
@@ -316,16 +316,16 @@ export function ExecMobileVisual() {
 
       {/* Board export card */}
       <div className="mb-4 flex w-[48%] flex-col gap-2">
-        <div className="border-2 border-[#1b2b36] bg-white p-3 shadow-[4px_4px_0_0_#1b2b36]">
+        <div className="rounded-2xl border border-border bg-white p-3 shadow-[0_18px_40px_-24px_rgba(15,23,42,0.28)]">
           <div className="mb-2 flex items-center gap-2">
             <span className="flex h-7 w-7 items-center justify-center bg-amber-400 text-[#1b2b36]">
               <FileDown className="h-4 w-4" />
             </span>
             <div className="flex flex-col">
-              <span className="text-[10px] font-black uppercase tracking-widest text-[#1b2b36]">
+              <span className="text-[10px] font-bold uppercase tracking-widest text-[#1b2b36]">
                 Board Pack
               </span>
-              <span className="text-[9px] font-semibold text-slate-500">
+              <span className="text-[10px] font-semibold text-slate-500">
                 12 slides · current data
               </span>
             </div>
@@ -334,7 +334,7 @@ export function ExecMobileVisual() {
             {[0, 1, 2, 3, 4, 5].map((i) => (
               <div
                 key={i}
-                className="aspect-[4/3] border border-slate-300 bg-slate-50 p-0.5"
+                className="rounded-2xl aspect-[4/3] border border-slate-300 bg-slate-50 p-0.5"
               >
                 <div
                   className={`h-1 w-2/3 ${i % 2 ? "bg-emerald-400" : "bg-[#1b2b36]"}`}
@@ -343,7 +343,7 @@ export function ExecMobileVisual() {
             ))}
           </div>
         </div>
-        <div className="flex items-center justify-center gap-2 border-2 border-[#1b2b36] bg-[#1b2b36] px-3 py-2 text-[10px] font-black uppercase tracking-widest text-white">
+        <div className="rounded-2xl flex items-center justify-center gap-2 border border-border bg-[#1b2b36] px-3 py-2 text-[10px] font-bold uppercase tracking-widest text-white">
           Export to PowerPoint <ArrowRight className="h-3 w-3" />
         </div>
       </div>
@@ -386,7 +386,7 @@ export function GovernanceFlowVisual() {
       <TitleBar
         title="Fabric Workspaces"
         right={
-          <span className="text-[9px] font-bold uppercase tracking-widest text-emerald-300">
+          <span className="text-[10px] font-bold uppercase tracking-widest text-emerald-300">
             Governed
           </span>
         }
@@ -401,7 +401,7 @@ export function GovernanceFlowVisual() {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.4 + i * 0.15 }}
-                className={`relative flex flex-col border-2 border-[#1b2b36] ${t.tone} p-2 sm:p-3`}
+                className={`rounded-2xl relative flex flex-col border border-border ${t.tone} p-2 sm:p-3`}
               >
                 <div className="mb-2 flex items-center gap-1.5">
                   <span
@@ -410,10 +410,10 @@ export function GovernanceFlowVisual() {
                     <Icon className="h-3.5 w-3.5" />
                   </span>
                   <div className="flex min-w-0 flex-col">
-                    <span className="truncate text-[10px] font-black uppercase tracking-wider text-[#1b2b36] sm:text-[11px]">
+                    <span className="truncate text-[10px] font-bold uppercase tracking-wider text-[#1b2b36] sm:text-[11px]">
                       {t.name}
                     </span>
-                    <span className="truncate text-[9px] font-semibold text-slate-600">
+                    <span className="truncate text-[10px] font-semibold text-slate-600">
                       {t.sub}
                     </span>
                   </div>
@@ -422,19 +422,19 @@ export function GovernanceFlowVisual() {
                   {t.items.map((it) => (
                     <div
                       key={it}
-                      className="flex items-center gap-1 border border-slate-300 bg-white px-1.5 py-1"
+                      className="rounded-2xl flex items-center gap-1 border border-slate-300 bg-white px-1.5 py-1"
                     >
                       {t.name === "Production" && (
                         <BadgeCheck className="h-3 w-3 shrink-0 text-emerald-600" />
                       )}
-                      <span className="truncate text-[9px] font-bold text-slate-700 sm:text-[10px]">
+                      <span className="truncate text-[10px] font-bold text-slate-700 sm:text-[10px]">
                         {it}
                       </span>
                     </div>
                   ))}
                 </div>
                 {i < 2 && (
-                  <span className="absolute -right-[13px] top-1/2 z-10 hidden h-5 w-5 -translate-y-1/2 items-center justify-center rounded-full border-2 border-[#1b2b36] bg-white sm:flex">
+                  <span className="absolute -right-[13px] top-1/2 z-10 hidden h-5 w-5 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-white sm:flex">
                     <ArrowRight className="h-3 w-3 text-[#1b2b36]" />
                   </span>
                 )}
@@ -444,7 +444,7 @@ export function GovernanceFlowVisual() {
         </div>
 
         {/* Approval gate */}
-        <div className="flex items-center justify-center gap-2 text-[9px] font-black uppercase tracking-widest text-slate-500 sm:text-[10px]">
+        <div className="flex items-center justify-center gap-2 text-[10px] font-bold uppercase tracking-widest text-slate-500 sm:text-[10px]">
           <span className="h-px flex-1 bg-slate-300" />
           <Lock className="h-3 w-3" /> Approval required to publish
           <span className="h-px flex-1 bg-slate-300" />
@@ -455,13 +455,13 @@ export function GovernanceFlowVisual() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.9 }}
-          className="flex items-center gap-3 border-2 border-[#1b2b36] bg-[#0A2518] p-2.5 text-white sm:p-3"
+          className="rounded-2xl flex items-center gap-3 border border-border bg-[#0A2518] p-2.5 text-white sm:p-3"
         >
           <span className="flex h-8 w-8 shrink-0 items-center justify-center bg-emerald-500">
             <Database className="h-4 w-4" />
           </span>
           <div className="flex min-w-0 flex-1 flex-col">
-            <span className="text-[10px] font-black uppercase tracking-widest text-emerald-300">
+            <span className="text-[10px] font-bold uppercase tracking-widest text-emerald-300">
               Certified Dataset Foundation
             </span>
             <span className="truncate text-[11px] font-semibold text-white/80">
@@ -501,14 +501,14 @@ export function DatasetCatalogVisual() {
   return (
     <div
       aria-hidden="true"
-      className="w-full max-w-[480px] border-2 border-[#1b2b36] bg-white shadow-[8px_8px_0_0_rgba(16,185,129,0.35)]"
+      className="rounded-2xl w-full max-w-[480px] border border-border bg-white shadow-[0_18px_40px_-24px_rgba(15,23,42,0.28)]"
     >
-      <div className="flex items-center gap-2 border-b-2 border-[#1b2b36] px-3 py-2.5">
+      <div className="flex items-center gap-2 border-b border-border px-3 py-2.5">
         <Search className="h-4 w-4 text-slate-400" />
         <span className="text-xs font-semibold text-slate-500">
           Find certified data…
         </span>
-        <span className="ml-auto bg-emerald-100 px-2 py-0.5 text-[9px] font-black uppercase tracking-widest text-emerald-800">
+        <span className="ml-auto bg-emerald-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest text-emerald-800">
           Certified
         </span>
       </div>
@@ -524,7 +524,7 @@ export function DatasetCatalogVisual() {
               <Database className="h-3.5 w-3.5" />
             </span>
             <div className="flex min-w-0 flex-1 flex-col">
-              <span className="truncate text-xs font-black text-[#1b2b36]">
+              <span className="truncate text-xs font-bold text-[#1b2b36]">
                 {r.name}
               </span>
               <span className="text-[10px] font-semibold text-slate-500">
@@ -532,11 +532,11 @@ export function DatasetCatalogVisual() {
               </span>
             </div>
             {r.certified ? (
-              <span className="flex items-center gap-1 text-[10px] font-black uppercase tracking-wider text-emerald-700">
+              <span className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-emerald-700">
                 <BadgeCheck className="h-4 w-4" /> Certified
               </span>
             ) : (
-              <span className="text-[10px] font-black uppercase tracking-wider text-rose-600">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-rose-600">
                 Not endorsed
               </span>
             )}
@@ -578,7 +578,7 @@ export function StarSchemaVisual() {
       <TitleBar
         title="Sales Model · Star Schema"
         right={
-          <span className="text-[9px] font-bold uppercase tracking-widest text-emerald-300">
+          <span className="text-[10px] font-bold uppercase tracking-widest text-emerald-300">
             Direct Lake
           </span>
         }
@@ -620,19 +620,19 @@ export function StarSchemaVisual() {
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.3 + i * 0.1 }}
-            className={`absolute ${d.pos} w-[38%] max-w-[170px] border-2 border-[#1b2b36] bg-white shadow-[3px_3px_0_0_#1b2b36]`}
+            className={`rounded-2xl absolute ${d.pos} w-[38%] max-w-[170px] border border-border bg-white shadow-[0_18px_40px_-24px_rgba(15,23,42,0.28)]`}
           >
-            <div className="bg-sky-100 px-2 py-1 text-[9px] font-black uppercase tracking-wider text-[#1b2b36] sm:text-[10px]">
+            <div className="bg-sky-100 px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-[#1b2b36] sm:text-[10px]">
               {d.name}
             </div>
             <div className="flex flex-col px-2 py-1">
               {d.cols.map((c, j) => (
                 <span
                   key={c}
-                  className={`truncate text-[9px] sm:text-[10px] ${j === 0 ? "font-black text-[#1b2b36]" : "font-semibold text-slate-500"}`}
+                  className={`truncate text-[10px] sm:text-[10px] ${j === 0 ? "font-black text-[#1b2b36]" : "font-semibold text-slate-500"}`}
                 >
                   {j === 0 && (
-                    <span className="mr-1 bg-amber-300 px-0.5 text-[8px] font-black text-[#1b2b36]">
+                    <span className="mr-1 bg-amber-300 px-0.5 text-[10px] font-bold text-[#1b2b36]">
                       PK
                     </span>
                   )}
@@ -649,11 +649,11 @@ export function StarSchemaVisual() {
             initial={{ opacity: 0, scale: 0.85 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.2, type: "spring", stiffness: 120 }}
-            className="relative z-10 w-[40%] max-w-[190px] border-2 border-[#1b2b36] bg-white shadow-[5px_5px_0_0_rgba(16,185,129,0.6)]"
+            className="rounded-2xl relative z-10 w-[40%] max-w-[190px] border border-border bg-white shadow-[0_18px_40px_-24px_rgba(15,23,42,0.28)]"
           >
             <div className="flex items-center gap-1.5 bg-[#0A2518] px-2 py-1.5 text-white">
               <Star className="h-3 w-3 fill-emerald-400 text-emerald-400" />
-              <span className="text-[10px] font-black uppercase tracking-wider sm:text-[11px]">
+              <span className="text-[10px] font-bold uppercase tracking-wider sm:text-[11px]">
                 Fact_Sales
               </span>
             </div>
@@ -662,13 +662,13 @@ export function StarSchemaVisual() {
                 (c) => (
                   <span
                     key={c}
-                    className="truncate text-[9px] font-semibold text-slate-600 sm:text-[10px]"
+                    className="truncate text-[10px] font-semibold text-slate-600 sm:text-[10px]"
                   >
                     {c} <span className="text-emerald-700">∞</span>
                   </span>
                 )
               )}
-              <span className="mt-1 border-t border-slate-200 pt-1 text-[9px] font-black text-[#1b2b36] sm:text-[10px]">
+              <span className="mt-1 border-t border-slate-200 pt-1 text-[10px] font-bold text-[#1b2b36] sm:text-[10px]">
                 Σ NetRevenue
               </span>
             </div>
@@ -686,12 +686,12 @@ export function MeasureDefinitionVisual() {
       aria-hidden="true"
       className="flex w-full max-w-[480px] flex-col gap-3"
     >
-      <div className="border-2 border-[#1b2b36] bg-white shadow-[8px_8px_0_0_rgba(16,185,129,0.35)]">
-        <div className="flex items-center justify-between border-b-2 border-[#1b2b36] bg-[#0A2518] px-3 py-2 text-white">
-          <span className="text-[10px] font-black uppercase tracking-widest">
+      <div className="rounded-2xl border border-border bg-white shadow-[0_18px_40px_-24px_rgba(15,23,42,0.28)]">
+        <div className="flex items-center justify-between border-b border-border bg-[#0A2518] px-3 py-2 text-white">
+          <span className="text-[10px] font-bold uppercase tracking-widest">
             Measure · Revenue
           </span>
-          <span className="flex items-center gap-1 text-[9px] font-black uppercase tracking-widest text-emerald-300">
+          <span className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-widest text-emerald-300">
             <BadgeCheck className="h-3.5 w-3.5" /> Certified
           </span>
         </div>
@@ -707,7 +707,7 @@ export function MeasureDefinitionVisual() {
           {"\n"}
           {"  "})
         </pre>
-        <div className="flex items-center justify-between border-t-2 border-[#1b2b36] px-3 py-2">
+        <div className="flex items-center justify-between border-t border-border px-3 py-2">
           <span className="text-[10px] font-bold text-slate-500">
             Used by every report
           </span>
@@ -721,14 +721,14 @@ export function MeasureDefinitionVisual() {
             ].map((c) => (
               <span
                 key={c}
-                className={`h-5 w-5 rounded-full border-2 border-white ${c}`}
+                className={`h-5 w-5 rounded-full border border-white/20 ${c}`}
               />
             ))}
           </span>
         </div>
       </div>
       <div className="flex flex-wrap items-center gap-2">
-        <span className="flex items-center gap-1 text-[10px] font-black uppercase tracking-widest text-[#1b2b36]">
+        <span className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-widest text-[#1b2b36]">
           <Lock className="h-3 w-3" /> RLS roles
         </span>
         {[
@@ -738,7 +738,7 @@ export function MeasureDefinitionVisual() {
         ].map((r) => (
           <span
             key={r}
-            className="border-2 border-[#1b2b36] bg-white px-2 py-1 text-[10px] font-bold text-[#1b2b36]"
+            className="rounded-2xl border border-border bg-white px-2 py-1 text-[10px] font-bold text-[#1b2b36]"
           >
             {r}
           </span>

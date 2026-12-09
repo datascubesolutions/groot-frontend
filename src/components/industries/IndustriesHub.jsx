@@ -43,6 +43,7 @@ function Selector() {
 
   return (
     <Screen
+      hero
       tone="white"
       className="pt-6 lg:justify-start lg:pt-5 lg-short:pt-3"
     >
@@ -183,7 +184,7 @@ function Selector() {
                         <div className="text-xl font-bold leading-none tracking-tight text-slate-900">
                           {ind.stat.value}
                         </div>
-                        <div className="mt-1 text-[11px] text-slate-500">
+                        <div className="mt-1 text-xs text-slate-500">
                           {ind.stat.label}
                         </div>
                       </div>

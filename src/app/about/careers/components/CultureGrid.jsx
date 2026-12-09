@@ -5,7 +5,7 @@ import { Workflow, Cpu } from "lucide-react";
 
 const STYLES = {
   section:
-    "py-20 md:py-32 bg-background relative overflow-hidden lg:flex lg:min-h-[calc(var(--fit-vh)-80px)] lg:flex-col lg:justify-center lg:py-12 lg-short:py-8",
+    "py-16 md:py-20 lg:py-24 bg-background relative overflow-hidden lg:flex lg:flex-col lg:justify-center",
   ambientLighting:
     "absolute top-1/2 right-0 -translate-y-1/2 w-[800px] h-[800px] bg-[radial-gradient(circle_at_center,hsl(152,76%,96%)_0%,transparent_60%)] pointer-events-none",
   container: "container mx-auto container-padding relative z-10 w-full",

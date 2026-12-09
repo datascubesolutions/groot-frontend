@@ -154,21 +154,18 @@ export const SERVICE_HUBS = {
       title: "Three ways to build on Microsoft Fabric.",
       items: [
         {
-          code: "SVCS_01",
           title: "Data Modernization",
           duration: "12-20 weeks",
           desc: "Migrate from legacy systems to Microsoft Fabric. Whether you're moving off SQL Server 2012, Azure Synapse, or Azure Analysis Services — we handle the migration with minimal business disruption.",
           href: "/services/build-your-foundation/data-modernization",
         },
         {
-          code: "SVCS_02",
           title: "Foundation Build",
           duration: "10-16 weeks",
           desc: "Build your data platform from scratch on Microsoft Fabric. Lakehouse with medallion architecture, Data Factory pipelines, Purview governance, security configuration, CI/CD with Azure DevOps — implemented production-ready from day one.",
           href: "/services/build-your-foundation/foundation-build",
         },
         {
-          code: "SVCS_03",
           title: "Data Integration",
           duration: "4-8 weeks per source",
           desc: "Connect your source systems to Fabric. ERP, CRM, field service applications, REST APIs — we build the Data Factory pipelines that keep your Lakehouse current and consistent.",
@@ -425,22 +422,18 @@ export const SERVICE_HUBS = {
       title: "Four pillars of enterprise AI engineering.",
       items: [
         {
-          code: "ARCH_01",
           title: "Custom RAG Agents",
           desc: "Retrieval-Augmented Generation grounded in your proprietary data. Chat interfaces that source from internal documents without exposing data to public models.",
         },
         {
-          code: "SEC_01",
           title: "M365 Copilot Prep",
           desc: "We audit Entra ID and SharePoint permissions before enabling Copilot, preventing oversharing and securing sensitive data from unauthorized prompts.",
         },
         {
-          code: "INFRA_01",
           title: "Azure AI Foundry",
           desc: "Azure AI Search, Azure OpenAI and Azure AI Foundry combined into scalable, enterprise-secured AI architectures deployed inside your private cloud.",
         },
         {
-          code: "ENB_01",
           title: "Adoption & Prompting",
           desc: "We train your teams on effective prompts, build internal use case libraries, and drive the organizational change that makes AI actually stick.",
         },
@@ -519,22 +512,18 @@ export const SERVICE_HUBS = {
       title: "Flexible augmentation models.",
       items: [
         {
-          code: "POD_01",
           title: "Dedicated Engineering Pods",
           desc: "A cohesive unit of pre-assembled architects and engineers that integrate seamlessly into your agile workflow. They already know how to work together, so they deliver features instantly.",
         },
         {
-          code: "AUG_01",
           title: "Staff Augmentation",
           desc: "Elite individual contributors specialized in Microsoft Fabric and Power BI that fill specific capability gaps on your existing team.",
         },
         {
-          code: "ARC_01",
           title: "Fractional Architecture",
           desc: "Bring in a Principal Architect for 10 hours a week to validate technical designs, review code, and ensure your internal team is building on a solid foundation.",
         },
         {
-          code: "MNT_01",
           title: "Mentorship & Capability Building",
           desc: "We don't build walled gardens. We actively upskill your internal team on Fabric best practices so they can own the platform long after the initial build is complete.",
         },

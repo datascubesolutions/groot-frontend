@@ -7,7 +7,6 @@ import { FOOTER_LINKS } from "@/lib/constants/navigation";
 import {
   Linkedin,
   Mail,
-  Twitter,
   TrendingUp,
   Database,
   BarChart,
@@ -19,6 +18,7 @@ import {
   Lightbulb,
   FileText,
 } from "lucide-react";
+import { XLogo } from "@/components/icons/XLogo";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -65,9 +65,9 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex h-10 w-10 items-center justify-center rounded-full bg-birch/10 transition-colors hover:bg-primary/20"
-                  aria-label="Follow Groot Analytics on Twitter / X"
+                  aria-label="Follow Groot Analytics on X"
                 >
-                  <Twitter className="h-5 w-5" aria-hidden="true" />
+                  <XLogo className="h-4 w-4" aria-hidden="true" />
                 </a>
                 <a
                   href="mailto:hello@grootanalytics.com"

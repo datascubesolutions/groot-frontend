@@ -53,7 +53,7 @@ function Frame({
           </span>
         </div>
         <span
-          className="flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-widest"
+          className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest"
           style={{ color: ACC_D }}
         >
           <span className="relative flex h-1.5 w-1.5">
@@ -81,7 +81,7 @@ function Card({ label, right, children }) {
     <div className="flex h-full flex-col rounded-xl border border-slate-200/80 bg-slate-50/60 p-2.5 sm:p-3">
       {(label || right) && (
         <div className="mb-2 flex items-center justify-between gap-2">
-          <span className="truncate text-[9px] font-bold uppercase tracking-widest text-slate-500 sm:text-[10px]">
+          <span className="truncate text-[10px] font-bold uppercase tracking-widest text-slate-500 sm:text-[10px]">
             {label}
           </span>
           {right}
@@ -103,7 +103,7 @@ function Kpis({ items }) {
           transition={{ delay: 0.3 + i * 0.08 }}
           className="flex flex-col rounded-xl border border-slate-200/80 bg-white p-2 shadow-sm sm:p-3"
         >
-          <span className="truncate text-[9px] font-bold uppercase tracking-widest text-slate-500 sm:text-[10px]">
+          <span className="truncate text-[10px] font-bold uppercase tracking-widest text-slate-500 sm:text-[10px]">
             {k.label}
           </span>
           <span className="mt-1 text-base font-bold leading-none tracking-tight text-slate-900 sm:text-xl xl:text-2xl">
@@ -135,7 +135,7 @@ function MapPanel({ label, points, legend }) {
       label={label}
       right={
         legend && (
-          <span className="text-[9px] font-semibold text-slate-500">
+          <span className="text-[10px] font-semibold text-slate-500">
             {legend}
           </span>
         )
@@ -186,7 +186,7 @@ function MapPanel({ label, points, legend }) {
             </span>
           </motion.span>
         ))}
-        <div className="absolute bottom-1.5 left-1.5 flex gap-2 rounded bg-white/90 px-1.5 py-0.5 text-[8px] font-semibold text-slate-600 shadow-sm">
+        <div className="absolute bottom-1.5 left-1.5 flex gap-2 rounded bg-white/90 px-1.5 py-0.5 text-[10px] font-semibold text-slate-600 shadow-sm">
           <span className="flex items-center gap-1">
             <span
               className="h-1.5 w-1.5 rounded-full"
@@ -214,7 +214,7 @@ function RoutePanel({ label, stops }) {
     <Card
       label={label}
       right={
-        <span className="text-[9px] font-semibold" style={{ color: ACC_D }}>
+        <span className="text-[10px] font-semibold" style={{ color: ACC_D }}>
           On schedule
         </span>
       }
@@ -275,7 +275,7 @@ function RoutePanel({ label, stops }) {
               className="flex h-3 w-3 rounded-full border-2 border-slate-700"
               style={{ background: s.done ? ACC : "#fff" }}
             />
-            <span className="absolute left-1/2 top-3.5 -translate-x-1/2 whitespace-nowrap rounded bg-white/90 px-1 text-[8px] font-semibold text-slate-700 shadow-sm">
+            <span className="absolute left-1/2 top-3.5 -translate-x-1/2 whitespace-nowrap rounded bg-white/90 px-1 text-[10px] font-semibold text-slate-700 shadow-sm">
               {s.name}
             </span>
           </span>
@@ -302,7 +302,7 @@ function BarsPanel({ label, bars, labels }) {
               style={{ background: i === bars.length - 1 ? ACC : "#cbd5e1" }}
             />
             {labels && (
-              <span className="text-[8px] font-semibold text-slate-500">
+              <span className="text-[10px] font-semibold text-slate-500">
                 {labels[i]}
               </span>
             )}
@@ -327,7 +327,7 @@ function LinePanel({ label, points, anomalyAt, band }) {
       label={label}
       right={
         a && (
-          <span className="flex items-center gap-1 text-[9px] font-bold uppercase text-rose-600">
+          <span className="flex items-center gap-1 text-[10px] font-bold uppercase text-rose-600">
             <AlertTriangle className="h-3 w-3" />
             Anomaly
           </span>
@@ -386,7 +386,7 @@ function ProgressPanel({ label, rows }) {
       <div className="flex flex-col gap-2">
         {rows.map(([name, v, tone]) => (
           <div key={name} className="flex flex-col gap-1">
-            <div className="flex justify-between text-[9px] font-semibold text-slate-600 sm:text-[10px]">
+            <div className="flex justify-between text-[10px] font-semibold text-slate-600 sm:text-[10px]">
               <span className="truncate">{name}</span>
               <span>{v}%</span>
             </div>
@@ -433,7 +433,7 @@ function ListPanel({ label, rows }) {
             className="flex items-center gap-2 rounded-lg border border-slate-200/80 bg-white px-2 py-1.5"
           >
             {icon[state]}
-            <span className="truncate text-[9px] font-semibold text-slate-700 sm:text-[10px]">
+            <span className="truncate text-[10px] font-semibold text-slate-700 sm:text-[10px]">
               {text}
             </span>
           </div>
@@ -477,7 +477,7 @@ function GaugePanel({ label, value, parts }) {
             <span className="text-xl font-bold leading-none text-slate-900 sm:text-2xl">
               {value}%
             </span>
-            <span className="text-[8px] font-bold uppercase tracking-widest text-slate-500">
+            <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500">
               OEE
             </span>
           </div>
@@ -486,7 +486,7 @@ function GaugePanel({ label, value, parts }) {
           {parts.map(([n, v]) => (
             <div
               key={n}
-              className="flex items-center justify-between border-b border-slate-200 pb-1 text-[9px] font-semibold sm:text-[10px]"
+              className="flex items-center justify-between border-b border-slate-200 pb-1 text-[10px] font-semibold sm:text-[10px]"
             >
               <span className="text-slate-500">{n}</span>
               <span className="text-slate-900">{v}%</span>
@@ -510,7 +510,7 @@ function FunnelPanel({ label, steps }) {
               initial={{ opacity: 0, scaleX: 0.6 }}
               animate={{ opacity: 1, scaleX: 1 }}
               transition={{ delay: 0.4 + i * 0.08 }}
-              className={`flex items-center justify-between rounded px-2 py-1.5 text-[9px] font-semibold sm:text-[10px] ${last ? "text-white" : "bg-slate-200/80 text-slate-700"}`}
+              className={`flex items-center justify-between rounded px-2 py-1.5 text-[10px] font-semibold sm:text-[10px] ${last ? "text-white" : "bg-slate-200/80 text-slate-700"}`}
               style={{ width: `${w}%`, background: last ? ACC_D : undefined }}
             >
               <span className="truncate">{name}</span>

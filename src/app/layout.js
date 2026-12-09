@@ -1,6 +1,7 @@
 import ErrorBoundary from "@/components/errors/ErrorBoundary";
 import { Navbar } from "@/components/layout";
 import Footer from "@/components/sections/Footer";
+import { MobileCTABar } from "@/components/layout/MobileCTABar";
 import {
   OrganizationSchema,
   WebsiteSchema,
@@ -162,6 +163,7 @@ export default function RootLayout({ children }) {
               <PublicLayoutWrapper>
                 <Footer />
               </PublicLayoutWrapper>
+              <MobileCTABar />
             </div>
           </MotionProvider>
         </ErrorBoundary>

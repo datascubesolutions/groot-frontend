@@ -260,8 +260,8 @@ export const RESULTS = [
 export const INDUSTRIES = [
   {
     slug: "private-equity-ma",
-    accent: "#a855f7", // fills, bars, dots
-    accentDark: "#7e22ce", // text & buttons on light backgrounds (AA contrast)
+    accent: "#10b981", // fills, bars, dots
+    accentDark: "#047857", // text & buttons on light backgrounds (AA contrast)
     name: "Private Equity & M&A",
     short: "PE & M&A",
     icon: "Building2",
@@ -320,8 +320,8 @@ export const INDUSTRIES = [
   },
   {
     slug: "construction-fleet",
-    accent: "#f59e0b", // fills, bars, dots
-    accentDark: "#b45309", // text & buttons on light backgrounds (AA contrast)
+    accent: "#10b981", // fills, bars, dots
+    accentDark: "#047857", // text & buttons on light backgrounds (AA contrast)
     name: "Construction & Fleet",
     short: "Construction",
     icon: "HardHat",
@@ -382,8 +382,8 @@ export const INDUSTRIES = [
   },
   {
     slug: "financial-services",
-    accent: "#3b82f6", // fills, bars, dots
-    accentDark: "#1d4ed8", // text & buttons on light backgrounds (AA contrast)
+    accent: "#10b981", // fills, bars, dots
+    accentDark: "#047857", // text & buttons on light backgrounds (AA contrast)
     name: "Financial Services",
     short: "FinServ",
     icon: "Landmark",
@@ -433,8 +433,8 @@ export const INDUSTRIES = [
   },
   {
     slug: "technology-saas",
-    accent: "#06b6d4", // fills, bars, dots
-    accentDark: "#0e7490", // text & buttons on light backgrounds (AA contrast)
+    accent: "#10b981", // fills, bars, dots
+    accentDark: "#047857", // text & buttons on light backgrounds (AA contrast)
     name: "Technology & SaaS",
     short: "Tech & SaaS",
     icon: "Cloud",
@@ -484,8 +484,8 @@ export const INDUSTRIES = [
   },
   {
     slug: "manufacturing",
-    accent: "#f97316", // fills, bars, dots
-    accentDark: "#c2410c", // text & buttons on light backgrounds (AA contrast)
+    accent: "#10b981", // fills, bars, dots
+    accentDark: "#047857", // text & buttons on light backgrounds (AA contrast)
     name: "Manufacturing & Supply Chain",
     short: "Manufacturing",
     icon: "Factory",
@@ -544,8 +544,8 @@ export const INDUSTRIES = [
   },
   {
     slug: "medical-device",
-    accent: "#14b8a6", // fills, bars, dots
-    accentDark: "#0f766e", // text & buttons on light backgrounds (AA contrast)
+    accent: "#10b981", // fills, bars, dots
+    accentDark: "#047857", // text & buttons on light backgrounds (AA contrast)
     name: "Medical Device Manufacturing",
     short: "Medical Device",
     icon: "Stethoscope",
@@ -605,8 +605,8 @@ export const INDUSTRIES = [
   },
   {
     slug: "healthcare-lifesciences",
-    accent: "#f43f5e", // fills, bars, dots
-    accentDark: "#be123c", // text & buttons on light backgrounds (AA contrast)
+    accent: "#10b981", // fills, bars, dots
+    accentDark: "#047857", // text & buttons on light backgrounds (AA contrast)
     name: "Healthcare & Life Sciences",
     short: "Healthcare",
     icon: "HeartPulse",
@@ -665,8 +665,8 @@ export const INDUSTRIES = [
   },
   {
     slug: "retail-ecommerce",
-    accent: "#ec4899", // fills, bars, dots
-    accentDark: "#be185d", // text & buttons on light backgrounds (AA contrast)
+    accent: "#10b981", // fills, bars, dots
+    accentDark: "#047857", // text & buttons on light backgrounds (AA contrast)
     name: "Retail & E-Commerce",
     short: "Retail",
     icon: "ShoppingBag",
@@ -725,8 +725,8 @@ export const INDUSTRIES = [
   },
   {
     slug: "logistics-transport",
-    accent: "#84cc16", // fills, bars, dots
-    accentDark: "#4d7c0f", // text & buttons on light backgrounds (AA contrast)
+    accent: "#10b981", // fills, bars, dots
+    accentDark: "#047857", // text & buttons on light backgrounds (AA contrast)
     name: "Logistics & Transport",
     short: "Logistics",
     icon: "Truck",

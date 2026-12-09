@@ -49,8 +49,8 @@ export function PipelineMonitor() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,hsl(var(--foreground)/0.04)_1px,transparent_1px),linear-gradient(to_bottom,hsl(var(--foreground)/0.04)_1px,transparent_1px)] bg-[size:24px_24px]"
       />
-      <div className="relative mb-2 flex items-baseline justify-between border-b-2 border-foreground pb-1.5">
-        <p className="text-[11px] font-black uppercase tracking-[0.2em] text-foreground">
+      <div className="relative mb-2 flex items-baseline justify-between border-b border-border pb-1.5">
+        <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-foreground">
           Example pipeline monitor
         </p>
         <p className="font-mono text-[11px] font-semibold text-muted-foreground">
@@ -115,7 +115,7 @@ export function PipelineMonitor() {
       </ol>
 
       <p className="relative mt-2.5 flex items-center gap-2 border-t border-foreground/15 pt-2.5 text-[12px] font-semibold text-foreground lg-short:mt-2 lg-short:pt-2">
-        <span className="flex h-5 w-5 shrink-0 items-center justify-center border-2 border-foreground bg-background">
+        <span className="rounded-2xl flex h-5 w-5 shrink-0 items-center justify-center border border-border bg-background">
           <Bell className="h-3 w-3" aria-hidden="true" />
         </span>
         Alert posted to Teams #data-ops — 2 min after the failed attempt
@@ -134,7 +134,7 @@ const PHASES = [
 export function IntegrationPhases() {
   return (
     <div className="bg-card px-5 py-4 sm:px-6 lg:px-5 lg:py-3.5 lg-short:px-4 lg-short:py-2.5">
-      <p className="mb-3 text-[11px] font-black uppercase tracking-[0.2em] text-foreground lg-short:mb-2">
+      <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.2em] text-foreground lg-short:mb-2">
         Where the example project stands
       </p>
       <ol className="grid grid-cols-2 gap-x-3 gap-y-3 xl:grid-cols-4">

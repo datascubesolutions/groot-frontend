@@ -213,7 +213,7 @@ export function HowWeWorkSection() {
                     />
                   </div>
                   <div>
-                    <span className="mb-1 block text-[10px] font-bold uppercase tracking-[0.2em] text-forest/80">
+                    <span className="mb-1 block text-xs font-bold uppercase tracking-[0.2em] text-forest/80">
                       {phase.timeline}
                     </span>
                     <h3 className="text-xl font-bold tracking-tight text-foreground">

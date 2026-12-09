@@ -52,33 +52,26 @@ function MethodPanel({ step, week, title, desc, color }) {
       whileInView="visible"
       viewport={{ once: true }}
       variants={fadeIn}
-      className={`group/panel relative flex h-auto flex-1 flex-col overflow-hidden border-b border-l border-foreground/30 bg-card shadow-sm transition-all duration-500 hover:z-10 hover:-translate-y-2 hover:translate-x-2 hover:border-foreground hover:shadow-[12px_12px_0_0_rgba(0,0,0,1)] dark:hover:shadow-[12px_12px_0_0_rgba(255,255,255,1)] lg:min-h-[350px] lg:flex-row lg:border-b-0 lg:border-l-0 lg:border-t rounded-none`}
+      className={`group/panel relative flex h-auto flex-1 flex-col overflow-hidden border-b border-l border-foreground/30 bg-card shadow-sm transition-all duration-500 hover:z-10 hover:-translate-y-2 hover:translate-x-2 hover:border-border hover:shadow-[0_24px_50px_-24px_rgba(15,23,42,0.35)] dark:hover:shadow-[0_24px_50px_-24px_rgba(15,23,42,0.35)] lg:min-h-[350px] lg:flex-row lg:border-b-0 lg:border-l-0 lg:border-t rounded-none`}
     >
       <div
         className={`flex items-center justify-between border-r border-border/50 bg-muted/40 p-6 lg:flex-col ${accent.bar} min-w-[80px] transition-colors duration-500 group-hover/panel:text-white`}
       >
-        <span className="text-4xl font-black text-foreground/30 opacity-80 transition-colors group-hover/panel:text-white">
+        <span className="text-4xl font-bold text-foreground/30 opacity-80 transition-colors group-hover/panel:text-white">
           {num}
         </span>
-        <div className="mt-auto rotate-180 whitespace-nowrap text-sm font-black uppercase tracking-[0.4em] text-foreground/70 transition-colors [writing-mode:horizontal-tb] group-hover/panel:text-white lg:[writing-mode:vertical-rl]">
+        <div className="mt-auto rotate-180 whitespace-nowrap text-sm font-bold uppercase tracking-[0.4em] text-foreground/70 transition-colors [writing-mode:horizontal-tb] group-hover/panel:text-white lg:[writing-mode:vertical-rl]">
           {week}
         </div>
       </div>
 
       <div className="relative z-10 flex flex-1 flex-col p-6 transition-transform duration-500 group-hover/panel:-translate-y-2 md:p-10">
-        <h4 className="mb-6 pr-4 text-2xl font-black uppercase leading-[0.9] tracking-tight lg:min-h-[1.8em]">
+        <h4 className="mb-6 pr-4 text-2xl font-bold leading-[1.1] tracking-tight lg:min-h-[1.8em]">
           {title}
         </h4>
         <p className="text-base font-bold leading-relaxed text-foreground/70">
           {desc}
         </p>
-      </div>
-
-      <div
-        aria-hidden="true"
-        className={`pointer-events-none absolute -bottom-8 -right-8 select-none text-[12rem] font-black leading-[0.7] text-foreground/5 dark:text-foreground/10 ${accent.num} transition-all duration-700 group-hover/panel:scale-110`}
-      >
-        {num}
       </div>
     </motion.div>
   );
@@ -88,17 +81,17 @@ export default function MethodologySection() {
   return (
     <section className="relative overflow-hidden bg-background py-16 md:py-24 lg:py-32">
       <div className="container mx-auto max-w-[1400px] px-6">
-        <div className="mb-20 flex flex-col justify-between gap-8 border-b-8 border-foreground pb-12 md:flex-row md:items-center md:gap-10">
-          <h3 className="mb-0 text-[clamp(2rem,8vw,6rem)] font-black uppercase leading-none tracking-tighter text-forest">
+        <div className="mb-20 flex flex-col justify-between gap-8 border-b-8 border-border pb-12 md:flex-row md:items-center md:gap-10">
+          <h3 className="mb-0 text-[clamp(2rem,8vw,6rem)] font-bold leading-[1.1] tracking-tight text-forest">
             Our process
           </h3>
-          <p className="max-w-sm border border-forest/40 bg-forest/15 p-6 text-base font-black uppercase tracking-[0.2em] text-foreground md:text-right">
+          <p className="rounded-2xl max-w-sm border border-forest/40 bg-forest/15 p-6 text-base font-bold uppercase tracking-[0.2em] text-foreground md:text-right">
             Interviews, technical review, and evidence-based scoring —{" "}
             <span className="text-forest">3–4 weeks to presentation.</span>
           </p>
         </div>
 
-        <div className="relative flex flex-col gap-0 border-4 border-foreground bg-muted/20 lg:flex-row">
+        <div className="relative flex flex-col gap-0 border border-border bg-muted/20 lg:flex-row">
           <MethodPanel
             step={1}
             week="Week 1-2"

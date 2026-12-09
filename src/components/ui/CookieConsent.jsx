@@ -158,33 +158,26 @@ export default function CookieConsent() {
 
   return (
     <div
-      className="pointer-events-none fixed inset-x-0 bottom-0 z-[9999] flex justify-center p-3 pt-6 sm:p-6 sm:pt-16"
+      className="pointer-events-none fixed inset-x-0 bottom-0 z-[9999] flex justify-center p-3 sm:justify-start sm:p-5"
       aria-live="polite"
     >
       <div
-        className={`pointer-events-auto relative w-full max-w-lg transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+        className={`pointer-events-auto relative w-full ${view === "banner" ? "max-w-[400px]" : "max-w-lg"} transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
           isVisible ? "translate-y-0 opacity-100" : "translate-y-12 opacity-0"
         }`}
       >
-        {/* Floating Cookie Icon */}
-        {view === "banner" && (
-          <div className="absolute -top-10 left-1/2 z-10 hidden -translate-x-1/2 transform text-[64px] sm:block leading-none drop-shadow-xl transition-transform duration-500 hover:rotate-12 hover:scale-110 cursor-default">
-            🍪
-          </div>
-        )}
-
         <div
           role="dialog"
-          aria-modal="true"
+          aria-modal={view === "preferences"}
           aria-labelledby="cookie-consent-title"
           className="flex max-h-[85vh] w-full flex-col overflow-hidden rounded-2xl border border-border bg-card text-card-foreground shadow-2xl"
         >
           {view === "banner" && (
-            <div className="p-5 sm:p-8 sm:pt-10">
-              <div className="mb-2 flex items-start justify-between gap-4 sm:mb-4">
+            <div className="p-4 sm:p-5">
+              <div className="mb-1.5 flex items-start justify-between gap-4">
                 <h2
                   id="cookie-consent-title"
-                  className="text-lg font-bold tracking-tight text-foreground sm:text-2xl"
+                  className="text-base font-bold tracking-tight text-foreground"
                 >
                   We value your privacy
                 </h2>
@@ -197,32 +190,31 @@ export default function CookieConsent() {
                   <X className="h-5 w-5" strokeWidth={2} />
                 </button>
               </div>
-              <p className="mb-4 text-[13px] leading-relaxed text-muted-foreground sm:mb-8 sm:text-[15px]">
-                We use cookies to enhance your browsing experience, serve
-                personalized content, and analyze our traffic. You can accept
-                all, reject non-essential cookies, or manage your preferences.
+              <p className="mb-4 text-[13px] leading-relaxed text-muted-foreground">
+                We use cookies to improve your experience and analyse traffic.
+                Accept all, reject non-essential, or choose what to allow.
               </p>
 
-              <div className="flex flex-col gap-2 sm:gap-3">
+              <div className="flex flex-col gap-2">
                 <button
                   type="button"
                   onClick={handleAcceptAll}
-                  className="w-full rounded-xl bg-forest px-4 py-3 text-sm font-bold text-white sm:py-3.5 shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-forest/90 hover:shadow-lg"
+                  className="w-full rounded-xl bg-forest px-4 py-2.5 text-sm font-bold text-white shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-forest/90 hover:shadow-lg"
                 >
                   Accept all cookies
                 </button>
-                <div className="flex gap-3">
+                <div className="flex gap-2">
                   <button
                     type="button"
                     onClick={() => setView("preferences")}
-                    className="flex-1 rounded-xl border-2 border-border bg-transparent px-4 py-2.5 text-sm font-semibold text-foreground transition-all duration-200 hover:border-forest/30 hover:bg-forest/5 hover:text-forest"
+                    className="flex-1 rounded-xl border border-border bg-transparent px-3 py-2 text-sm font-semibold text-foreground transition-all duration-200 hover:border-forest/30 hover:bg-forest/5 hover:text-forest"
                   >
                     Manage preferences
                   </button>
                   <button
                     type="button"
                     onClick={handleRejectAll}
-                    className="flex-1 rounded-xl border-2 border-border bg-transparent px-4 py-2.5 text-sm font-semibold text-foreground transition-all duration-200 hover:border-foreground/20 hover:bg-muted"
+                    className="flex-1 rounded-xl border border-border bg-transparent px-3 py-2 text-sm font-semibold text-foreground transition-all duration-200 hover:border-foreground/20 hover:bg-muted"
                   >
                     Reject all
                   </button>
