@@ -14,54 +14,53 @@ const STYLES = {
   heroCard:
     "bg-card/95 backdrop-blur-xl p-8 lg:p-10 border-l-[12px] border-y border-r border-cyan-500 shadow-[30px_30px_60px_-15px_rgba(6,182,212,0.15)] rounded-tr-[4rem] rounded-bl-[4rem]",
   badgeWrapper:
-    "text-sm font-black uppercase tracking-[0.3em] text-cyan-700 mb-6 flex items-center gap-4",
+    "text-sm font-bold uppercase tracking-[0.3em] text-cyan-700 mb-6 flex items-center gap-4",
   badgeLine: "w-12 h-1 bg-cyan-600",
   heading:
-    "text-[3rem] md:text-[3.5rem] font-black leading-[0.85] tracking-tighter text-foreground mb-8 uppercase",
+    "text-[3rem] md:text-[3.5rem] font-bold leading-[1.1] tracking-tight text-foreground mb-8",
   paragraphMain: "text-xl text-foreground font-bold leading-relaxed mb-8",
   paragraphSecondary:
-    "text-sm text-muted-foreground font-semibold leading-relaxed mb-0 bg-muted/50 p-4 border-l-2 border-cyan-500/50",
+    "text-sm text-muted-foreground font-semibold leading-relaxed mb-0 bg-muted/50 p-4 border-l border-cyan-500/50",
   graphicWrapper:
     "hidden md:flex flex-col relative w-full mt-8 mb-8 z-50 group",
   graphicBgOverlay:
     "absolute top-6 bottom-0 left-6 right-0 bg-cyan-500/20 transition-transform duration-700 group-hover:translate-x-2 group-hover:translate-y-2 -z-10",
   graphicCard:
-    "relative border-2 border-border bg-card p-8 group-hover:-translate-y-2 group-hover:-translate-x-2 transition-transform duration-700 flex flex-col",
+    "rounded-2xl relative border border-border bg-card p-8 group-hover:-translate-y-2 group-hover:-translate-x-2 transition-transform duration-700 flex flex-col",
   graphicHeader:
     "flex items-center justify-between mb-8 pb-4 border-b border-border/60",
   graphicIcon: "text-cyan-500 w-10 h-10",
   graphicBadge:
-    "text-[10px] font-black tracking-[0.2em] uppercase text-cyan-700 px-3 py-1 bg-cyan-500/10 border border-cyan-500/20",
+    "text-xs font-bold tracking-[0.2em] uppercase text-cyan-700 px-3 py-1 bg-cyan-500/10 border border-cyan-500/20",
   graphicTitle:
-    "text-[1.8rem] font-black uppercase tracking-tight leading-[0.9] text-foreground mb-4",
+    "text-[1.8rem] font-bold tracking-tight leading-[1.1] text-foreground mb-4",
   graphicAccent:
     "text-transparent bg-clip-text bg-gradient-to-r from-foreground to-foreground/30 stroke-text",
   graphicDesc: "text-sm font-bold text-muted-foreground leading-relaxed",
   rightColumn: "md:w-[65%] flex flex-col pt-10 lg:pt-0",
   pCardWrapper1:
-    "relative bg-card border-2 border-border p-8 lg:p-12 shadow-xl z-10 w-full md:w-[90%] hover:scale-[1.02] hover:border-cyan-500/30 transition-all duration-500 overflow-hidden group rounded-tl-[3rem] rounded-br-[3rem]",
+    "relative bg-card border border-border p-8 lg:p-12 shadow-xl z-10 w-full md:w-[90%] hover:scale-[1.02] hover:border-cyan-500/30 transition-all duration-500 overflow-hidden group rounded-tl-[3rem] rounded-br-[3rem]",
   pCardBgText1:
-    "absolute -top-10 -right-4 text-[6rem] sm:text-[10rem] font-black text-rose-500/5 leading-[0.75] select-none pointer-events-none group-hover:text-rose-500/10 transition-colors duration-500",
+    "absolute -top-10 -right-4 text-[6rem] sm:text-[10rem] font-bold text-rose-500/5 leading-[0.75] select-none pointer-events-none group-hover:text-rose-500/10 transition-colors duration-500",
   pCardInner: "relative z-10",
   pCardHeaderWrapper1: "flex items-center gap-6 mb-8",
   pCardIconWrapper1:
     "w-14 h-14 bg-rose-500/10 border border-rose-500/30 text-rose-500 flex items-center justify-center -rotate-6",
   pCardBadge1:
-    "text-sm font-black uppercase tracking-[0.2em] text-rose-700 bg-rose-500/10 px-3 py-1",
-  pCardTitle1:
-    "text-3xl font-black mb-6 tracking-tight uppercase leading-[0.9]",
+    "text-sm font-bold uppercase tracking-[0.2em] text-rose-700 bg-rose-500/10 px-3 py-1",
+  pCardTitle1: "text-3xl font-bold mb-6 tracking-tight leading-[1.1]",
   pCardDesc1: "text-lg text-foreground font-medium leading-relaxed",
   pCardWrapper2:
     "relative bg-foreground text-background p-8 lg:p-12 shadow-[0_-20px_50px_-15px_rgba(0,0,0,0.5)] z-20 w-full md:w-[95%] self-end mt-6 sm:-mt-6 lg:-mt-12 hover:scale-[1.02] transition-transform duration-500 overflow-hidden group rounded-tr-[3rem] rounded-bl-[3rem]",
   pCardBgText2:
-    "absolute -bottom-8 -left-6 text-[6rem] sm:text-[10rem] font-black text-background/10 leading-[0.75] select-none pointer-events-none group-hover:text-background/15 transition-colors duration-500",
+    "absolute -bottom-8 -left-6 text-[6rem] sm:text-[10rem] font-bold text-background/10 leading-[0.75] select-none pointer-events-none group-hover:text-background/15 transition-colors duration-500",
   pCardHeaderWrapper2: "flex items-center gap-6 mb-8",
   pCardIconWrapper2:
     "w-14 h-14 bg-amber-500/20 border border-amber-500/40 text-amber-500 flex items-center justify-center rotate-3",
   pCardBadge2:
-    "text-sm font-black uppercase tracking-[0.2em] text-amber-700 bg-amber-500/10 px-3 py-1 border border-amber-500/20",
+    "text-sm font-bold uppercase tracking-[0.2em] text-amber-700 bg-amber-500/10 px-3 py-1 border border-amber-500/20",
   pCardTitle2:
-    "text-3xl font-black mb-6 tracking-tight uppercase leading-[0.9] text-background",
+    "text-3xl font-bold mb-6 tracking-tight leading-[1.1] text-background",
   pCardDesc2: "text-lg text-background/80 font-medium leading-relaxed",
 };
 

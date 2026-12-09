@@ -90,7 +90,7 @@ export default function ApplicationDetailPage({ params }) {
           </h1>
           <div className="flex items-center gap-3 pt-1">
             <span
-              className={`rounded-full border border-opacity-50 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider ${
+              className={`rounded-full border border-opacity-50 px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider ${
                 data.status === "NEW"
                   ? "border-amber-500/50 text-amber-400 bg-amber-500/10"
                   : data.status === "REVIEWING"

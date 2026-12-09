@@ -197,11 +197,12 @@ const StepCard = ({ step, index }) => {
   const reduceMotion = useReducedMotion();
 
   // Scroll-linked reveal: the card fades/slides in as its top travels from
-  // the bottom of the viewport to ~70% height, and plays back in reverse
+  // the bottom of the viewport to ~85% height (early enough that the last
+  // step is never left half-faded at the foot of the screen), and plays back in reverse
   // when scrolling up, staying in step with the rail.
   const { scrollYProgress } = useScroll({
     target: cardRef,
-    offset: ["start 100%", "start 70%"],
+    offset: ["start 100%", "start 85%"],
   });
   const progress = useSpring(scrollYProgress, SCROLL_SPRING);
   const opacity = useTransform(progress, [0, 1], [0, 1]);

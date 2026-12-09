@@ -162,7 +162,7 @@ export function ServicesSection({ content }) {
                     </div>
 
                     <div className="mt-4 flex min-h-[5.5rem] flex-1 items-center justify-center px-1">
-                      <p className="line-clamp-3 max-w-sm text-center text-sm font-medium leading-relaxed text-neutral-600">
+                      <p className="line-clamp-3 max-w-sm text-center text-[15px] font-medium leading-relaxed text-neutral-700">
                         {cards[0].description}
                       </p>
                     </div>
@@ -259,7 +259,7 @@ export function ServicesSection({ content }) {
                     </div>
 
                     <div className="mt-4 flex min-h-[5.5rem] flex-1 items-center justify-center px-1">
-                      <p className="line-clamp-3 max-w-sm text-center text-sm font-medium leading-relaxed text-neutral-600">
+                      <p className="line-clamp-3 max-w-sm text-center text-[15px] font-medium leading-relaxed text-neutral-700">
                         {cards[1].description}
                       </p>
                     </div>
@@ -356,7 +356,7 @@ export function ServicesSection({ content }) {
                     </div>
 
                     <div className="mt-4 flex min-h-[5.5rem] flex-1 items-center justify-center px-1">
-                      <p className="line-clamp-3 max-w-sm text-center text-sm font-medium leading-relaxed text-neutral-600">
+                      <p className="line-clamp-3 max-w-sm text-center text-[15px] font-medium leading-relaxed text-neutral-700">
                         {cards[2].description}
                       </p>
                     </div>
@@ -429,7 +429,7 @@ export function ServicesSection({ content }) {
                     </div>
 
                     <div className="mt-4 flex min-h-[5.5rem] flex-1 items-center justify-center px-1">
-                      <p className="line-clamp-3 max-w-sm text-center text-sm font-medium leading-relaxed text-neutral-600">
+                      <p className="line-clamp-3 max-w-sm text-center text-[15px] font-medium leading-relaxed text-neutral-700">
                         {cards[3].description}
                       </p>
                     </div>

@@ -170,7 +170,7 @@ const ScoreGauge = ({ score }) => {
 
   return (
     <div className="mx-auto flex w-full max-w-[360px] flex-col items-center gap-6">
-      <div className="relative aspect-[2/1] w-full overflow-hidden rounded-none border-[4px] border-foreground bg-card shadow-[12px_12px_0_0_hsl(var(--foreground))]">
+      <div className="relative aspect-[2/1] w-full overflow-hidden rounded-2xl border border-border bg-card shadow-[0_18px_40px_-24px_rgba(15,23,42,0.28)]">
         {/* Glow Effect */}
         <div className="pointer-events-none absolute inset-x-6 bottom-0 h-32 bg-forest/5 blur-3xl" />
 
@@ -224,7 +224,7 @@ const ScoreGauge = ({ score }) => {
             />
 
             {/* Ticks/Decorations */}
-            <g className="fill-slate-400 text-[9px] font-semibold opacity-70">
+            <g className="fill-slate-400 text-xs font-semibold opacity-70">
               <text x="20" y="118" textAnchor="middle">
                 0
               </text>
@@ -250,7 +250,7 @@ const ScoreGauge = ({ score }) => {
               delay: 0.3,
             }}
           >
-            <div className="absolute left-1/2 top-0 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-card bg-slate-900 shadow-sm" />
+            <div className="absolute left-1/2 top-0 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border border-card bg-slate-900 shadow-sm" />
             <div className="absolute bottom-0 left-1/2 z-10 h-9 w-9 -translate-x-1/2 translate-y-1/2 rounded-full border border-slate-700/60 bg-slate-900 shadow-md" />
           </motion.div>
         </div>
@@ -263,11 +263,11 @@ const ScoreGauge = ({ score }) => {
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.6 }}
       >
-        <span className="mb-1 block text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground sm:text-xs">
+        <span className="mb-1 block text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground sm:text-xs">
           Your Readiness Score
         </span>
         <div className="flex items-baseline justify-center gap-1.5">
-          <motion.span className="text-5xl font-black tabular-nums leading-none text-foreground sm:text-6xl">
+          <motion.span className="text-5xl font-bold tabular-nums leading-none text-foreground sm:text-6xl">
             {rounded}
           </motion.span>
           <span className="text-xl font-semibold text-muted-foreground/70">
@@ -302,37 +302,52 @@ export function QuizFlow({ onComplete, layout = "modal", onStepChange }) {
     onStepChange?.(step);
   }, [step, onStepChange]);
 
-  const currentQuestion = QUIZ_DATA[currentQIndex];
-  const progress = ((currentQIndex + 1) / QUIZ_DATA.length) * 100;
+  // Clamp so a stray double-advance can never index past the last question.
+  const safeQIndex = Math.min(Math.max(currentQIndex, 0), QUIZ_DATA.length - 1);
+  const currentQuestion = QUIZ_DATA[safeQIndex];
+  const progress = ((safeQIndex + 1) / QUIZ_DATA.length) * 100;
 
-  const handleNext = () => {
-    setShowNextStep(false);
-    if (currentQIndex < QUIZ_DATA.length - 1) {
-      setCurrentQIndex((i) => i + 1);
-    } else {
-      setStep("email");
+  const cancelPendingAdvance = () => {
+    if (advanceTimeoutRef.current) {
+      clearTimeout(advanceTimeoutRef.current);
+      advanceTimeoutRef.current = null;
     }
   };
 
-  const handleAnswerSelect = (val) => {
-    if (advanceTimeoutRef.current) clearTimeout(advanceTimeoutRef.current);
+  /** Go to the question after `fromIndex`, or to the email step after the last. */
+  const advanceFrom = (fromIndex) => {
+    const next = fromIndex + 1;
+    if (next >= QUIZ_DATA.length) {
+      setStep("email");
+    } else {
+      setCurrentQIndex(next);
+    }
+  };
+
+  const handleNext = () => {
+    cancelPendingAdvance();
     setShowNextStep(false);
-    setAnswers((prev) => ({ ...prev, [currentQuestion.id]: val }));
-    const isLastQuestion = currentQIndex === QUIZ_DATA.length - 1;
+    advanceFrom(safeQIndex);
+  };
+
+  const handleAnswerSelect = (val) => {
+    cancelPendingAdvance();
+    setShowNextStep(false);
+    // Capture the question being answered: the exiting card stays clickable
+    // during its animation, so a relative "+1" could skip past the end.
+    const answeredIndex = safeQIndex;
+    setAnswers((prev) => ({ ...prev, [QUIZ_DATA[answeredIndex].id]: val }));
     advanceTimeoutRef.current = setTimeout(() => {
       advanceTimeoutRef.current = null;
-      if (isLastQuestion) {
-        setStep("email");
-      } else {
-        setCurrentQIndex((i) => i + 1);
-      }
+      advanceFrom(answeredIndex);
     }, 500);
   };
 
   const handleBack = () => {
-    if (currentQIndex > 0) {
+    cancelPendingAdvance();
+    if (safeQIndex > 0) {
       setShowNextStep(true);
-      setCurrentQIndex(currentQIndex - 1);
+      setCurrentQIndex(safeQIndex - 1);
     } else {
       setStep("intro");
     }
@@ -488,7 +503,7 @@ export function QuizFlow({ onComplete, layout = "modal", onStepChange }) {
     <div className="px-0 py-2 sm:px-2 sm:py-4">
       <div className="mb-4 flex items-center justify-between sm:mb-6">
         <span className="text-xs font-bold uppercase tracking-widest text-muted-foreground/70">
-          Question {currentQIndex + 1} of {QUIZ_DATA.length}
+          Question {safeQIndex + 1} of {QUIZ_DATA.length}
         </span>
       </div>
 
@@ -515,17 +530,17 @@ export function QuizFlow({ onComplete, layout = "modal", onStepChange }) {
               <Label
                 htmlFor={option.id}
                 className={cn(
-                  "group relative flex cursor-pointer items-center justify-between overflow-hidden rounded-none border-[3px] p-3 shadow-[4px_4px_0_0_hsl(var(--foreground))] transition-all duration-300 sm:p-5 sm:shadow-[6px_6px_0_0_hsl(var(--foreground))] md:p-6",
+                  "group relative flex cursor-pointer items-center justify-between overflow-hidden rounded-2xl border p-3 shadow-[0_18px_40px_-24px_rgba(15,23,42,0.28)] transition-all duration-300 sm:p-5 sm:shadow-[0_18px_40px_-24px_rgba(15,23,42,0.28)] md:p-6",
                   "peer-data-[state=checked]:-translate-y-1 peer-data-[state=checked]:border-forest peer-data-[state=checked]:bg-forest/5 peer-data-[state=checked]:shadow-[4px_4px_0_0_hsl(var(--forest))] sm:peer-data-[state=checked]:shadow-[8px_8px_0_0_hsl(var(--forest))]",
-                  "hover:-translate-y-1 hover:border-foreground hover:bg-muted/50 hover:shadow-[6px_6px_0_0_hsl(var(--foreground))] sm:hover:shadow-[10px_10px_0_0_hsl(var(--foreground))]",
-                  "border-foreground bg-card"
+                  "hover:-translate-y-1 hover:border-border hover:bg-muted/50 hover:shadow-[0_24px_50px_-24px_rgba(15,23,42,0.35)] sm:hover:shadow-[0_24px_50px_-24px_rgba(15,23,42,0.35)]",
+                  "border-border bg-card"
                 )}
               >
                 <div className="relative z-10 flex w-full min-w-0 items-center gap-2 pr-2 sm:gap-4 sm:pr-8">
                   {/* Letter Key Box */}
                   <div
                     className={cn(
-                      "flex h-6 w-6 shrink-0 items-center justify-center rounded-none border-[2px] border-foreground text-xs font-bold transition-colors duration-300 sm:h-8 sm:w-8 sm:text-sm",
+                      "flex h-6 w-6 shrink-0 items-center justify-center rounded-xl border-[2px] border-border text-xs font-bold transition-colors duration-300 sm:h-8 sm:w-8 sm:text-sm",
                       isSelected
                         ? "border-forest bg-forest text-white shadow-sm"
                         : "bg-muted text-muted-foreground group-hover:bg-foreground/10 group-hover:text-foreground/80"
@@ -550,10 +565,10 @@ export function QuizFlow({ onComplete, layout = "modal", onStepChange }) {
                 {/* Animated Checkmark */}
                 <div
                   className={cn(
-                    "relative z-10 ml-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-none border-[2px] transition-all duration-300 sm:ml-0 sm:h-6 sm:w-6 sm:border-[3px]",
+                    "relative z-10 ml-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-xl border-[2px] transition-all duration-300 sm:ml-0 sm:h-6 sm:w-6 sm:border",
                     isSelected
-                      ? "border-forest bg-forest shadow-[2px_2px_0_0_hsl(var(--foreground))]"
-                      : "border-foreground group-hover:border-forest"
+                      ? "border-forest bg-forest shadow-[0_18px_40px_-24px_rgba(15,23,42,0.28)]"
+                      : "border-border group-hover:border-forest"
                   )}
                 >
                   <AnimatePresence>
@@ -613,6 +628,7 @@ export function QuizFlow({ onComplete, layout = "modal", onStepChange }) {
   );
 
   const handleBackFromEmail = () => {
+    cancelPendingAdvance();
     setShowNextStep(true);
     setCurrentQIndex(QUIZ_DATA.length - 1);
     setStep("questions");
@@ -631,7 +647,7 @@ export function QuizFlow({ onComplete, layout = "modal", onStepChange }) {
           Back
         </button>
         <div className="flex items-center gap-2.5">
-          <span className="text-[11px] font-bold uppercase tracking-widest text-forest">
+          <span className="text-xs font-bold uppercase tracking-widest text-forest">
             {QUIZ_DATA.length}/{QUIZ_DATA.length} done
           </span>
           <div className="flex gap-1" aria-hidden>
@@ -641,7 +657,7 @@ export function QuizFlow({ onComplete, layout = "modal", onStepChange }) {
                 initial={{ scaleY: 0 }}
                 animate={{ scaleY: 1 }}
                 transition={{ delay: 0.04 * i }}
-                className="h-2 w-3 border-[1.5px] border-foreground bg-forest sm:w-4"
+                className="h-2 w-3 border-[1.5px] border-border bg-forest sm:w-4"
               />
             ))}
           </div>
@@ -668,20 +684,20 @@ export function QuizFlow({ onComplete, layout = "modal", onStepChange }) {
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.08 }}
-          className="flex flex-col border-[3px] border-foreground bg-card p-4 shadow-[5px_5px_0_0_hsl(var(--forest))]"
+          className="rounded-2xl flex flex-col border border-border bg-card p-4 shadow-[0_18px_40px_-24px_rgba(15,23,42,0.28)]"
         >
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-muted-foreground">
+            <span className="text-xs font-bold uppercase tracking-[0.18em] text-muted-foreground">
               Readiness score
             </span>
-            <span className="inline-flex items-center gap-1 border-2 border-foreground bg-muted px-1.5 py-0.5 text-[10px] font-bold uppercase text-foreground">
+            <span className="inline-flex items-center gap-1 border border-border bg-muted px-1.5 py-0.5 text-xs font-bold uppercase text-foreground">
               <Lock className="h-3 w-3" /> Locked
             </span>
           </div>
           <div className="mt-2 flex items-baseline gap-1">
             <span
               aria-hidden
-              className="select-none text-4xl font-black tabular-nums leading-none text-foreground blur-[6px]"
+              className="select-none text-4xl font-bold tabular-nums leading-none text-foreground blur-[6px]"
             >
               72
             </span>
@@ -689,7 +705,7 @@ export function QuizFlow({ onComplete, layout = "modal", onStepChange }) {
               /100
             </span>
           </div>
-          <div className="mt-3 h-2.5 w-full border-2 border-foreground bg-muted">
+          <div className="mt-3 h-2.5 w-full border border-border bg-muted">
             <div className="h-full w-2/3 bg-forest/60 blur-[2px]" />
           </div>
           <ul className="mt-4 hidden space-y-2 sm:block">
@@ -735,7 +751,7 @@ export function QuizFlow({ onComplete, layout = "modal", onStepChange }) {
                 autoFocus
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="h-12 rounded-none border-2 border-foreground bg-card pl-11 text-base text-foreground caret-forest shadow-[3px_3px_0_0_hsl(var(--foreground))] transition-all placeholder:text-muted-foreground/80 focus-visible:border-forest focus-visible:shadow-[4px_4px_0_0_hsl(var(--forest))] focus-visible:ring-0"
+                className="h-12 rounded-2xl border border-border bg-card pl-11 text-base text-foreground caret-forest shadow-[0_18px_40px_-24px_rgba(15,23,42,0.28)] transition-all placeholder:text-muted-foreground/80 focus-visible:border-forest focus-visible:shadow-[0_18px_40px_-24px_rgba(15,23,42,0.28)] focus-visible:ring-0"
               />
             </div>
           </div>
@@ -743,10 +759,10 @@ export function QuizFlow({ onComplete, layout = "modal", onStepChange }) {
           <label
             htmlFor="sendPdf"
             className={cn(
-              "flex cursor-pointer select-none items-center gap-3 border-2 px-3 py-2.5 transition-colors",
+              "flex cursor-pointer select-none items-center gap-3 border px-3 py-2.5 transition-colors",
               sendPdf
                 ? "border-forest bg-forest/5"
-                : "border-foreground/30 bg-card hover:border-foreground"
+                : "border-foreground/30 bg-card hover:border-border"
             )}
           >
             <input
@@ -758,10 +774,8 @@ export function QuizFlow({ onComplete, layout = "modal", onStepChange }) {
             />
             <span
               className={cn(
-                "flex h-5 w-5 shrink-0 items-center justify-center border-2 transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-forest peer-focus-visible:ring-offset-2",
-                sendPdf
-                  ? "border-forest bg-forest"
-                  : "border-foreground bg-card"
+                "flex h-5 w-5 shrink-0 items-center justify-center border transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-forest peer-focus-visible:ring-offset-2",
+                sendPdf ? "border-forest bg-forest" : "border-border bg-card"
               )}
             >
               {sendPdf && (
@@ -784,7 +798,7 @@ export function QuizFlow({ onComplete, layout = "modal", onStepChange }) {
           <Button
             type="submit"
             disabled={isSubmitting}
-            className="mt-auto h-12 w-full rounded-none border-2 border-foreground bg-forest text-base font-bold text-white shadow-[3px_3px_0_0_hsl(var(--foreground))] transition-all hover:-translate-y-0.5 hover:bg-forest hover:shadow-[5px_5px_0_0_hsl(var(--foreground))] active:translate-y-0 active:shadow-[1px_1px_0_0_hsl(var(--foreground))] disabled:opacity-80"
+            className="mt-auto h-12 w-full rounded-2xl border border-border bg-forest text-base font-bold text-white shadow-[0_18px_40px_-24px_rgba(15,23,42,0.28)] transition-all hover:-translate-y-0.5 hover:bg-forest hover:shadow-[0_24px_50px_-24px_rgba(15,23,42,0.35)] active:translate-y-0 active:shadow-[0_18px_40px_-24px_rgba(15,23,42,0.28)] disabled:opacity-80"
           >
             {isSubmitting ? (
               <>
@@ -898,7 +912,7 @@ export function QuizFlow({ onComplete, layout = "modal", onStepChange }) {
           >
             <div
               className={cn(
-                "inline-flex items-center gap-2 border-2 border-foreground px-4 py-1.5 text-sm font-bold tracking-wide",
+                "inline-flex items-center gap-2 border border-border px-4 py-1.5 text-sm font-bold tracking-wide",
                 rec.bgColor,
                 rec.color
               )}
@@ -922,7 +936,7 @@ export function QuizFlow({ onComplete, layout = "modal", onStepChange }) {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3 }}
-            className="border-[3px] border-foreground bg-card p-4 sm:p-5"
+            className="rounded-2xl border border-border bg-card p-4 sm:p-5"
           >
             <h4 className="mb-2 flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-foreground">
               <span className="inline-block h-4 w-1 bg-forest" />
@@ -932,7 +946,7 @@ export function QuizFlow({ onComplete, layout = "modal", onStepChange }) {
               {rec.description}
             </p>
             <div className="mt-4 border-t border-foreground/10 pt-3">
-              <h5 className="mb-2 text-[11px] font-bold uppercase tracking-widest text-muted-foreground">
+              <h5 className="mb-2 text-xs font-bold uppercase tracking-widest text-muted-foreground">
                 Key improvements required
               </h5>
               <ul className="grid gap-2 sm:grid-cols-3">
@@ -956,7 +970,7 @@ export function QuizFlow({ onComplete, layout = "modal", onStepChange }) {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.45 }}
-            className="relative overflow-hidden border-[3px] border-foreground bg-gradient-to-br from-slate-900 via-forest to-slate-900 p-4 text-white shadow-[6px_6px_0_0_hsl(var(--forest))] sm:p-5"
+            className="rounded-2xl relative overflow-hidden border border-border bg-gradient-to-br from-slate-900 via-forest to-slate-900 p-4 text-white shadow-[0_18px_40px_-24px_rgba(15,23,42,0.28)] sm:p-5"
           >
             <TrendingUp
               size={110}
@@ -964,7 +978,7 @@ export function QuizFlow({ onComplete, layout = "modal", onStepChange }) {
             />
             <div className="relative z-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="min-w-0">
-                <h4 className="mb-1.5 flex items-center gap-2 text-[11px] font-bold uppercase tracking-widest text-emerald-400">
+                <h4 className="mb-1.5 flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-emerald-400">
                   <span className="h-2 w-2 rounded-full bg-emerald-400" />
                   Recommended starting point
                 </h4>
@@ -977,7 +991,7 @@ export function QuizFlow({ onComplete, layout = "modal", onStepChange }) {
               </div>
               <Link
                 href={rec.href}
-                className="inline-flex shrink-0 items-center justify-center gap-2 border-2 border-white bg-white px-5 py-3 text-sm font-bold text-forest transition-transform hover:-translate-y-0.5"
+                className="rounded-2xl inline-flex shrink-0 items-center justify-center gap-2 border border-white/20 bg-white px-5 py-3 text-sm font-bold text-forest transition-transform hover:-translate-y-0.5"
               >
                 Explore solution
                 <ArrowRight className="h-4 w-4" />
@@ -995,14 +1009,14 @@ export function QuizFlow({ onComplete, layout = "modal", onStepChange }) {
             <a
               href="/ai-roadmap.pdf"
               download="Groot_Data_AI_Roadmap.pdf"
-              className="flex items-center justify-center gap-2 border-2 border-foreground bg-forest px-4 py-3 text-sm font-bold text-white shadow-[3px_3px_0_0_hsl(var(--foreground))] transition-all hover:-translate-y-0.5 hover:shadow-[5px_5px_0_0_hsl(var(--foreground))] sm:text-base"
+              className="rounded-2xl flex items-center justify-center gap-2 border border-border bg-forest px-4 py-3 text-sm font-bold text-white shadow-[0_18px_40px_-24px_rgba(15,23,42,0.28)] transition-all hover:-translate-y-0.5 hover:shadow-[0_24px_50px_-24px_rgba(15,23,42,0.35)] sm:text-base"
             >
               <Download className="h-5 w-5 shrink-0" />
               Download AI Roadmap
             </a>
             <Link
               href="/contact"
-              className="flex items-center justify-center gap-2 border-2 border-foreground bg-card px-4 py-3 text-sm font-bold text-foreground shadow-[3px_3px_0_0_hsl(var(--foreground))] transition-all hover:-translate-y-0.5 hover:shadow-[5px_5px_0_0_hsl(var(--foreground))] sm:text-base"
+              className="rounded-2xl flex items-center justify-center gap-2 border border-border bg-card px-4 py-3 text-sm font-bold text-foreground shadow-[0_18px_40px_-24px_rgba(15,23,42,0.28)] transition-all hover:-translate-y-0.5 hover:shadow-[0_24px_50px_-24px_rgba(15,23,42,0.35)] sm:text-base"
             >
               <Calendar className="h-5 w-5 shrink-0" />
               Book a 30-min call
@@ -1033,7 +1047,7 @@ export function QuizFlow({ onComplete, layout = "modal", onStepChange }) {
       )}
       <AnimatePresence mode="wait">
         <motion.div
-          key={step === "questions" ? `${step}-${currentQIndex}` : step}
+          key={step === "questions" ? `${step}-${safeQIndex}` : step}
           initial={{ opacity: 0, x: 20 }}
           animate={{ opacity: 1, x: 0 }}
           exit={{ opacity: 0, x: -20 }}

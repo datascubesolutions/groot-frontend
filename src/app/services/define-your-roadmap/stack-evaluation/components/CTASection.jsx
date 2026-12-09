@@ -30,7 +30,7 @@ const STYLES = {
   badgeLine: "w-12 h-px bg-cyan-600/60",
   badgeText: "text-cyan-700 font-bold uppercase tracking-[0.2em] text-sm",
   heading:
-    "text-6xl md:text-7xl lg:text-[5.5rem] font-black tracking-tighter mb-8 text-foreground leading-[1.05]",
+    "text-6xl md:text-7xl lg:text-[5.5rem] font-bold tracking-tighter mb-8 text-foreground leading-[1.05]",
   paragraph:
     "text-xl md:text-2xl text-muted-foreground mb-12 font-medium max-w-xl text-balance leading-relaxed",
   actionLink:

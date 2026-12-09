@@ -36,7 +36,7 @@ export default function AssessmentPage() {
           </div>
 
           {/* Quiz Container */}
-          <div className="relative overflow-hidden rounded-none border-[3px] border-foreground bg-card p-4 shadow-[8px_8px_0_0_hsl(var(--forest))] sm:p-6 md:p-8 md:shadow-[12px_12px_0_0_hsl(var(--forest))]">
+          <div className="relative">
             <QuizFlow layout="page" onStepChange={setStep} />
           </div>
 

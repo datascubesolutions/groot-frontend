@@ -48,7 +48,7 @@ export function BenefitsSection({
             </div>
             <div className="flex gap-2 h-24 sm:gap-4">
               <div className="flex-1 bg-white rounded-xl border border-slate-200 shadow-sm flex flex-col items-center justify-center transition-shadow hover:shadow-md">
-                <span className="text-slate-500 text-[10px] font-bold tracking-widest uppercase mb-1">
+                <span className="text-slate-500 text-xs font-bold tracking-widest uppercase mb-1">
                   AWS S3
                 </span>
                 <span className="whitespace-nowrap text-slate-800 font-mono text-[15px] font-bold sm:text-lg">
@@ -56,7 +56,7 @@ export function BenefitsSection({
                 </span>
               </div>
               <div className="flex-1 bg-white rounded-xl border border-slate-200 shadow-sm flex flex-col items-center justify-center transition-shadow hover:shadow-md">
-                <span className="text-slate-500 text-[10px] font-bold tracking-widest uppercase mb-1">
+                <span className="text-slate-500 text-xs font-bold tracking-widest uppercase mb-1">
                   Azure Blob
                 </span>
                 <span className="whitespace-nowrap text-slate-800 font-mono text-[15px] font-bold sm:text-lg">
@@ -64,7 +64,7 @@ export function BenefitsSection({
                 </span>
               </div>
               <div className="flex-1 bg-white rounded-xl border border-slate-200 shadow-sm flex flex-col items-center justify-center transition-shadow hover:shadow-md">
-                <span className="text-slate-500 text-[10px] font-bold tracking-widest uppercase mb-1">
+                <span className="text-slate-500 text-xs font-bold tracking-widest uppercase mb-1">
                   GCS
                 </span>
                 <span className="whitespace-nowrap text-slate-800 font-mono text-[15px] font-bold sm:text-lg">
@@ -74,7 +74,7 @@ export function BenefitsSection({
             </div>
             <div className="flex-1 bg-gradient-to-tr from-emerald-50 to-white rounded-xl border border-emerald-100 shadow-sm flex flex-col items-center justify-center relative overflow-hidden">
               <div className="absolute inset-0 bg-[linear-gradient(to_right,#10b9811a_1px,transparent_1px),linear-gradient(to_bottom,#10b9811a_1px,transparent_1px)] bg-[size:14px_14px]" />
-              <span className="text-emerald-700 text-[11px] font-bold tracking-[0.2em] uppercase mb-2 relative z-10 bg-white/60 px-2 py-0.5 rounded backdrop-blur-sm">
+              <span className="text-emerald-700 text-xs font-bold tracking-[0.2em] uppercase mb-2 relative z-10 bg-white/60 px-2 py-0.5 rounded backdrop-blur-sm">
                 Unified Fabric Workspace
               </span>
               <span className="text-emerald-950 font-mono text-4xl font-extrabold relative z-10">
@@ -100,7 +100,7 @@ export function BenefitsSection({
               </span>
             </div>
             <div className="flex-1 bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
-              <div className="grid grid-cols-4 gap-4 px-4 py-2.5 bg-slate-50 border-b border-slate-200 text-[10px] font-bold tracking-widest text-slate-500 uppercase">
+              <div className="grid grid-cols-4 gap-4 px-4 py-2.5 bg-slate-50 border-b border-slate-200 text-xs font-bold tracking-widest text-slate-500 uppercase">
                 <div>User</div>
                 <div>Resource</div>
                 <div>Policy</div>
@@ -137,17 +137,17 @@ export function BenefitsSection({
                     <div className="text-slate-700 font-medium truncate">
                       {row.user}
                     </div>
-                    <div className="text-slate-700 font-mono text-[11px] truncate">
+                    <div className="text-slate-700 font-mono text-xs truncate">
                       {row.res}
                     </div>
                     <div>
-                      <span className="bg-slate-100 text-slate-700 border border-slate-200 px-2 py-1 rounded text-[10px] font-medium">
+                      <span className="bg-slate-100 text-slate-700 border border-slate-200 px-2 py-1 rounded text-xs font-medium">
                         {row.pol}
                       </span>
                     </div>
                     <div>
                       <span
-                        className={`px-2 py-1 rounded text-[10px] font-bold ${row.color}`}
+                        className={`px-2 py-1 rounded text-xs font-bold ${row.color}`}
                       >
                         {row.stat}
                       </span>
@@ -176,7 +176,7 @@ export function BenefitsSection({
             </div>
             <div className="flex gap-4 h-20">
               <div className="flex-1 bg-white rounded-xl border border-slate-200 shadow-sm p-4 flex flex-col justify-center">
-                <span className="text-slate-500 text-[10px] font-bold tracking-widest uppercase mb-1">
+                <span className="text-slate-500 text-xs font-bold tracking-widest uppercase mb-1">
                   Total Capacity Units
                 </span>
                 <span className="text-slate-800 font-mono text-2xl font-bold">
@@ -184,7 +184,7 @@ export function BenefitsSection({
                 </span>
               </div>
               <div className="flex-1 bg-white rounded-xl border border-slate-200 shadow-sm p-4 flex flex-col justify-center">
-                <span className="text-slate-500 text-[10px] font-bold tracking-widest uppercase mb-1">
+                <span className="text-slate-500 text-xs font-bold tracking-widest uppercase mb-1">
                   Estimated Cost
                 </span>
                 <span className="text-emerald-600 font-mono text-2xl font-bold">
@@ -207,7 +207,7 @@ export function BenefitsSection({
                   />
                 </svg>
               </div>
-              <div className="relative z-10 flex justify-between w-full text-slate-500 text-[10px] font-mono font-semibold">
+              <div className="relative z-10 flex justify-between w-full text-slate-500 text-xs font-mono font-semibold">
                 <span>Jan</span>
                 <span>Feb</span>
                 <span>Mar</span>
@@ -259,7 +259,7 @@ export function BenefitsSection({
                   <CheckCircle2 className="w-3 h-3" /> Query succeeded. 0 rows
                   copied.
                 </div>
-                <div className="flex gap-4 text-[10px] text-slate-400 uppercase tracking-wider font-semibold">
+                <div className="flex gap-4 text-xs text-slate-400 uppercase tracking-wider font-semibold">
                   <span>Engine: Polaris</span>
                   <span>Data Moved: 0 Bytes</span>
                 </div>
@@ -280,7 +280,7 @@ export function BenefitsSection({
               </h4>
               <span className="flex items-center gap-1 bg-emerald-50 border border-emerald-100 px-2 py-1 rounded-md">
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>{" "}
-                <span className="text-emerald-700 text-[10px] font-bold uppercase tracking-wider">
+                <span className="text-emerald-700 text-xs font-bold uppercase tracking-wider">
                   Online
                 </span>
               </span>
@@ -295,7 +295,7 @@ export function BenefitsSection({
               <div className="self-start bg-white border border-slate-200 shadow-lg text-slate-700 text-[13px] px-5 py-4 rounded-t-2xl rounded-br-2xl max-w-[95%] relative z-10 leading-relaxed">
                 <div className="flex gap-2 items-center mb-3 pb-2 border-b border-slate-100">
                   <Sparkles className="w-4 h-4 text-[#0067B8]" />{" "}
-                  <span className="text-[11px] text-[#0067B8] font-bold uppercase tracking-widest">
+                  <span className="text-xs text-[#0067B8] font-bold uppercase tracking-widest">
                     Generated Insight
                   </span>
                 </div>
@@ -415,7 +415,7 @@ export function BenefitsSection({
                 <span className="h-2.5 w-2.5 rounded-full bg-[#FF5F57]" />
                 <span className="h-2.5 w-2.5 rounded-full bg-[#FEBC2E]" />
                 <span className="h-2.5 w-2.5 rounded-full bg-[#28C840]" />
-                <span className="ml-3 inline-flex items-center gap-1.5 text-[11px] font-medium text-slate-500">
+                <span className="ml-3 inline-flex items-center gap-1.5 text-xs font-medium text-slate-500">
                   <Lock className="h-3 w-3" /> {workspaceLabel}
                 </span>
               </div>

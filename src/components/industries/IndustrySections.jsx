@@ -229,7 +229,7 @@ function IndustryHero({ industry, index }) {
             >
               <p className="mb-6 inline-flex items-center gap-3 rounded-full border border-slate-200 bg-white/80 py-1.5 pl-1.5 pr-4 text-xs font-semibold text-slate-600 shadow-sm backdrop-blur lg-short:mb-4">
                 <span
-                  className="rounded-full px-2.5 py-0.5 text-[11px] font-bold text-white"
+                  className="rounded-full px-2.5 py-0.5 text-xs font-bold text-white"
                   style={{ background: d }}
                 >
                   {pad2(index + 1)} / {pad2(INDUSTRIES.length)}
@@ -582,7 +582,7 @@ export function ResultCard({ result, showIndustry = false }) {
       </p>
       <div className="mt-auto flex items-center gap-2 border-t border-slate-100 pt-3">
         <span
-          className="rounded-full px-2.5 py-0.5 text-[11px] font-semibold"
+          className="rounded-full px-2.5 py-0.5 text-xs font-semibold"
           style={{ background: tint(a, "1f"), color: d }}
         >
           {showIndustry && ind ? ind.short : result.code}

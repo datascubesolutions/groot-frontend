@@ -467,7 +467,7 @@ export function FabricHero({ stack } = {}) {
           >
             <motion.p
               variants={fadeIn}
-              className="mb-5 inline-flex items-center gap-2 self-start rounded-full border border-blue-100 bg-white px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#0067B8] shadow-sm lg-short:mb-3"
+              className="mb-5 inline-flex items-center gap-2 self-start rounded-full border border-blue-100 bg-white px-3 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-[#0067B8] shadow-sm lg-short:mb-3"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -577,7 +577,7 @@ export function FabricWorkloads() {
       <div className="container mx-auto max-w-[1320px] px-6 sm:px-8">
         <h2
           id="fabric-workloads"
-          className="mb-5 text-center text-[11px] font-bold uppercase tracking-[0.2em] text-[#0067B8]"
+          className="mb-5 text-center text-xs font-bold uppercase tracking-[0.2em] text-[#0067B8]"
         >
           Unified Fabric workloads
         </h2>

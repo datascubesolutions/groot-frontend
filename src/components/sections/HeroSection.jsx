@@ -62,13 +62,13 @@ export function HeroSection({ content }) {
 
   useEffect(() => {
     // Start assembly animation after a short delay
-    const assemblyTimer = setTimeout(() => setIsAssembled(true), 800);
+    const assemblyTimer = setTimeout(() => setIsAssembled(true), 300);
     // Mount particles after assembly is mostly done (frees main thread for spring animations)
-    const particlesTimer = setTimeout(() => setParticlesReady(true), 3000);
+    const particlesTimer = setTimeout(() => setParticlesReady(true), 2400);
     // Start pulsing after assembly completes
-    const pulseTimer = setTimeout(() => setIsPulsing(true), 3500);
+    const pulseTimer = setTimeout(() => setIsPulsing(true), 2800);
     // Mark animation done — swap motion.path → static path & clean up will-change
-    const doneTimer = setTimeout(() => setAnimationDone(true), 4000);
+    const doneTimer = setTimeout(() => setAnimationDone(true), 3300);
 
     return () => {
       clearTimeout(assemblyTimer);
@@ -114,7 +114,7 @@ export function HeroSection({ content }) {
           <m.div
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
+            transition={{ duration: 0.6, delay: 0.1 }}
             className="relative flex w-full max-w-5xl items-center justify-center"
           >
             <m.div
@@ -225,7 +225,7 @@ export function HeroSection({ content }) {
                     }
                     transition={{
                       duration: 0.8,
-                      delay: 2.2 + index * 0.08,
+                      delay: 1.5 + index * 0.08,
                       ease: "easeOut",
                     }}
                     className="select-none bg-gradient-to-br from-[hsl(var(--groot-dark-primary))] to-[hsl(var(--groot-dark-forest))] bg-clip-text pb-1 font-sans text-base font-bold tracking-normal text-transparent md:text-xl lg:text-3xl"
@@ -241,7 +241,7 @@ export function HeroSection({ content }) {
           <m.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.6 }}
+            transition={{ duration: 0.6, delay: 0.1 }}
             style={{ transform: textAnimationDone ? "none" : undefined }}
             onAnimationComplete={() => setTextAnimationDone(true)}
             // On short desktop viewports, reclaim the empty space at the bottom
@@ -267,7 +267,7 @@ export function HeroSection({ content }) {
                     <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/80 to-transparent transition-transform duration-[1.5s] ease-in-out group-hover:translate-x-full" />
 
                     {/* Pure Typography */}
-                    <span className="relative whitespace-nowrap bg-gradient-to-r from-forest to-forest/80 bg-clip-text text-[8.5px] font-extrabold uppercase tracking-[0.1em] text-transparent drop-shadow-sm xs:text-[9px] xs:tracking-[0.15em] sm:text-[10px] sm:tracking-[0.2em] md:text-xs md:tracking-[0.25em]">
+                    <span className="relative whitespace-nowrap bg-gradient-to-r from-forest to-forest/80 bg-clip-text text-[8.5px] font-extrabold uppercase tracking-[0.1em] text-transparent drop-shadow-sm xs:text-xs xs:tracking-[0.15em] sm:text-xs sm:tracking-[0.2em] md:text-xs md:tracking-[0.25em]">
                       {heroContent.badgeText}
                     </span>
                   </m.div>

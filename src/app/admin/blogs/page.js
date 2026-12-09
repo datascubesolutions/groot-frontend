@@ -160,7 +160,7 @@ export default function BlogListPage() {
       header: "CATEGORY",
       accessorKey: "category",
       cell: (row) => (
-        <span className="rounded-lg border border-primary/20 bg-primary/10 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-primary">
+        <span className="rounded-lg border border-primary/20 bg-primary/10 px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-primary">
           {row.category || "—"}
         </span>
       ),
@@ -179,7 +179,7 @@ export default function BlogListPage() {
       accessorKey: "status",
       cell: (row) => (
         <span
-          className={`rounded-full border px-3 py-1 text-[11px] font-bold uppercase tracking-wider ${STATUS_COLORS[row.status] || STATUS_COLORS.DRAFT}`}
+          className={`rounded-full border px-3 py-1 text-xs font-bold uppercase tracking-wider ${STATUS_COLORS[row.status] || STATUS_COLORS.DRAFT}`}
         >
           {row.status || "DRAFT"}
         </span>
@@ -289,7 +289,7 @@ export default function BlogListPage() {
             <BookOpen size={18} />
           </div>
           <div>
-            <p className="mb-0.5 text-[10px] font-bold uppercase tracking-widest text-gray-400">
+            <p className="mb-0.5 text-xs font-bold uppercase tracking-widest text-gray-400">
               Total Posts
             </p>
             <p className="text-2xl font-extrabold tracking-tight text-white">
@@ -302,7 +302,7 @@ export default function BlogListPage() {
             <FileText size={18} />
           </div>
           <div>
-            <p className="mb-0.5 text-[10px] font-bold uppercase tracking-widest text-gray-400">
+            <p className="mb-0.5 text-xs font-bold uppercase tracking-widest text-gray-400">
               Published
             </p>
             <p className="text-2xl font-extrabold tracking-tight text-white">
@@ -315,7 +315,7 @@ export default function BlogListPage() {
             <PencilLine size={18} />
           </div>
           <div>
-            <p className="mb-0.5 text-[10px] font-bold uppercase tracking-widest text-gray-400">
+            <p className="mb-0.5 text-xs font-bold uppercase tracking-widest text-gray-400">
               Drafts
             </p>
             <p className="text-2xl font-extrabold tracking-tight text-white">
@@ -328,7 +328,7 @@ export default function BlogListPage() {
             <Star size={18} />
           </div>
           <div>
-            <p className="mb-0.5 text-[10px] font-bold uppercase tracking-widest text-gray-400">
+            <p className="mb-0.5 text-xs font-bold uppercase tracking-widest text-gray-400">
               Featured
             </p>
             <p className="text-2xl font-extrabold tracking-tight text-white">

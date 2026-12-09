@@ -31,7 +31,7 @@ const staggerContainer = {
 export default function HeroSection() {
   return (
     <>
-      <section className="relative w-full flex flex-col border-t border-b border-[#1b2b36] lg:min-h-[calc(var(--fit-vh)-80px)]">
+      <section className="relative w-full flex flex-col border-t border-b border-border lg:min-h-[calc(var(--fit-vh)-80px)]">
         {/* Absolute full width border container to break out of any constraints */}
         <div className="relative flex flex-col lg:flex-row w-full flex-1 min-h-0 overflow-hidden">
           {/* Left side: Content */}
@@ -48,7 +48,7 @@ export default function HeroSection() {
             <div className="absolute top-10 -left-10 z-0 select-none opacity-[0.04] pointer-events-none overflow-hidden">
               <span
                 aria-hidden="true"
-                className="text-[10rem] lg:text-[14rem] font-black uppercase leading-none text-[#1b2b36] whitespace-nowrap"
+                className="text-[10rem] lg:text-[14rem] font-bold leading-[1.1] text-[#1b2b36] whitespace-nowrap"
               >
                 ALIGN
               </span>
@@ -56,14 +56,14 @@ export default function HeroSection() {
             <div className="absolute bottom-10 right-0 z-0 select-none opacity-[0.04] pointer-events-none overflow-hidden">
               <span
                 aria-hidden="true"
-                className="text-[10rem] lg:text-[14rem] font-black uppercase leading-none text-[#1b2b36] whitespace-nowrap"
+                className="text-[10rem] lg:text-[14rem] font-bold leading-[1.1] text-[#1b2b36] whitespace-nowrap"
               >
                 EXECUTE
               </span>
             </div>
 
             {/* Inner constraint to align with 1400px container */}
-            <div className="w-full max-w-[850px] mx-auto lg:ml-auto lg:mr-0 px-5 sm:px-6 lg:pl-10 xl:pl-16 lg:pr-10 py-8 lg:py-12 relative z-10">
+            <div className="w-full max-w-[850px] mx-auto lg:ml-auto lg:mr-0 px-5 sm:px-6 lg:pl-10 xl:pl-16 lg:pr-10 py-8 lg:py-10 lg-short:py-6 relative z-10">
               <motion.div
                 initial="hidden"
                 animate="visible"
@@ -73,7 +73,7 @@ export default function HeroSection() {
                 {/* Eyebrow */}
                 <motion.div
                   variants={fadeIn}
-                  className="mb-8 flex items-center gap-3 text-[11px] font-bold tracking-[0.2em] text-[#1b2b36] sm:text-sm lg:text-[15px]"
+                  className="mb-8 flex items-center gap-3 text-xs font-bold tracking-[0.2em] lg:mb-6 lg-short:mb-4 text-[#1b2b36] sm:text-sm lg:text-[15px]"
                 >
                   <div className="h-3 w-3 bg-[#A8D5BA]"></div>
                   ENTERPRISE STRATEGY • ALIGN IT & BUSINESS
@@ -82,7 +82,7 @@ export default function HeroSection() {
                 {/* Headline */}
                 <motion.h1
                   variants={fadeIn}
-                  className="mb-6 text-[2rem] font-black uppercase leading-[0.95] tracking-tight text-[#1b2b36] sm:text-[3rem] lg:text-[4rem] xl:text-[4.2rem] 2xl:text-[4.5rem]"
+                  className="mb-6 text-[2rem] font-bold leading-[1.08] tracking-tight text-[#1b2b36] sm:text-[3rem] lg:mb-5 lg:text-[clamp(2.5rem,min(4.6vw,calc(var(--fit-vh)*0.074)),4.25rem)] lg-short:mb-4"
                 >
                   Enterprise
                   <br />
@@ -94,7 +94,7 @@ export default function HeroSection() {
                 {/* Subtext */}
                 <motion.p
                   variants={fadeIn}
-                  className="mb-8 max-w-[650px] text-base leading-relaxed text-[#1b2b36] sm:text-lg lg:text-2xl xl:text-[1.75rem] xl:leading-[1.6]"
+                  className="mb-8 max-w-[650px] text-base leading-relaxed text-[#1b2b36] sm:text-lg lg:mb-7 lg:text-[clamp(1.05rem,min(1.6vw,calc(var(--fit-vh)*0.026)),1.5rem)] lg:leading-[1.55] lg-short:mb-5"
                 >
                   A comprehensive strategy that aligns your Microsoft Fabric and
                   Azure investments with business outcomes. Not a vision deck —{" "}
@@ -106,7 +106,7 @@ export default function HeroSection() {
                 {/* CTA */}
                 <motion.div variants={fadeIn}>
                   <Link href="/contact?service=data-strategy" passHref>
-                    <Button className="h-14 lg:h-16 rounded-none bg-[#1b2b36] hover:bg-[#1b2b36]/90 px-8 sm:px-12 lg:px-14 text-xs sm:text-sm lg:text-base font-bold uppercase tracking-widest text-white shadow-none border-none">
+                    <Button className="h-12 rounded-full border-none bg-forest px-8 text-sm font-semibold text-white shadow-md transition-all hover:-translate-y-0.5 hover:bg-forest/90 hover:shadow-lg sm:px-10 lg:h-14 lg:text-base">
                       Start a Strategy Conversation{" "}
                       <ChevronRight className="ml-3 h-5 w-5" />
                     </Button>
@@ -116,32 +116,32 @@ export default function HeroSection() {
                 {/* Slogans / Stats to fill space */}
                 <motion.div
                   variants={fadeIn}
-                  className="mt-12 flex flex-col gap-6 sm:mt-16 sm:flex-row sm:gap-10 border-t-2 border-[#1b2b36]/20 pt-8 relative z-20"
+                  className="mt-12 flex flex-col gap-6 sm:mt-16 sm:flex-row sm:gap-10 border-t border-[#1b2b36]/20 pt-8 relative z-20 lg:mt-[clamp(1.25rem,calc(var(--fit-vh)*0.044),2.5rem)] lg:pt-6 lg-short:pt-4"
                 >
                   <div className="flex flex-col gap-1 sm:gap-2">
                     <Target className="h-5 w-5 sm:h-6 sm:w-6 text-[#1b2b36]" />
-                    <span className="text-2xl font-black text-[#1b2b36] lg:text-3xl">
+                    <span className="text-2xl font-bold text-[#1b2b36] lg:text-3xl">
                       100%
                     </span>
-                    <span className="text-[10px] font-bold uppercase tracking-widest text-[#1b2b36]/70 sm:text-xs">
+                    <span className="text-xs font-bold uppercase tracking-widest text-[#1b2b36]/70 sm:text-xs">
                       Business Alignment
                     </span>
                   </div>
                   <div className="flex flex-col gap-1 sm:gap-2">
                     <BarChart className="h-5 w-5 sm:h-6 sm:w-6 text-[#1b2b36]" />
-                    <span className="text-2xl font-black text-[#1b2b36] lg:text-3xl">
+                    <span className="text-2xl font-bold text-[#1b2b36] lg:text-3xl">
                       90
                     </span>
-                    <span className="text-[10px] font-bold uppercase tracking-widest text-[#1b2b36]/70 sm:text-xs">
+                    <span className="text-xs font-bold uppercase tracking-widest text-[#1b2b36]/70 sm:text-xs">
                       Day Milestones
                     </span>
                   </div>
                   <div className="flex flex-col gap-1 sm:gap-2">
                     <ArrowUpRight className="h-5 w-5 sm:h-6 sm:w-6 text-[#1b2b36]" />
-                    <span className="text-2xl font-black text-[#1b2b36] lg:text-3xl">
+                    <span className="text-2xl font-bold text-[#1b2b36] lg:text-3xl">
                       1
                     </span>
-                    <span className="text-[10px] font-bold uppercase tracking-widest text-[#1b2b36]/70 sm:text-xs">
+                    <span className="text-xs font-bold uppercase tracking-widest text-[#1b2b36]/70 sm:text-xs">
                       Clear Roadmap
                     </span>
                   </div>
@@ -161,16 +161,16 @@ export default function HeroSection() {
             />
 
             {/* Inner constraint to align with 1400px container */}
-            <div className="w-full max-w-[850px] mx-auto lg:mr-auto lg:ml-0 px-5 sm:px-6 lg:pl-0 lg:pr-10 xl:pr-16 py-6 lg:py-12 z-10">
+            <div className="w-full max-w-[850px] mx-auto lg:mr-auto lg:ml-0 px-5 sm:px-6 lg:pl-0 lg:pr-10 xl:pr-16 py-6 lg:py-12 lg-short:py-6 z-10">
               <motion.div
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.8, delay: 0.3 }}
-                className="relative w-full"
+                className="relative mx-auto w-full lg:max-w-[min(100%,calc((var(--fit-vh)-210px)*1.25))] lg-short:max-w-[min(100%,calc((var(--fit-vh)-160px)*1.25))]"
               >
                 {/* Double bordered frame for the image */}
-                <div className="relative w-full border-[2px] border-[#1b2b36] p-2 lg:p-3 bg-white">
-                  <div className="relative aspect-[4/3] lg:aspect-[5/4] w-full border-[2px] border-[#1b2b36] bg-muted/20 overflow-hidden">
+                <div className="relative w-full border-[2px] border-border p-2 lg:p-3 bg-white">
+                  <div className="relative aspect-[4/3] lg:aspect-[5/4] w-full border-[2px] border-border bg-muted/20 overflow-hidden">
                     <Image
                       src="/images/data-strategy/hero_data_strategy.png"
                       alt="Data Strategy Roadmapping"
@@ -186,9 +186,9 @@ export default function HeroSection() {
                     initial={{ opacity: 0, x: -20, y: 10 }}
                     animate={{ opacity: 1, x: 0, y: 0 }}
                     transition={{ duration: 0.8, delay: 0.6 }}
-                    className="absolute -left-2 sm:-left-6 top-8 sm:top-12 z-20 bg-[#A8D5BA] px-3 py-2 sm:px-4 sm:py-2 border-2 border-[#1b2b36] shadow-[4px_4px_0px_0px_#1b2b36]"
+                    className="rounded-2xl absolute -left-2 sm:-left-6 top-8 sm:top-12 z-20 bg-[#A8D5BA] px-3 py-2 sm:px-4 sm:py-2 border border-border shadow-[0_18px_40px_-24px_rgba(15,23,42,0.28)]"
                   >
-                    <span className="text-[9px] sm:text-xs font-black uppercase tracking-widest text-[#1b2b36] flex items-center gap-2">
+                    <span className="text-xs sm:text-xs font-bold uppercase tracking-widest text-[#1b2b36] flex items-center gap-2">
                       <div className="h-1.5 w-1.5 sm:h-2 sm:w-2 bg-[#1b2b36] rounded-full"></div>
                       Align Execution
                     </span>
@@ -199,9 +199,9 @@ export default function HeroSection() {
                     initial={{ opacity: 0, x: 20, y: -10 }}
                     animate={{ opacity: 1, x: 0, y: 0 }}
                     transition={{ duration: 0.8, delay: 0.8 }}
-                    className="absolute -right-2 sm:-right-6 bottom-8 sm:bottom-12 z-20 bg-white px-3 py-2 sm:px-4 sm:py-2 border-2 border-[#1b2b36] shadow-[4px_4px_0px_0px_#1b2b36]"
+                    className="rounded-2xl absolute -right-2 sm:-right-6 bottom-8 sm:bottom-12 z-20 bg-white px-3 py-2 sm:px-4 sm:py-2 border border-border shadow-[0_18px_40px_-24px_rgba(15,23,42,0.28)]"
                   >
-                    <span className="text-[9px] sm:text-xs font-black uppercase tracking-widest text-[#1b2b36] flex items-center gap-2">
+                    <span className="text-xs sm:text-xs font-bold uppercase tracking-widest text-[#1b2b36] flex items-center gap-2">
                       <div className="h-1.5 w-1.5 sm:h-2 sm:w-2 bg-[#A8D5BA] rounded-full"></div>
                       Prove ROI
                     </span>

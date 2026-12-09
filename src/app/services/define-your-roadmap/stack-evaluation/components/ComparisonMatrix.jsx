@@ -67,7 +67,7 @@ const STYLES = {
     "flex flex-col items-center text-center mb-20 max-w-3xl mx-auto",
   headerLine: "w-16 h-1 bg-cyan-600 mb-8",
   heading:
-    "text-[3rem] md:text-[5rem] font-black tracking-tighter uppercase leading-[0.9] mb-6 drop-shadow-sm",
+    "text-[3rem] md:text-[5rem] font-bold tracking-tight leading-[1.1] mb-6 drop-shadow-sm",
   subheading: "text-xl text-white/60 font-medium leading-relaxed",
   grid: "grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8",
   cardOuter:
@@ -76,7 +76,7 @@ const STYLES = {
     "absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-30 transition-opacity",
   cardHighlightLine:
     "absolute -top-px left-1/2 -translate-x-1/2 w-1/2 h-[2px] bg-gradient-to-r from-transparent via-orange-500 to-transparent opacity-0 group-hover:opacity-100 transition-opacity",
-  cardTitle: "text-3xl font-black mb-2 uppercase tracking-tight",
+  cardTitle: "text-3xl font-bold mb-2 tracking-tight",
   cardTypeBadge:
     "text-sm font-semibold tracking-[0.1em] text-white/40 uppercase mb-8 pb-8 border-b border-white/10",
   featuresWrapper: "space-y-6 text-sm font-bold text-white/70 mb-10 flex-grow",

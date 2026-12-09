@@ -54,7 +54,7 @@ const rise = {
 function Kicker({ n, children }) {
   return (
     <p className={KICKER}>
-      <span className="font-mono text-[11px] tracking-normal">{n}</span>
+      <span className="font-mono text-xs tracking-normal">{n}</span>
       <span className="h-px w-8 bg-current opacity-50" />
       {children}
     </p>
@@ -102,7 +102,7 @@ function Hero({ onPick }) {
           >
             <div>
               <motion.p variants={rise} className={KICKER}>
-                <span className="font-mono text-[11px] tracking-normal">
+                <span className="font-mono text-xs tracking-normal">
                   Vol. 01
                 </span>
                 <span className="h-px w-8 bg-current opacity-50" />
@@ -169,7 +169,7 @@ function Hero({ onPick }) {
                     onClick={() => onPick(o.solution)}
                     className={`group grid grid-cols-[auto_1fr_auto] items-baseline gap-4 border-b ${RULE} py-3 transition-colors hover:bg-[#ECE7DB]/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B4400E] lg-short:py-2.5`}
                   >
-                    <span className={`font-mono text-[11px] ${MUTED}`}>
+                    <span className={`font-mono text-xs ${MUTED}`}>
                       {String(i + 1).padStart(2, "0")}
                     </span>
                     <span className="min-w-0">
@@ -184,7 +184,7 @@ function Hero({ onPick }) {
                     </span>
                     <span className="flex items-center gap-2">
                       <span
-                        className={`text-[11px] font-semibold uppercase tracking-[0.14em] ${MUTED}`}
+                        className={`text-xs font-semibold uppercase tracking-[0.14em] ${MUTED}`}
                       >
                         {o.tag}
                       </span>
@@ -327,7 +327,7 @@ function Finder({ active, setActive }) {
                           className={`grid grid-cols-[1.25rem_1fr] text-[14px] leading-snug ${INK} lg-short:text-[13px]`}
                         >
                           <span
-                            className={`font-mono text-[11px] leading-[1.6] ${ACCENT}`}
+                            className={`font-mono text-xs leading-[1.6] ${ACCENT}`}
                           >
                             {i + 1}
                           </span>
@@ -463,7 +463,7 @@ function Flow() {
                     className={`h-1.5 w-1.5 rounded-full ${last ? "bg-[#F4F1EA]" : "bg-[#16181D]"}`}
                   />
                 </span>
-                <p className={`font-mono text-[11px] ${MUTED}`}>0{i + 1}</p>
+                <p className={`font-mono text-xs ${MUTED}`}>0{i + 1}</p>
                 <h3
                   className={`${DISPLAY} mt-1 text-[1.5rem] leading-tight lg-short:text-[1.3rem]`}
                 >
@@ -536,7 +536,7 @@ function Industries() {
                 href={`/industries/${ind.slug}`}
                 className={`group flex items-baseline gap-3 border-b ${RULE} py-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B4400E] lg-short:py-3`}
               >
-                <span className={`font-mono text-[11px] ${MUTED}`}>
+                <span className={`font-mono text-xs ${MUTED}`}>
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <span
@@ -623,7 +623,7 @@ function Engagement() {
 
             <div
               aria-hidden="true"
-              className={`mb-1 flex justify-between font-mono text-[11px] ${MUTED}`}
+              className={`mb-1 flex justify-between font-mono text-xs ${MUTED}`}
             >
               {[0, 5, 10, 15, 20, 25, 30].map((w) => (
                 <span key={w}>wk {w}</span>

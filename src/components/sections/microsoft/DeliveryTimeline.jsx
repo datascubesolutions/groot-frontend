@@ -116,7 +116,7 @@ export function DeliveryTimeline({
                 </div>
               ))}
             </div>
-            <div className="mt-2 flex justify-between pl-[140px] text-[10px] tabular-nums text-slate-400">
+            <div className="mt-2 flex justify-between pl-[140px] text-xs tabular-nums text-slate-400">
               <span>Wk 1</span>
               <span>Wk {totalWeeks}</span>
             </div>

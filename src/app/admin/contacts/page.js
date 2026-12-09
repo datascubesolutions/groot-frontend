@@ -195,7 +195,7 @@ export default function ContactsPage() {
       accessorKey: "status",
       cell: (row) => (
         <span
-          className={`rounded-full border border-opacity-50 px-3 py-1 text-[11px] font-bold uppercase tracking-wider ${getStatusColor(row.status || "PENDING")}`}
+          className={`rounded-full border border-opacity-50 px-3 py-1 text-xs font-bold uppercase tracking-wider ${getStatusColor(row.status || "PENDING")}`}
         >
           {row.status || "PENDING"}
         </span>
@@ -288,7 +288,7 @@ export default function ContactsPage() {
             <Users size={18} />
           </div>
           <div>
-            <p className="mb-0.5 text-[10px] font-bold uppercase tracking-widest text-gray-400">
+            <p className="mb-0.5 text-xs font-bold uppercase tracking-widest text-gray-400">
               Total Contacts
             </p>
             <p className="text-2xl font-extrabold tracking-tight text-white">
@@ -301,7 +301,7 @@ export default function ContactsPage() {
             <FileText size={18} />
           </div>
           <div>
-            <p className="mb-0.5 text-[10px] font-bold uppercase tracking-widest text-gray-400">
+            <p className="mb-0.5 text-xs font-bold uppercase tracking-widest text-gray-400">
               Active Inquiries
             </p>
             <p className="text-2xl font-extrabold tracking-tight text-white">
@@ -314,7 +314,7 @@ export default function ContactsPage() {
             <ArchiveX size={18} />
           </div>
           <div>
-            <p className="mb-0.5 text-[10px] font-bold uppercase tracking-widest text-gray-400">
+            <p className="mb-0.5 text-xs font-bold uppercase tracking-widest text-gray-400">
               Archived
             </p>
             <p className="text-2xl font-extrabold tracking-tight text-white">

@@ -42,13 +42,13 @@ const SECTION = "relative py-16 lg:py-24";
 const CONTAINER =
   "container relative z-10 mx-auto w-full max-w-[1320px] px-5 sm:px-8";
 const EYEBROW =
-  "mb-3 inline-block border border-emerald-600/30 bg-emerald-600/10 px-2.5 py-1 text-[11px] font-black uppercase tracking-[0.3em] text-emerald-700";
+  "mb-3 inline-block border border-emerald-600/30 bg-emerald-600/10 px-2.5 py-1 text-xs font-bold uppercase tracking-[0.3em] text-emerald-700";
 const H2 =
-  "text-[2rem] font-black uppercase leading-[0.92] tracking-tighter text-foreground sm:text-[2.5rem] lg:text-[clamp(2.25rem,3.2vw,3rem)]";
+  "text-[2rem] font-bold leading-[1.1] tracking-tight text-foreground sm:text-[2.5rem] lg:text-[clamp(2.25rem,3.2vw,3rem)]";
 const PRIMARY_BTN =
-  "inline-flex h-12 items-center justify-center gap-2 border-[3px] border-foreground bg-foreground px-6 text-xs font-black uppercase tracking-[0.15em] text-background shadow-[5px_5px_0_0_hsl(var(--emerald-600))] transition-all hover:translate-x-[3px] hover:translate-y-[3px] hover:shadow-none sm:text-[13px]";
+  "rounded-full inline-flex h-12 items-center justify-center gap-2 border border-border bg-forest px-6 text-sm font-semibold text-white shadow-[0_18px_40px_-24px_rgba(15,23,42,0.28)] transition-all hover:-translate-y-0.5 hover:shadow-[0_24px_50px_-24px_rgba(15,23,42,0.35)]";
 const SECONDARY_BTN =
-  "inline-flex h-12 items-center justify-center border-[3px] border-foreground bg-transparent px-6 text-xs font-black uppercase tracking-[0.15em] text-foreground transition-colors hover:bg-foreground/5 sm:text-[13px]";
+  "rounded-full inline-flex h-12 items-center justify-center border border-border bg-transparent px-6 text-sm font-semibold text-foreground transition-colors hover:bg-foreground/5";
 const GRID_BG =
   "pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,hsl(var(--foreground)/0.05)_1px,transparent_1px),linear-gradient(to_bottom,hsl(var(--foreground)/0.05)_1px,transparent_1px)] bg-[size:28px_28px]";
 
@@ -81,9 +81,9 @@ function Reveal({ children, className, delay = 0, as = "div" }) {
 function Hero({ hub }) {
   const { hero, proof = [] } = hub;
   return (
-    <section className="relative pb-16 pt-6 lg:pb-20 lg:pt-5">
+    <section className="relative pb-16 pt-6 lg:pb-20 lg:pt-5 lg-short:pb-14 lg-short:pt-3">
       <div className={CONTAINER}>
-        <nav aria-label="Breadcrumb" className="mb-6">
+        <nav aria-label="Breadcrumb" className="mb-6 lg-short:mb-3">
           <ol className="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
             <li>
               <Link
@@ -110,7 +110,7 @@ function Hero({ hub }) {
           </ol>
         </nav>
 
-        <div className="grid grid-cols-1 overflow-hidden border-[3px] border-foreground bg-card shadow-[12px_12px_0_0_hsl(var(--emerald-600)/0.15)] lg:grid-cols-12">
+        <div className="rounded-2xl grid grid-cols-1 overflow-hidden border border-border bg-card shadow-[0_18px_40px_-24px_rgba(15,23,42,0.28)] lg:grid-cols-12">
           <motion.div
             initial="hidden"
             animate="visible"
@@ -118,25 +118,25 @@ function Hero({ hub }) {
               hidden: {},
               visible: { transition: { staggerChildren: 0.08 } },
             }}
-            className="flex flex-col justify-center p-7 sm:p-10 lg:col-span-6 lg:p-12"
+            className="flex flex-col justify-center p-7 sm:p-10 lg:col-span-6 lg:p-12 lg-short:p-8"
           >
             <motion.p
               variants={fadeIn}
-              className="mb-5 inline-flex items-center gap-2 self-start border-2 border-foreground px-3 py-1 text-[11px] font-black uppercase tracking-widest"
+              className="mb-5 inline-flex items-center gap-2 self-start border border-border px-3 py-1 text-xs font-bold uppercase tracking-widest lg-short:mb-4"
             >
               <span className="h-2 w-2 rounded-full bg-emerald-500" />
               {hero.eyebrow}
             </motion.p>
             <motion.h1
               variants={fadeIn}
-              className="mb-5 text-[2.4rem] font-black uppercase leading-[0.9] tracking-tighter text-foreground sm:text-[3.25rem] lg:text-[clamp(2.75rem,4.2vw,4.25rem)]"
+              className="mb-5 text-[2.4rem] font-bold leading-[1.1] tracking-tight text-foreground sm:text-[3.25rem] lg:text-[clamp(2.5rem,min(4.2vw,calc(var(--fit-vh)*0.075)),4.25rem)] lg-short:mb-4"
             >
               <span className="block text-emerald-600">{hero.title[0]}</span>
               {hero.title[1]}
             </motion.h1>
             <motion.p
               variants={fadeIn}
-              className="mb-7 max-w-xl border-l-4 border-emerald-600 pl-5 text-base font-semibold leading-relaxed text-muted-foreground lg:text-lg"
+              className="mb-7 max-w-xl border-l border-emerald-600 pl-5 text-base font-semibold leading-relaxed text-muted-foreground lg:text-lg lg-short:mb-5 lg-short:text-base"
             >
               {hero.lead}
             </motion.p>
@@ -153,13 +153,13 @@ function Hero({ hub }) {
             </motion.div>
           </motion.div>
 
-          <div className="relative hidden items-center justify-center border-foreground bg-muted/40 p-8 md:flex lg:col-span-6 lg:border-l-[3px]">
+          <div className="relative hidden items-center justify-center border-border bg-muted/40 p-8 md:flex lg:col-span-6 lg:border-l lg-short:p-5">
             <div className={GRID_BG} />
             <motion.div
               initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.7, delay: 0.2 }}
-              className="relative w-full max-w-[520px]"
+              className="relative w-full max-w-[520px] lg-short:max-w-[440px]"
             >
               <ExecDashboardVisual />
             </motion.div>
@@ -167,20 +167,20 @@ function Hero({ hub }) {
 
           {/* Results strip: one headline number per sub-service */}
           {proof.length > 0 && (
-            <dl className="grid grid-cols-1 border-t-[3px] border-foreground sm:grid-cols-3 lg:col-span-12">
+            <dl className="grid grid-cols-1 border-t border-border sm:grid-cols-3 lg:col-span-12">
               {proof.map((p, i) => (
                 <div
                   key={p.service}
-                  className={`flex items-center gap-4 bg-background px-6 py-5 ${
+                  className={`flex items-center gap-4 bg-background px-6 py-5 lg-short:py-3 ${
                     i > 0
-                      ? "border-t-[3px] border-foreground sm:border-l-[3px] sm:border-t-0"
+                      ? "border-t border-border sm:border-l sm:border-t-0"
                       : ""
                   }`}
                 >
-                  <dd className="shrink-0 text-[2rem] font-black leading-none tracking-tight text-emerald-600">
+                  <dd className="shrink-0 text-[2rem] font-bold leading-none tracking-tight text-emerald-600">
                     {p.stats[0].value}
                   </dd>
-                  <dt className="text-[11px] font-black uppercase leading-snug tracking-widest text-muted-foreground">
+                  <dt className="text-xs font-bold uppercase leading-snug tracking-widest text-muted-foreground">
                     {p.stats[0].label}
                     <span className="mt-0.5 block font-bold normal-case tracking-normal text-foreground/70">
                       {p.service}
@@ -207,40 +207,40 @@ function ConflictingNumbersPanel() {
   return (
     <div
       aria-hidden="true"
-      className="border-[3px] border-foreground bg-background shadow-[8px_8px_0_0_hsl(var(--foreground)/0.08)]"
+      className="rounded-2xl border border-border bg-background shadow-[0_18px_40px_-24px_rgba(15,23,42,0.28)]"
     >
       <div
-        className="flex items-center justify-between border-b-[3px] border-foreground px-4 py-2.5 text-white"
+        className="flex items-center justify-between border-b border-border px-4 py-2.5 text-white"
         style={{ background: NAVY }}
       >
-        <span className="text-[10px] font-black uppercase tracking-[0.25em]">
+        <span className="text-xs font-bold uppercase tracking-[0.25em]">
           Board meeting · Q3 revenue
         </span>
-        <span className="text-[10px] font-black uppercase tracking-widest text-rose-300">
+        <span className="text-xs font-bold uppercase tracking-widest text-rose-300">
           Mismatch
         </span>
       </div>
-      <div className="divide-y-2 divide-foreground/10">
+      <div className="divide-y divide-foreground/10">
         {rows.map(([dept, value, note]) => (
           <div
             key={dept}
             className="flex items-center justify-between gap-4 px-4 py-4"
           >
             <div>
-              <p className="text-[11px] font-black uppercase tracking-widest text-muted-foreground">
+              <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
                 {dept} dashboard
               </p>
               <p className="mt-1 text-xs font-semibold text-muted-foreground">
                 {note}
               </p>
             </div>
-            <p className="text-[1.75rem] font-black leading-none tracking-tight text-foreground">
+            <p className="text-[1.75rem] font-bold leading-none tracking-tight text-foreground">
               {value}
             </p>
           </div>
         ))}
       </div>
-      <div className="flex items-start gap-2 border-t-[3px] border-foreground bg-rose-50 px-4 py-3">
+      <div className="flex items-start gap-2 border-t border-border bg-rose-50 px-4 py-3">
         <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600" />
         <p className="text-sm font-bold leading-snug text-rose-900">
           Neither is wrong — but which goes in the deck?
@@ -253,9 +253,9 @@ function ConflictingNumbersPanel() {
 function Situation({ hub }) {
   const { eyebrow, title, intro, cards } = hub.situation;
   return (
-    <section className={`${SECTION} border-y-[3px] border-foreground bg-card`}>
+    <section className={`${SECTION} border-y border-border bg-card`}>
       <div className={CONTAINER}>
-        <div className="mb-10 grid grid-cols-1 gap-6 border-b-[3px] border-foreground pb-8 lg:grid-cols-12 lg:items-end">
+        <div className="mb-10 grid grid-cols-1 gap-6 border-b border-border pb-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <span className={EYEBROW}>{eyebrow}</span>
             <h2 className={H2}>{title}</h2>
@@ -272,12 +272,12 @@ function Situation({ hub }) {
                 key={c.title}
                 as="article"
                 delay={i * 0.08}
-                className="relative border-[3px] border-foreground bg-background p-6 shadow-[8px_8px_0_0_hsl(var(--foreground)/0.08)] lg:p-7"
+                className="rounded-2xl relative border border-border bg-background p-6 shadow-[0_18px_40px_-24px_rgba(15,23,42,0.28)] lg:p-7"
               >
-                <span className="absolute right-4 top-4 text-[11px] font-black uppercase tracking-widest text-emerald-700">
+                <span className="absolute right-4 top-4 text-xs font-bold uppercase tracking-widest text-emerald-700">
                   {pad2(i + 1)}
                 </span>
-                <h3 className="mb-3 pr-8 text-xl font-black uppercase leading-[1.05] tracking-tight text-foreground">
+                <h3 className="mb-3 pr-8 text-xl font-bold leading-[1.05] tracking-tight text-foreground">
                   {c.title}
                 </h3>
                 <p className="text-[15px] font-semibold leading-relaxed text-muted-foreground">
@@ -330,13 +330,13 @@ function Offerings({ hub }) {
           )}
         </div>
 
-        <div className="grid grid-cols-1 border-[3px] border-foreground bg-card shadow-[10px_10px_0_0_hsl(var(--emerald-600)/0.2)] lg:grid-cols-12">
+        <div className="rounded-2xl grid grid-cols-1 border border-border bg-card shadow-[0_18px_40px_-24px_rgba(15,23,42,0.28)] lg:grid-cols-12">
           {/* Tab list: the three services as stacked layers */}
           <div
             role="tablist"
             aria-label="Decision Intelligence services"
             aria-orientation="vertical"
-            className="grid grid-cols-1 border-b-[3px] border-foreground sm:grid-cols-3 lg:col-span-4 lg:grid-cols-1 lg:border-b-0 lg:border-r-[3px]"
+            className="grid grid-cols-1 border-b border-border sm:grid-cols-3 lg:col-span-4 lg:grid-cols-1 lg:border-b-0 lg:border-r"
           >
             {items.map((it, i) => {
               const on = i === active;
@@ -353,19 +353,19 @@ function Offerings({ hub }) {
                   onKeyDown={onKeyDown}
                   className={`group relative flex flex-1 flex-col items-start gap-1 px-6 py-5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-emerald-600 lg:py-7 ${
                     i > 0
-                      ? "border-t-[3px] border-foreground sm:border-l-[3px] sm:border-t-0 lg:border-l-0 lg:border-t-[3px]"
+                      ? "border-t border-border sm:border-l sm:border-t-0 lg:border-l-0 lg:border-t"
                       : ""
                   } ${on ? "text-white" : "bg-card hover:bg-muted/60"}`}
                   style={on ? { background: NAVY } : undefined}
                 >
                   <span
-                    className={`text-[10px] font-black uppercase tracking-[0.3em] ${
+                    className={`text-xs font-black uppercase tracking-[0.3em] ${
                       on ? "text-emerald-400" : "text-emerald-700"
                     }`}
                   >
                     {it.code} · {it.layer}
                   </span>
-                  <span className="text-lg font-black uppercase leading-tight tracking-tight lg:text-xl">
+                  <span className="text-lg font-bold leading-tight tracking-tight lg:text-xl">
                     {it.title}
                   </span>
                   <span
@@ -403,7 +403,7 @@ function Offerings({ hub }) {
                 className="grid grid-cols-1 gap-8 p-6 sm:p-8 lg:p-10 xl:grid-cols-2 xl:gap-10"
               >
                 <div className="flex flex-col">
-                  <h3 className="mb-2 text-2xl font-black uppercase leading-none tracking-tight lg:text-[1.75rem]">
+                  <h3 className="mb-2 text-2xl font-bold leading-[1.1] tracking-tight lg:text-[1.75rem]">
                     {item.title}
                   </h3>
                   <p className="mb-6 text-[15px] font-semibold leading-relaxed text-muted-foreground lg:hidden">
@@ -418,7 +418,7 @@ function Offerings({ hub }) {
                         key={d}
                         className="flex items-start gap-3 text-[15px] font-bold leading-snug text-foreground"
                       >
-                        <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center border-2 border-foreground bg-emerald-500 text-white">
+                        <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center border border-border bg-emerald-500 text-white">
                           <CheckCircle2 className="h-3 w-3" strokeWidth={3} />
                         </span>
                         {d}
@@ -435,7 +435,7 @@ function Offerings({ hub }) {
                   )}
                 </div>
                 {Visual && (
-                  <div className="relative hidden items-center justify-center overflow-hidden border-[3px] border-foreground bg-muted/40 p-6 sm:flex">
+                  <div className="rounded-2xl relative hidden items-center justify-center overflow-hidden border border-border bg-muted/40 p-6 sm:flex">
                     <div className={GRID_BG} />
                     <div className="relative flex w-full justify-center">
                       <Visual />
@@ -457,15 +457,15 @@ function Approach({ hub }) {
   const { title, steps } = hub.approach;
   return (
     <section
-      className={`${SECTION} border-y-[3px] border-foreground text-white`}
+      className={`${SECTION} border-y border-border text-white`}
       style={{ background: NAVY }}
     >
       <div className={CONTAINER}>
-        <div className="mb-10 border-b-[3px] border-white/80 pb-6">
-          <span className="mb-3 block text-[11px] font-black uppercase tracking-[0.3em] text-emerald-400">
+        <div className="mb-10 border-b border-white/80 pb-6">
+          <span className="mb-3 block text-xs font-bold uppercase tracking-[0.3em] text-emerald-400">
             Our approach
           </span>
-          <h2 className="text-[2rem] font-black uppercase leading-[0.92] tracking-tighter sm:text-[2.5rem] lg:text-[clamp(2.25rem,3.2vw,3rem)]">
+          <h2 className="text-[2rem] font-bold leading-[1.1] tracking-tight sm:text-[2.5rem] lg:text-[clamp(2.25rem,3.2vw,3rem)]">
             {title}
           </h2>
         </div>
@@ -475,12 +475,12 @@ function Approach({ hub }) {
               key={s.title}
               as="li"
               delay={i * 0.1}
-              className="group relative flex flex-col border-[3px] border-white/20 bg-white/[0.03] p-6 transition-colors hover:border-emerald-400/60 lg:p-8"
+              className="rounded-2xl group relative flex flex-col border border-white/20 bg-white/[0.03] p-6 transition-colors hover:border-emerald-400/60 lg:p-8"
             >
-              <span className="mb-6 text-[3.5rem] font-black leading-none tracking-tighter text-emerald-400/70 transition-colors group-hover:text-emerald-400">
+              <span className="mb-6 text-[3.5rem] font-bold leading-none tracking-tighter text-emerald-400/70 transition-colors group-hover:text-emerald-400">
                 {pad2(i + 1)}
               </span>
-              <h3 className="mb-3 text-xl font-black uppercase leading-tight tracking-tight">
+              <h3 className="mb-3 text-xl font-bold leading-tight tracking-tight">
                 {s.title}
               </h3>
               <p className="text-[15px] font-medium leading-relaxed text-white/75">
@@ -489,7 +489,7 @@ function Approach({ hub }) {
               {i < steps.length - 1 && (
                 <ArrowRight
                   aria-hidden="true"
-                  className="absolute -right-[19px] top-1/2 z-10 hidden h-8 w-8 -translate-y-1/2 border-[3px] border-white/20 bg-emerald-500 p-1 text-white md:block"
+                  className="rounded-2xl absolute -right-[19px] top-1/2 z-10 hidden h-8 w-8 -translate-y-1/2 border border-white/20 bg-emerald-500 p-1 text-white md:block"
                   style={{ borderColor: NAVY }}
                 />
               )}
@@ -509,14 +509,14 @@ function Proof({ hub }) {
   return (
     <section className={`${SECTION} bg-background`}>
       <div className={CONTAINER}>
-        <div className="mb-10 flex flex-col justify-between gap-4 border-b-[3px] border-foreground pb-6 lg:flex-row lg:items-end">
+        <div className="mb-10 flex flex-col justify-between gap-4 border-b border-border pb-6 lg:flex-row lg:items-end">
           <div>
             <span className={EYEBROW}>Proven impact</span>
             <h2 className={H2}>Real results.</h2>
           </div>
           <Link
             href="/industries#our-work"
-            className="inline-flex items-center text-xs font-black uppercase tracking-[0.2em] text-foreground hover:text-emerald-700"
+            className="inline-flex items-center text-xs font-bold uppercase tracking-[0.2em] text-foreground hover:text-emerald-700"
           >
             See all results <ChevronRight className="ml-1.5 h-4 w-4" />
           </Link>
@@ -526,28 +526,28 @@ function Proof({ hub }) {
             <Reveal key={p.title} delay={i * 0.08} className="h-full">
               <Link
                 href={p.href}
-                className="group flex h-full flex-col border-[3px] border-foreground bg-card shadow-[8px_8px_0_0_hsl(var(--emerald-600)/0.2)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[12px_12px_0_0_hsl(var(--emerald-600)/0.3)]"
+                className="rounded-2xl group flex h-full flex-col border border-border bg-card shadow-[0_18px_40px_-24px_rgba(15,23,42,0.28)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_50px_-24px_rgba(15,23,42,0.35)]"
               >
-                <div className="flex items-center justify-between border-b-[3px] border-foreground bg-muted/40 px-5 py-2.5">
-                  <span className="text-[10px] font-black uppercase tracking-[0.25em] text-emerald-700">
+                <div className="flex items-center justify-between border-b border-border bg-muted/40 px-5 py-2.5">
+                  <span className="text-xs font-bold uppercase tracking-[0.25em] text-emerald-700">
                     {p.industry}
                   </span>
                   <ArrowRight className="h-4 w-4 text-muted-foreground transition-transform group-hover:translate-x-1 group-hover:text-foreground" />
                 </div>
-                <dl className="grid grid-cols-2 border-b-[3px] border-foreground">
+                <dl className="grid grid-cols-2 border-b border-border">
                   {p.stats.map((s, j) => (
                     <div
                       key={s.label}
                       // justify-end on a reversed column pins values to the
                       // top so they line up when one label wraps.
                       className={`flex flex-col-reverse justify-end p-5 ${
-                        j > 0 ? "border-l-[3px] border-foreground" : ""
+                        j > 0 ? "border-l border-border" : ""
                       }`}
                     >
-                      <dt className="mt-1 text-[10px] font-black uppercase tracking-widest text-muted-foreground">
+                      <dt className="mt-1 text-xs font-bold uppercase tracking-widest text-muted-foreground">
                         {s.label}
                       </dt>
-                      <dd className="text-[2rem] font-black leading-none tracking-tight text-emerald-600">
+                      <dd className="text-[2rem] font-bold leading-none tracking-tight text-emerald-600">
                         {s.value}
                       </dd>
                     </div>
@@ -557,7 +557,7 @@ function Proof({ hub }) {
                   <p className="mb-4 text-[15px] font-bold leading-snug text-foreground">
                     {p.title}
                   </p>
-                  <span className="mt-auto text-[11px] font-black uppercase tracking-[0.2em] text-muted-foreground">
+                  <span className="mt-auto text-xs font-bold uppercase tracking-[0.2em] text-muted-foreground">
                     {p.service}
                   </span>
                 </div>
@@ -575,7 +575,7 @@ function Proof({ hub }) {
 function Fit({ hub }) {
   const { title, bullets, quoteCard } = hub.fit;
   return (
-    <section className={`${SECTION} border-t-[3px] border-foreground bg-card`}>
+    <section className={`${SECTION} border-t border-border bg-card`}>
       <div className={CONTAINER}>
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
           <div className="flex flex-col justify-center lg:col-span-6">
@@ -587,9 +587,9 @@ function Fit({ hub }) {
                   key={b}
                   as="li"
                   delay={i * 0.06}
-                  className="flex items-start gap-4 border-[3px] border-foreground bg-background p-4 text-[15px] font-bold leading-snug text-foreground shadow-[5px_5px_0_0_hsl(var(--emerald-600)/0.15)]"
+                  className="rounded-2xl flex items-start gap-4 border border-border bg-background p-4 text-[15px] font-bold leading-snug text-foreground shadow-[0_18px_40px_-24px_rgba(15,23,42,0.28)]"
                 >
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center border-2 border-foreground bg-emerald-500 text-white">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center border border-border bg-emerald-500 text-white">
                     <CheckCircle2 className="h-4 w-4" strokeWidth={3} />
                   </span>
                   <span className="pt-0.5">{b}</span>
@@ -599,17 +599,17 @@ function Fit({ hub }) {
           </div>
 
           {quoteCard && (
-            <div className="relative flex flex-col justify-center border-[3px] border-foreground bg-background p-6 shadow-[10px_10px_0_0_hsl(var(--emerald-600)/0.2)] md:p-10 lg:col-span-6">
-              <span className="absolute right-0 top-0 border-b-[3px] border-l-[3px] border-foreground bg-emerald-600/10 px-3 py-1 text-[10px] font-black uppercase tracking-[0.3em] text-emerald-700">
+            <div className="rounded-2xl relative flex flex-col justify-center border border-border bg-background p-6 shadow-[0_18px_40px_-24px_rgba(15,23,42,0.28)] md:p-10 lg:col-span-6">
+              <span className="absolute right-0 top-0 border-b border-l border-border bg-emerald-600/10 px-3 py-1 text-xs font-bold uppercase tracking-[0.3em] text-emerald-700">
                 Starting point
               </span>
               <span
                 aria-hidden="true"
-                className="mb-2 mt-4 block text-[5rem] font-black leading-[0.6] text-emerald-500"
+                className="mb-2 mt-4 block text-[5rem] font-bold leading-[0.6] text-emerald-500"
               >
                 &ldquo;
               </span>
-              <p className="mb-4 text-[1.6rem] font-black uppercase leading-[1.05] tracking-tight text-foreground lg:text-[2rem]">
+              <p className="mb-4 text-[1.6rem] font-bold leading-[1.05] tracking-tight text-foreground lg:text-[2rem]">
                 {quoteCard.quote}
               </p>
               <p className="mb-8 text-[15px] font-semibold text-muted-foreground">
@@ -638,7 +638,7 @@ function CTA({ hub }) {
       style={{ background: NAVY }}
     >
       <div className="container mx-auto max-w-4xl px-6 text-center">
-        <h2 className="mb-5 text-[2.25rem] font-black uppercase leading-[0.92] tracking-tighter sm:text-[3rem] lg:text-[3.5rem]">
+        <h2 className="mb-5 text-[2.25rem] font-bold leading-[1.1] tracking-tight sm:text-[3rem] lg:text-[3.5rem]">
           {hub.cta.title}
         </h2>
         <p className="mx-auto mb-9 max-w-2xl text-lg font-semibold leading-relaxed text-white/75">
@@ -646,7 +646,7 @@ function CTA({ hub }) {
         </p>
         <Link
           href={hub.contact}
-          className="inline-flex h-14 items-center justify-center gap-2 border-[3px] border-white px-8 text-xs font-black uppercase tracking-[0.2em] text-white shadow-[6px_6px_0_0_hsl(var(--emerald-600))] transition-all hover:translate-x-[3px] hover:translate-y-[3px] hover:bg-white hover:text-[#1b2b36] hover:shadow-none sm:text-sm"
+          className="rounded-full inline-flex h-14 items-center justify-center gap-2 bg-white px-8 text-sm font-semibold text-forest shadow-lg transition-all hover:-translate-y-0.5 hover:bg-white/90 hover:shadow-xl sm:text-sm"
         >
           {hub.cta.label} <ChevronRight className="h-4 w-4" />
         </Link>

@@ -57,14 +57,8 @@ function PbiMark({ className = "h-5 w-5" }) {
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug"];
 const ACTUAL = [52, 58, 55, 64, 70, 68, 78, 86];
-const PLAN = [55, 57, 60, 62, 66, 70, 73, 76];
 
 function ReportCanvas() {
-  const max = 100;
-  const linePts = PLAN.map(
-    (v, i) => `${(i + 0.5) * (100 / PLAN.length)},${100 - (v / max) * 100}`
-  ).join(" ");
-
   return (
     <div className="relative w-full" aria-hidden="true">
       {/* Main report card */}
@@ -79,7 +73,7 @@ function ReportCanvas() {
               <p className="text-[14px] font-semibold leading-tight text-slate-900">
                 Executive Overview
               </p>
-              <p className="text-[11px] font-medium text-slate-500">
+              <p className="text-xs font-medium text-slate-500">
                 Finance · Refreshed 6:00 AM
               </p>
             </div>
@@ -88,7 +82,7 @@ function ReportCanvas() {
             {["All regions", "EMEA", "North America"].map((r, i) => (
               <span
                 key={r}
-                className={`rounded-md px-2 py-1 text-[11px] font-semibold ${
+                className={`rounded-md px-2 py-1 text-xs font-semibold ${
                   i === 1
                     ? "bg-slate-900 text-white"
                     : "bg-slate-100 text-slate-600"
@@ -112,14 +106,14 @@ function ReportCanvas() {
                 key={label}
                 className="rounded-xl border border-slate-100 bg-slate-50/70 px-3.5 py-3 lg-short:py-2.5"
               >
-                <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">
+                <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
                   {label}
                 </p>
                 <p className="mt-1 text-[20px] font-bold tabular-nums leading-none text-slate-900 lg-short:text-[18px]">
                   {value}
                 </p>
                 <p
-                  className={`mt-1.5 text-[11px] font-semibold tabular-nums ${up ? "text-emerald-700" : "text-rose-600"}`}
+                  className={`mt-1.5 text-xs font-semibold tabular-nums ${up ? "text-emerald-700" : "text-rose-600"}`}
                 >
                   {up ? "▲" : "▼"} {delta}
                 </p>
@@ -131,22 +125,15 @@ function ReportCanvas() {
           <div className="rounded-xl border border-slate-100 px-4 pb-3 pt-3.5">
             <div className="mb-3 flex items-center justify-between">
               <p className="text-[12px] font-semibold text-slate-700">
-                Revenue vs plan ($K)
+                Revenue ($K)
               </p>
-              <div className="flex items-center gap-3 text-[11px] font-medium text-slate-500">
+              <div className="flex items-center gap-3 text-xs font-medium text-slate-500">
                 <span className="flex items-center gap-1.5">
                   <span
                     className="h-2 w-2 rounded-sm"
                     style={{ background: BLUE }}
                   />
                   Actual
-                </span>
-                <span className="flex items-center gap-1.5">
-                  <span
-                    className="h-0.5 w-3 rounded"
-                    style={{ background: PBI_DARK }}
-                  />
-                  Plan
                 </span>
               </div>
             </div>
@@ -166,27 +153,8 @@ function ReportCanvas() {
                   />
                 ))}
               </div>
-              <svg
-                viewBox="0 0 100 100"
-                preserveAspectRatio="none"
-                className="absolute inset-0 h-full w-full overflow-visible"
-              >
-                <motion.polyline
-                  key="plan"
-                  points={linePts}
-                  fill="none"
-                  stroke={PBI_DARK}
-                  strokeWidth="2.2"
-                  vectorEffect="non-scaling-stroke"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ delay: 0.9, duration: 0.6 }}
-                />
-              </svg>
             </div>
-            <div className="mt-2 flex justify-between text-[10px] font-medium text-slate-500">
+            <div className="mt-2 flex justify-between text-xs font-medium text-slate-500">
               {MONTHS.map((m) => (
                 <span key={m} className="flex-1 text-center">
                   {m}
@@ -211,7 +179,7 @@ function ReportCanvas() {
           <p className="text-[12px] font-semibold text-slate-900">
             Finance semantic model
           </p>
-          <p className="text-[11px] font-semibold text-emerald-700">
+          <p className="text-xs font-semibold text-emerald-700">
             Certified · 42 measures
           </p>
         </div>
@@ -270,7 +238,7 @@ export function PowerBIHero({ stack } = {}) {
           >
             <motion.p
               variants={fadeIn}
-              className="mb-5 inline-flex items-center gap-2 self-start rounded-full border border-blue-100 bg-white px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#0067B8] shadow-sm lg-short:mb-3"
+              className="mb-5 inline-flex items-center gap-2 self-start rounded-full border border-blue-100 bg-white px-3 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-[#0067B8] shadow-sm lg-short:mb-3"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -376,7 +344,7 @@ export function PowerBIFeatures() {
       <div className="container mx-auto max-w-[1320px] px-6 sm:px-8">
         <h2
           id="powerbi-features"
-          className="mb-5 text-center text-[11px] font-bold uppercase tracking-[0.2em] text-[#0067B8]"
+          className="mb-5 text-center text-xs font-bold uppercase tracking-[0.2em] text-[#0067B8]"
         >
           Power BI, end to end
         </h2>
@@ -444,9 +412,7 @@ function ConnectVisual() {
         <div className="flex h-full flex-col justify-center rounded-xl border-2 border-[#0067B8]/30 bg-blue-50/60 p-4 text-center">
           <Database className="mx-auto mb-2 h-6 w-6 text-[#0067B8]" />
           <p className="text-[13px] font-semibold text-slate-900">One model</p>
-          <p className="text-[11px] text-slate-600">
-            every report reads from it
-          </p>
+          <p className="text-xs text-slate-600">every report reads from it</p>
         </div>
       </div>
     </Panel>
@@ -470,10 +436,10 @@ function GuardrailsVisual() {
           >
             <div>
               <p className="text-[13px] font-semibold text-slate-800">{r}</p>
-              <p className="text-[11px] text-slate-500">{who}</p>
+              <p className="text-xs text-slate-500">{who}</p>
             </div>
             <span
-              className={`rounded-md px-2 py-1 text-[11px] font-semibold ${i < 2 ? "bg-emerald-50 text-emerald-700" : "bg-rose-50 text-rose-700"}`}
+              className={`rounded-md px-2 py-1 text-xs font-semibold ${i < 2 ? "bg-emerald-50 text-emerald-700" : "bg-rose-50 text-rose-700"}`}
             >
               {src}
             </span>
@@ -502,7 +468,7 @@ function EverywhereVisual() {
           >
             <Icon className="mb-2 h-5 w-5 text-[#0067B8]" />
             <p className="text-[13px] font-semibold text-slate-900">{name}</p>
-            <p className="text-[11px] text-slate-500">{sub}</p>
+            <p className="text-xs text-slate-500">{sub}</p>
           </div>
         ))}
       </div>
@@ -570,7 +536,7 @@ function ControlsVisual() {
             <div className="flex-1 rounded-xl border border-slate-200 bg-white p-3 text-center shadow-sm">
               <p className="text-[12px] font-semibold text-slate-800">{name}</p>
               <span
-                className={`mt-2 inline-block rounded-md px-2 py-0.5 text-[11px] font-semibold ${cls}`}
+                className={`mt-2 inline-block rounded-md px-2 py-0.5 text-xs font-semibold ${cls}`}
               >
                 {ver}
               </span>
@@ -581,7 +547,7 @@ function ControlsVisual() {
           </div>
         ))}
       </div>
-      <div className="flex flex-wrap gap-2 text-[11px] font-semibold">
+      <div className="flex flex-wrap gap-2 text-xs font-semibold">
         <span className="flex items-center gap-1.5 rounded-md bg-blue-50 px-2 py-1 text-[#0067B8]">
           <Filter className="h-3.5 w-3.5" /> RLS: 6 roles
         </span>

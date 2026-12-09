@@ -15,7 +15,7 @@ import Link from "next/link";
 
 const StrategyMockup = () => {
   return (
-    <div className="relative w-full max-w-[500px] sm:aspect-[4/3] rounded-2xl border border-white bg-gradient-to-br from-white/95 to-white/70 p-6 shadow-[0_20px_50px_rgba(0,0,0,0.07)] backdrop-blur-xl overflow-hidden flex flex-col justify-between gap-5 sm:gap-0">
+    <div className="relative w-full max-w-[500px] sm:aspect-[4/3] rounded-2xl border border-white/20 bg-gradient-to-br from-white/95 to-white/70 p-6 shadow-[0_20px_50px_rgba(0,0,0,0.07)] backdrop-blur-xl overflow-hidden flex flex-col justify-between gap-5 sm:gap-0">
       {/* Background glow */}
       <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-100 rounded-full blur-[60px] pointer-events-none" />
       <div className="absolute bottom-0 left-0 w-48 h-48 bg-blue-50 rounded-full blur-[50px] pointer-events-none" />
@@ -27,7 +27,7 @@ const StrategyMockup = () => {
             <Target className="h-4 w-4 text-[#1b3d2f]" />
           </div>
           <div>
-            <div className="text-[10px] font-bold uppercase tracking-widest text-[#1b3d2f]/70">
+            <div className="text-xs font-bold uppercase tracking-widest text-[#1b3d2f]/70">
               Strategic Plan
             </div>
             <div className="text-sm font-semibold text-slate-800">
@@ -47,17 +47,15 @@ const StrategyMockup = () => {
         {/* Phase 1 */}
         <div className="flex items-start gap-4 group">
           <div className="flex flex-col items-center mt-1">
-            <div className="w-4 h-4 rounded-full bg-emerald-500 border-[3px] border-white shadow-[0_0_10px_rgba(16,185,129,0.3)] z-10 relative"></div>
+            <div className="w-4 h-4 rounded-full bg-emerald-500 border border-white/20 shadow-[0_0_10px_rgba(16,185,129,0.3)] z-10 relative"></div>
             <div className="w-[2px] h-14 bg-gradient-to-b from-emerald-500 to-slate-200 -mt-1"></div>
           </div>
           <div className="flex-1 bg-white border border-slate-100 shadow-sm rounded-lg p-3 transition-colors group-hover:border-emerald-200">
             <div className="flex justify-between items-center mb-1">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-700">
+              <span className="text-xs font-bold uppercase tracking-wider text-emerald-700">
                 Phase 01 • 90 Days
               </span>
-              <span className="text-[10px] text-slate-600 font-semibold">
-                100%
-              </span>
+              <span className="text-xs text-slate-600 font-semibold">100%</span>
             </div>
             <div className="text-sm font-semibold text-slate-800 mb-1">
               Foundation & Alignment
@@ -71,15 +69,15 @@ const StrategyMockup = () => {
         {/* Phase 2 */}
         <div className="flex items-start gap-4 group">
           <div className="flex flex-col items-center mt-1">
-            <div className="w-4 h-4 rounded-full bg-slate-200 border-[3px] border-white z-10 relative transition-colors group-hover:bg-emerald-400"></div>
+            <div className="w-4 h-4 rounded-full bg-slate-200 border border-white/20 z-10 relative transition-colors group-hover:bg-emerald-400"></div>
             <div className="w-[2px] h-14 bg-slate-200 -mt-1"></div>
           </div>
           <div className="flex-1 bg-white/60 border border-slate-100 shadow-sm rounded-lg p-3 transition-colors group-hover:bg-white group-hover:border-emerald-200">
             <div className="flex justify-between items-center mb-1">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-600">
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-600">
                 Phase 02 • 180 Days
               </span>
-              <span className="text-[10px] text-slate-600 font-semibold">
+              <span className="text-xs text-slate-600 font-semibold">
                 In Progress
               </span>
             </div>
@@ -92,11 +90,11 @@ const StrategyMockup = () => {
         {/* Phase 3 */}
         <div className="flex items-start gap-4 group">
           <div className="flex flex-col items-center mt-1">
-            <div className="w-4 h-4 rounded-full bg-slate-200 border-[3px] border-white z-10 relative"></div>
+            <div className="w-4 h-4 rounded-full bg-slate-200 border border-white/20 z-10 relative"></div>
           </div>
           <div className="flex-1 bg-slate-50/50 border border-slate-100 rounded-lg p-3">
             <div className="flex justify-between items-center mb-1">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-600">
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-600">
                 Phase 03 • 12 Months
               </span>
             </div>
@@ -111,7 +109,7 @@ const StrategyMockup = () => {
       <div className="absolute right-[-10px] top-[40%] bg-white border border-slate-200 rounded-xl p-3 shadow-xl z-20 flex items-center gap-3">
         <LineChart className="w-5 h-5 text-emerald-500" />
         <div>
-          <div className="text-[9px] uppercase tracking-wider text-slate-500 font-semibold">
+          <div className="text-xs uppercase tracking-wider text-slate-500 font-semibold">
             Projected ROI
           </div>
           <div className="text-sm font-bold text-slate-800">245%</div>
@@ -144,12 +142,12 @@ export default function CTASection() {
               <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#1b3d2f]/10 text-[#1b3d2f]">
                 <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2.5} />
               </span>
-              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-600">
+              <span className="text-xs font-bold uppercase tracking-[0.2em] text-slate-600">
                 Execution Starts Here
               </span>
             </div>
 
-            <h2 className="mb-4 text-[2.5rem] font-black uppercase leading-[0.95] tracking-tight text-[#0a3622] sm:text-5xl lg:text-[4rem]">
+            <h2 className="mb-4 text-[2.5rem] font-bold leading-[1.1] tracking-tight text-[#0a3622] sm:text-5xl lg:text-[4rem]">
               Strategy that <br />
               <span className="text-emerald-600">gets executed.</span>
             </h2>
@@ -162,13 +160,13 @@ export default function CTASection() {
 
             {/* Features Grid */}
             <div className="grid sm:grid-cols-2 gap-4 mb-10">
-              <div className="flex flex-col gap-1.5 bg-white/80 border border-white p-4 rounded-xl shadow-[0_4px_15px_rgba(0,0,0,0.02)] backdrop-blur-sm">
+              <div className="flex flex-col gap-1.5 bg-white/80 border border-white/20 p-4 rounded-xl shadow-[0_4px_15px_rgba(0,0,0,0.02)] backdrop-blur-sm">
                 <div className="flex items-center gap-2">
                   <FileText
                     className="w-4 h-4 text-[#1b3d2f]"
                     strokeWidth={2.5}
                   />
-                  <h3 className="text-[11px] font-bold uppercase tracking-wider text-slate-900">
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-slate-900">
                     Executive-Ready
                   </h3>
                 </div>
@@ -176,13 +174,13 @@ export default function CTASection() {
                   Clear financial models and business cases for CFO approval.
                 </p>
               </div>
-              <div className="flex flex-col gap-1.5 bg-white/80 border border-white p-4 rounded-xl shadow-[0_4px_15px_rgba(0,0,0,0.02)] backdrop-blur-sm">
+              <div className="flex flex-col gap-1.5 bg-white/80 border border-white/20 p-4 rounded-xl shadow-[0_4px_15px_rgba(0,0,0,0.02)] backdrop-blur-sm">
                 <div className="flex items-center gap-2">
                   <Layers
                     className="w-4 h-4 text-[#1b3d2f]"
                     strokeWidth={2.5}
                   />
-                  <h3 className="text-[11px] font-bold uppercase tracking-wider text-slate-900">
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-slate-900">
                     Actionable Roadmap
                   </h3>
                 </div>
@@ -208,7 +206,7 @@ export default function CTASection() {
                   </span>
                 </Button>
               </Link>
-              <div className="text-[11px] font-bold uppercase tracking-widest text-slate-600 pl-2">
+              <div className="text-xs font-bold uppercase tracking-widest text-slate-600 pl-2">
                 Stop presenting. <br />
                 <span className="text-[#1b3d2f]">Start executing.</span>
               </div>
@@ -225,7 +223,7 @@ export default function CTASection() {
                 <BarChart3 className="w-5 h-5 text-emerald-600" />
               </div>
               <div>
-                <div className="text-[10px] font-bold uppercase tracking-wider text-emerald-700">
+                <div className="text-xs font-bold uppercase tracking-wider text-emerald-700">
                   Alignment
                 </div>
                 <div className="text-sm font-bold text-slate-800">

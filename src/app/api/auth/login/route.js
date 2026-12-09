@@ -1,4 +1,5 @@
 import {
+  createSessionValue,
   extractToken,
   SESSION_COOKIE,
   sessionCookieOptions,
@@ -43,11 +44,16 @@ export async function POST(request) {
       status: upstreamResponse.status,
     });
 
-    // Mirror the session into an httpOnly cookie for the /admin gate in
-    // src/proxy.js. The response body is unchanged.
+    // Record the session in a signed httpOnly cookie for the /admin gate in
+    // src/proxy.js and the admin API routes. The response body is unchanged.
     const token = upstreamResponse.ok ? extractToken(parsed) : null;
-    if (token) {
-      response.cookies.set(SESSION_COOKIE, token, sessionCookieOptions(token));
+    const sessionValue = token ? await createSessionValue(token) : null;
+    if (token && sessionValue) {
+      response.cookies.set(
+        SESSION_COOKIE,
+        sessionValue,
+        sessionCookieOptions(token)
+      );
     }
     return response;
   } catch {

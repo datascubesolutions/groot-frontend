@@ -227,7 +227,7 @@ export default function ApplicationModal({ isOpen, onClose, job }) {
             <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-px bg-gradient-to-b from-[#d9bf8c]/30 via-[#d9bf8c]/10 to-transparent lg:block" />
 
             <div className="relative z-10 flex h-full flex-col">
-              <p className="mb-4 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.32em] text-[#d9bf8c]">
+              <p className="mb-4 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.32em] text-[#d9bf8c]">
                 <span className="h-px w-8 bg-[#d9bf8c]/70" />
                 Now hiring
               </p>
@@ -244,7 +244,7 @@ export default function ApplicationModal({ isOpen, onClose, job }) {
                   {[job.location, job.experience].filter(Boolean).map((t) => (
                     <span
                       key={t}
-                      className="rounded-full border border-[#d9bf8c]/30 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.14em] text-[#eadbb8]"
+                      className="rounded-full border border-[#d9bf8c]/30 px-3 py-1 text-xs font-medium uppercase tracking-[0.14em] text-[#eadbb8]"
                     >
                       {t}
                     </span>
@@ -254,7 +254,7 @@ export default function ApplicationModal({ isOpen, onClose, job }) {
 
               <div className="mt-8 hidden md:block lg:mt-auto lg:pt-8">
                 <div className="mb-5 flex items-center gap-3">
-                  <h3 className="text-[11px] font-semibold uppercase tracking-[0.32em] text-[#d9bf8c]">
+                  <h3 className="text-xs font-semibold uppercase tracking-[0.32em] text-[#d9bf8c]">
                     The process
                   </h3>
                   <span className="h-px flex-1 bg-gradient-to-r from-[#d9bf8c]/30 to-transparent" />
@@ -273,7 +273,7 @@ export default function ApplicationModal({ isOpen, onClose, job }) {
                       </span>
                       <div className="pt-0.5">
                         <h4 className="flex items-baseline gap-2 text-sm font-semibold text-white">
-                          <span className="text-[11px] font-medium tabular-nums tracking-wider text-[#d9bf8c]/80">
+                          <span className="text-xs font-medium tabular-nums tracking-wider text-[#d9bf8c]/80">
                             0{i + 1}
                           </span>
                           {step.title}
@@ -488,7 +488,7 @@ function Field({ id, label, required, hint, children }) {
       {hint && (
         <p
           id={`${id}-hint`}
-          className="ml-1 text-[11px] leading-snug text-muted-foreground"
+          className="ml-1 text-xs leading-snug text-muted-foreground"
         >
           {hint}
         </p>

@@ -90,11 +90,11 @@ const STYLES = {
   jobContent: "flex-1 w-full relative flex flex-col",
   pillsWrapper: "flex flex-wrap items-center gap-2",
   pillType:
-    "px-5 py-2 lg:px-3 lg:py-1 rounded-full bg-forest text-forest-foreground tracking-[0.1em] uppercase text-xs lg:text-[10px] font-black shadow-sm",
+    "px-5 py-2 lg:px-3 lg:py-1 rounded-full bg-forest text-forest-foreground tracking-[0.1em] uppercase text-xs lg:text-xs font-black shadow-sm",
   pillDefault:
-    "px-5 py-2 lg:px-3 lg:py-1 rounded-full bg-background border border-border shadow-sm text-foreground tracking-[0.1em] uppercase text-xs lg:text-[10px] font-bold",
+    "px-5 py-2 lg:px-3 lg:py-1 rounded-full bg-background border border-border shadow-sm text-foreground tracking-[0.1em] uppercase text-xs lg:text-xs font-bold",
   pillExperience:
-    "px-5 py-2 lg:px-3 lg:py-1 rounded-full bg-background border border-border shadow-sm text-foreground tracking-[0.1em] uppercase text-xs lg:text-[10px] font-bold flex items-center gap-2",
+    "px-5 py-2 lg:px-3 lg:py-1 rounded-full bg-background border border-border shadow-sm text-foreground tracking-[0.1em] uppercase text-xs lg:text-xs font-bold flex items-center gap-2",
   pulseDot: "w-1.5 h-1.5 rounded-full bg-forest animate-pulse",
   jobTitle:
     "text-3xl md:text-4xl lg:text-[1.75rem] xl:text-3xl font-black mb-6 text-foreground group-hover:text-forest transition-colors duration-300 tracking-tight leading-[1.05] lg:mb-2 lg-short:text-[1.4rem] lg-short:mb-1.5",
@@ -104,7 +104,7 @@ const STYLES = {
     "mt-auto pt-6 border-t border-border/50 flex flex-wrap gap-2 lg:gap-1.5 items-center lg:pt-3 lg-short:pt-2.5",
   skillIcon: "text-muted-foreground mr-1 w-4 h-4",
   skillPill:
-    "px-3 py-1 lg:px-2 lg:py-0.5 lg:text-[11px] rounded-md bg-primary/5 text-muted-foreground border border-primary/10 text-xs font-semibold tracking-wide",
+    "px-3 py-1 lg:px-2 lg:py-0.5 lg:text-xs rounded-md bg-primary/5 text-muted-foreground border border-primary/10 text-xs font-semibold tracking-wide",
   cardHeader:
     "mb-8 flex items-start justify-between gap-4 lg:mb-4 lg-short:mb-2.5",
   actionBlock: "relative z-10 flex shrink-0 items-center gap-3",

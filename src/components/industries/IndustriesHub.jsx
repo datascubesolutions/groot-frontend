@@ -183,7 +183,7 @@ function Selector() {
                         <div className="text-xl font-bold leading-none tracking-tight text-slate-900">
                           {ind.stat.value}
                         </div>
-                        <div className="mt-1 text-[11px] text-slate-500">
+                        <div className="mt-1 text-xs text-slate-500">
                           {ind.stat.label}
                         </div>
                       </div>

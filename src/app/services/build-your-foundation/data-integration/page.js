@@ -64,21 +64,21 @@ export default function DataIntegration() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
-            className="border-[3px] border-foreground bg-card shadow-[20px_20px_0px_0px_hsl(var(--emerald-600)/0.2)]"
+            className="rounded-2xl border border-border bg-card shadow-[0_18px_40px_-24px_rgba(15,23,42,0.28)]"
           >
             {/* Top Header Row */}
-            <div className="border-b-[3px] border-foreground grid grid-cols-1 md:grid-cols-3 bg-muted/30">
-              <div className="p-4 md:p-6 lg-short:py-3 border-b-[3px] md:border-b-0 md:border-r-[3px] border-foreground flex items-center bg-card relative overflow-hidden">
-                <span className="text-xs font-black uppercase tracking-[0.3em] text-emerald-700 relative z-10">
+            <div className="border-b border-border grid grid-cols-1 md:grid-cols-3 bg-muted/30">
+              <div className="p-4 md:p-6 lg-short:py-3 border-b md:border-b-0 md:border-r border-border flex items-center bg-card relative overflow-hidden">
+                <span className="text-xs font-bold uppercase tracking-[0.3em] text-emerald-700 relative z-10">
                   Sub-Service 2.3
                 </span>
               </div>
               <div className="p-4 md:p-6 lg-short:py-3 md:col-span-2 flex items-center justify-between">
-                <span className="text-xs font-black uppercase tracking-[0.3em]">
+                <span className="text-xs font-bold uppercase tracking-[0.3em]">
                   8-week engagement
                 </span>
                 <div className="flex items-center gap-2">
-                  <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest hidden sm:inline-block">
+                  <span className="text-xs font-bold text-muted-foreground uppercase tracking-widest hidden sm:inline-block">
                     ERP · CRM · Field service · REST APIs
                   </span>
                 </div>
@@ -86,14 +86,14 @@ export default function DataIntegration() {
             </div>
 
             {/* Main Hero Row */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 divide-y-[3px] lg:divide-y-0 lg:divide-x-[3px] divide-foreground">
+            <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-border">
               {/* Main Title Block */}
               <div className="lg:col-span-8 p-8 sm:p-12 lg:p-12 lg-short:p-8 relative overflow-hidden bg-background">
                 <motion.h1
                   variants={staggerContainer}
                   initial="hidden"
                   animate="visible"
-                  className="text-[2rem] sm:text-[3.5rem] md:text-[5rem] lg:text-[clamp(3.5rem,4.4vw,5rem)] font-black uppercase leading-[0.9] tracking-tighter text-foreground mb-8 lg:mb-6 relative z-10 lg-short:text-[3.6rem] lg-short:mb-5"
+                  className="text-[2rem] sm:text-[3.5rem] md:text-[5rem] lg:text-[clamp(3rem,min(4.4vw,calc(var(--fit-vh)*0.08)),5rem)] font-bold leading-[1.1] tracking-tight text-foreground mb-8 lg:mb-6 relative z-10 lg-short:mb-5"
                 >
                   <motion.span
                     variants={fadeIn}
@@ -110,7 +110,7 @@ export default function DataIntegration() {
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ duration: 0.6, delay: 0.4 }}
-                  className="max-w-2xl text-lg sm:text-xl font-bold leading-snug text-foreground mb-12 lg:mb-8 lg-short:mb-6 border-l-[4px] border-emerald-600 pl-6 relative z-10 py-1"
+                  className="max-w-2xl text-lg sm:text-xl font-bold leading-snug text-foreground mb-12 lg:mb-8 lg-short:mb-6 border-l border-emerald-600 pl-6 relative z-10 py-1"
                 >
                   Connect your source systems to Microsoft Fabric. ERP, CRM,
                   field service software, REST APIs — we build the Data Factory
@@ -121,9 +121,9 @@ export default function DataIntegration() {
                   <Button
                     variant="hero"
                     size="lg"
-                    className="group relative h-auto min-h-14 py-3 whitespace-normal sm:h-16 sm:py-0 rounded-none border-[3px] border-foreground bg-foreground px-8 text-background shadow-[8px_8px_0px_0px_hsl(var(--emerald-600))] transition-[transform,box-shadow] duration-300 hover:translate-x-[4px] hover:translate-y-[4px] hover:shadow-none"
+                    className="group relative h-auto min-h-14 py-3 whitespace-normal sm:h-16 sm:py-0 rounded-full border-none bg-forest px-8 text-white shadow-md hover:bg-forest/90 transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-lg"
                   >
-                    <span className="text-left text-xs sm:text-sm font-black uppercase tracking-[0.1em] sm:tracking-[0.15em]">
+                    <span className="text-left text-sm font-semibold sm:text-base">
                       Schedule an Integration Conversation
                     </span>
                     <ChevronRight className="ml-3 h-5 w-5 transition-transform group-hover:translate-x-2" />
@@ -132,7 +132,7 @@ export default function DataIntegration() {
               </div>
 
               {/* Visual: example pipeline monitor (built in code) */}
-              <div className="lg:col-span-4 flex flex-col divide-y-[3px] divide-foreground h-full">
+              <div className="lg:col-span-4 flex flex-col divide-y divide-border h-full">
                 <div className="lg:flex-1">
                   <PipelineMonitor />
                 </div>
