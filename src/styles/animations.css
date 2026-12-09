@@ -277,3 +277,26 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Page-to-page navigation (src/app/template.js). Opacity starts above zero so
+   content stays visible to the browser's paint metrics. */
+@keyframes pageEnter {
+  from {
+    opacity: 0.35;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.page-enter {
+  animation: pageEnter 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-enter {
+    animation: none;
+  }
+}

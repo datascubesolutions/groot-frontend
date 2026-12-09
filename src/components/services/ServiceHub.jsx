@@ -24,8 +24,10 @@ const fadeIn = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } },
 };
 
-const SECTION =
+/** Hero fills the first screen; body sections share one vertical rhythm. */
+const HERO =
   "relative flex flex-col justify-center py-14 lg:min-h-[calc(var(--fit-vh)-80px)] lg:py-10 lg-short:py-6";
+const SECTION = "relative flex flex-col justify-center py-16 md:py-20 lg:py-24";
 const CONTAINER =
   "container relative z-10 mx-auto w-full max-w-[1320px] px-5 sm:px-8";
 const EYEBROW =
@@ -262,7 +264,7 @@ function Hero({ hub }) {
   const Visual = VISUALS[hub.hero.visual];
   return (
     <section
-      className={`${SECTION} pt-6 lg:justify-start lg:pb-6 lg:pt-5 lg-short:pb-3 lg-short:pt-3`}
+      className={`${HERO} pt-6 lg:justify-start lg:pb-6 lg:pt-5 lg-short:pb-3 lg-short:pt-3`}
     >
       <div className={`${CONTAINER} lg:flex lg:flex-1 lg:flex-col`}>
         <nav aria-label="Breadcrumb" className="mb-6 lg-short:mb-3">

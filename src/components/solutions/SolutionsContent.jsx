@@ -34,8 +34,10 @@ const MUTED = "text-[#55595F]"; // ≈6.3:1 on paper
 const RULE = "border-[#D6CFBF]";
 const ACCENT = "text-[#B4400E]"; // terracotta, ≈5:1 on paper
 
-const SECTION =
+/** Hero fills the first screen; body sections share one vertical rhythm. */
+const HERO =
   "relative flex flex-col justify-center py-16 lg:min-h-[calc(var(--fit-vh)-80px)] lg:py-12 lg-short:py-7";
+const SECTION = "relative flex flex-col justify-center py-16 md:py-20 lg:py-24";
 const CONTAINER = "relative z-10 mx-auto w-full max-w-[1320px] px-5 sm:px-8";
 const KICKER = `mb-4 flex items-center gap-3 text-[12px] font-semibold uppercase tracking-[0.22em] ${ACCENT} lg-short:mb-3`;
 const DISPLAY = `font-semibold tracking-[-0.02em] ${INK}`;
@@ -66,7 +68,7 @@ function Kicker({ n, children }) {
 function Hero({ onPick }) {
   return (
     <section
-      className={`${SECTION} ${PAPER} pt-6 lg:justify-start lg:pt-5 lg-short:pt-3`}
+      className={`${HERO} ${PAPER} pt-6 lg:justify-start lg:pt-5 lg-short:pt-3`}
     >
       <div className={`${CONTAINER} lg:flex lg:flex-1 lg:flex-col`}>
         <nav aria-label="Breadcrumb" className="mb-6 lg-short:mb-3">

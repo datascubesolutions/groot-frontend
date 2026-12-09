@@ -239,7 +239,6 @@ export function ContactForm() {
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
       newErrors.email = "Invalid email format";
     }
-    if (!formData.phone.trim()) newErrors.phone = "Phone number is required";
     if (!formData.message.trim()) newErrors.message = "Message is required";
 
     setErrors(newErrors);
@@ -272,7 +271,9 @@ export function ContactForm() {
           phone: formData.phone,
           company: formData.company,
           subject: formData.serviceInterest,
-          message: `Job Title: ${formData.jobTitle}\n\n${formData.message}`,
+          message: formData.jobTitle.trim()
+            ? `Job Title: ${formData.jobTitle}\n\n${formData.message}`
+            : formData.message,
           source: "website",
         },
       };
@@ -357,7 +358,7 @@ export function ContactForm() {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3 lg:gap-4 lg-short:gap-3">
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:gap-4 lg-short:gap-3">
         <InputGroup
           label="Full Name"
           name="name"
@@ -379,47 +380,6 @@ export function ContactForm() {
           error={errors.email}
           required
         />
-
-        <InputGroup
-          label="Phone Number"
-          name="phone"
-          autoComplete="tel"
-          type="tel"
-          placeholder="+1 (555) 000-0000"
-          value={formData.phone}
-          onChange={handleChange}
-          error={errors.phone}
-          required
-        />
-        <InputGroup
-          label="Company Name"
-          name="company"
-          autoComplete="organization"
-          placeholder="Your Company Ltd."
-          value={formData.company}
-          onChange={handleChange}
-        />
-        <InputGroup
-          label="Job Title"
-          name="jobTitle"
-          autoComplete="organization-title"
-          placeholder="e.g. CTO, Product Manager"
-          value={formData.jobTitle}
-          onChange={handleChange}
-        />
-        <SelectGroup
-          label="Service of Interest"
-          name="serviceInterest"
-          value={formData.serviceInterest}
-          onChange={handleChange}
-          options={[
-            "Strategy & Advisory",
-            "Data Engineering",
-            "AI & Machine Learning",
-            "Cloud Infrastructure",
-            "Other",
-          ]}
-        />
       </div>
 
       <TextAreaGroup
@@ -431,6 +391,56 @@ export function ContactForm() {
         error={errors.message}
         required
       />
+
+      <details className="group rounded-xl border border-border bg-muted/30 px-4 py-3 open:pb-5">
+        <summary className="flex cursor-pointer list-none items-center justify-between text-sm font-semibold text-foreground [&::-webkit-details-marker]:hidden">
+          Add details (optional)
+          <span className="text-xs font-normal text-muted-foreground group-open:hidden">
+            Phone, company, role, service
+          </span>
+        </summary>
+        <div className="mt-4 grid grid-cols-1 gap-5 md:grid-cols-2 lg:gap-4">
+          <InputGroup
+            label="Phone Number"
+            name="phone"
+            autoComplete="tel"
+            type="tel"
+            placeholder="+1 (555) 000-0000"
+            value={formData.phone}
+            onChange={handleChange}
+            error={errors.phone}
+          />
+          <InputGroup
+            label="Company Name"
+            name="company"
+            autoComplete="organization"
+            placeholder="Your Company Ltd."
+            value={formData.company}
+            onChange={handleChange}
+          />
+          <InputGroup
+            label="Job Title"
+            name="jobTitle"
+            autoComplete="organization-title"
+            placeholder="e.g. CTO, Product Manager"
+            value={formData.jobTitle}
+            onChange={handleChange}
+          />
+          <SelectGroup
+            label="Service of Interest"
+            name="serviceInterest"
+            value={formData.serviceInterest}
+            onChange={handleChange}
+            options={[
+              "Strategy & Advisory",
+              "Data Engineering",
+              "AI & Machine Learning",
+              "Cloud Infrastructure",
+              "Other",
+            ]}
+          />
+        </div>
+      </details>
 
       <div className="flex justify-end pt-2 lg:pt-0">
         <Button

@@ -24,7 +24,7 @@ export default function StackEvaluationPageClient() {
       <HeroSection />
 
       {/* NEW PROBLEM SECTION REPLACEMENT */}
-      <section className="relative z-30 flex flex-col justify-center bg-muted/20 py-10 lg:py-0 lg:min-h-[calc(var(--fit-vh)-80px)] border-t border-border overflow-hidden">
+      <section className="py-16 md:py-20 lg:py-24 relative z-30 flex flex-col justify-center bg-muted/20 border-t border-border overflow-hidden">
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808008_1px,transparent_1px),linear-gradient(to_bottom,#80808008_1px,transparent_1px)] bg-[size:24px_24px]"></div>
 
         <div className="container relative z-10 mx-auto max-w-[1536px] px-4 xl:px-8 2xl:px-12 py-10 lg:py-8 xl:py-10">
@@ -136,7 +136,7 @@ export default function StackEvaluationPageClient() {
       </section>
 
       {/* Comparison Matrix / Platform Grid */}
-      <section className="relative flex flex-col border-t border-b border-border bg-muted/20 py-10 lg:py-10 lg:min-h-[calc(var(--fit-vh)-80px)]">
+      <section className="py-16 md:py-20 lg:py-24 relative flex flex-col border-t border-b border-border bg-muted/20">
         {/* Subtle grid pattern background */}
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:40px_40px]" />
 
@@ -342,7 +342,7 @@ export default function StackEvaluationPageClient() {
       </section>
 
       {/* Methodology Section - Twisted Horizontal Flow */}
-      <section className="relative flex flex-col overflow-hidden border-t border-b border-border bg-background py-12 lg:py-12 lg:min-h-[calc(var(--fit-vh)-80px)]">
+      <section className="py-16 md:py-20 lg:py-24 relative flex flex-col overflow-hidden border-t border-b border-border bg-background">
         <div className="container relative z-10 mx-auto max-w-7xl px-6 lg:my-auto flex flex-col">
           <div className="mb-10 flex flex-col justify-between gap-6 border-b border-border pb-8 md:flex-row md:items-center md:gap-10">
             <h3 className="mb-0 text-[clamp(2rem,6vw,4.5rem)] font-bold leading-[1.1] tracking-tight text-cyan-600">

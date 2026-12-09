@@ -43,6 +43,7 @@ function Selector() {
 
   return (
     <Screen
+      hero
       tone="white"
       className="pt-6 lg:justify-start lg:pt-5 lg-short:pt-3"
     >

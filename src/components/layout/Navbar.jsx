@@ -184,7 +184,7 @@ export function Navbar() {
           {/* CTA Button */}
           <div className="hidden items-center gap-4 lg:flex">
             <Button asChild variant="hero" size="default">
-              <Link href="/contact">Let&apos;s Connect</Link>
+              <Link href="/contact">Book a Call</Link>
             </Button>
           </div>
 
@@ -314,7 +314,7 @@ export function Navbar() {
                   href="/contact"
                   onClick={() => setIsMobileMenuOpen(false)}
                 >
-                  Let&apos;s Connect
+                  Book a Call
                 </Link>
               </Button>
             </div>

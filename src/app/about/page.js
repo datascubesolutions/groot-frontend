@@ -196,7 +196,7 @@ export default function AboutPage() {
       </section>
 
       {/* 2. The Architectural Ledger (Origin Story) */}
-      <section className="relative border-b border-border/50 bg-background py-32 lg:py-48">
+      <section className="relative border-b border-border/50 bg-background py-16 md:py-20 lg:py-24">
         <div className="absolute right-10 top-0 h-full w-[1px] bg-border/50"></div>
         <div className="absolute right-20 top-0 hidden h-full w-[1px] bg-border/50 md:block"></div>
 
@@ -245,7 +245,7 @@ export default function AboutPage() {
                 </span>
               </p>
 
-              <div className="my-16 h-[2px] w-16 bg-border"></div>
+              <div className="my-10 h-[2px] w-16 bg-border"></div>
 
               <p className="mb-10 text-xl font-bold leading-relaxed text-foreground/80 md:text-2xl lg:text-3xl">
                 We start by building the PE firm&apos;s data foundation in
@@ -279,7 +279,7 @@ export default function AboutPage() {
       </section>
 
       {/* 3. The Expansion Bellows (Core Capabilities) */}
-      <section className="bg-background pb-40 pt-32">
+      <section className="bg-background py-16 md:py-20 lg:py-24">
         <div className="container mx-auto max-w-[1400px] px-6">
           <div className="mb-14 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
             <div>
@@ -369,7 +369,7 @@ export default function AboutPage() {
       </section>
 
       {/* 4. The Swiss Index (The Experts) */}
-      <section className="border-y border-border/80 bg-muted/20 py-32">
+      <section className="border-y border-border/80 bg-muted/20 py-16 md:py-20 lg:py-24">
         <div className="container mx-auto max-w-[1400px] px-6">
           <div className="grid grid-cols-1 gap-16 lg:grid-cols-12">
             <div className="lg:col-span-5">
@@ -435,7 +435,7 @@ export default function AboutPage() {
       </section>
 
       {/* 5. Let's Talk */}
-      <section className="bg-background px-6 py-24 lg:py-32">
+      <section className="bg-background px-6 py-20 lg:py-28">
         <div className="container mx-auto max-w-[1400px]">
           <div className="rounded-2xl relative overflow-clip border border-border bg-forest text-forest-foreground shadow-[0_18px_40px_-24px_rgba(15,23,42,0.28)]">
             {/* Texture: fine grid + concentric rings (a nod to the old lens) */}

@@ -31,6 +31,8 @@
 
   html {
     scroll-behavior: smooth;
+    /* Anchor jumps land below the fixed navbar. */
+    scroll-padding-top: 6rem;
   }
 
   body {

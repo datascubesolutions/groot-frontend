@@ -9,10 +9,13 @@ export function TechStackVisualizer() {
   const [activeTab, setActiveTab] = useState(TECH_STACK[0].id);
 
   return (
-    <section id="technologies" className="relative bg-background py-24">
+    <section
+      id="technologies"
+      className="relative bg-background py-16 md:py-20 lg:py-24"
+    >
       <div className="container mx-auto px-6">
         {/* Tabs Navigation */}
-        <div className="mx-auto mb-16 flex max-w-5xl flex-wrap justify-center gap-3">
+        <div className="mx-auto mb-10 flex max-w-5xl flex-wrap justify-center gap-3">
           {TECH_STACK.map((category) => {
             const Icon = category.icon;
             const isActive = activeTab === category.id;
@@ -112,7 +115,7 @@ export function TechStackVisualizer() {
         </div>
 
         {/* Technology Selection Footer */}
-        <div className="mx-auto mt-16 max-w-4xl border-t border-border pt-12 text-center">
+        <div className="mx-auto mt-12 max-w-4xl border-t border-border pt-10 text-center">
           <h3 className="mb-8 text-2xl font-bold">Technology Selection</h3>
           <div className="mb-8 flex flex-wrap justify-center gap-x-8 gap-y-4">
             {[

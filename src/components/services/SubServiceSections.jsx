@@ -22,8 +22,7 @@ import { ArrowRight, Check, ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { useId, useState } from "react";
 
-const SECTION =
-  "relative flex flex-col justify-center py-16 lg:min-h-[calc(var(--fit-vh)-80px)] lg:py-12 lg-short:py-7";
+const SECTION = "relative flex flex-col justify-center py-16 md:py-20 lg:py-24";
 const CONTAINER = "container relative z-10 mx-auto w-full max-w-[1400px] px-6";
 const H2 =
   "text-[2.25rem] font-bold leading-[1.1] tracking-tight md:text-[3rem] lg:text-[clamp(2.5rem,3.4vw,3.25rem)] lg-short:text-[2.4rem]";

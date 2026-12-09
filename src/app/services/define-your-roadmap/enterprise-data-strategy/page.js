@@ -33,7 +33,7 @@ export default function EnterpriseDataStrategy() {
       <HeroSection />
 
       {/* NEW PROBLEM SECTION REPLACEMENT */}
-      <section className="relative z-30 flex flex-col bg-muted/20 py-10 lg:py-12 lg:min-h-[calc(var(--fit-vh)-80px)] border-t border-border overflow-hidden">
+      <section className="py-16 md:py-20 lg:py-24 relative z-30 flex flex-col bg-muted/20 border-t border-border overflow-hidden">
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808008_1px,transparent_1px),linear-gradient(to_bottom,#80808008_1px,transparent_1px)] bg-[size:24px_24px]"></div>
 
         <div className="container relative z-10 mx-auto max-w-[1536px] px-4 xl:px-8 2xl:px-12 pt-8 pb-4 flex flex-1 flex-col justify-center">
@@ -258,7 +258,7 @@ export default function EnterpriseDataStrategy() {
       </section>
 
       {/* Deliverables Section - Balanced Compact Grid */}
-      <section className="relative flex flex-col border-t border-b border-border bg-muted/20 py-10 lg:py-12 lg:min-h-[calc(var(--fit-vh)-80px)] overflow-hidden">
+      <section className="py-16 md:py-20 lg:py-24 relative flex flex-col border-t border-b border-border bg-muted/20 overflow-hidden">
         {/* Subtle grid pattern background */}
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:40px_40px]" />
 
@@ -467,7 +467,7 @@ export default function EnterpriseDataStrategy() {
       </section>
 
       {/* Methodology Section - Twisted Horizontal Flow */}
-      <section className="relative flex flex-col overflow-hidden border-t border-b border-border bg-background py-10 lg:py-12 lg:min-h-[calc(var(--fit-vh)-80px)]">
+      <section className="py-16 md:py-20 lg:py-24 relative flex flex-col overflow-hidden border-t border-b border-border bg-background">
         <div className="container relative z-10 mx-auto max-w-7xl px-4 xl:px-8 pt-8 pb-4 flex flex-1 flex-col justify-center">
           <div className="mb-6 flex flex-col justify-between gap-4 border-b border-border pb-4 md:flex-row md:items-center shrink-0">
             <h3 className="mb-0 text-[clamp(1.5rem,4vw,3.5rem)] font-bold leading-[1.1] tracking-tight text-emerald-600">
@@ -519,7 +519,7 @@ export default function EnterpriseDataStrategy() {
       <CaseStudySection />
 
       {/* FAQ Section - High Impact Neo-Brutalist */}
-      <section className="relative flex flex-col justify-center overflow-hidden border-t border-b border-border bg-muted/20 py-10 lg:py-12 lg:min-h-[calc(var(--fit-vh)-80px)]">
+      <section className="py-16 md:py-20 lg:py-24 relative flex flex-col justify-center overflow-hidden border-t border-b border-border bg-muted/20">
         {/* Subtle grid pattern background */}
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808008_1px,transparent_1px),linear-gradient(to_bottom,#80808008_1px,transparent_1px)] bg-[size:40px_40px]" />
 

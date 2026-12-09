@@ -108,13 +108,15 @@ const TONES = {
 };
 
 /**
- * Full-viewport section (desktop); stacks naturally on mobile.
+ * Page section. `hero` fills the first screen on desktop; body sections use
+ * one consistent vertical rhythm instead of stretching to the viewport.
  * tone: "white" | "soft" | "tint" (tint = soft wash of the accent colour).
  */
 export function Screen({
   tone = "white",
   accent,
   id,
+  hero = false,
   className = "",
   children,
 }) {
@@ -128,7 +130,7 @@ export function Screen({
             }
           : undefined
       }
-      className={`relative flex scroll-mt-20 flex-col justify-center overflow-hidden py-16 text-slate-900 lg:min-h-[calc(var(--fit-vh)-80px)] lg:py-12 lg-short:py-7 ${TONES[tone] ?? ""} ${className}`}
+      className={`relative flex scroll-mt-20 flex-col justify-center overflow-hidden text-slate-900 ${hero ? "py-16 lg:min-h-[calc(var(--fit-vh)-80px)] lg:py-12 lg-short:py-7" : "py-16 md:py-20 lg:py-24"} ${TONES[tone] ?? ""} ${className}`}
     >
       {children}
     </section>
@@ -183,6 +185,7 @@ function IndustryHero({ industry, index }) {
   const { accent: a, accentDark: d } = industry;
   return (
     <Screen
+      hero
       tone="white"
       className="pt-6 lg:justify-start lg:pt-5 lg-short:pt-3"
     >

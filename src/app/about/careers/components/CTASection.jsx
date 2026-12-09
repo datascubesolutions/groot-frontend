@@ -20,7 +20,7 @@ const APPLICATION_STEPS = [
 
 const STYLES = {
   section:
-    "py-20 md:py-32 bg-background relative border-t border-border/50 overflow-hidden lg:flex lg:min-h-[calc(var(--fit-vh)-80px)] lg:flex-col lg:justify-center lg:py-12 lg-short:py-8",
+    "py-16 md:py-20 lg:py-24 bg-background relative border-t border-border/50 overflow-hidden lg:flex lg:flex-col lg:justify-center",
   glowRight:
     "absolute top-0 right-0 w-[1000px] h-[1000px] bg-primary/5 rounded-full blur-[100px] pointer-events-none -translate-y-1/2 translate-x-1/3",
   glowLeft:

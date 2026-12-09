@@ -20,7 +20,6 @@ import {
   CheckCircle2,
   Download,
   Loader2,
-  Lock,
   Mail,
   TrendingUp,
 } from "lucide-react";
@@ -281,11 +280,11 @@ const ScoreGauge = ({ score }) => {
 
 export function QuizFlow({ onComplete, layout = "modal", onStepChange }) {
   const IntroHeading = layout === "page" ? "h1" : "h2";
-  const [step, setStep] = useState("intro"); // intro, questions, email, results
+  const [step, setStep] = useState("intro"); // intro, questions, results
   const [currentQIndex, setCurrentQIndex] = useState(0);
   const [answers, setAnswers] = useState({});
   const [email, setEmail] = useState("");
-  const [sendPdf, setSendPdf] = useState(true);
+  const [reportStatus, setReportStatus] = useState("idle"); // idle, sent, error
   const [score, setScore] = useState(0);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showNextStep, setShowNextStep] = useState(false);
@@ -314,11 +313,16 @@ export function QuizFlow({ onComplete, layout = "modal", onStepChange }) {
     }
   };
 
-  /** Go to the question after `fromIndex`, or to the email step after the last. */
+  /** Go to the question after `fromIndex`, or straight to the score after the last. */
   const advanceFrom = (fromIndex) => {
     const next = fromIndex + 1;
     if (next >= QUIZ_DATA.length) {
-      setStep("email");
+      // Read the latest answers: the final one was set in the same tick.
+      setAnswers((latest) => {
+        setScore(calculateScore(latest));
+        return latest;
+      });
+      setStep("results");
     } else {
       setCurrentQIndex(next);
     }
@@ -365,17 +369,46 @@ export function QuizFlow({ onComplete, layout = "modal", onStepChange }) {
     return Math.round(totalScore);
   };
 
-  const handleEmailSubmit = async (e) => {
+  /**
+   * Optional, after the score is shown: record the visitor's email and result
+   * as a lead (same endpoint as the contact form) so the team can follow up
+   * with the full report.
+   */
+  const handleReportRequest = async (e) => {
     e.preventDefault();
+    if (isSubmitting) return;
     setIsSubmitting(true);
-
-    // Simulate API call
-    await new Promise((resolve) => setTimeout(resolve, 1500));
-
-    const finalScore = calculateScore(answers);
-    setScore(finalScore);
-    setStep("results");
-    setIsSubmitting(false);
+    const rec = getRecommendation(score);
+    const answerLines = QUIZ_DATA.map((q) => {
+      const option = q.options.find((o) => o.id === answers[q.id]);
+      return `- ${q.question}: ${option?.label ?? "-"}`;
+    }).join("\n");
+    try {
+      const response = await fetch(
+        "https://us-central1-datascube-2b74e.cloudfunctions.net/contact_create",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            data: {
+              name: email.split("@")[0],
+              email,
+              phone: "",
+              company: "",
+              subject: "Data Readiness Assessment",
+              message: `Requested the full Data Readiness report.\nScore: ${score}/100 (${rec.stage})\nRecommended: ${rec.bucket}\n\n${answerLines}`,
+              source: "assessment",
+            },
+          }),
+        }
+      );
+      if (!response.ok) throw new Error("Request failed");
+      setReportStatus("sent");
+    } catch {
+      setReportStatus("error");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const renderIntro = () => (
@@ -531,7 +564,7 @@ export function QuizFlow({ onComplete, layout = "modal", onStepChange }) {
                 htmlFor={option.id}
                 className={cn(
                   "group relative flex cursor-pointer items-center justify-between overflow-hidden rounded-2xl border p-3 shadow-[0_18px_40px_-24px_rgba(15,23,42,0.28)] transition-all duration-300 sm:p-5 sm:shadow-[0_18px_40px_-24px_rgba(15,23,42,0.28)] md:p-6",
-                  "peer-data-[state=checked]:-translate-y-1 peer-data-[state=checked]:border-forest peer-data-[state=checked]:bg-forest/5 peer-data-[state=checked]:shadow-[4px_4px_0_0_hsl(var(--forest))] sm:peer-data-[state=checked]:shadow-[8px_8px_0_0_hsl(var(--forest))]",
+                  "peer-data-[state=checked]:-translate-y-1 peer-data-[state=checked]:border-forest peer-data-[state=checked]:bg-forest/5 peer-data-[state=checked]:shadow-[0_18px_40px_-20px_hsl(var(--forest)/0.45)]",
                   "hover:-translate-y-1 hover:border-border hover:bg-muted/50 hover:shadow-[0_24px_50px_-24px_rgba(15,23,42,0.35)] sm:hover:shadow-[0_24px_50px_-24px_rgba(15,23,42,0.35)]",
                   "border-border bg-card"
                 )}
@@ -627,200 +660,6 @@ export function QuizFlow({ onComplete, layout = "modal", onStepChange }) {
     </div>
   );
 
-  const handleBackFromEmail = () => {
-    cancelPendingAdvance();
-    setShowNextStep(true);
-    setCurrentQIndex(QUIZ_DATA.length - 1);
-    setStep("questions");
-  };
-
-  const renderEmailCapture = () => (
-    <div className="py-1">
-      {/* Top bar: back + progress */}
-      <div className="mb-5 flex items-center justify-between gap-3">
-        <button
-          type="button"
-          onClick={handleBackFromEmail}
-          className="inline-flex items-center gap-1.5 text-sm font-semibold text-muted-foreground transition-colors hover:text-foreground"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          Back
-        </button>
-        <div className="flex items-center gap-2.5">
-          <span className="text-xs font-bold uppercase tracking-widest text-forest">
-            {QUIZ_DATA.length}/{QUIZ_DATA.length} done
-          </span>
-          <div className="flex gap-1" aria-hidden>
-            {QUIZ_DATA.map((q, i) => (
-              <motion.span
-                key={q.id}
-                initial={{ scaleY: 0 }}
-                animate={{ scaleY: 1 }}
-                transition={{ delay: 0.04 * i }}
-                className="h-2 w-3 border-[1.5px] border-border bg-forest sm:w-4"
-              />
-            ))}
-          </div>
-        </div>
-      </div>
-
-      <motion.div
-        initial={{ opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="mb-5"
-      >
-        <h2 className="text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
-          Almost there!
-        </h2>
-        <p className="mt-1.5 text-[15px] leading-relaxed text-muted-foreground">
-          Your score is ready. Tell us where to send it, with a roadmap built on
-          your answers.
-        </p>
-      </motion.div>
-
-      <div className="grid gap-5 sm:grid-cols-[0.9fr_1.1fr] sm:items-stretch">
-        {/* Locked score teaser */}
-        <motion.div
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.08 }}
-          className="rounded-2xl flex flex-col border border-border bg-card p-4 shadow-[0_18px_40px_-24px_rgba(15,23,42,0.28)]"
-        >
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-[0.18em] text-muted-foreground">
-              Readiness score
-            </span>
-            <span className="inline-flex items-center gap-1 border border-border bg-muted px-1.5 py-0.5 text-xs font-bold uppercase text-foreground">
-              <Lock className="h-3 w-3" /> Locked
-            </span>
-          </div>
-          <div className="mt-2 flex items-baseline gap-1">
-            <span
-              aria-hidden
-              className="select-none text-4xl font-bold tabular-nums leading-none text-foreground blur-[6px]"
-            >
-              72
-            </span>
-            <span className="text-base font-semibold text-muted-foreground">
-              /100
-            </span>
-          </div>
-          <div className="mt-3 h-2.5 w-full border border-border bg-muted">
-            <div className="h-full w-2/3 bg-forest/60 blur-[2px]" />
-          </div>
-          <ul className="mt-4 hidden space-y-2 sm:block">
-            {[
-              "Your maturity stage",
-              "The 3 gaps holding you back",
-              "Where to start first",
-            ].map((t) => (
-              <li
-                key={t}
-                className="flex items-start gap-2 text-[13px] font-medium leading-snug text-foreground/85"
-              >
-                <TrendingUp className="mt-0.5 h-3.5 w-3.5 shrink-0 text-forest" />
-                {t}
-              </li>
-            ))}
-          </ul>
-        </motion.div>
-
-        {/* Form */}
-        <motion.form
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.16 }}
-          onSubmit={handleEmailSubmit}
-          className="flex flex-col gap-3.5"
-        >
-          <div>
-            <Label
-              htmlFor="quiz-email"
-              className="mb-1.5 block text-sm font-bold text-foreground"
-            >
-              Work email
-            </Label>
-            <div className="group relative">
-              <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-muted-foreground transition-colors group-focus-within:text-forest" />
-              <Input
-                id="quiz-email"
-                type="email"
-                autoComplete="email"
-                placeholder="name@company.com"
-                required
-                autoFocus
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="h-12 rounded-2xl border border-border bg-card pl-11 text-base text-foreground caret-forest shadow-[0_18px_40px_-24px_rgba(15,23,42,0.28)] transition-all placeholder:text-muted-foreground/80 focus-visible:border-forest focus-visible:shadow-[0_18px_40px_-24px_rgba(15,23,42,0.28)] focus-visible:ring-0"
-              />
-            </div>
-          </div>
-
-          <label
-            htmlFor="sendPdf"
-            className={cn(
-              "flex cursor-pointer select-none items-center gap-3 border px-3 py-2.5 transition-colors",
-              sendPdf
-                ? "border-forest bg-forest/5"
-                : "border-foreground/30 bg-card hover:border-border"
-            )}
-          >
-            <input
-              type="checkbox"
-              id="sendPdf"
-              checked={sendPdf}
-              onChange={(e) => setSendPdf(e.target.checked)}
-              className="peer sr-only"
-            />
-            <span
-              className={cn(
-                "flex h-5 w-5 shrink-0 items-center justify-center border transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-forest peer-focus-visible:ring-offset-2",
-                sendPdf ? "border-forest bg-forest" : "border-border bg-card"
-              )}
-            >
-              {sendPdf && (
-                <CheckCircle2
-                  className="h-3.5 w-3.5 text-white"
-                  strokeWidth={3}
-                />
-              )}
-            </span>
-            <span className="min-w-0">
-              <span className="block text-sm font-bold leading-tight text-foreground">
-                Also send the AI Roadmap PDF
-              </span>
-              <span className="block text-xs text-muted-foreground">
-                Includes our 2026 data strategy guide
-              </span>
-            </span>
-          </label>
-
-          <Button
-            type="submit"
-            disabled={isSubmitting}
-            className="mt-auto h-12 w-full rounded-2xl border border-border bg-forest text-base font-bold text-white shadow-[0_18px_40px_-24px_rgba(15,23,42,0.28)] transition-all hover:-translate-y-0.5 hover:bg-forest hover:shadow-[0_24px_50px_-24px_rgba(15,23,42,0.35)] active:translate-y-0 active:shadow-[0_18px_40px_-24px_rgba(15,23,42,0.28)] disabled:opacity-80"
-          >
-            {isSubmitting ? (
-              <>
-                <Loader2 className="mr-2 h-5 w-5 animate-spin" />
-                Calculating score…
-              </>
-            ) : (
-              <>
-                Reveal my score
-                <ArrowRight className="ml-2 h-5 w-5" />
-              </>
-            )}
-          </Button>
-
-          <p className="flex items-center justify-center gap-1.5 text-xs text-muted-foreground">
-            <Lock className="h-3 w-3" /> No spam. One email with your results.
-          </p>
-        </motion.form>
-      </div>
-    </div>
-  );
-
   const getRecommendation = (score) => {
     if (score <= 35) {
       return {
@@ -912,7 +751,7 @@ export function QuizFlow({ onComplete, layout = "modal", onStepChange }) {
           >
             <div
               className={cn(
-                "inline-flex items-center gap-2 border border-border px-4 py-1.5 text-sm font-bold tracking-wide",
+                "inline-flex items-center gap-2 rounded-full border border-border px-4 py-1.5 text-sm font-bold tracking-wide",
                 rec.bgColor,
                 rec.color
               )}
@@ -923,10 +762,64 @@ export function QuizFlow({ onComplete, layout = "modal", onStepChange }) {
               {rec.stage}
             </div>
           </motion.div>
-          <p className="mt-4 text-xs text-muted-foreground">
-            Full analysis sent to{" "}
-            <span className="break-all font-bold text-foreground">{email}</span>
-          </p>
+          {reportStatus === "sent" ? (
+            <p className="mt-4 text-sm text-muted-foreground" role="status">
+              Thanks! We&apos;ll email your full report to{" "}
+              <span className="break-all font-semibold text-foreground">
+                {email}
+              </span>
+              .
+            </p>
+          ) : (
+            <form
+              onSubmit={handleReportRequest}
+              className="mt-5 w-full max-w-[300px] text-left"
+            >
+              <Label
+                htmlFor="quiz-email"
+                className="mb-1.5 block text-sm font-semibold text-foreground"
+              >
+                Email me the full report
+              </Label>
+              <div className="flex gap-2">
+                <Input
+                  id="quiz-email"
+                  type="email"
+                  autoComplete="email"
+                  placeholder="name@company.com"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  className="h-11 min-w-0 flex-1 rounded-xl"
+                />
+                <Button
+                  type="submit"
+                  disabled={isSubmitting}
+                  aria-label="Send report"
+                  className="h-11 shrink-0 rounded-xl bg-forest px-4 text-white hover:bg-forest/90"
+                >
+                  {isSubmitting ? (
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                  ) : (
+                    <Mail className="h-4 w-4" />
+                  )}
+                </Button>
+              </div>
+              <p
+                className={cn(
+                  "mt-1.5 text-xs",
+                  reportStatus === "error"
+                    ? "text-destructive"
+                    : "text-muted-foreground"
+                )}
+                role={reportStatus === "error" ? "alert" : undefined}
+              >
+                {reportStatus === "error"
+                  ? "Couldn't send right now. Please try again."
+                  : "Optional. One email with your results, no spam."}
+              </p>
+            </form>
+          )}
         </motion.div>
 
         {/* Details column */}
@@ -1055,7 +948,6 @@ export function QuizFlow({ onComplete, layout = "modal", onStepChange }) {
         >
           {step === "intro" && renderIntro()}
           {step === "questions" && renderQuestion()}
-          {step === "email" && renderEmailCapture()}
           {step === "results" && renderResults()}
         </motion.div>
       </AnimatePresence>

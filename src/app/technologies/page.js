@@ -47,12 +47,10 @@ export default function TechnologiesPage() {
       <ToolsSection />
 
       {/* Interactive Tech Stack Section */}
-      <section className="min-h-screen py-24">
-        <TechStackVisualizer />
-      </section>
+      <TechStackVisualizer />
 
       {/* Philosophy Section */}
-      <section className="border-t border-border bg-muted/20 py-24">
+      <section className="border-t border-border bg-muted/20 py-16 md:py-20 lg:py-24">
         <div className="container mx-auto px-6">
           <div className="mx-auto max-w-4xl text-center">
             <h2 className="mb-8 text-3xl font-bold">

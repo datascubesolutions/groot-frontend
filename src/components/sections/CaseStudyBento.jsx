@@ -66,7 +66,7 @@ export default function CaseStudyBento({
   outcome,
 }) {
   return (
-    <section className="relative flex flex-col justify-center border-t border-b border-border bg-background py-10 lg:py-5 lg-short:py-3 lg:min-h-[calc(var(--fit-vh)-80px)] overflow-hidden">
+    <section className="py-16 md:py-20 lg:py-24 relative flex flex-col justify-center border-t border-b border-border bg-background overflow-hidden">
       {/* Background Grid */}
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808008_1px,transparent_1px),linear-gradient(to_bottom,#80808008_1px,transparent_1px)] bg-[size:40px_40px] pointer-events-none" />
 

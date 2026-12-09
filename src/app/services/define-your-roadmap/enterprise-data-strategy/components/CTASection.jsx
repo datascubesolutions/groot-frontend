@@ -121,7 +121,7 @@ const StrategyMockup = () => {
 
 export default function CTASection() {
   return (
-    <section className="relative flex flex-col justify-center overflow-hidden bg-[#f0f7f4] py-16 lg:py-20 lg:min-h-[calc(var(--fit-vh)-80px)]">
+    <section className="py-16 md:py-20 lg:py-24 relative flex flex-col justify-center overflow-hidden bg-[#f0f7f4]">
       {/* Subtle grid pattern */}
       <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#80808010_1px,transparent_1px),linear-gradient(to_bottom,#80808010_1px,transparent_1px)] bg-[size:40px_40px]" />
 

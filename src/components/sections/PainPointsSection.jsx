@@ -1,7 +1,8 @@
 "use client";
 
 import { domAnimation, LazyMotion, m } from "framer-motion";
-import { Bot, Database, GitMerge } from "lucide-react";
+import { ArrowRight, Bot, Database, GitMerge } from "lucide-react";
+import Link from "next/link";
 import LazyLottie from "@/components/ui/LazyLottie";
 
 const painPoints = [
@@ -10,18 +11,24 @@ const painPoints = [
     category: "M&A",
     icon: GitMerge,
     quote: "We acquired a company. Systems don't talk.",
+    href: "/industries/private-equity-ma",
+    cta: "Post-acquisition integration",
   },
   {
     id: "ops",
     category: "Operations",
     icon: Database,
     quote: "Pipelines break. Reports are late.",
+    href: "/services/build-your-foundation/data-integration",
+    cta: "Reliable data integration",
   },
   {
     id: "ai",
     category: "AI/R&D",
     icon: Bot,
     quote: "Every AI pilot stalls on bad data.",
+    href: "/services/ai-that-ships",
+    cta: "AI that ships",
   },
 ];
 
@@ -100,19 +107,30 @@ export function PainPointsSection({ content }) {
                       key={point.id}
                       variants={itemVariants}
                       transition={{ duration: 0.35, ease: "easeOut" }}
-                      className="group -mx-4 flex items-start gap-4 rounded-xl border border-border/40 bg-muted/30 px-4 py-4 transition-colors hover:bg-card/80 md:-mx-5 md:border-0 md:bg-transparent md:px-5 md:py-5"
                     >
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-muted text-muted-foreground transition-colors group-hover:bg-primary/10 group-hover:text-primary">
-                        <point.icon className="h-5 w-5" strokeWidth={2} />
-                      </span>
-                      <div className="min-w-0 flex-1 pt-0.5">
-                        <span className="mb-1 block text-xs font-semibold uppercase tracking-wider text-forest/90">
-                          {point.category}
+                      <Link
+                        href={point.href}
+                        className="group -mx-4 flex items-start gap-4 rounded-xl border border-border/40 bg-muted/30 px-4 py-4 transition-colors hover:bg-card/80 md:-mx-5 md:border-0 md:bg-transparent md:px-5 md:py-5"
+                      >
+                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-muted text-muted-foreground transition-colors group-hover:bg-primary/10 group-hover:text-primary">
+                          <point.icon className="h-5 w-5" strokeWidth={2} />
                         </span>
-                        <p className="text-lg font-semibold leading-snug text-foreground md:text-xl">
-                          &ldquo;{point.quote}&rdquo;
-                        </p>
-                      </div>
+                        <div className="min-w-0 flex-1 pt-0.5">
+                          <span className="mb-1 block text-xs font-semibold uppercase tracking-wider text-forest/90">
+                            {point.category}
+                          </span>
+                          <p className="text-lg font-semibold leading-snug text-foreground md:text-xl">
+                            &ldquo;{point.quote}&rdquo;
+                          </p>
+                          <span className="mt-1.5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary-text">
+                            {point.cta}
+                            <ArrowRight
+                              className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1"
+                              aria-hidden="true"
+                            />
+                          </span>
+                        </div>
+                      </Link>
                     </m.div>
                   ))}
                 </m.div>
