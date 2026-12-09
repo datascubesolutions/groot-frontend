@@ -36,8 +36,6 @@ const STYLES = {
     "text-5xl font-bold text-cyan-600/20 group-hover:text-cyan-600 transition-colors duration-500",
   panelTitle: "text-2xl font-bold tracking-tight leading-[1.1] mb-6",
   panelDesc: "text-base text-muted-foreground font-bold leading-relaxed",
-  panelNumberBottom:
-    "absolute -bottom-8 -right-8 text-[12rem] font-bold text-foreground/5 dark:text-foreground/10 leading-[0.7] select-none pointer-events-none group-hover:scale-110 transition-all duration-700",
   section: "py-16 lg:py-24 bg-muted/20 relative",
   ambientGrid:
     "absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:40px_40px]",
@@ -45,8 +43,7 @@ const STYLES = {
   headerWrapper:
     "mb-16 flex flex-col md:flex-row md:items-end justify-between gap-8 border-b border-cyan-600 pb-8",
   headerLeft: "max-w-4xl",
-  methodologyBadge:
-    "text-sm font-bold uppercase tracking-[0.4em] text-cyan-700 mb-6 bg-cyan-600/10 inline-block px-4 py-2 border border-cyan-600/30",
+  methodologyBadge: "mb-2 text-sm font-semibold text-cyan-700",
   heading:
     "text-[2.5rem] md:text-[4.5rem] font-bold tracking-tight text-foreground leading-[1.1]",
   paragraph:
@@ -82,9 +79,6 @@ function EvaluationPanel({ step, title, desc }) {
       </div>
       <h4 className={STYLES.panelTitle}>{title}</h4>
       <p className={STYLES.panelDesc}>{desc}</p>
-      <div className={STYLES.panelNumberBottom} aria-hidden="true">
-        {num}
-      </div>
     </m.div>
   );
 }
@@ -97,12 +91,12 @@ export default function MethodologyPanel() {
       <div className={STYLES.container}>
         <div className={STYLES.headerWrapper}>
           <div className={STYLES.headerLeft}>
-            <h2 className={STYLES.methodologyBadge}>[ METHODOLOGY ]</h2>
-            <h3 className={STYLES.heading}>
+            <p className={STYLES.methodologyBadge}>How we test</p>
+            <h2 className={STYLES.heading}>
               Proof over
               <br aria-hidden="true" />
               promises.
-            </h3>
+            </h2>
           </div>
           <p className={STYLES.paragraph}>
             We execute a rapid, sprint-based approach to test your heaviest

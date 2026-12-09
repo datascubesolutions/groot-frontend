@@ -44,24 +44,6 @@ export default function HeroSection() {
               }}
             />
 
-            {/* Background typographic elements to fill space */}
-            <div className="absolute top-10 -left-10 z-0 select-none opacity-[0.04] pointer-events-none overflow-hidden">
-              <span
-                aria-hidden="true"
-                className="text-[10rem] lg:text-[14rem] font-bold leading-[1.1] text-[#1b2b36] whitespace-nowrap"
-              >
-                ALIGN
-              </span>
-            </div>
-            <div className="absolute bottom-10 right-0 z-0 select-none opacity-[0.04] pointer-events-none overflow-hidden">
-              <span
-                aria-hidden="true"
-                className="text-[10rem] lg:text-[14rem] font-bold leading-[1.1] text-[#1b2b36] whitespace-nowrap"
-              >
-                EXECUTE
-              </span>
-            </div>
-
             {/* Inner constraint to align with 1400px container */}
             <div className="w-full max-w-[850px] mx-auto lg:ml-auto lg:mr-0 px-5 sm:px-6 lg:pl-10 xl:pl-16 lg:pr-10 py-8 lg:py-10 lg-short:py-6 relative z-10">
               <motion.div
@@ -180,32 +162,6 @@ export default function HeroSection() {
                       priority
                     />
                   </div>
-
-                  {/* Floating Slogan 1 */}
-                  <motion.div
-                    initial={{ opacity: 0, x: -20, y: 10 }}
-                    animate={{ opacity: 1, x: 0, y: 0 }}
-                    transition={{ duration: 0.8, delay: 0.6 }}
-                    className="rounded-2xl absolute -left-2 sm:-left-6 top-8 sm:top-12 z-20 bg-[#A8D5BA] px-3 py-2 sm:px-4 sm:py-2 border border-border shadow-[0_18px_40px_-24px_rgba(15,23,42,0.28)]"
-                  >
-                    <span className="text-xs sm:text-xs font-bold uppercase tracking-widest text-[#1b2b36] flex items-center gap-2">
-                      <div className="h-1.5 w-1.5 sm:h-2 sm:w-2 bg-[#1b2b36] rounded-full"></div>
-                      Align Execution
-                    </span>
-                  </motion.div>
-
-                  {/* Floating Slogan 2 */}
-                  <motion.div
-                    initial={{ opacity: 0, x: 20, y: -10 }}
-                    animate={{ opacity: 1, x: 0, y: 0 }}
-                    transition={{ duration: 0.8, delay: 0.8 }}
-                    className="rounded-2xl absolute -right-2 sm:-right-6 bottom-8 sm:bottom-12 z-20 bg-white px-3 py-2 sm:px-4 sm:py-2 border border-border shadow-[0_18px_40px_-24px_rgba(15,23,42,0.28)]"
-                  >
-                    <span className="text-xs sm:text-xs font-bold uppercase tracking-widest text-[#1b2b36] flex items-center gap-2">
-                      <div className="h-1.5 w-1.5 sm:h-2 sm:w-2 bg-[#A8D5BA] rounded-full"></div>
-                      Prove ROI
-                    </span>
-                  </motion.div>
                 </div>
               </motion.div>
             </div>

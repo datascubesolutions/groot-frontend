@@ -40,8 +40,6 @@ const STYLES = {
   rightColumn: "md:w-[65%] flex flex-col pt-10 lg:pt-0",
   pCardWrapper1:
     "relative bg-card border border-border p-8 lg:p-12 shadow-xl z-10 w-full md:w-[90%] hover:scale-[1.02] hover:border-cyan-500/30 transition-all duration-500 overflow-hidden group rounded-tl-[3rem] rounded-br-[3rem]",
-  pCardBgText1:
-    "absolute -top-10 -right-4 text-[6rem] sm:text-[10rem] font-bold text-rose-500/5 leading-[0.75] select-none pointer-events-none group-hover:text-rose-500/10 transition-colors duration-500",
   pCardInner: "relative z-10",
   pCardHeaderWrapper1: "flex items-center gap-6 mb-8",
   pCardIconWrapper1:
@@ -52,8 +50,6 @@ const STYLES = {
   pCardDesc1: "text-lg text-foreground font-medium leading-relaxed",
   pCardWrapper2:
     "relative bg-foreground text-background p-8 lg:p-12 shadow-[0_-20px_50px_-15px_rgba(0,0,0,0.5)] z-20 w-full md:w-[95%] self-end mt-6 sm:-mt-6 lg:-mt-12 hover:scale-[1.02] transition-transform duration-500 overflow-hidden group rounded-tr-[3rem] rounded-bl-[3rem]",
-  pCardBgText2:
-    "absolute -bottom-8 -left-6 text-[6rem] sm:text-[10rem] font-bold text-background/10 leading-[0.75] select-none pointer-events-none group-hover:text-background/15 transition-colors duration-500",
   pCardHeaderWrapper2: "flex items-center gap-6 mb-8",
   pCardIconWrapper2:
     "w-14 h-14 bg-amber-500/20 border border-amber-500/40 text-amber-500 flex items-center justify-center rotate-3",
@@ -82,11 +78,11 @@ export default function ProblemSection() {
         <div className={STYLES.layoutWrapper}>
           <div className={STYLES.leftColumn}>
             <div className={STYLES.heroCard}>
-              <h2 className={STYLES.badgeWrapper}>
+              <p className={STYLES.badgeWrapper}>
                 <span className={STYLES.badgeLine} aria-hidden="true"></span>
                 The Problem
-              </h2>
-              <h3 className={STYLES.heading}>The Cost of Vendor Noise.</h3>
+              </p>
+              <h2 className={STYLES.heading}>The Cost of Vendor Noise.</h2>
               <p className={STYLES.paragraphMain}>
                 Microsoft says Fabric does everything. Databricks says they
                 handle all workloads. Snowflake claims they scale infinitely.
@@ -137,9 +133,6 @@ export default function ProblemSection() {
               variants={fadeIn}
               className={STYLES.pCardWrapper1}
             >
-              <div className={STYLES.pCardBgText1} aria-hidden="true">
-                P1
-              </div>
               <div className={STYLES.pCardInner}>
                 <div className={STYLES.pCardHeaderWrapper1}>
                   <div className={STYLES.pCardIconWrapper1} aria-hidden="true">
@@ -166,9 +159,6 @@ export default function ProblemSection() {
               variants={fadeIn}
               className={STYLES.pCardWrapper2}
             >
-              <div className={STYLES.pCardBgText2} aria-hidden="true">
-                P2
-              </div>
               <div className={STYLES.pCardInner}>
                 <div className={STYLES.pCardHeaderWrapper2}>
                   <div className={STYLES.pCardIconWrapper2} aria-hidden="true">

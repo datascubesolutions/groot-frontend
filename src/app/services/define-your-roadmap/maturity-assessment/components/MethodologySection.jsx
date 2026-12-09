@@ -73,13 +73,6 @@ function MethodPanel({ step, week, title, desc, color }) {
           {desc}
         </p>
       </div>
-
-      <div
-        aria-hidden="true"
-        className={`pointer-events-none absolute -bottom-8 -right-8 select-none text-[12rem] font-bold leading-[0.7] text-foreground/5 dark:text-foreground/10 ${accent.num} transition-all duration-700 group-hover/panel:scale-110`}
-      >
-        {num}
-      </div>
     </motion.div>
   );
 }

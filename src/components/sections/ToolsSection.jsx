@@ -82,7 +82,7 @@ export function ToolsSection() {
         {/* Main heading */}
         <h2 className="heading-section">
           <span className="relative inline-block">
-            Favorite Tools
+            Tools we use
             <svg
               className="absolute -bottom-1 left-0 h-3 w-full text-primary md:h-3.5"
               viewBox="0 0 100 10"
@@ -98,12 +98,10 @@ export function ToolsSection() {
               />
             </svg>
           </span>
-          <span className="mx-2 font-normal text-muted-foreground md:mx-2.5">
-            &
-          </span>
-          <span className="font-normal text-muted-foreground">Resource</span>
           <br />
-          <span className="mt-0.5 inline-block">Blog Teasers</span>
+          <span className="font-normal text-muted-foreground">
+            every day
+          </span>
         </h2>
       </div>
 

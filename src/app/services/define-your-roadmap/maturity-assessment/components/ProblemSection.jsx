@@ -11,13 +11,13 @@ export default function ProblemSection() {
           {/* Header Area */}
           <div className="flex flex-col justify-start lg:col-span-5">
             <div className="lg:sticky lg:top-32">
-              <h2 className="mb-6 flex items-center gap-4 text-sm font-bold uppercase tracking-[0.3em] text-forest">
+              <p className="mb-6 flex items-center gap-4 text-sm font-bold uppercase tracking-[0.3em] text-forest">
                 <span className="h-1 w-12 bg-forest"></span>
                 The Reality Check
-              </h2>
-              <h3 className="mb-6 text-3xl font-bold leading-[1.1] tracking-tight text-foreground sm:text-4xl lg:text-[4rem]">
+              </p>
+              <h2 className="mb-6 text-3xl font-bold leading-[1.1] tracking-tight text-foreground sm:text-4xl lg:text-[4rem]">
                 The Cost of <br /> Assuming <br /> Readiness.
-              </h3>
+              </h2>
               <p className="mb-8 text-xl font-bold leading-relaxed text-foreground/80">
                 Most organizations drastically overestimate their data maturity.
                 When you build advanced analytics on a fractured foundation, the

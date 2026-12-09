@@ -98,18 +98,6 @@ function Hero({ hub }) {
             className="pointer-events-none absolute inset-0 opacity-40"
             style={DIAGONAL}
           />
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute -left-10 top-10 select-none whitespace-nowrap text-[10rem] font-bold leading-[1.1] text-[#1b2b36] opacity-[0.04] lg:text-[14rem]"
-          >
-            BUILD
-          </span>
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute bottom-10 right-0 select-none whitespace-nowrap text-[10rem] font-bold leading-[1.1] text-[#1b2b36] opacity-[0.04] lg:text-[14rem]"
-          >
-            SHIP
-          </span>
 
           <div className="relative z-10 mx-auto w-full max-w-[850px] px-5 py-12 sm:px-6 lg:ml-auto lg:mr-0 lg:py-10 lg:pl-10 lg:pr-10 xl:pl-16 lg-short:py-6">
             <nav aria-label="Breadcrumb" className="mb-4 lg:mb-2">
@@ -380,8 +368,8 @@ function Pillars({ hub }) {
       <div className={CONTAINER}>
         <div className="mb-8 flex flex-col justify-between gap-5 border-b border-emerald-700 pb-5 md:flex-row md:items-end">
           <div className="max-w-2xl">
-            <p className="mb-3 inline-block border border-emerald-700/30 bg-emerald-700/10 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.3em] text-emerald-800 lg:text-sm">
-              [ What&apos;s included ]
+            <p className="mb-2 text-sm font-semibold text-emerald-800">
+              What&apos;s included
             </p>
             <h2 className={H2}>{title}</h2>
           </div>

@@ -680,7 +680,7 @@ function CaseStudy({ hub }) {
           </div>
           <div className="rounded-2xl relative flex flex-col justify-center border border-border bg-background p-6 shadow-[0_18px_40px_-24px_rgba(15,23,42,0.28)] md:p-8 lg:col-span-7 lg-short:p-6">
             <span className="absolute right-0 top-0 border-b border-l border-border bg-emerald-600/10 px-3 py-1 text-xs font-bold uppercase tracking-[0.3em] text-emerald-700">
-              Execution log
+              Case study
             </span>
             {situation && (
               <div className="mb-5 mt-2 border-b border-foreground/10 pb-5 lg-short:mb-3 lg-short:pb-3">

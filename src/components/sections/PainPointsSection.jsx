@@ -78,9 +78,6 @@ export function PainPointsSection({ content }) {
                       className="h-20 w-20 shrink-0 md:h-24 md:w-24"
                     />
                     <div>
-                      <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-forest">
-                        System diagnostics
-                      </p>
                       <h2 id="pain-points-heading" className="heading-section">
                         <span className="bg-gradient-to-r from-forest to-forest/70 bg-clip-text text-transparent">
                           {heading}

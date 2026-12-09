@@ -124,14 +124,6 @@ export default function AboutPage() {
       <section className="relative flex min-h-[calc(var(--fit-vh)-60px)] flex-col border-b-[8px] border-border bg-[#0c1214] lg:flex-row">
         {/* Left - Engineering Core */}
         <div className="relative flex flex-col justify-center overflow-hidden px-8 py-32 text-white lg:w-1/2 lg:px-12 xl:px-20">
-          {/* Massive Watermark */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-[20%] top-1/2 origin-center -translate-y-1/2 rotate-90 transform select-none font-mono text-[10rem] font-bold text-white/5 lg:rotate-0 lg:text-[18rem]"
-          >
-            GRT
-          </div>
-
           <motion.div
             initial={{ opacity: 0, x: -40 }}
             animate={{ opacity: 1, x: 0 }}
@@ -184,12 +176,6 @@ export default function AboutPage() {
               <div className="absolute h-[1px] w-[400px] bg-white/20"></div>
               <div className="absolute h-[400px] w-[1px] bg-white/20"></div>
               <div className="h-4 w-4 rounded-full border border-white/60"></div>
-            </div>
-
-            <div className="absolute bottom-8 right-8 rounded-md border border-white/20 bg-black/75 px-4 py-2">
-              <span className="font-mono text-xs font-bold uppercase tracking-widest text-emerald-400">
-                + SYSTEM ALIGNED
-              </span>
             </div>
           </motion.div>
         </div>

@@ -38,13 +38,13 @@ export default function EnterpriseDataStrategy() {
 
         <div className="container relative z-10 mx-auto max-w-[1536px] px-4 xl:px-8 2xl:px-12 pt-8 pb-4 flex flex-1 flex-col justify-center">
           <div className="mb-6 lg:mb-8 border-l-8 border-emerald-600 bg-card p-5 lg:p-6 shadow-[0_18px_40px_-24px_rgba(15,23,42,0.28)] md:w-3/4 lg:w-2/3 xl:w-[60%]">
-            <h2 className="mb-2 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.3em] text-emerald-700">
+            <p className="mb-2 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.3em] text-emerald-700">
               <span className="h-1 w-8 bg-emerald-600"></span>
               The Challenge
-            </h2>
-            <h3 className="text-3xl font-bold leading-[1.1] tracking-tight text-foreground sm:text-4xl lg:text-[3.25rem]">
+            </p>
+            <h2 className="text-3xl font-bold leading-[1.1] tracking-tight text-foreground sm:text-4xl lg:text-[3.25rem]">
               Why data strategies fail.
-            </h3>
+            </h2>
             <p className="mt-3 text-sm lg:text-[15px] font-medium text-slate-700 max-w-2xl">
               A strategy without execution is just an expensive presentation.
               Most data strategies lack the pragmatic prioritization needed to
@@ -265,12 +265,12 @@ export default function EnterpriseDataStrategy() {
         <div className="container relative z-10 mx-auto max-w-[1536px] px-4 xl:px-8 2xl:px-12 pt-8 pb-4 flex flex-1 flex-col justify-center">
           <div className="mb-4 flex flex-col justify-between gap-3 border-b border-forest pb-3 md:flex-row md:items-end shrink-0">
             <div className="max-w-2xl">
-              <h2 className="mb-2 inline-block border border-emerald-500/30 bg-emerald-500/10 px-2 py-1 text-xs font-bold uppercase tracking-[0.3em] text-emerald-700 lg:text-xs">
-                [ DELIVERABLES ]
-              </h2>
-              <h3 className="text-2xl font-bold leading-[1.1] tracking-tight text-slate-900 sm:text-[2rem] md:text-[2.25rem] lg:text-[2.75rem]">
+              <p className="mb-2 text-sm font-semibold text-emerald-700">
+                What you get
+              </p>
+              <h2 className="text-2xl font-bold leading-[1.1] tracking-tight text-slate-900 sm:text-[2rem] md:text-[2.25rem] lg:text-[2.75rem]">
                 What a real strategy looks like.
-              </h3>
+              </h2>
             </div>
             <p className="max-w-sm border-l border-emerald-500 bg-background/50 p-3 pl-4 text-xs font-bold leading-relaxed text-slate-700 backdrop-blur-sm lg:text-[13px]">
               A strategy that aligns your Microsoft Fabric and Azure investments
@@ -294,12 +294,6 @@ export default function EnterpriseDataStrategy() {
                   className="h-8 w-8 text-forest transition-colors duration-500 lg:h-10 lg:w-10"
                   strokeWidth={1.5}
                 />
-                <span
-                  aria-hidden="true"
-                  className="text-[2.5rem] font-bold leading-none tracking-tighter text-foreground/5 mix-blend-multiply transition-colors duration-500 group-hover:text-emerald-500/20 dark:mix-blend-screen lg:text-[3rem]"
-                >
-                  D-01
-                </span>
               </div>
               <div className="relative z-10 flex flex-col flex-1 mt-auto">
                 <div className="mb-2 shrink-0">
@@ -330,12 +324,6 @@ export default function EnterpriseDataStrategy() {
                   className="h-8 w-8 text-cyan-500 transition-colors duration-500 lg:h-10 lg:w-10"
                   strokeWidth={1.5}
                 />
-                <span
-                  aria-hidden="true"
-                  className="text-[2.5rem] font-bold leading-none tracking-tighter text-foreground/5 mix-blend-multiply transition-colors duration-500 group-hover:text-cyan-500/30 dark:mix-blend-screen lg:text-[3rem]"
-                >
-                  D-02
-                </span>
               </div>
               <div className="relative z-10 flex flex-col flex-1 mt-auto">
                 <div className="mb-2 shrink-0">
@@ -366,12 +354,6 @@ export default function EnterpriseDataStrategy() {
                   className="h-8 w-8 text-blue-500 transition-colors duration-500 lg:h-10 lg:w-10"
                   strokeWidth={1.5}
                 />
-                <span
-                  aria-hidden="true"
-                  className="text-[2.5rem] font-bold leading-none tracking-tighter text-foreground/5 mix-blend-multiply transition-colors duration-500 group-hover:text-blue-500/30 dark:mix-blend-screen lg:text-[3rem]"
-                >
-                  D-03
-                </span>
               </div>
               <div className="relative z-10 flex flex-col flex-1 mt-auto">
                 <div className="mb-2 shrink-0">
@@ -403,12 +385,6 @@ export default function EnterpriseDataStrategy() {
                   className="h-8 w-8 text-amber-500 transition-colors duration-500 lg:h-10 lg:w-10"
                   strokeWidth={1.5}
                 />
-                <span
-                  aria-hidden="true"
-                  className="text-[2.5rem] font-bold leading-none tracking-tighter text-foreground/5 mix-blend-multiply transition-colors duration-500 group-hover:text-amber-500/30 dark:mix-blend-screen lg:text-[3rem]"
-                >
-                  D-04
-                </span>
               </div>
               <div className="relative z-10 flex flex-col flex-1 mt-auto">
                 <div className="mb-2 shrink-0">
@@ -440,12 +416,6 @@ export default function EnterpriseDataStrategy() {
                   className="h-8 w-8 text-mint lg:h-10 lg:w-10"
                   strokeWidth={1.5}
                 />
-                <span
-                  aria-hidden="true"
-                  className="text-[2.5rem] font-bold leading-none tracking-tighter text-background/10 lg:text-[3rem]"
-                >
-                  D-05
-                </span>
               </div>
               <div className="relative z-10 flex flex-col flex-1 mt-auto">
                 <div className="mb-2 shrink-0">
@@ -528,14 +498,6 @@ export default function EnterpriseDataStrategy() {
             {/* Left Column: Sticky Title */}
             <div className="md:col-span-5 lg:col-span-4 relative">
               <div className="lg:sticky lg:top-32 z-10 pr-2 lg:pr-4">
-                {/* Background 01 Watermark */}
-                <div
-                  aria-hidden="true"
-                  className="absolute -top-12 -left-4 -z-10 select-none text-[12rem] font-bold leading-none tracking-tighter text-slate-50/80"
-                >
-                  01
-                </div>
-
                 {/* Clean Eyebrow Badge */}
                 <div className="rounded-2xl mb-4 inline-flex items-center gap-1.5 border border-emerald-500 px-2 py-1 bg-white/50 backdrop-blur-sm">
                   <FileQuestion
@@ -707,14 +669,6 @@ function MethodPanel({ step, week, title, desc, color }) {
         <p className="mt-2 text-[12px] font-semibold leading-relaxed text-slate-700 lg:text-[13px]">
           {desc}
         </p>
-      </div>
-
-      {/* Massive subtle background number */}
-      <div
-        aria-hidden="true"
-        className={`pointer-events-none absolute -bottom-4 -right-4 select-none text-[6rem] font-bold leading-[0.7] text-foreground/5 dark:text-foreground/10 ${accent.num} transition-all duration-700 group-hover/panel:scale-110 lg:text-[8rem]`}
-      >
-        {num}
       </div>
     </motion.div>
   );

@@ -29,13 +29,13 @@ export default function StackEvaluationPageClient() {
 
         <div className="container relative z-10 mx-auto max-w-[1536px] px-4 xl:px-8 2xl:px-12 py-10 lg:py-8 xl:py-10">
           <div className="mb-8 lg:mb-10 border-l-8 border-cyan-500 bg-card p-6 lg:p-8 shadow-[0_18px_40px_-24px_rgba(15,23,42,0.28)] md:w-3/4 lg:w-2/3 xl:w-[60%]">
-            <h2 className="mb-3 flex items-center gap-4 text-xs lg:text-sm font-bold uppercase tracking-[0.3em] text-cyan-700">
+            <p className="mb-3 flex items-center gap-4 text-xs lg:text-sm font-bold uppercase tracking-[0.3em] text-cyan-700">
               <span className="h-1 w-12 bg-cyan-600"></span>
               The Problem
-            </h2>
-            <h3 className="text-[2.5rem] font-bold leading-[1.1] tracking-tight text-foreground md:text-[3rem] lg:text-[3.5rem]">
+            </p>
+            <h2 className="text-[2.5rem] font-bold leading-[1.1] tracking-tight text-foreground md:text-[3rem] lg:text-[3.5rem]">
               The Cost of Vendor Noise.
-            </h3>
+            </h2>
             <p className="mt-4 text-lg font-medium text-slate-700 max-w-2xl">
               Organizations burn millions migrating to platforms that looked
               perfect in the sales demo but immediately hit performance scaling
@@ -143,12 +143,12 @@ export default function StackEvaluationPageClient() {
         <div className="container relative z-10 mx-auto max-w-[1536px] px-4 xl:px-8 2xl:px-12 lg:my-auto">
           <div className="mb-6 flex flex-col justify-between gap-4 border-b border-cyan-500 pb-4 md:flex-row md:items-end">
             <div className="max-w-2xl">
-              <h2 className="mb-3 inline-block border border-cyan-500/30 bg-cyan-500/10 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.3em] text-cyan-700 lg:text-sm">
-                [ THE PLATFORMS ]
+              <p className="mb-2 text-sm font-semibold text-cyan-700">
+                Platforms we compare
+              </p>
+              <h2 className="text-2xl font-bold leading-[1.1] tracking-tight text-slate-900 sm:text-[2rem] md:text-[2.5rem] lg:text-[3rem]">
+                Vendor-neutral. Tested on your data.
               </h2>
-              <h3 className="text-2xl font-bold leading-[1.1] tracking-tight text-slate-900 sm:text-[2rem] md:text-[2.5rem] lg:text-[3rem]">
-                System Agnostic. Objective Testing.
-              </h3>
             </div>
             <p className="max-w-sm border-l border-cyan-500 bg-background/50 p-4 pl-5 text-sm font-bold leading-relaxed text-slate-700 backdrop-blur-sm lg:text-base">
               We evaluate the big three data platforms against your true
@@ -445,14 +445,6 @@ function MethodPanel({ step, week, title, desc, color }) {
         <p className="mt-auto text-[0.85rem] font-semibold leading-relaxed text-slate-700 lg:text-sm">
           {desc}
         </p>
-      </div>
-
-      {/* Massive subtle background number */}
-      <div
-        aria-hidden="true"
-        className={`pointer-events-none absolute -bottom-6 -right-6 select-none text-[8rem] font-bold leading-[0.7] text-foreground/5 dark:text-foreground/10 ${accent.num} transition-all duration-700 group-hover/panel:scale-110 lg:text-[10rem]`}
-      >
-        {num}
       </div>
     </motion.div>
   );

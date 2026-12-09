@@ -24,8 +24,6 @@ import Link from "next/link";
 
 const CELL =
   "relative p-6 lg:px-5 lg:py-4 xl:px-6 xl:py-5 lg-short:py-3 flex flex-col overflow-hidden";
-const WATERMARK =
-  "absolute right-0 bottom-0 text-[7rem] lg:text-[8rem] font-bold leading-none tracking-tighter text-slate-50 pointer-events-none select-none translate-x-3 translate-y-5";
 
 function CellHeading({
   icon: Icon,
@@ -91,12 +89,11 @@ export default function CaseStudyBento({
 
         {/* ── Grid ── */}
         <div className="rounded-2xl border border-border p-[2px] bg-foreground shadow-[0_18px_40px_-24px_rgba(15,23,42,0.28)]">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-[2px]">
+          <div className="grid grid-cols-1 gap-[2px] overflow-hidden rounded-[14px] lg:grid-cols-12">
             {/* ── Cell 1: Situation ── */}
             <div
               className={`${CELL} bg-card justify-between gap-3 lg-short:gap-2 lg:col-span-5`}
             >
-              <div className={WATERMARK}>01</div>
               <div className="relative z-10">
                 <CellHeading
                   icon={Database}
@@ -121,7 +118,6 @@ export default function CaseStudyBento({
 
             {/* ── Cell 2: Findings ── */}
             <div className={`${CELL} bg-card lg:col-span-7`}>
-              <div className={WATERMARK}>02</div>
               <CellHeading
                 icon={Search}
                 iconClass="text-blue-600"
@@ -184,7 +180,6 @@ export default function CaseStudyBento({
             <div
               className={`${CELL} bg-card justify-between gap-3 lg-short:gap-2 lg:col-span-5`}
             >
-              <div className={WATERMARK}>04</div>
               <CellHeading
                 icon={TrendingUp}
                 iconClass="text-violet-600"

@@ -102,7 +102,6 @@ export function ServiceHero({
   cta,
   image,
   visual,
-  watermarks = ["ANALYZE", "DECIDE"],
 }) {
   return (
     <section className="relative flex w-full flex-col border-b border-t border-border lg:min-h-[calc(var(--fit-vh)-80px)]">
@@ -113,22 +112,6 @@ export function ServiceHero({
             className="pointer-events-none absolute inset-0 z-0 opacity-40"
             style={DIAGONAL_BG}
           />
-          <div className="pointer-events-none absolute -left-10 top-10 z-0 select-none overflow-hidden opacity-[0.04]">
-            <span
-              aria-hidden="true"
-              className="whitespace-nowrap text-[10rem] font-bold leading-[1.1] text-[#1b2b36] lg:text-[14rem]"
-            >
-              {watermarks[0]}
-            </span>
-          </div>
-          <div className="pointer-events-none absolute bottom-10 right-0 z-0 select-none overflow-hidden opacity-[0.04]">
-            <span
-              aria-hidden="true"
-              className="whitespace-nowrap text-[10rem] font-bold leading-[1.1] text-[#1b2b36] lg:text-[14rem]"
-            >
-              {watermarks[1]}
-            </span>
-          </div>
 
           <div className="relative z-10 mx-auto w-full max-w-[850px] px-5 py-8 sm:px-6 lg:ml-auto lg:mr-0 lg:py-12 lg:pl-10 lg:pr-10 xl:pl-16 lg-short:py-6">
             <motion.div
@@ -218,13 +201,13 @@ export function ServiceProblem({
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808008_1px,transparent_1px),linear-gradient(to_bottom,#80808008_1px,transparent_1px)] bg-[size:24px_24px]" />
       <div className="container relative z-10 mx-auto max-w-[1536px] px-4 xl:px-8 2xl:px-12">
         <div className="mb-8 border-l-8 border-emerald-600 bg-card p-6 shadow-[0_18px_40px_-24px_rgba(15,23,42,0.28)] md:w-3/4 lg:mb-10 lg:w-2/3 lg:p-8 xl:w-[60%]">
-          <h2 className="mb-3 flex items-center gap-4 text-xs font-bold uppercase tracking-[0.3em] text-emerald-700 lg:text-sm">
+          <p className="mb-3 flex items-center gap-4 text-xs font-bold uppercase tracking-[0.3em] text-emerald-700 lg:text-sm">
             <span className="h-1 w-12 bg-emerald-600" />
             {eyebrow}
-          </h2>
-          <h3 className="text-[2.25rem] font-bold leading-[1.1] tracking-tight text-foreground md:text-[2.75rem] lg:text-[3.25rem]">
+          </p>
+          <h2 className="text-[2.25rem] font-bold leading-[1.1] tracking-tight text-foreground md:text-[2.75rem] lg:text-[3.25rem]">
             {title}
-          </h3>
+          </h2>
           {intro && (
             <p className="mt-3 max-w-2xl text-sm font-medium text-slate-700 lg:text-[15px]">
               {intro}
@@ -286,12 +269,12 @@ export function ServiceDeliverables({
       <div className="container relative z-10 mx-auto max-w-[1536px] px-4 xl:px-8 2xl:px-12">
         <div className="mb-6 flex flex-col justify-between gap-4 border-b border-forest pb-4 md:flex-row md:items-end">
           <div className="max-w-2xl">
-            <h2 className="mb-3 inline-block border border-forest/30 bg-forest/10 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.3em] text-forest lg:text-sm">
-              [ DELIVERABLES ]
-            </h2>
-            <h3 className="text-2xl font-bold leading-[1.1] tracking-tight text-slate-900 sm:text-[2rem] md:text-[2.5rem] lg:text-[3rem]">
+            <p className="mb-2 text-sm font-semibold text-forest">
+              What you get
+            </p>
+            <h2 className="text-2xl font-bold leading-[1.1] tracking-tight text-slate-900 sm:text-[2rem] md:text-[2.5rem] lg:text-[3rem]">
               {title}
-            </h3>
+            </h2>
           </div>
           {intro && (
             <p className="max-w-sm border-l border-forest bg-background/50 p-4 pl-5 text-sm font-bold leading-relaxed text-slate-700 backdrop-blur-sm lg:text-base">
@@ -324,12 +307,6 @@ export function ServiceDeliverables({
                     className={`h-10 w-10 lg:h-12 lg:w-12 ${last ? "text-mint" : a.text}`}
                     strokeWidth={1.5}
                   />
-                  <span
-                    aria-hidden="true"
-                    className={`text-[3rem] font-bold leading-none tracking-tighter lg:text-[4rem] ${last ? "text-background/10" : "text-foreground/5"}`}
-                  >
-                    D-{pad2(i + 1)}
-                  </span>
                 </div>
                 <div className="relative z-10 mt-auto flex flex-col">
                   <h4
@@ -408,12 +385,6 @@ export function ServiceProcess({
                     {step.desc}
                   </p>
                 </div>
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -bottom-6 -right-6 select-none text-[8rem] font-bold leading-[0.7] text-foreground/5 transition-all duration-700 group-hover/panel:scale-110 lg:text-[10rem]"
-                >
-                  {num}
-                </div>
               </motion.div>
             );
           })}
@@ -439,9 +410,6 @@ function CaseStudyPanel({ study, index }) {
       {/* Results */}
       <div className="relative flex flex-col gap-8 overflow-hidden bg-[#0A2518] p-7 text-white sm:p-9 lg:col-span-4 lg:p-10 lg-short:gap-5 lg-short:p-7">
         <div className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-emerald-500/20 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-10 -right-4 select-none text-[11rem] font-bold leading-none tracking-tighter text-white/[0.04]">
-          {pad2(index + 1)}
-        </div>
 
         <div className="relative z-10 flex items-center justify-between gap-3">
           <span className="text-xs font-bold uppercase tracking-[0.3em] text-emerald-400">
@@ -484,12 +452,6 @@ function CaseStudyPanel({ study, index }) {
       {/* Story */}
       <div className="relative flex flex-col gap-7 bg-card p-7 sm:p-9 lg:col-span-8 lg:p-10 lg-short:gap-5 lg-short:p-7">
         <div className="relative">
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute -left-1 -top-8 select-none text-[6rem] leading-none text-emerald-500/20"
-          >
-            &ldquo;
-          </span>
           <h4 className="relative text-2xl font-bold leading-[1.05] tracking-tight text-[#1b2b36] sm:text-[1.75rem] xl:text-[2.1rem] lg-short:text-[1.6rem]">
             {study.title}
           </h4>

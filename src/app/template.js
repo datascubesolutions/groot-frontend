@@ -14,6 +14,10 @@ let isFirstRender = true;
  */
 export default function Template({ children }) {
   const [animate] = useState(() => {
+    // The server must never animate: its module state outlives one request,
+    // so a server-side flag would be false after the first visit and the
+    // server HTML would no longer match the client's first (hydration) render.
+    if (typeof window === "undefined") return false;
     const value = !isFirstRender;
     isFirstRender = false;
     return value;

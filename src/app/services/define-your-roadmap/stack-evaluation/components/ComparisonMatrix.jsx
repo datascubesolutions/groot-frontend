@@ -94,7 +94,7 @@ export default function ComparisonMatrix() {
         <div className={STYLES.headerWrapper}>
           <div className={STYLES.headerLine} aria-hidden="true" />
           <h2 className={STYLES.heading}>
-            System Agnostic. <br aria-hidden="true" /> Objective Testing.
+            Vendor-neutral. <br aria-hidden="true" /> Tested on your data.
           </h2>
           <p className={STYLES.subheading}>
             We evaluate the big three data platforms against your true technical

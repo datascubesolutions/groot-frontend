@@ -39,7 +39,6 @@ export default function ExecutiveAnalytics() {
         description="Power BI dashboards designed for executive decision-making. Performance at a glance. Drill-through when needed. Built for board meetings and mobile."
         cta={{ label: "Schedule a Conversation", href: CONTACT }}
         visual={<ExecDashboardVisual />}
-        watermarks={["INSIGHT", "DECIDE"]}
       />
 
       <ServiceProblem

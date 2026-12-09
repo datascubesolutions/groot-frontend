@@ -39,22 +39,6 @@ export default function HeroSection() {
                 backgroundImage: `repeating-linear-gradient(45deg, #A8D5BA 0, #A8D5BA 1px, transparent 1px, transparent 80px), repeating-linear-gradient(-45deg, #A8D5BA 0, #A8D5BA 1px, transparent 1px, transparent 80px)`,
               }}
             />
-            <div className="absolute top-10 -left-10 z-0 select-none opacity-[0.04] pointer-events-none overflow-hidden">
-              <span
-                aria-hidden="true"
-                className="text-[10rem] lg:text-[14rem] font-bold leading-[1.1] text-[#1b2b36] whitespace-nowrap"
-              >
-                EVALUATE
-              </span>
-            </div>
-            <div className="absolute bottom-10 right-0 z-0 select-none opacity-[0.04] pointer-events-none overflow-hidden">
-              <span
-                aria-hidden="true"
-                className="text-[10rem] lg:text-[14rem] font-bold leading-[1.1] text-[#1b2b36] whitespace-nowrap"
-              >
-                DECIDE
-              </span>
-            </div>
 
             <div className="w-full max-w-[850px] mx-auto lg:ml-auto lg:mr-0 px-5 sm:px-6 lg:pl-10 xl:pl-16 lg:pr-10 py-8 lg:py-10 lg-short:py-6 relative z-10">
               <motion.div
