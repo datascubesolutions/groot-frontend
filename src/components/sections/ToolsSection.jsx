@@ -99,9 +99,7 @@ export function ToolsSection() {
             </svg>
           </span>
           <br />
-          <span className="font-normal text-muted-foreground">
-            every day
-          </span>
+          <span className="font-normal text-muted-foreground">every day</span>
         </h2>
       </div>
 

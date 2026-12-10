@@ -71,7 +71,9 @@ export function TechStackVisualizer() {
                       </p>
                     </div>
 
-                    <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+                    <div
+                      className={`grid grid-cols-1 gap-6 md:grid-cols-2 ${category.subcategories.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4"}`}
+                    >
                       {category.subcategories.map((sub, idx) => (
                         <motion.div
                           key={idx}

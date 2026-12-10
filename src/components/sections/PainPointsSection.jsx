@@ -61,7 +61,7 @@ export function PainPointsSection({ content }) {
 
         <div className="container-padding container relative z-10 mx-auto">
           <div className="mx-auto max-w-7xl">
-            <div className="grid gap-8 md:gap-10 lg:grid-cols-12 lg:items-start lg:gap-8">
+            <div className="grid gap-8 md:gap-10 lg:grid-cols-12 lg:items-center lg:gap-8">
               {/* Left column: Header + Pain points */}
               <div className="lg:col-span-6">
                 {/* Section header */}
@@ -134,7 +134,7 @@ export function PainPointsSection({ content }) {
               </div>
 
               {/* Right column: Project proof card */}
-              <div className="lg:col-span-6 lg:pt-8">
+              <div className="lg:col-span-6">
                 <m.article
                   initial={{ opacity: 0, y: 24 }}
                   whileInView={{ opacity: 1, y: 0 }}

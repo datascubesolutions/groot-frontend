@@ -37,15 +37,15 @@ export default function EnterpriseDataStrategy() {
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808008_1px,transparent_1px),linear-gradient(to_bottom,#80808008_1px,transparent_1px)] bg-[size:24px_24px]"></div>
 
         <div className="container relative z-10 mx-auto max-w-[1536px] px-4 xl:px-8 2xl:px-12 pt-8 pb-4 flex flex-1 flex-col justify-center">
-          <div className="mb-6 lg:mb-8 border-l-8 border-emerald-600 bg-card p-5 lg:p-6 shadow-[0_18px_40px_-24px_rgba(15,23,42,0.28)] md:w-3/4 lg:w-2/3 xl:w-[60%]">
-            <p className="mb-2 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.3em] text-emerald-700">
+          <div className="mb-6 lg:mb-8 border-l-8 border-emerald-600 bg-card p-5 lg:p-6 shadow-[0_18px_40px_-24px_rgba(15,23,42,0.28)] lg:grid lg:grid-cols-12 lg:items-end lg:gap-x-12">
+            <p className="lg:col-span-12 mb-2 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.3em] text-emerald-700">
               <span className="h-1 w-8 bg-emerald-600"></span>
               The Challenge
             </p>
-            <h2 className="text-3xl font-bold leading-[1.1] tracking-tight text-foreground sm:text-4xl lg:text-[3.25rem]">
+            <h2 className="lg:col-span-7 text-3xl font-bold leading-[1.1] tracking-tight text-foreground sm:text-4xl lg:text-[3.25rem]">
               Why data strategies fail.
             </h2>
-            <p className="mt-3 text-sm lg:text-[15px] font-medium text-slate-700 max-w-2xl">
+            <p className="mt-3 lg:col-span-5 lg:mt-0 lg:border-l lg:border-border lg:pl-8 text-sm lg:text-[15px] font-medium text-slate-700 max-w-2xl">
               A strategy without execution is just an expensive presentation.
               Most data strategies lack the pragmatic prioritization needed to
               survive CFO scrutiny.
@@ -286,7 +286,7 @@ export default function EnterpriseDataStrategy() {
               whileInView="visible"
               viewport={{ once: true }}
               variants={fadeIn}
-              className="group relative col-span-1 flex min-h-[220px] flex-col overflow-hidden bg-card p-4 lg:min-h-[340px] transition-[box-shadow] duration-500 hover:shadow-[inset_0_5px_0_0_hsl(var(--forest)),inset_0_0_0_9999px_hsl(var(--forest)/0.18)] lg:p-5"
+              className="group relative col-span-1 flex md:min-h-[220px] flex-col overflow-hidden bg-card p-4 lg:min-h-[340px] transition-[box-shadow] duration-500 hover:shadow-[inset_0_5px_0_0_hsl(var(--forest)),inset_0_0_0_9999px_hsl(var(--forest)/0.18)] lg:p-5"
             >
               <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,hsl(var(--primary)/0.08),transparent_50%)]" />
               <div className="relative z-10 mb-6 flex items-start justify-between shrink-0">
@@ -317,7 +317,7 @@ export default function EnterpriseDataStrategy() {
               whileInView="visible"
               viewport={{ once: true }}
               variants={fadeIn}
-              className="group relative col-span-1 flex min-h-[220px] flex-col overflow-hidden bg-card p-4 lg:min-h-[340px] transition-[box-shadow] duration-500 hover:shadow-[inset_0_5px_0_0_rgb(6_182_212),inset_0_0_0_9999px_rgb(6_182_212/0.18)] lg:p-5"
+              className="group relative col-span-1 flex md:min-h-[220px] flex-col overflow-hidden bg-card p-4 lg:min-h-[340px] transition-[box-shadow] duration-500 hover:shadow-[inset_0_5px_0_0_rgb(6_182_212),inset_0_0_0_9999px_rgb(6_182_212/0.18)] lg:p-5"
             >
               <div className="relative z-10 mb-6 flex items-start justify-between shrink-0">
                 <Signpost
@@ -347,7 +347,7 @@ export default function EnterpriseDataStrategy() {
               whileInView="visible"
               viewport={{ once: true }}
               variants={fadeIn}
-              className="group relative col-span-1 flex min-h-[220px] flex-col overflow-hidden bg-card p-4 lg:min-h-[340px] transition-[box-shadow] duration-500 hover:shadow-[inset_0_5px_0_0_rgb(59_130_246),inset_0_0_0_9999px_rgb(59_130_246/0.16)] lg:p-5"
+              className="group relative col-span-1 flex md:min-h-[220px] flex-col overflow-hidden bg-card p-4 lg:min-h-[340px] transition-[box-shadow] duration-500 hover:shadow-[inset_0_5px_0_0_rgb(59_130_246),inset_0_0_0_9999px_rgb(59_130_246/0.16)] lg:p-5"
             >
               <div className="relative z-10 mb-6 flex items-start justify-between shrink-0">
                 <LineChart
@@ -378,7 +378,7 @@ export default function EnterpriseDataStrategy() {
               whileInView="visible"
               viewport={{ once: true }}
               variants={fadeIn}
-              className="group relative col-span-1 flex min-h-[220px] flex-col overflow-hidden bg-card p-4 lg:min-h-[340px] transition-[box-shadow] duration-500 hover:shadow-[inset_0_5px_0_0_rgb(245_158_11),inset_0_0_0_9999px_rgb(245_158_11/0.20)] lg:p-5"
+              className="group relative col-span-1 flex md:min-h-[220px] flex-col overflow-hidden bg-card p-4 lg:min-h-[340px] transition-[box-shadow] duration-500 hover:shadow-[inset_0_5px_0_0_rgb(245_158_11),inset_0_0_0_9999px_rgb(245_158_11/0.20)] lg:p-5"
             >
               <div className="relative z-10 mb-6 flex items-start justify-between shrink-0">
                 <ShieldCheck
@@ -408,7 +408,7 @@ export default function EnterpriseDataStrategy() {
               whileInView="visible"
               viewport={{ once: true }}
               variants={fadeIn}
-              className="group relative col-span-1 md:col-span-2 lg:col-span-1 flex min-h-[220px] flex-col overflow-hidden bg-foreground p-4 lg:min-h-[340px] text-background transition-colors duration-500 lg:p-5"
+              className="group relative col-span-1 md:col-span-2 lg:col-span-1 flex md:min-h-[220px] flex-col overflow-hidden bg-foreground p-4 lg:min-h-[340px] text-background transition-colors duration-500 lg:p-5"
             >
               <div className="pointer-events-none absolute right-0 top-0 h-full w-full bg-[radial-gradient(ellipse_at_center,hsl(var(--primary)/0.25),transparent_60%)] opacity-50 transition-opacity duration-700 group-hover:opacity-100" />
               <div className="relative z-10 mb-6 flex items-start justify-between shrink-0">
@@ -656,7 +656,7 @@ function MethodPanel({ step, week, title, desc, color }) {
         <span className="text-2xl font-bold text-foreground/55 transition-colors group-hover/panel:text-white lg:text-3xl">
           {num}
         </span>
-        <div className="mt-auto lg:rotate-180 whitespace-nowrap text-xs sm:text-xs font-bold uppercase tracking-[0.4em] text-foreground/70 transition-colors [writing-mode:horizontal-tb] group-hover/panel:text-white lg:[writing-mode:vertical-rl]">
+        <div className="mt-auto lg:lg:rotate-180 whitespace-nowrap text-xs sm:text-xs font-bold uppercase tracking-[0.4em] text-foreground/70 transition-colors [writing-mode:horizontal-tb] group-hover/panel:text-white lg:[writing-mode:vertical-rl]">
           {week}
         </div>
       </div>

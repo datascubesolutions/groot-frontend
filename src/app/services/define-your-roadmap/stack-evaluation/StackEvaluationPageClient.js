@@ -28,22 +28,22 @@ export default function StackEvaluationPageClient() {
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808008_1px,transparent_1px),linear-gradient(to_bottom,#80808008_1px,transparent_1px)] bg-[size:24px_24px]"></div>
 
         <div className="container relative z-10 mx-auto max-w-[1536px] px-4 xl:px-8 2xl:px-12 py-10 lg:py-8 xl:py-10">
-          <div className="mb-8 lg:mb-10 border-l-8 border-cyan-500 bg-card p-6 lg:p-8 shadow-[0_18px_40px_-24px_rgba(15,23,42,0.28)] md:w-3/4 lg:w-2/3 xl:w-[60%]">
-            <p className="mb-3 flex items-center gap-4 text-xs lg:text-sm font-bold uppercase tracking-[0.3em] text-cyan-700">
+          <div className="mb-8 lg:mb-10 border-l-8 border-cyan-500 bg-card p-6 lg:p-8 shadow-[0_18px_40px_-24px_rgba(15,23,42,0.28)] lg:grid lg:grid-cols-12 lg:items-end lg:gap-x-12">
+            <p className="lg:col-span-12 mb-3 flex items-center gap-4 text-xs lg:text-sm font-bold uppercase tracking-[0.3em] text-cyan-700">
               <span className="h-1 w-12 bg-cyan-600"></span>
               The Problem
             </p>
-            <h2 className="text-[2.5rem] font-bold leading-[1.1] tracking-tight text-foreground md:text-[3rem] lg:text-[3.5rem]">
+            <h2 className="lg:col-span-7 text-[2.5rem] font-bold leading-[1.1] tracking-tight text-foreground md:text-[3rem] lg:text-[3.5rem]">
               The Cost of Vendor Noise.
             </h2>
-            <p className="mt-4 text-lg font-medium text-slate-700 max-w-2xl">
+            <p className="mt-4 lg:col-span-5 lg:mt-0 lg:border-l lg:border-border lg:pl-8 text-lg font-medium text-slate-700 max-w-2xl">
               Organizations burn millions migrating to platforms that looked
               perfect in the sales demo but immediately hit performance scaling
               issues in production due to their unique pipeline architectures.
             </p>
           </div>
 
-          <div className="grid gap-6 lg:gap-8 xl:gap-12 lg:grid-cols-2 items-start max-w-5xl">
+          <div className="grid gap-6 lg:gap-8 xl:gap-12 lg:grid-cols-2 items-start">
             <motion.div
               initial="hidden"
               whileInView="visible"
@@ -51,12 +51,6 @@ export default function StackEvaluationPageClient() {
               variants={fadeIn}
               className="group relative bg-card border-t border-rose-500 p-6 xl:p-8 shadow-xl transition-transform hover:-translate-y-2 flex flex-col overflow-hidden"
             >
-              <div
-                aria-hidden="true"
-                className="absolute right-4 top-4 select-none text-[5rem] font-bold leading-none text-rose-500/10 pointer-events-none"
-              >
-                01
-              </div>
               <ShieldAlert className="mb-5 h-10 w-10 lg:h-12 lg:w-12 text-rose-500 relative z-10" />
 
               <h4 className="mb-3 text-xl lg:text-2xl font-bold leading-[1] tracking-tight relative z-10 text-slate-900">
@@ -95,12 +89,6 @@ export default function StackEvaluationPageClient() {
               variants={fadeIn}
               className="group relative bg-card border-t border-amber-500 p-6 xl:p-8 shadow-xl transition-transform hover:-translate-y-2 lg:mt-16 flex flex-col overflow-hidden"
             >
-              <div
-                aria-hidden="true"
-                className="absolute right-4 top-4 select-none text-[5rem] font-bold leading-none text-amber-500/10 pointer-events-none"
-              >
-                02
-              </div>
               <ServerCog className="mb-5 h-10 w-10 lg:h-12 lg:w-12 text-amber-500 relative z-10" />
 
               <h4 className="mb-3 text-xl lg:text-2xl font-bold leading-[1] tracking-tight relative z-10 text-slate-900">
@@ -163,7 +151,7 @@ export default function StackEvaluationPageClient() {
               whileInView="visible"
               viewport={{ once: true }}
               variants={fadeIn}
-              className="group relative flex min-h-[280px] flex-col overflow-hidden bg-card p-6 md:p-8 transition-colors duration-500 hover:bg-blue-50 lg:min-h-[400px]"
+              className="group relative flex md:min-h-[280px] flex-col overflow-hidden bg-card p-6 md:p-8 transition-colors duration-500 hover:bg-blue-50 lg:min-h-[400px]"
             >
               <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,hsl(var(--primary)/0.08),transparent_50%)]" />
               <div className="relative z-10 mb-8 flex items-start justify-between">
@@ -224,7 +212,7 @@ export default function StackEvaluationPageClient() {
               whileInView="visible"
               viewport={{ once: true }}
               variants={fadeIn}
-              className="group relative flex min-h-[280px] flex-col overflow-hidden bg-card p-6 md:p-8 transition-colors duration-500 hover:bg-orange-50 lg:min-h-[400px]"
+              className="group relative flex md:min-h-[280px] flex-col overflow-hidden bg-card p-6 md:p-8 transition-colors duration-500 hover:bg-orange-50 lg:min-h-[400px]"
             >
               <div className="relative z-10 mb-8 flex items-start justify-between">
                 <Braces
@@ -284,7 +272,7 @@ export default function StackEvaluationPageClient() {
               whileInView="visible"
               viewport={{ once: true }}
               variants={fadeIn}
-              className="group relative flex min-h-[280px] flex-col overflow-hidden bg-card p-6 md:p-8 transition-colors duration-500 hover:bg-cyan-50 lg:min-h-[400px]"
+              className="group relative flex md:min-h-[280px] flex-col overflow-hidden bg-card p-6 md:p-8 transition-colors duration-500 hover:bg-cyan-50 lg:min-h-[400px]"
             >
               <div className="relative z-10 mb-8 flex items-start justify-between">
                 <ServerCog
@@ -432,7 +420,7 @@ function MethodPanel({ step, week, title, desc, color }) {
         <span className="text-3xl font-bold text-foreground/55 transition-colors group-hover/panel:text-white lg:text-4xl">
           {num}
         </span>
-        <div className="mt-auto rotate-180 whitespace-nowrap text-sm font-bold uppercase tracking-[0.4em] text-foreground/70 transition-colors [writing-mode:horizontal-tb] group-hover/panel:text-white lg:[writing-mode:vertical-rl]">
+        <div className="mt-auto lg:rotate-180 whitespace-nowrap text-sm font-bold uppercase tracking-[0.4em] text-foreground/70 transition-colors [writing-mode:horizontal-tb] group-hover/panel:text-white lg:[writing-mode:vertical-rl]">
           {week}
         </div>
       </div>
