@@ -1,7 +1,7 @@
 // @ts-nocheck
 "use client";
 
-import { m as motion } from "framer-motion";
+import { m as motion } from "@/lib/motion";
 import {
   AlertTriangle,
   Braces,

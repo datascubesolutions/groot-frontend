@@ -17,9 +17,9 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { AnimatePresence, m as motion } from "framer-motion";
+import { AnimatePresence, m as motion } from "@/lib/motion";
 import { ArrowRight, Check, ChevronRight } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 import { useId, useState } from "react";
 
 const SECTION = "relative flex flex-col justify-center py-16 md:py-20 lg:py-24";

@@ -7,7 +7,7 @@ import { PainPointsSection } from "@/components/sections/PainPointsSection";
 import { ProcessTimelineSection } from "@/components/sections/ProcessTimelineSection";
 import ServicesSection from "@/components/sections/ServicesSection";
 import VideoScrollSection from "@/components/sections/VideoScrollSection";
-import { MotionConfig } from "framer-motion";
+import { MotionConfig } from "@/lib/motion";
 
 /** @param {{ content: Record<string, any> | null }} props */
 export default function HomePageClient({ content }) {

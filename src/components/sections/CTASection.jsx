@@ -2,9 +2,9 @@
 
 import { Button } from "@/components/ui/Button";
 import { createMulberry32 } from "@/lib/prng";
-import { m as motion } from "framer-motion";
+import { m as motion } from "@/lib/motion";
 import { ArrowRight, Calendar, Mail } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 import { useMemo } from "react";
 
 export function CTASection() {
@@ -66,23 +66,24 @@ export function CTASection() {
           </p>
 
           <div className="flex flex-col justify-center gap-4 sm:flex-row">
-            <Link href="/contact">
-              <Button variant="mint" size="lg" className="group">
+            <Button asChild variant="mint" size="lg" className="group">
+              <Link href="/contact">
                 <Mail className="h-5 w-5" />
                 Start a Conversation
                 <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
-              </Button>
-            </Link>
-            <Link href="/contact">
-              <Button
-                variant="outline"
-                size="lg"
-                className="border-primary/50 text-primary hover:bg-primary hover:text-charcoal"
-              >
+              </Link>
+            </Button>
+            <Button
+              asChild
+              variant="outline"
+              size="lg"
+              className="border-primary/50 text-primary hover:bg-primary hover:text-charcoal"
+            >
+              <Link href="/contact">
                 <Calendar className="h-5 w-5" />
                 Schedule a Call
-              </Button>
-            </Link>
+              </Link>
+            </Button>
           </div>
 
           {/* Contact options */}

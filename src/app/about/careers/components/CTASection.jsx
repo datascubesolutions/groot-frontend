@@ -1,6 +1,6 @@
 "use client";
 
-import { m, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "@/lib/motion";
 import { ArrowRight, Sparkles, Briefcase, CheckCircle2 } from "lucide-react";
 
 const APPLICATION_STEPS = [

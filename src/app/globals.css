@@ -421,3 +421,9 @@
   border: 1px solid rgba(255, 255, 255, 0.1);
   margin: 0.75rem 0;
 }
+
+/* While the mobile menu is open, floating overlays step aside so the menu
+   is never covered (set by Navbar on <html data-mobile-menu="open">). */
+html[data-mobile-menu="open"] [data-overlay] {
+  display: none !important;
+}

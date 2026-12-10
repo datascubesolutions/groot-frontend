@@ -9,7 +9,7 @@ import {
   useScroll,
   useSpring,
   useTransform,
-} from "framer-motion";
+} from "@/lib/motion";
 import {
   ArrowRight,
   FileSearch,
@@ -27,7 +27,7 @@ const accent = (cssVar) => `hsl(var(${cssVar}))`;
 
 // Overdamped spring: smooths wheel steps without overshooting or lagging,
 // so scrolling back up plays everything back cleanly.
-const SCROLL_SPRING = { stiffness: 120, damping: 30, mass: 0.4 };
+const SCROLL_SPRING = { stiffness: 320, damping: 40, mass: 0.3 };
 
 const defaultSteps = [
   {
@@ -197,16 +197,16 @@ const StepCard = ({ step, index }) => {
   const reduceMotion = useReducedMotion();
 
   // Scroll-linked reveal: the card fades/slides in as its top travels from
-  // the bottom of the viewport to ~85% height (early enough that the last
+  // just below the viewport to ~92% height (fully shown as it arrives, so the last
   // step is never left half-faded at the foot of the screen), and plays back in reverse
   // when scrolling up, staying in step with the rail.
   const { scrollYProgress } = useScroll({
     target: cardRef,
-    offset: ["start 100%", "start 85%"],
+    offset: ["start 108%", "start 92%"],
   });
   const progress = useSpring(scrollYProgress, SCROLL_SPRING);
   const opacity = useTransform(progress, [0, 1], [0, 1]);
-  const y = useTransform(progress, [0, 1], [40, 0]);
+  const y = useTransform(progress, [0, 1], [20, 0]);
   // The node lights up once the card is mostly revealed.
   const dotScale = useTransform(progress, [0.5, 1], [0, 1]);
 

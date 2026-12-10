@@ -1,6 +1,6 @@
 "use client";
 
-import { m, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "@/lib/motion";
 import {
   HeartHandshake,
   MonitorSmartphone,

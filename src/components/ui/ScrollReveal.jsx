@@ -1,6 +1,6 @@
 "use client";
 
-import { m as motion } from "framer-motion";
+import { m as motion } from "@/lib/motion";
 
 /** @param {{ children: import("react").ReactNode, className?: string, delay?: number }} props */
 export function ScrollReveal({ children, className = "", delay = 0 }) {

@@ -22,9 +22,9 @@ import {
   LockClosedIcon,
   WrenchScrewdriverIcon,
 } from "@heroicons/react/24/solid";
-import { m as motion, useReducedMotion } from "framer-motion";
+import { m as motion, useReducedMotion } from "@/lib/motion";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 import {
   BulbAnim,
   DatabaseFlowAnim,

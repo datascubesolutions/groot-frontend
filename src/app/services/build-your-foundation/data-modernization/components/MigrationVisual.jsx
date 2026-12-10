@@ -9,7 +9,7 @@
  * the "migrate → validate → parallel run → cutover" wave loop.
  */
 
-import { m as motion } from "framer-motion";
+import { m as motion } from "@/lib/motion";
 import { ArrowRight, Check } from "lucide-react";
 
 const STATUS = {
@@ -81,7 +81,7 @@ export function MigrationMap() {
         </p>
       </div>
 
-      <div className="relative mb-2 grid grid-cols-[1fr_16px_1fr] gap-2 text-[10px] font-bold uppercase tracking-widest text-muted-foreground lg-short:mb-1.5">
+      <div className="relative mb-2 grid grid-cols-[1fr_16px_1fr] gap-2 text-[11px] font-bold uppercase tracking-widest text-muted-foreground lg-short:mb-1.5">
         <span>Legacy</span>
         <span />
         <span>Microsoft Fabric</span>
@@ -195,7 +195,7 @@ export function MigrationPhases() {
               {p.title}
             </span>
             <span
-              className={`text-[10px] font-bold uppercase tracking-wider ${
+              className={`text-[11px] font-bold uppercase tracking-wider ${
                 p.state === "done"
                   ? "text-emerald-700"
                   : p.state === "active"

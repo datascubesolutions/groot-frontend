@@ -2,7 +2,7 @@
 "use client";
 
 import { TECH_STACK } from "@/lib/constants/technologies";
-import { AnimatePresence, m as motion } from "framer-motion";
+import { AnimatePresence, m as motion } from "@/lib/motion";
 import { useState } from "react";
 
 export function TechStackVisualizer() {

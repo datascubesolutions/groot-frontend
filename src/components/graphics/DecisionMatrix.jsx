@@ -1,6 +1,6 @@
 "use client";
 
-import { m as motion } from "framer-motion";
+import { m as motion } from "@/lib/motion";
 
 const columns = ["Problem List", "Source", "Produce", "Distribute", "Consume"];
 const rows = [

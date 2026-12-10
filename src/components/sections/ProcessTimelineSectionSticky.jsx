@@ -1,6 +1,6 @@
 "use client";
 
-import { m as motion, useScroll, useTransform } from "framer-motion";
+import { m as motion, useScroll, useTransform } from "@/lib/motion";
 import { BrainCircuit, DatabaseZap, LineChart, ScanSearch } from "lucide-react";
 import { useRef } from "react";
 

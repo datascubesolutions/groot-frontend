@@ -1,7 +1,7 @@
 // @ts-nocheck
 "use client";
 
-import { m as motion, useInView } from "framer-motion";
+import { m as motion, useInView } from "@/lib/motion";
 import { useEffect, useRef, useState } from "react";
 
 const stats = [
@@ -47,7 +47,7 @@ const Counter = ({ value, suffix }) => {
 
 export const StatsSection = () => {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const isInView = useInView(ref, { once: true, margin: "0px 0px 12% 0px" });
 
   return (
     <section

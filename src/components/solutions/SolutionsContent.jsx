@@ -14,7 +14,7 @@
 
 import { INDUSTRIES } from "@/lib/industries/data";
 import { OUTCOMES, SOLUTIONS, SOLUTION_FAQS } from "@/lib/solutions/data";
-import { AnimatePresence, m as motion } from "framer-motion";
+import { AnimatePresence, m as motion } from "@/lib/motion";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -23,7 +23,7 @@ import {
   Minus,
   Plus,
 } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 import { useId, useState } from "react";
 
 /* Palette — unique to this page */

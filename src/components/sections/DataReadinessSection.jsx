@@ -2,7 +2,7 @@
 "use client";
 
 import { Button } from "@/components/ui/Button";
-import { domAnimation, LazyMotion, m } from "framer-motion";
+import { domAnimation, LazyMotion, m } from "@/lib/motion";
 import {
   ArrowRight,
   BarChart,
@@ -12,7 +12,7 @@ import {
   ShieldCheck,
   TrendingUp,
 } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 
 export function DataReadinessSection({ content }) {
   const heading = content?.heading || "Not sure where to start?";

@@ -2,10 +2,10 @@
 "use client";
 
 import { Button } from "@/components/ui/Button";
-import { AnimatePresence, m as motion } from "framer-motion";
+import { AnimatePresence, m as motion } from "@/lib/motion";
 import { ArrowRight, Database, Network, Zap } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 import { useState } from "react";
 
 const fadeIn = {

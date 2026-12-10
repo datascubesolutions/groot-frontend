@@ -1,10 +1,10 @@
 // @ts-nocheck
 "use client";
 
-import { domAnimation, LazyMotion, m } from "framer-motion";
+import { domAnimation, LazyMotion, m } from "@/lib/motion";
 import { Bot, Cpu, Database, TrendingUp } from "lucide-react";
 import { HOME_SERVICE_KEYS, mergeCmsItems } from "@/lib/homepageCms";
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 import React from "react";
 
 const defaultCards = [

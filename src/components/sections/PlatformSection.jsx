@@ -1,7 +1,7 @@
 "use client";
 
-import { m as motion } from "framer-motion";
-import { useInView } from "framer-motion";
+import { m as motion } from "@/lib/motion";
+import { useInView } from "@/lib/motion";
 import { useRef } from "react";
 import {
   Compass,
@@ -53,7 +53,7 @@ const features = [
 
 export const PlatformSection = () => {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const isInView = useInView(ref, { once: true, margin: "0px 0px 12% 0px" });
 
   return (
     <section ref={ref} className="bg-background py-24 md:py-32">

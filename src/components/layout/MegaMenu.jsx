@@ -6,9 +6,9 @@ import {
   SERVICE_CATEGORIES,
   SOLUTION_CATEGORIES,
 } from "@/lib/constants/navigation";
-import { m as motion } from "framer-motion";
+import { m as motion } from "@/lib/motion";
 import { ChevronRight } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 import Image from "next/image";
 import { useState } from "react";
 

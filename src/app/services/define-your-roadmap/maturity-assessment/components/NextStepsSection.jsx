@@ -1,14 +1,14 @@
 "use client";
 
 import { Button } from "@/components/ui/Button";
-import { m as motion } from "framer-motion";
+import { m as motion } from "@/lib/motion";
 import {
   CheckCircle2,
   ChevronRight,
   CircleHelp,
   HelpCircle,
 } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 
 const MaturityMockup = () => {
   return (
@@ -35,7 +35,7 @@ const MaturityMockup = () => {
       <div className="flex items-end justify-between h-full py-4 z-10 px-4 mt-2">
         {/* Left Bars */}
         <div className="flex gap-3 h-full items-end pb-5 relative">
-          <div className="absolute -left-4 top-0 bottom-5 flex flex-col justify-between text-[7px] text-slate-500 font-medium">
+          <div className="absolute -left-4 top-0 bottom-5 flex flex-col justify-between text-[11px] text-slate-500 font-medium">
             <span>6</span>
             <span>4</span>
             <span>2</span>
@@ -161,7 +161,7 @@ const MaturityMockup = () => {
             />
           </svg>
           <div className="flex flex-col items-center mb-1 z-10 bg-white/80 px-4 py-1.5 rounded-full backdrop-blur-md shadow-[0_2px_10px_rgba(0,0,0,0.05)] border border-white/20">
-            <span className="text-[7px] font-semibold text-slate-500 mb-0.5">
+            <span className="text-[11px] font-semibold text-slate-500 mb-0.5">
               Maturity Score
             </span>
             <span className="text-xl font-bold text-slate-900 leading-none">
@@ -173,7 +173,7 @@ const MaturityMockup = () => {
 
         {/* Right Bars */}
         <div className="flex gap-3 h-full items-end pb-5 relative">
-          <div className="absolute -right-3 top-0 bottom-5 flex flex-col justify-between text-[7px] text-slate-500 font-medium text-right">
+          <div className="absolute -right-3 top-0 bottom-5 flex flex-col justify-between text-[11px] text-slate-500 font-medium text-right">
             <span>5</span>
             <span>3</span>
             <span>0</span>
@@ -384,11 +384,12 @@ export default function NextStepsSection({
             </div>
 
             <div className="px-1 w-full sm:w-[95%]">
-              <Link href={buttonHref} passHref>
-                <Button
-                  size="lg"
-                  className="group relative flex w-full items-center justify-center gap-3 sm:gap-4 rounded-full border border-slate-700 bg-[#182921] px-6 sm:px-10 py-7 text-[12px] sm:text-sm font-bold uppercase tracking-[0.1em] text-white shadow-[0_8px_25px_rgba(24,41,33,0.35)] transition-all hover:bg-black"
-                >
+              <Button
+                asChild
+                size="lg"
+                className="group relative flex w-full items-center justify-center gap-3 sm:gap-4 rounded-full border border-slate-700 bg-[#182921] px-6 sm:px-10 py-7 text-[12px] sm:text-sm font-bold uppercase tracking-[0.1em] text-white shadow-[0_8px_25px_rgba(24,41,33,0.35)] transition-all hover:bg-black"
+              >
+                <Link href={buttonHref}>
                   {buttonLabel}
                   <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/10 transition-colors group-hover:bg-white/20">
                     <ChevronRight
@@ -396,8 +397,8 @@ export default function NextStepsSection({
                       strokeWidth={2.5}
                     />
                   </span>
-                </Button>
-              </Link>
+                </Link>
+              </Button>
             </div>
 
             {/* Footer Logos */}

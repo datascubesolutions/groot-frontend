@@ -1,7 +1,7 @@
 // @ts-nocheck
 // src/components/sections/microsoft/RelatedMicrosoft.jsx
 import { ArrowRight } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 import { LOGOS } from "./logos";
 import { CARD, CARD_HOVER, CONTAINER, EYEBROW } from "./styles";
 

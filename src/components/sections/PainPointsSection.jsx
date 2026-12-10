@@ -1,8 +1,8 @@
 "use client";
 
-import { domAnimation, LazyMotion, m } from "framer-motion";
+import { domAnimation, LazyMotion, m } from "@/lib/motion";
 import { ArrowRight, Bot, Database, GitMerge } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 import LazyLottie from "@/components/ui/LazyLottie";
 
 const painPoints = [

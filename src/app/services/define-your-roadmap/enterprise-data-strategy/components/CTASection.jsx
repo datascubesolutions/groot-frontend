@@ -1,7 +1,7 @@
 "use client";
 
 import { Button } from "@/components/ui/Button";
-import { m as motion } from "framer-motion";
+import { m as motion } from "@/lib/motion";
 import {
   ArrowUpRight,
   BarChart3,
@@ -11,7 +11,7 @@ import {
   LineChart,
   Target,
 } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 
 const StrategyMockup = () => {
   return (
@@ -191,21 +191,21 @@ export default function CTASection() {
             </div>
 
             <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6">
-              <Link
-                href="/contact?service=data-strategy"
-                passHref
-                className="w-full sm:w-auto"
+              <Button
+                asChild
+                size="lg"
+                className="group relative flex w-full items-center justify-center gap-4 rounded-full border border-slate-700 bg-[#182921] px-8 py-7 text-[12px] sm:text-sm font-bold uppercase tracking-[0.1em] text-white shadow-[0_8px_25px_rgba(24,41,33,0.35)] transition-all hover:bg-black"
               >
-                <Button
-                  size="lg"
-                  className="group relative flex w-full items-center justify-center gap-4 rounded-full border border-slate-700 bg-[#182921] px-8 py-7 text-[12px] sm:text-sm font-bold uppercase tracking-[0.1em] text-white shadow-[0_8px_25px_rgba(24,41,33,0.35)] transition-all hover:bg-black"
+                <Link
+                  href="/contact?service=data-strategy"
+                  className="w-full sm:w-auto"
                 >
                   Start a Strategy Conversation
                   <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/10 transition-transform group-hover:bg-white/20 group-hover:translate-x-1">
                     <ChevronRight className="h-4 w-4" strokeWidth={2.5} />
                   </span>
-                </Button>
-              </Link>
+                </Link>
+              </Button>
               <div className="text-xs font-bold uppercase tracking-widest text-slate-600 pl-2">
                 Stop presenting. <br />
                 <span className="text-[#1b3d2f]">Start executing.</span>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useReducedMotion } from "framer-motion";
+import { useReducedMotion } from "@/lib/motion";
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 
@@ -28,6 +28,53 @@ function loadAnimation(src) {
 }
 
 /**
+ * Run `cb` when the browser is idle (or after `timeout` ms at the latest).
+ * @param {() => void} cb
+ * @param {number} timeout
+ * @returns {() => void} cancel
+ */
+function whenIdle(cb, timeout) {
+  if (typeof window.requestIdleCallback === "function") {
+    const id = window.requestIdleCallback(cb, { timeout });
+    return () => window.cancelIdleCallback(id);
+  }
+  const id = window.setTimeout(cb, 200);
+  return () => window.clearTimeout(id);
+}
+
+/** Last time the page scrolled (shared by all instances). */
+let lastScrollAt = 0;
+if (typeof window !== "undefined") {
+  window.addEventListener(
+    "scroll",
+    () => {
+      lastScrollAt = performance.now();
+    },
+    { passive: true }
+  );
+}
+
+const SCROLL_QUIET_MS = 150;
+
+/**
+ * Run `cb` once scrolling has paused for SCROLL_QUIET_MS. Building a Lottie
+ * player is one ~70ms block of work on a phone; doing it mid-scroll drops
+ * frames, doing it in a pause is invisible.
+ * @param {() => void} cb
+ * @returns {() => void} cancel
+ */
+function whenScrollPaused(cb) {
+  let timer = 0;
+  const check = () => {
+    const quietFor = performance.now() - lastScrollAt;
+    if (quietFor >= SCROLL_QUIET_MS) cb();
+    else timer = window.setTimeout(check, SCROLL_QUIET_MS - quietFor + 10);
+  };
+  check();
+  return () => window.clearTimeout(timer);
+}
+
+/**
  * Lottie animation whose JSON (served from /public, so it is cached by the
  * browser and never parsed as JavaScript) and player are only downloaded when
  * the placeholder comes within `rootMargin` of the viewport. The wrapper is
@@ -48,7 +95,7 @@ export default function LazyLottie({
   playerClassName = "h-full w-full",
   loop = true,
   autoplay = true,
-  rootMargin = "300px",
+  rootMargin = "800px",
 }) {
   const ref = useRef(/** @type {HTMLDivElement | null} */ (null));
   // With "reduce motion" on, show the first frame as a still image.
@@ -62,15 +109,31 @@ export default function LazyLottie({
     if (!el) return;
     let cancelled = false;
 
-    const start = () =>
+    // Warm the player's scripts while the page is idle after load, so they
+    // are not downloaded and evaluated in the middle of a scroll.
+    const cancelWarm = whenIdle(() => {
+      import("lottie-react").catch(() => {});
+      import("@/components/ui/ClientLottie").catch(() => {});
+    }, 4000);
+
+    // Download as soon as it is near; build the player only once scrolling
+    // pauses (its box is reserved, so nothing shifts when it appears).
+    let cancelStart = () => {};
+    const start = () => {
       loadAnimation(src)
-        .then((data) => !cancelled && setAnimationData(data))
+        .then((data) => {
+          if (cancelled) return;
+          cancelStart = whenScrollPaused(() => setAnimationData(data));
+        })
         .catch(() => {});
+    };
 
     if (typeof IntersectionObserver === "undefined") {
       start();
       return () => {
         cancelled = true;
+        cancelWarm();
+        cancelStart();
       };
     }
 
@@ -86,6 +149,8 @@ export default function LazyLottie({
     observer.observe(el);
     return () => {
       cancelled = true;
+      cancelWarm();
+      cancelStart();
       observer.disconnect();
     };
   }, [src, rootMargin]);

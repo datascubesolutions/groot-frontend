@@ -1,6 +1,6 @@
 "use client";
 
-import { LazyMotion, domAnimation } from "framer-motion";
+import { LazyMotion, domAnimation } from "@/lib/motion";
 import BenefitsSection from "./components/BenefitsSection";
 import CTASection from "./components/CTASection";
 import CultureGrid from "./components/CultureGrid";

@@ -1,7 +1,7 @@
 "use client";
 
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
-import { m, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "@/lib/motion";
 import { Sparkles } from "lucide-react";
 import Image from "next/image";
 

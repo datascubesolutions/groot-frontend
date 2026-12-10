@@ -1,7 +1,7 @@
 // @ts-nocheck
 // src/components/sections/microsoft/BenefitsSection.jsx
 "use client";
-import { AnimatePresence, m as motion } from "framer-motion";
+import { AnimatePresence, m as motion } from "@/lib/motion";
 import {
   BarChart3,
   Bot,

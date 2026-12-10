@@ -22,7 +22,7 @@ import {
   RESULTS,
   SERVICES,
 } from "@/lib/industries/data";
-import { AnimatePresence, m as motion } from "framer-motion";
+import { AnimatePresence, m as motion } from "@/lib/motion";
 import {
   Activity,
   ArrowDown,
@@ -60,7 +60,7 @@ import {
   Warehouse,
   Workflow,
 } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 import { useState } from "react";
 import { RichLead } from "@/components/shared/RichLead";
 import { IndustryVisual } from "./IndustryVisuals";

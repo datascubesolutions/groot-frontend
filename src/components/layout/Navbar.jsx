@@ -3,7 +3,7 @@
 
 import { Button } from "@/components/ui/Button";
 import { NAV_LINKS, SERVICE_CATEGORIES } from "@/lib/constants/navigation";
-import { AnimatePresence, m as motion } from "framer-motion";
+import { AnimatePresence, m as motion } from "@/lib/motion";
 import {
   ChevronDown,
   Menu,
@@ -25,7 +25,8 @@ import {
   Globe,
 } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { MegaMenu } from "./MegaMenu";
 
@@ -82,6 +83,34 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // Close the mobile menu whenever the route changes.
+  const pathname = usePathname();
+  useEffect(() => {
+    setIsMobileMenuOpen(false);
+  }, [pathname]);
+
+  // While the mobile menu is open: lock page scroll behind it, flag the root
+  // so overlays (cookie banner, floating buttons) step aside, close on Escape,
+  // and close if the viewport grows to desktop width (rotation / resize).
+  useEffect(() => {
+    if (!isMobileMenuOpen) return;
+    const root = document.documentElement;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    root.dataset.mobileMenu = "open";
+    const onKey = (e) => e.key === "Escape" && setIsMobileMenuOpen(false);
+    const mq = window.matchMedia("(min-width: 960px)");
+    const onMq = (e) => e.matches && setIsMobileMenuOpen(false);
+    window.addEventListener("keydown", onKey);
+    mq.addEventListener("change", onMq);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      delete root.dataset.mobileMenu;
+      window.removeEventListener("keydown", onKey);
+      mq.removeEventListener("change", onMq);
+    };
+  }, [isMobileMenuOpen]);
+
   const handleMouseEnter = (label) => {
     setActiveDropdown(label);
   };
@@ -99,9 +128,11 @@ export function Navbar() {
       // re-blur everything under it on every scroll frame. A near-opaque
       // background looks the same and costs nothing to composite.
       className={`fixed left-0 right-0 top-0 z-50 border-b transition-[background-color,border-color,box-shadow] duration-300 ${
-        isScrolled || activeDropdown
-          ? "border-border/50 bg-background/95 shadow-md"
-          : "border-transparent bg-transparent"
+        isMobileMenuOpen
+          ? "border-border/50 bg-background"
+          : isScrolled || activeDropdown
+            ? "border-border/50 bg-background/95 shadow-md"
+            : "border-transparent bg-transparent"
       }`}
       onMouseLeave={handleMouseLeave}
     >
@@ -111,7 +142,11 @@ export function Navbar() {
           className="flex h-16 items-center justify-between md:h-20"
         >
           {/* Logo */}
-          <Link href="/" className="z-50 -ml-2 flex items-center gap-2">
+          <Link
+            href="/"
+            className="z-50 flex items-center gap-2"
+            onClick={() => setIsMobileMenuOpen(false)}
+          >
             <GrootLogo />
           </Link>
 
@@ -184,15 +219,17 @@ export function Navbar() {
           {/* CTA Button */}
           <div className="hidden items-center gap-4 lg:flex">
             <Button asChild variant="hero" size="default">
-              <Link href="/contact">Book a Call</Link>
+              <Link href="/contact">Let&apos;s Connect</Link>
             </Button>
           </div>
 
           {/* Mobile Menu Button */}
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="p-2 text-foreground lg:hidden"
-            aria-label="Toggle menu"
+            className="-mr-2 flex h-11 w-11 items-center justify-center rounded-lg text-foreground transition-colors hover:bg-forest/5 lg:hidden"
+            aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isMobileMenuOpen}
+            aria-controls="mobile-menu"
           >
             {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
@@ -216,12 +253,16 @@ export function Navbar() {
       <AnimatePresence>
         {isMobileMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            className="glass max-h-[85vh] overflow-hidden overflow-y-auto border-t border-border lg:hidden"
+            id="mobile-menu"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2, ease: "easeOut" }}
+            // Full-height, opaque panel below the header: nothing from the page
+            // shows through, and long submenus scroll inside it.
+            className="fixed inset-x-0 bottom-0 top-16 overflow-y-auto overscroll-contain border-t border-border bg-background md:top-20 lg:hidden"
           >
-            <div className="container mx-auto flex flex-col gap-2 px-6 py-4">
+            <div className="container mx-auto flex flex-col gap-1 px-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-4 sm:px-8">
               {NAV_LINKS.map((link) => {
                 const Icon = MOBILE_ICONS[link.label];
                 return (
@@ -235,7 +276,12 @@ export function Navbar() {
                           setIsMobileMenuOpen(false);
                         }
                       }}
-                      className={`flex items-center justify-between py-1.5 text-[15px] font-medium transition-colors ${
+                      aria-expanded={
+                        link.hasDropdown
+                          ? !!expandedMobileMenus[link.label]
+                          : undefined
+                      }
+                      className={`flex min-h-[48px] items-center justify-between py-2 text-base font-medium transition-colors ${
                         expandedMobileMenus[link.label]
                           ? "text-forest"
                           : "text-foreground/80 hover:text-forest"
@@ -290,7 +336,7 @@ export function Navbar() {
                                   key={sub.label}
                                   href={sub.href}
                                   onClick={() => setIsMobileMenuOpen(false)}
-                                  className="flex items-center gap-3 py-2 text-[15px] font-medium text-foreground/80 transition-all hover:translate-x-1 hover:text-forest"
+                                  className="flex min-h-[44px] items-center gap-3 py-2 text-[15px] font-medium text-foreground/80 transition-colors hover:text-forest"
                                 >
                                   {SubIcon && (
                                     <SubIcon
@@ -309,12 +355,12 @@ export function Navbar() {
                   </div>
                 );
               })}
-              <Button asChild variant="hero" className="mt-2 w-full">
+              <Button asChild variant="hero" size="lg" className="mt-4 w-full">
                 <Link
                   href="/contact"
                   onClick={() => setIsMobileMenuOpen(false)}
                 >
-                  Book a Call
+                  Let&apos;s Connect
                 </Link>
               </Button>
             </div>
@@ -329,7 +375,7 @@ export function Navbar() {
 
 const ServicesMobileMenu = ({ setIsMobileMenuOpen }) => {
   return (
-    <div className="flex flex-col gap-4 py-2">
+    <div className="flex flex-col gap-3 py-2">
       {SERVICE_CATEGORIES.map((category) => {
         const Icon = category.icon;
         return (
@@ -337,14 +383,14 @@ const ServicesMobileMenu = ({ setIsMobileMenuOpen }) => {
             <Link
               href={category.href}
               onClick={() => setIsMobileMenuOpen(false)}
-              className="flex items-center gap-2 text-[14px] font-bold text-foreground/90 transition-all hover:text-forest"
+              className="flex min-h-[44px] items-center gap-2 text-[15px] font-bold text-foreground/90 transition-colors hover:text-forest"
             >
               {Icon && <Icon size={16} className="text-forest/80" />}
               <span>{category.title}</span>
             </Link>
 
             {category.subServices && category.subServices.length > 0 && (
-              <div className="ml-5 mt-1 flex flex-col gap-2 border-l-2 border-border/50 pl-3">
+              <div className="ml-2 flex flex-col border-l-2 border-border/50 pl-4">
                 {category.subServices.map((sub) => (
                   <Link
                     key={sub.slug}
@@ -352,7 +398,7 @@ const ServicesMobileMenu = ({ setIsMobileMenuOpen }) => {
                       sub.slug ? `${category.href}/${sub.slug}` : category.href
                     }
                     onClick={() => setIsMobileMenuOpen(false)}
-                    className="text-[13px] font-medium text-foreground/70 transition-all hover:translate-x-1 hover:text-forest"
+                    className="flex min-h-[40px] items-center py-1.5 text-sm font-medium text-foreground/70 transition-colors hover:text-forest"
                   >
                     {sub.title}
                   </Link>
@@ -367,16 +413,16 @@ const ServicesMobileMenu = ({ setIsMobileMenuOpen }) => {
 };
 
 const GrootLogo = () => (
-  <div className="relative h-20 w-auto max-w-[200px] sm:max-w-none sm:h-24 md:h-28">
-    <Image
-      src="/svg/logo.svg"
-      alt="Groot Analytics Logo"
-      width={500}
-      height={180}
-      className="h-full w-auto object-contain object-left"
-      priority
-    />
-  </div>
+  // Tightly cropped mark (same one the footer uses) so the logo's left edge
+  // lines up with the page content instead of floating on built-in padding.
+  <Image
+    src="/svg/logo-tight.svg"
+    alt="Groot Analytics Logo"
+    width={126}
+    height={50}
+    className="block h-8 w-auto object-contain object-left md:h-9"
+    priority
+  />
 );
 
 export default Navbar;
