@@ -158,7 +158,8 @@ export default function CookieConsent() {
 
   return (
     <div
-      className="pointer-events-none fixed inset-x-0 bottom-0 z-[9999] flex justify-center p-3 sm:justify-start sm:p-5"
+      data-overlay="cookie-consent"
+      className="pointer-events-none fixed inset-x-0 bottom-0 z-[9999] flex justify-center p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:justify-start sm:p-5"
       aria-live="polite"
     >
       <div
@@ -199,7 +200,7 @@ export default function CookieConsent() {
                 <button
                   type="button"
                   onClick={handleAcceptAll}
-                  className="w-full rounded-xl bg-forest px-4 py-2.5 text-sm font-bold text-white shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-forest/90 hover:shadow-lg"
+                  className="min-h-[44px] w-full rounded-xl bg-forest px-4 py-2.5 text-sm font-bold text-white shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-forest/90 hover:shadow-lg"
                 >
                   Accept all cookies
                 </button>
@@ -207,14 +208,17 @@ export default function CookieConsent() {
                   <button
                     type="button"
                     onClick={() => setView("preferences")}
-                    className="flex-1 rounded-xl border border-border bg-transparent px-3 py-2 text-sm font-semibold text-foreground transition-all duration-200 hover:border-forest/30 hover:bg-forest/5 hover:text-forest"
+                    className="min-h-[44px] flex-1 whitespace-nowrap rounded-xl border border-border bg-transparent px-2 py-2 text-sm font-semibold text-foreground transition-all duration-200 hover:border-forest/30 hover:bg-forest/5 hover:text-forest"
                   >
-                    Manage preferences
+                    <span className="min-[400px]:hidden">Preferences</span>
+                    <span className="hidden min-[400px]:inline">
+                      Manage preferences
+                    </span>
                   </button>
                   <button
                     type="button"
                     onClick={handleRejectAll}
-                    className="flex-1 rounded-xl border border-border bg-transparent px-3 py-2 text-sm font-semibold text-foreground transition-all duration-200 hover:border-foreground/20 hover:bg-muted"
+                    className="min-h-[44px] flex-1 whitespace-nowrap rounded-xl border border-border bg-transparent px-2 py-2 text-sm font-semibold text-foreground transition-all duration-200 hover:border-foreground/20 hover:bg-muted"
                   >
                     Reject all
                   </button>

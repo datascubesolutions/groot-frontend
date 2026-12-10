@@ -4,7 +4,7 @@
 import { trackConversion } from "@/lib/analytics";
 import { SERVICE_PRESETS } from "@/lib/servicePresets";
 import { ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 import { useEffect, useId, useRef, useState } from "react";
 import { leadContextSummary } from "./leadContext";
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { m as motion } from "framer-motion";
+import { m as motion } from "@/lib/motion";
 import Image from "next/image";
 
 // Asset Mapping – original positions, larger sizing for viewport
@@ -99,9 +99,7 @@ export function ToolsSection() {
             </svg>
           </span>
           <br />
-          <span className="font-normal text-muted-foreground">
-            every day
-          </span>
+          <span className="font-normal text-muted-foreground">every day</span>
         </h2>
       </div>
 

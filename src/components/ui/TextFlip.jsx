@@ -1,7 +1,7 @@
 // @ts-nocheck
 "use client";
 
-import { m as motion } from "framer-motion";
+import { m as motion } from "@/lib/motion";
 
 export const TextFlip = ({ text, className = "", as = "div" }) => {
   const words = text.split(" ");

@@ -13,10 +13,10 @@
  * and tightens on short screens (≤ 760px tall) via the `lg-short:` variant.
  */
 
-import { m as motion, useReducedMotion } from "framer-motion";
+import { m as motion, useReducedMotion } from "@/lib/motion";
 import { ArrowRight, CheckCircle2, ChevronRight, Home } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 import { ExecDashboardVisual } from "./ServiceVisuals";
 
 const fadeIn = {

@@ -2,7 +2,7 @@
 "use client";
 
 import { TECH_STACK } from "@/lib/constants/technologies";
-import { AnimatePresence, m as motion } from "framer-motion";
+import { AnimatePresence, m as motion } from "@/lib/motion";
 import { useState } from "react";
 
 export function TechStackVisualizer() {
@@ -71,7 +71,9 @@ export function TechStackVisualizer() {
                       </p>
                     </div>
 
-                    <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+                    <div
+                      className={`grid grid-cols-1 gap-6 md:grid-cols-2 ${category.subcategories.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4"}`}
+                    >
                       {category.subcategories.map((sub, idx) => (
                         <motion.div
                           key={idx}

@@ -2,10 +2,10 @@
 "use client";
 
 import { Button } from "@/components/ui/Button";
-import { AnimatePresence, m as motion } from "framer-motion";
+import { AnimatePresence, m as motion } from "@/lib/motion";
 import { ArrowRight, Database, Network, Zap } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 import { useState } from "react";
 
 const fadeIn = {
@@ -316,7 +316,7 @@ export default function AboutPage() {
                     </div>
                     <div className="hidden w-1/3 items-center justify-end gap-6 lg:flex">
                       <p
-                        className={`max-w-xs text-right text-lg font-bold transition-all duration-500 ${isActive ? "translate-x-0 text-foreground opacity-100" : "translate-x-4 text-muted-foreground opacity-0"}`}
+                        className={`max-w-xs text-right text-lg font-bold transition-all duration-500 ${isActive ? "text-foreground" : "text-muted-foreground"}`}
                       >
                         {cap.desc}
                       </p>

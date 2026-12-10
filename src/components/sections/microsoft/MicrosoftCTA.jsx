@@ -54,7 +54,7 @@ export function MicrosoftCTA({
           </div>
 
           {stats?.length > 0 && (
-            <dl className="grid grid-cols-3 gap-3 border-t sm:gap-6 border-white/20 pt-8 lg:col-span-4 lg:grid-cols-1 lg:gap-0 lg:divide-y lg:divide-white/20 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
+            <dl className="grid grid-cols-3 items-end gap-2 border-t sm:gap-6 border-white/20 pt-8 lg:col-span-4 lg:grid-cols-1 lg:gap-0 lg:divide-y lg:divide-white/20 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
               {stats.map((stat, idx) => (
                 <div
                   key={idx}
@@ -63,7 +63,7 @@ export function MicrosoftCTA({
                   <dt className="text-[12px] font-medium leading-snug text-blue-100 sm:text-[13px]">
                     {stat.label}
                   </dt>
-                  <dd className="whitespace-nowrap bg-gradient-to-r from-white to-sky-200 bg-clip-text text-2xl font-bold tracking-tight text-transparent sm:text-3xl lg:text-4xl">
+                  <dd className="whitespace-nowrap bg-gradient-to-r from-white to-sky-200 bg-clip-text text-lg font-bold min-[400px]:text-2xl tracking-tight text-transparent sm:text-3xl lg:text-4xl">
                     {stat.value}
                   </dd>
                 </div>

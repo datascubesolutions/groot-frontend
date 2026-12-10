@@ -1,7 +1,7 @@
 // @ts-nocheck
 "use client";
 
-import { m as motion } from "framer-motion";
+import { m as motion } from "@/lib/motion";
 import {
   Activity,
   AlertCircle,
@@ -55,7 +55,7 @@ export default function MaturityAssessment() {
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808008_1px,transparent_1px),linear-gradient(to_bottom,#80808008_1px,transparent_1px)] bg-[size:24px_24px]"></div>
 
         <div className="container relative z-10 mx-auto max-w-[1536px] px-4 xl:px-8 2xl:px-12 py-10 lg:py-8 xl:py-10">
-          <div className="mb-8 lg:mb-10 border-l-8 border-emerald-600 bg-card p-6 lg:p-8 shadow-[0_18px_40px_-24px_rgba(15,23,42,0.28)] md:w-3/4 lg:w-2/3 xl:w-[60%]">
+          <div className="mb-8 lg:mb-10 border-l-8 border-emerald-600 bg-card p-6 lg:p-8 shadow-[0_18px_40px_-24px_rgba(15,23,42,0.28)] lg:w-fit lg:max-w-[60%]">
             <p className="mb-3 flex items-center gap-4 text-xs lg:text-sm font-bold uppercase tracking-[0.3em] text-emerald-700">
               <span className="h-1 w-12 bg-emerald-600"></span>
               What we see in the field
@@ -73,12 +73,6 @@ export default function MaturityAssessment() {
               variants={fadeIn}
               className="group relative bg-card border-t border-rose-500 p-6 xl:p-8 shadow-xl transition-transform hover:-translate-y-2 flex flex-col overflow-hidden"
             >
-              <div
-                aria-hidden="true"
-                className="absolute right-4 top-4 select-none text-[5rem] font-bold leading-none text-rose-500/10 pointer-events-none"
-              >
-                01
-              </div>
               <Activity className="mb-5 h-10 w-10 lg:h-12 lg:w-12 text-rose-500 relative z-10" />
 
               <h4 className="mb-3 text-xl lg:text-2xl font-bold leading-[1] tracking-tight relative z-10 text-slate-900">
@@ -142,12 +136,6 @@ export default function MaturityAssessment() {
               variants={fadeIn}
               className="group relative bg-card border-t border-amber-500 p-6 xl:p-8 shadow-xl transition-transform hover:-translate-y-2 lg:mt-8 flex flex-col overflow-hidden"
             >
-              <div
-                aria-hidden="true"
-                className="absolute right-4 top-4 select-none text-[5rem] font-bold leading-none text-amber-500/10 pointer-events-none"
-              >
-                02
-              </div>
               <Database className="mb-5 h-10 w-10 lg:h-12 lg:w-12 text-amber-500 relative z-10" />
 
               <h4 className="mb-3 text-xl lg:text-2xl font-bold leading-[1] tracking-tight relative z-10 text-slate-900">
@@ -212,12 +200,6 @@ export default function MaturityAssessment() {
               variants={fadeIn}
               className="group relative bg-card border-t border-indigo-500 p-6 xl:p-8 shadow-xl transition-transform hover:-translate-y-2 lg:mt-16 flex flex-col overflow-hidden"
             >
-              <div
-                aria-hidden="true"
-                className="absolute right-4 top-4 select-none text-[5rem] font-bold leading-none text-indigo-500/10 pointer-events-none"
-              >
-                03
-              </div>
               <FileQuestion className="mb-5 h-10 w-10 lg:h-12 lg:w-12 text-indigo-500 relative z-10" />
 
               <h4 className="mb-3 text-xl lg:text-2xl font-bold leading-[1] tracking-tight relative z-10 text-slate-900">
@@ -305,7 +287,7 @@ export default function MaturityAssessment() {
               whileInView="visible"
               viewport={{ once: true }}
               variants={fadeIn}
-              className="group relative col-span-1 flex min-h-[280px] flex-col overflow-hidden bg-card p-5 transition-[box-shadow] duration-500 hover:shadow-[inset_0_5px_0_0_hsl(var(--forest)),inset_0_0_0_9999px_hsl(var(--forest)/0.18)] lg:min-h-[400px] lg:p-6"
+              className="group relative col-span-1 flex md:min-h-[280px] flex-col overflow-hidden bg-card p-5 transition-[box-shadow] duration-500 hover:shadow-[inset_0_5px_0_0_hsl(var(--forest)),inset_0_0_0_9999px_hsl(var(--forest)/0.18)] lg:min-h-[400px] lg:p-6"
             >
               <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,hsl(var(--primary)/0.08),transparent_50%)]" />
               <div className="relative z-10 mb-8 flex items-start justify-between">
@@ -337,7 +319,7 @@ export default function MaturityAssessment() {
               whileInView="visible"
               viewport={{ once: true }}
               variants={fadeIn}
-              className="group relative col-span-1 flex min-h-[280px] flex-col overflow-hidden bg-card p-5 transition-[box-shadow] duration-500 hover:shadow-[inset_0_5px_0_0_rgb(6_182_212),inset_0_0_0_9999px_rgb(6_182_212/0.18)] lg:min-h-[400px] lg:p-6"
+              className="group relative col-span-1 flex md:min-h-[280px] flex-col overflow-hidden bg-card p-5 transition-[box-shadow] duration-500 hover:shadow-[inset_0_5px_0_0_rgb(6_182_212),inset_0_0_0_9999px_rgb(6_182_212/0.18)] lg:min-h-[400px] lg:p-6"
             >
               <div className="relative z-10 mb-8 flex items-start justify-between">
                 <Target
@@ -368,7 +350,7 @@ export default function MaturityAssessment() {
               whileInView="visible"
               viewport={{ once: true }}
               variants={fadeIn}
-              className="group relative col-span-1 flex min-h-[280px] flex-col overflow-hidden bg-card p-5 transition-[box-shadow] duration-500 hover:shadow-[inset_0_5px_0_0_rgb(59_130_246),inset_0_0_0_9999px_rgb(59_130_246/0.16)] lg:min-h-[400px] lg:p-6"
+              className="group relative col-span-1 flex md:min-h-[280px] flex-col overflow-hidden bg-card p-5 transition-[box-shadow] duration-500 hover:shadow-[inset_0_5px_0_0_rgb(59_130_246),inset_0_0_0_9999px_rgb(59_130_246/0.16)] lg:min-h-[400px] lg:p-6"
             >
               <div className="relative z-10 mb-8 flex items-start justify-between">
                 <ShieldCheck
@@ -399,7 +381,7 @@ export default function MaturityAssessment() {
               whileInView="visible"
               viewport={{ once: true }}
               variants={fadeIn}
-              className="group relative col-span-1 flex min-h-[280px] flex-col overflow-hidden bg-card p-5 transition-[box-shadow] duration-500 hover:shadow-[inset_0_5px_0_0_rgb(245_158_11),inset_0_0_0_9999px_rgb(245_158_11/0.20)] lg:min-h-[400px] lg:p-6"
+              className="group relative col-span-1 flex md:min-h-[280px] flex-col overflow-hidden bg-card p-5 transition-[box-shadow] duration-500 hover:shadow-[inset_0_5px_0_0_rgb(245_158_11),inset_0_0_0_9999px_rgb(245_158_11/0.20)] lg:min-h-[400px] lg:p-6"
             >
               <div className="relative z-10 mb-8 flex items-start justify-between">
                 <Lightbulb
@@ -429,7 +411,7 @@ export default function MaturityAssessment() {
               whileInView="visible"
               viewport={{ once: true }}
               variants={fadeIn}
-              className="group relative col-span-1 md:col-span-2 lg:col-span-1 flex min-h-[280px] flex-col overflow-hidden bg-foreground p-5 text-background transition-colors duration-500 lg:min-h-[400px] lg:p-6"
+              className="group relative col-span-1 md:col-span-2 lg:col-span-1 flex md:min-h-[280px] flex-col overflow-hidden bg-foreground p-5 text-background transition-colors duration-500 lg:min-h-[400px] lg:p-6"
             >
               <div className="pointer-events-none absolute right-0 top-0 h-full w-full bg-[radial-gradient(ellipse_at_center,hsl(var(--primary)/0.25),transparent_60%)] opacity-50 transition-opacity duration-700 group-hover:opacity-100" />
               <div className="relative z-10 mb-8 flex items-start justify-between">
@@ -675,7 +657,7 @@ function MethodPanel({ step, week, title, desc, color }) {
         <span className="text-3xl font-bold text-foreground/55 transition-colors group-hover/panel:text-white lg:text-4xl">
           {num}
         </span>
-        <div className="mt-auto lg:rotate-180 whitespace-nowrap text-sm font-bold uppercase tracking-[0.4em] text-foreground/70 transition-colors [writing-mode:horizontal-tb] group-hover/panel:text-white lg:[writing-mode:vertical-rl]">
+        <div className="mt-auto lg:lg:rotate-180 whitespace-nowrap text-sm font-bold uppercase tracking-[0.4em] text-foreground/70 transition-colors [writing-mode:horizontal-tb] group-hover/panel:text-white lg:[writing-mode:vertical-rl]">
           {week}
         </div>
       </div>

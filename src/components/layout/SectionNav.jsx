@@ -35,7 +35,9 @@ export function SectionNav() {
     const found = [...main.querySelectorAll("h2")]
       .filter((h) => h.offsetParent !== null && h.textContent?.trim())
       .map((h) => {
-        const label = (h.innerText || h.textContent || "").replace(/\s+/g, " ").trim();
+        const label = (h.innerText || h.textContent || "")
+          .replace(/\s+/g, " ")
+          .trim();
         if (!h.id) {
           let id = slugify(label) || "section";
           while (used.has(id) || document.getElementById(id)) id += "-x";

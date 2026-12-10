@@ -9,7 +9,7 @@
  */
 
 import { Button } from "@/components/ui/Button";
-import { m as motion } from "framer-motion";
+import { m as motion } from "@/lib/motion";
 import {
   ArrowRight,
   BadgeCheck,
@@ -28,7 +28,7 @@ import {
   Users,
   Zap,
 } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 import { HERO_BTN_PRIMARY, HERO_BTN_SECONDARY } from "./styles";
 import { HeroStack } from "./TechStackStrip";
 import { BenefitsSection } from "./BenefitsSection";

@@ -2,7 +2,7 @@
 // src/components/sections/microsoft/ExampleSection.jsx
 "use client";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 import {
   BG_MINT,
   BTN_PRIMARY,

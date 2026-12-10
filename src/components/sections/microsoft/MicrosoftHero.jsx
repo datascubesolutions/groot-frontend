@@ -3,9 +3,9 @@
 
 import { LazySideParticles as SideParticles } from "@/components/animations/LazySideParticles";
 import { Button } from "@/components/ui/Button";
-import { domAnimation, LazyMotion, m } from "framer-motion";
+import { domAnimation, LazyMotion, m } from "@/lib/motion";
 import { ArrowRight } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 
 export function MicrosoftHero({
   title,
@@ -71,25 +71,25 @@ export function MicrosoftHero({
               transition={{ delay: 0.4 }}
               className="flex flex-col items-center justify-center gap-4 sm:flex-row"
             >
-              <Link href={primaryCtaLink}>
-                <Button
-                  variant="hero"
-                  size="xl"
-                  className="group w-full border-0 bg-forest px-6 py-4 text-sm text-white shadow-lg shadow-forest/20 hover:bg-forest/90 sm:w-auto"
-                >
+              <Button
+                asChild
+                variant="hero"
+                size="xl"
+                className="group w-full border-0 bg-forest px-6 py-4 text-sm text-white shadow-lg shadow-forest/20 hover:bg-forest/90 sm:w-auto"
+              >
+                <Link href={primaryCtaLink}>
                   {primaryCtaText}
                   <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
-                </Button>
-              </Link>
-              <Link href={secondaryCtaLink}>
-                <Button
-                  variant="outline"
-                  size="xl"
-                  className="w-full bg-white/50 px-6 py-4 text-sm backdrop-blur-sm hover:bg-white/80 sm:w-auto"
-                >
-                  {secondaryCtaText}
-                </Button>
-              </Link>
+                </Link>
+              </Button>
+              <Button
+                asChild
+                variant="outline"
+                size="xl"
+                className="w-full bg-white/50 px-6 py-4 text-sm backdrop-blur-sm hover:bg-white/80 sm:w-auto"
+              >
+                <Link href={secondaryCtaLink}>{secondaryCtaText}</Link>
+              </Button>
             </m.div>
           </div>
         </m.div>

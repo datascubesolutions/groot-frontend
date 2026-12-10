@@ -14,7 +14,7 @@
  * All copy comes from src/lib/services/hubs.js and the sub-pages.
  */
 
-import { AnimatePresence, m as motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, m as motion, useReducedMotion } from "@/lib/motion";
 import {
   ArrowRight,
   CheckCircle2,
@@ -22,7 +22,7 @@ import {
   Home,
   XCircle,
 } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 import { useRef, useState } from "react";
 import {
   DatasetCatalogVisual,

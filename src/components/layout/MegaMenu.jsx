@@ -6,9 +6,9 @@ import {
   SERVICE_CATEGORIES,
   SOLUTION_CATEGORIES,
 } from "@/lib/constants/navigation";
-import { m as motion } from "framer-motion";
+import { m as motion } from "@/lib/motion";
 import { ChevronRight } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 import Image from "next/image";
 import { useState } from "react";
 
@@ -255,7 +255,7 @@ export function MegaMenu({ isOpen, onClose, menuType = "Services" }) {
                   onClick={onClose}
                   className="flex w-full items-center justify-center rounded-xl bg-forest px-4 py-2.5 text-xs font-bold text-forest-foreground transition-all hover:-translate-y-0.5 hover:bg-forest/90 hover:shadow-lg"
                 >
-                  Book a Call
+                  Let&apos;s Connect
                 </Link>
               </div>
             </div>

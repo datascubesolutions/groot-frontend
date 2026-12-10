@@ -10,7 +10,7 @@
  * `currentColor`, so they sit inside the existing coloured icon blocks.
  */
 
-import { m as motion, useInView, useReducedMotion } from "framer-motion";
+import { m as motion, useInView, useReducedMotion } from "@/lib/motion";
 import { useRef } from "react";
 
 const STROKE = {

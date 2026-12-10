@@ -5,7 +5,7 @@ import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { sanitizeHtml } from "@/lib/sanitize";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
-import { m as motion, useScroll, useTransform } from "framer-motion";
+import { m as motion, useScroll, useTransform } from "@/lib/motion";
 import {
   ArrowLeft,
   ArrowUpRight,
@@ -23,7 +23,7 @@ import {
 } from "lucide-react";
 import { XLogo } from "@/components/icons/XLogo";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { RelatedPosts } from "./RelatedPosts";
 
@@ -863,9 +863,9 @@ export function BlogDetailContent({ post, relatedPosts = null }) {
             The blog post you are looking for does not exist or has been
             removed.
           </p>
-          <Link href="/blog">
-            <Button>Back to Blog</Button>
-          </Link>
+          <Button asChild>
+            <Link href="/blog">Back to Blog</Link>
+          </Button>
         </div>
       </div>
     );

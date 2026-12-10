@@ -1,10 +1,10 @@
 "use client";
 
 import { Button } from "@/components/ui/Button";
-import { m as motion } from "framer-motion";
+import { m as motion } from "@/lib/motion";
 import { ArrowUpRight, BarChart, ChevronRight, Target } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 
 /** @type {import("framer-motion").Variants} */
 const fadeIn = {
@@ -88,12 +88,15 @@ export default function HeroSection() {
 
                 {/* CTA */}
                 <motion.div variants={fadeIn}>
-                  <Link href="/contact?service=maturity-assessment" passHref>
-                    <Button className="h-12 rounded-full border-none bg-forest px-8 text-sm font-semibold text-white shadow-md transition-all hover:-translate-y-0.5 hover:bg-forest/90 hover:shadow-lg sm:px-10 lg:h-14 lg:text-base">
+                  <Button
+                    asChild
+                    className="h-12 rounded-full border-none bg-forest px-8 text-sm font-semibold text-white shadow-md transition-all hover:-translate-y-0.5 hover:bg-forest/90 hover:shadow-lg sm:px-10 lg:h-14 lg:text-base"
+                  >
+                    <Link href="/contact?service=maturity-assessment">
                       Schedule Assessment{" "}
                       <ChevronRight className="ml-3 h-5 w-5" />
-                    </Button>
-                  </Link>
+                    </Link>
+                  </Button>
                 </motion.div>
 
                 {/* Slogans / Stats to fill space */}

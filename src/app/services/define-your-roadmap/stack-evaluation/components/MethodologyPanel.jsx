@@ -1,7 +1,7 @@
 // @ts-nocheck
 "use client";
 
-import { m, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "@/lib/motion";
 
 const EVALUATION_PANELS = [
   {

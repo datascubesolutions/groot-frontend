@@ -1,8 +1,8 @@
 "use client";
 
-import { m, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "@/lib/motion";
 import { ArrowLeftRight, CheckCircle2, ChevronRight } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 
 const ARCHITECTURE_STEPS = [
   {

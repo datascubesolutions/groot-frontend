@@ -1,6 +1,6 @@
 "use client";
 
-import { m as motion } from "framer-motion";
+import { m as motion } from "@/lib/motion";
 import { FileSearch, PackageCheck, Users, Workflow } from "lucide-react";
 
 const phases = [

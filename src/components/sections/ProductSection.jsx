@@ -2,7 +2,7 @@
 "use client";
 
 import { Button } from "@/components/ui/Button";
-import { m as motion, useInView } from "framer-motion";
+import { m as motion, useInView } from "@/lib/motion";
 import { ArrowRight } from "lucide-react";
 import { useRef } from "react";
 
@@ -16,7 +16,7 @@ export const ProductSection = ({
   visualization,
 }) => {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const isInView = useInView(ref, { once: true, margin: "0px 0px 12% 0px" });
 
   const contentOrder = imagePosition === "left" ? "lg:order-2" : "lg:order-1";
   const imageOrder = imagePosition === "left" ? "lg:order-1" : "lg:order-2";

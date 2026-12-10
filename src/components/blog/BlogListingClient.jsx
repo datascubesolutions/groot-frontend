@@ -5,7 +5,7 @@ import { BlogCard } from "@/components/blog/BlogCard";
 import { BlogControls } from "@/components/blog/BlogControls";
 import { FeaturedPost } from "@/components/blog/FeaturedPost";
 import { Button } from "@/components/ui/Button";
-import { AnimatePresence, m as motion } from "framer-motion";
+import { AnimatePresence, m as motion } from "@/lib/motion";
 import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, useTransition } from "react";
 

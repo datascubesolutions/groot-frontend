@@ -1,6 +1,6 @@
 "use client";
 
-import { m, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "@/lib/motion";
 import { ArrowRight, Sparkles, Briefcase, CheckCircle2 } from "lucide-react";
 
 const APPLICATION_STEPS = [
@@ -45,7 +45,7 @@ const STYLES = {
   actionLabel:
     "text-xs font-bold uppercase tracking-widest text-muted-foreground mb-1",
   actionEmail:
-    "text-lg sm:text-xl md:text-2xl font-bold text-foreground group-hover:text-primary transition-colors duration-300 [overflow-wrap:anywhere]",
+    "text-base min-[400px]:text-lg sm:text-xl md:text-2xl font-bold text-foreground group-hover:text-primary transition-colors duration-300 [overflow-wrap:anywhere]",
   trustLine:
     "mt-16 pt-8 border-t border-border/60 flex items-center gap-6 lg:mt-10 lg:pt-6 lg-short:mt-6 lg-short:pt-4",
   trustIconWrapper:
@@ -145,7 +145,9 @@ export default function CTASection() {
                 <div className={STYLES.actionTextWrapper}>
                   <span className={STYLES.actionLabel}>Send Application</span>
                   <span className={STYLES.actionEmail}>
-                    careers@grootanalytics.com
+                    careers@
+                    <wbr />
+                    grootanalytics.com
                   </span>
                 </div>
               </a>

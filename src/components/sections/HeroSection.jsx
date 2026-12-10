@@ -4,10 +4,10 @@
 import { LazySideParticles as SideParticles } from "@/components/animations/LazySideParticles";
 import { Button } from "@/components/ui/Button";
 import { createMulberry32 } from "@/lib/prng";
-import { domAnimation, LazyMotion, m } from "framer-motion";
+import { domAnimation, LazyMotion, m } from "@/lib/motion";
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { logoPaths } from "./logoData";
 
@@ -217,6 +217,8 @@ export function HeroSection({ content }) {
                 {"Analytics".split("").map((char, index) => (
                   <m.span
                     key={index}
+                    // Part of the logo-assembly choreography: keep its timing.
+                    keepTiming
                     initial={{ opacity: 0, x: -10, filter: "blur(4px)" }}
                     animate={
                       isAssembled
@@ -253,7 +255,7 @@ export function HeroSection({ content }) {
                 {/* Glassmorphic Backdrop */}
                 <div
                   className="absolute inset-0 -z-10 scale-[1.1] rounded-3xl border border-white/10 bg-background/60 opacity-0 shadow-2xl duration-1000 animate-in fade-in fill-mode-forwards"
-                  style={{ animationDelay: "1s" }}
+                  style={{ animationDelay: "0.2s" }}
                 />
 
                 <div className="relative rounded-3xl px-6 pb-3 pt-0 sm:px-8 md:px-10">
@@ -261,13 +263,13 @@ export function HeroSection({ content }) {
                     initial={{ opacity: 0, y: 15 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.7, duration: 0.6, ease: "easeOut" }}
-                    className="group relative mb-6 inline-flex overflow-hidden rounded-full border border-forest/15 bg-white/60 px-4 py-1.5 shadow-sm backdrop-blur-md transition-all duration-300 hover:scale-[1.02] hover:border-forest/25 hover:bg-white/90 hover:shadow-md sm:px-5 sm:py-2 md:mb-8 md:px-6 md:py-2.5"
+                    className="group relative mb-6 inline-flex max-w-full overflow-hidden rounded-2xl border sm:rounded-full border-forest/15 bg-white/60 px-4 py-1.5 shadow-sm backdrop-blur-md transition-all duration-300 hover:scale-[1.02] hover:border-forest/25 hover:bg-white/90 hover:shadow-md sm:px-5 sm:py-2 md:mb-8 md:px-6 md:py-2.5"
                   >
                     {/* Hover Shine Effect */}
                     <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/80 to-transparent transition-transform duration-[1.5s] ease-in-out group-hover:translate-x-full" />
 
                     {/* Pure Typography */}
-                    <span className="relative whitespace-nowrap bg-gradient-to-r from-forest to-forest/80 bg-clip-text text-[8.5px] font-extrabold uppercase tracking-[0.1em] text-transparent drop-shadow-sm xs:text-[9px] xs:tracking-[0.15em] sm:text-[10px] sm:tracking-[0.2em] md:text-xs md:tracking-[0.25em]">
+                    <span className="relative block bg-gradient-to-r from-forest to-forest/80 bg-clip-text text-center text-[11px] font-extrabold uppercase leading-snug tracking-[0.12em] text-transparent drop-shadow-sm sm:whitespace-nowrap sm:tracking-[0.2em] md:text-xs md:tracking-[0.25em]">
                       {heroContent.badgeText}
                     </span>
                   </m.div>

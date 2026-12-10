@@ -8,7 +8,7 @@
  * Teams alerting within minutes, and the four delivery phases.
  */
 
-import { m as motion } from "framer-motion";
+import { m as motion } from "@/lib/motion";
 import { Bell, Check, RotateCw } from "lucide-react";
 
 const RUNS = [
@@ -58,7 +58,7 @@ export function PipelineMonitor() {
         </p>
       </div>
 
-      <div className="relative mb-1.5 grid grid-cols-[1fr_auto] gap-2 text-[10px] lg-short:hidden font-bold uppercase tracking-widest text-muted-foreground">
+      <div className="relative mb-1.5 grid grid-cols-[1fr_auto] gap-2 text-[11px] lg-short:hidden font-bold uppercase tracking-widest text-muted-foreground">
         <span>Source · load</span>
         <span>Last run</span>
       </div>
@@ -86,7 +86,7 @@ export function PipelineMonitor() {
                 <span className="block truncate text-[12px] font-bold text-foreground">
                   {r.source}
                 </span>
-                <span className="block font-mono text-[10px] font-semibold text-muted-foreground">
+                <span className="block font-mono text-[11px] font-semibold text-muted-foreground">
                   {r.mode} · {r.sched}
                 </span>
               </span>
@@ -171,7 +171,7 @@ export function IntegrationPhases() {
         ))}
       </ol>
       <div
-        className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 text-[10px] font-bold uppercase tracking-wider text-muted-foreground"
+        className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 text-[11px] font-bold uppercase tracking-wider text-muted-foreground"
         aria-hidden="true"
       >
         <span className="flex items-center gap-1.5">

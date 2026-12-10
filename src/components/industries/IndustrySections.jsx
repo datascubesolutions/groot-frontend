@@ -22,7 +22,7 @@ import {
   RESULTS,
   SERVICES,
 } from "@/lib/industries/data";
-import { AnimatePresence, m as motion } from "framer-motion";
+import { AnimatePresence, m as motion } from "@/lib/motion";
 import {
   Activity,
   ArrowDown,
@@ -60,7 +60,7 @@ import {
   Warehouse,
   Workflow,
 } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 import { useState } from "react";
 import { RichLead } from "@/components/shared/RichLead";
 import { IndustryVisual } from "./IndustryVisuals";
@@ -552,6 +552,19 @@ function CaseStory({ industry, studies }) {
                     ))}
                   </ul>
                 </div>
+              </div>
+              <div className="mt-auto flex flex-wrap items-center justify-between gap-4 border-t border-slate-200 pt-5 lg-short:pt-4">
+                <p className="text-[15px] text-slate-700">
+                  Facing something similar in {industry.name}?
+                </p>
+                <Link
+                  href={contactHref(industry)}
+                  className="group inline-flex h-11 items-center gap-2 rounded-full px-5 text-sm font-semibold text-white shadow-md transition-transform hover:-translate-y-0.5"
+                  style={{ background: d }}
+                >
+                  Talk it through
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                </Link>
               </div>
             </div>
           </motion.article>

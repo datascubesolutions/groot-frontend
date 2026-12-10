@@ -5,7 +5,7 @@ import { Dialog, DialogContent, DialogTitle } from "@/components/ui/Dialog";
 import { Input } from "@/components/ui/Input";
 import { Label } from "@/components/ui/Label";
 import { Textarea } from "@/components/ui/Textarea";
-import { AnimatePresence, m } from "framer-motion";
+import { AnimatePresence, m } from "@/lib/motion";
 import {
   Award,
   CheckCircle2,

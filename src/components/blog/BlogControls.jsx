@@ -3,7 +3,7 @@
 
 import { Input } from "@/components/ui/Input";
 import { cn } from "@/lib/utils";
-import { AnimatePresence, m as motion } from "framer-motion";
+import { AnimatePresence, m as motion } from "@/lib/motion";
 import { ChevronLeft, ChevronRight, Search, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 

@@ -3,7 +3,7 @@
 
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
-import { AnimatePresence, m as motion } from "framer-motion";
+import { AnimatePresence, m as motion } from "@/lib/motion";
 import { AlertCircle, CheckCircle2, Loader2, Send } from "lucide-react";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
@@ -393,7 +393,7 @@ export function ContactForm() {
       />
 
       <details className="group rounded-xl border border-border bg-muted/30 px-4 py-3 open:pb-5">
-        <summary className="flex cursor-pointer list-none items-center justify-between text-sm font-semibold text-foreground [&::-webkit-details-marker]:hidden">
+        <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-3 text-sm font-semibold text-foreground [&::-webkit-details-marker]:hidden">
           Add details (optional)
           <span className="text-xs font-normal text-muted-foreground group-open:hidden">
             Phone, company, role, service

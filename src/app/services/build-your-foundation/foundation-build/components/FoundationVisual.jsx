@@ -9,7 +9,7 @@
  * developer writes to Prod, and the four 2-week phases.
  */
 
-import { m as motion } from "framer-motion";
+import { m as motion } from "@/lib/motion";
 import { Check, Lock } from "lucide-react";
 
 const ENVS = ["Dev", "Test", "Prod"];
@@ -64,7 +64,7 @@ export function FoundationBlueprint() {
               <span className="text-[12px] font-bold uppercase text-foreground">
                 {l.name}
               </span>
-              <span className="text-[10px] font-semibold text-muted-foreground">
+              <span className="text-[11px] font-semibold text-muted-foreground">
                 {l.note}
               </span>
             </span>
@@ -160,7 +160,7 @@ export function FoundationPhases() {
         ))}
       </ol>
       <div
-        className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 text-[10px] font-bold uppercase tracking-wider text-muted-foreground"
+        className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 text-[11px] font-bold uppercase tracking-wider text-muted-foreground"
         aria-hidden="true"
       >
         <span className="flex items-center gap-1.5">

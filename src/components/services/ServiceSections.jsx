@@ -15,7 +15,7 @@
  */
 
 import { Button } from "@/components/ui/Button";
-import { AnimatePresence, m as motion } from "framer-motion";
+import { AnimatePresence, m as motion } from "@/lib/motion";
 import {
   ArrowRight,
   ChevronRight,
@@ -23,7 +23,7 @@ import {
   FileQuestion,
 } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 import { useState } from "react";
 
 const fadeIn = {
@@ -200,16 +200,18 @@ export function ServiceProblem({
     <section className="py-16 md:py-20 lg:py-24 relative z-30 flex flex-col justify-center overflow-hidden border-t border-border bg-muted/20">
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808008_1px,transparent_1px),linear-gradient(to_bottom,#80808008_1px,transparent_1px)] bg-[size:24px_24px]" />
       <div className="container relative z-10 mx-auto max-w-[1536px] px-4 xl:px-8 2xl:px-12">
-        <div className="mb-8 border-l-8 border-emerald-600 bg-card p-6 shadow-[0_18px_40px_-24px_rgba(15,23,42,0.28)] md:w-3/4 lg:mb-10 lg:w-2/3 lg:p-8 xl:w-[60%]">
-          <p className="mb-3 flex items-center gap-4 text-xs font-bold uppercase tracking-[0.3em] text-emerald-700 lg:text-sm">
+        <div
+          className={`mb-8 border-l-8 border-emerald-600 bg-card p-6 shadow-[0_18px_40px_-24px_rgba(15,23,42,0.28)] lg:mb-10 lg:p-8 ${intro ? "lg:grid lg:grid-cols-12 lg:items-end lg:gap-x-12" : "lg:w-fit lg:max-w-[60%]"}`}
+        >
+          <p className="lg:col-span-12 mb-3 flex items-center gap-4 text-xs font-bold uppercase tracking-[0.3em] text-emerald-700 lg:text-sm">
             <span className="h-1 w-12 bg-emerald-600" />
             {eyebrow}
           </p>
-          <h2 className="text-[2.25rem] font-bold leading-[1.1] tracking-tight text-foreground md:text-[2.75rem] lg:text-[3.25rem]">
+          <h2 className="lg:col-span-7 text-[2.25rem] font-bold leading-[1.1] tracking-tight text-foreground md:text-[2.75rem] lg:text-[3.25rem]">
             {title}
           </h2>
           {intro && (
-            <p className="mt-3 max-w-2xl text-sm font-medium text-slate-700 lg:text-[15px]">
+            <p className="mt-3 lg:col-span-5 lg:mt-0 lg:border-l lg:border-border lg:pl-8 max-w-2xl text-sm font-medium text-slate-700 lg:text-[15px]">
               {intro}
             </p>
           )}
@@ -228,12 +230,6 @@ export function ServiceProblem({
                 variants={fadeIn}
                 className={`group relative flex flex-col overflow-hidden border-t ${a.border} bg-card p-6 shadow-xl transition-transform hover:-translate-y-2 xl:p-8 ${i === 1 ? "lg:mt-8" : i === 2 ? "lg:mt-16" : ""}`}
               >
-                <div
-                  aria-hidden="true"
-                  className={`pointer-events-none absolute right-4 top-4 select-none text-[5rem] font-bold leading-none ${a.ghost}`}
-                >
-                  {pad2(i + 1)}
-                </div>
                 <Icon
                   className={`relative z-10 mb-5 h-10 w-10 lg:h-12 lg:w-12 ${a.text}`}
                 />
@@ -297,7 +293,7 @@ export function ServiceDeliverables({
                 whileInView="visible"
                 viewport={{ once: true }}
                 variants={fadeIn}
-                className={`group relative flex min-h-[260px] flex-col overflow-hidden p-5 lg:min-h-[380px] lg:p-6 ${last ? "bg-foreground text-background" : "bg-card"}`}
+                className={`group relative flex flex-col overflow-hidden p-5 md:min-h-[260px] lg:min-h-[380px] lg:p-6 ${last ? "bg-foreground text-background" : "bg-card"}`}
               >
                 {last && (
                   <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,hsl(var(--primary)/0.25),transparent_60%)] opacity-50 transition-opacity duration-700 group-hover:opacity-100" />

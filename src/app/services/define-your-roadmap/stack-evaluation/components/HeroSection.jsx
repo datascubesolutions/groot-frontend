@@ -1,10 +1,10 @@
 "use client";
 
 import { Button } from "@/components/ui/Button";
-import { m as motion } from "framer-motion";
+import { m as motion } from "@/lib/motion";
 import { ArrowUpRight, BarChart, ChevronRight, Target } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 
 /** @type {import("framer-motion").Variants} */
 const fadeIn = {
@@ -78,12 +78,15 @@ export default function HeroSection() {
                 </motion.p>
 
                 <motion.div variants={fadeIn}>
-                  <Link href="/contact?service=stack-evaluation" passHref>
-                    <Button className="h-12 rounded-full border-none bg-forest px-8 text-sm font-semibold text-white shadow-md transition-all hover:-translate-y-0.5 hover:bg-forest/90 hover:shadow-lg sm:px-10 lg:h-14 lg:text-base">
+                  <Button
+                    asChild
+                    className="h-12 rounded-full border-none bg-forest px-8 text-sm font-semibold text-white shadow-md transition-all hover:-translate-y-0.5 hover:bg-forest/90 hover:shadow-lg sm:px-10 lg:h-14 lg:text-base"
+                  >
+                    <Link href="/contact?service=stack-evaluation">
                       Initiate Evaluation{" "}
                       <ChevronRight className="ml-3 h-5 w-5" />
-                    </Button>
-                  </Link>
+                    </Link>
+                  </Button>
                 </motion.div>
 
                 <motion.div
@@ -153,7 +156,7 @@ export default function HeroSection() {
                     initial={{ opacity: 0, x: -20, y: 10 }}
                     animate={{ opacity: 1, x: 0, y: 0 }}
                     transition={{ duration: 0.8, delay: 0.6 }}
-                    className="rounded-2xl absolute -left-2 sm:-left-6 top-8 sm:top-12 z-20 bg-[#A8D5BA] px-3 py-2 sm:px-4 sm:py-2 border border-border shadow-[0_18px_40px_-24px_rgba(15,23,42,0.28)]"
+                    className="rounded-2xl absolute left-2 sm:-left-6 top-8 sm:top-12 z-20 bg-[#A8D5BA] px-3 py-2 sm:px-4 sm:py-2 border border-border shadow-[0_18px_40px_-24px_rgba(15,23,42,0.28)]"
                   >
                     <span className="text-xs sm:text-xs font-bold uppercase tracking-widest text-[#1b2b36] flex items-center gap-2">
                       <div className="h-1.5 w-1.5 sm:h-2 sm:w-2 bg-[#1b2b36] rounded-full"></div>
@@ -165,7 +168,7 @@ export default function HeroSection() {
                     initial={{ opacity: 0, x: 20, y: -10 }}
                     animate={{ opacity: 1, x: 0, y: 0 }}
                     transition={{ duration: 0.8, delay: 0.8 }}
-                    className="rounded-2xl absolute -right-2 sm:-right-6 bottom-8 sm:bottom-12 z-20 bg-white px-3 py-2 sm:px-4 sm:py-2 border border-border shadow-[0_18px_40px_-24px_rgba(15,23,42,0.28)]"
+                    className="rounded-2xl absolute right-2 sm:-right-6 bottom-8 sm:bottom-12 z-20 bg-white px-3 py-2 sm:px-4 sm:py-2 border border-border shadow-[0_18px_40px_-24px_rgba(15,23,42,0.28)]"
                   >
                     <span className="text-xs sm:text-xs font-bold uppercase tracking-widest text-[#1b2b36] flex items-center gap-2">
                       <div className="h-1.5 w-1.5 sm:h-2 sm:w-2 bg-[#A8D5BA] rounded-full"></div>

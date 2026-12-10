@@ -12,7 +12,7 @@
  */
 
 import { INDUSTRIES, industryPath, RESULTS } from "@/lib/industries/data";
-import { AnimatePresence, m as motion } from "framer-motion";
+import { AnimatePresence, m as motion } from "@/lib/motion";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -20,7 +20,7 @@ import {
   Home,
   Layers,
 } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 import { useMemo, useState } from "react";
 import {
   Container,

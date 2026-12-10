@@ -1,7 +1,7 @@
 // @ts-nocheck
 "use client";
 
-import { m, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "@/lib/motion";
 import { Scale, ShieldAlert, ServerCog } from "lucide-react";
 
 const STYLES = {

@@ -4,7 +4,7 @@
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { authService } from "@/services/authService";
-import { m as motion } from "framer-motion";
+import { m as motion } from "@/lib/motion";
 import {
   ArrowLeft,
   ArrowRight,
@@ -15,7 +15,7 @@ import {
   Mail,
 } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";

@@ -1,9 +1,9 @@
 "use client";
 
 import { Button } from "@/components/ui/Button";
-import { m as motion } from "framer-motion";
+import { m as motion } from "@/lib/motion";
 import { ChevronRight } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 import {
   CaseStudiesSection,
   CtaSection,
@@ -75,18 +75,19 @@ export default function DataModernization() {
                   keeps running.
                 </motion.div>
 
-                <Link href="/contact?service=modernization" passHref>
-                  <Button
-                    variant="hero"
-                    size="lg"
-                    className="group relative h-auto min-h-14 py-3 whitespace-normal sm:h-16 sm:py-0 rounded-full border-none bg-forest px-6 sm:px-8 text-white shadow-md hover:bg-forest/90 transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-lg"
-                  >
+                <Button
+                  asChild
+                  variant="hero"
+                  size="lg"
+                  className="group relative h-auto min-h-14 py-3 whitespace-normal sm:h-16 sm:py-0 rounded-full border-none bg-forest px-6 sm:px-8 text-white shadow-md hover:bg-forest/90 transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-lg"
+                >
+                  <Link href="/contact?service=modernization">
                     <span className="text-left text-sm font-semibold sm:text-base">
                       Schedule a Migration Assessment
                     </span>
                     <ChevronRight className="ml-3 h-5 w-5 transition-transform group-hover:translate-x-2" />
-                  </Button>
-                </Link>
+                  </Link>
+                </Button>
               </div>
 
               {/* Visual: example migration plan (built in code, readable at any size) */}

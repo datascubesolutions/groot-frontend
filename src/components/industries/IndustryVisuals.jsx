@@ -9,7 +9,7 @@
  * (text). All figures are illustrative. Sizes to content — nothing can clip.
  */
 
-import { m as motion } from "framer-motion";
+import { m as motion } from "@/lib/motion";
 import {
   AlertTriangle,
   BadgeCheck,

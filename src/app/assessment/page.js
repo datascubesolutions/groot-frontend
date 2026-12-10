@@ -5,7 +5,7 @@ import { QuizFlow } from "@/components/sections/QuizFlow";
 import { Button } from "@/components/ui/Button";
 import { ArrowLeft } from "lucide-react";
 import { cn } from "@/lib/utils";
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 import { useState } from "react";
 
 export default function AssessmentPage() {
@@ -23,16 +23,16 @@ export default function AssessmentPage() {
         >
           {/* Back Button */}
           <div className="mb-3">
-            <Link href="/">
-              <Button
-                variant="ghost"
-                size="sm"
-                className="text-muted-foreground hover:text-foreground"
-              >
+            <Button
+              asChild
+              variant="ghost"
+              className="min-h-[44px] px-2 text-muted-foreground hover:text-foreground"
+            >
+              <Link href="/">
                 <ArrowLeft className="mr-2 h-4 w-4" />
                 Back to Home
-              </Button>
-            </Link>
+              </Link>
+            </Button>
           </div>
 
           {/* Quiz Container */}
