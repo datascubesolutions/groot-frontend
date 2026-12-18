@@ -4,45 +4,6 @@ import { ArrowRight, Terminal } from "lucide-react";
 import { useState } from "react";
 import ApplicationModal from "./ApplicationModal";
 
-export const JOBS = [
-  {
-    title: "Azure Data Engineer",
-    experience: "3+ Years",
-    type: "Full-Time",
-    location: "Remote",
-    desc: "Building data pipelines and infrastructure on Azure and Microsoft Fabric. Data Factory, Lakehouse implementation, source system integrations. 3+ years Azure experience. Strong SQL and Python.",
-    subject: "Application: Azure Data Engineer",
-    skills: ["Azure Data Factory", "Python", "PySpark", "SQL"],
-  },
-  {
-    title: "Fabric Data Engineer",
-    experience: "2+ Years",
-    type: "Full-Time",
-    location: "Remote",
-    desc: "Microsoft Fabric implementations — Lakehouse, notebooks, pipelines, real-time analytics. 2+ years data engineering. Experience with Fabric, Databricks, or Spark environments.",
-    subject: "Application: Fabric Data Engineer",
-    skills: ["Microsoft Fabric", "OneLake", "Databricks", "Scala"],
-  },
-  {
-    title: "Analytics Engineer",
-    experience: "3+ Years",
-    type: "Full-Time",
-    location: "Remote",
-    desc: "The layer between raw data and business consumption. Gold layer datasets, transformation logic, data quality, semantic model design. 3+ years analytics engineering. Strong SQL.",
-    subject: "Application: Analytics Engineer",
-    skills: ["dbt", "Snowflake", "SQL Server", "Data Modeling"],
-  },
-  {
-    title: "Power BI Developer",
-    experience: "3+ Years",
-    type: "Full-Time",
-    location: "Remote",
-    desc: "Semantic models, DAX, reports that executives actually use. 3+ years Power BI. Strong DAX and data modeling fundamentals. Experience building semantic models, not just reports.",
-    subject: "Application: Power BI Developer",
-    skills: ["Power BI", "DAX", "Power Query", "Tabular Editor"],
-  },
-];
-
 const STYLES = {
   section:
     "py-16 md:py-20 lg:py-24 bg-background relative border-y border-border/50 overflow-hidden lg:flex lg:flex-col lg:justify-center",
@@ -97,7 +58,7 @@ const STYLES = {
     "px-5 py-2 lg:px-3 lg:py-1 rounded-full bg-background border border-border shadow-sm text-foreground tracking-[0.1em] uppercase text-xs lg:text-xs font-bold flex items-center gap-2",
   pulseDot: "w-1.5 h-1.5 rounded-full bg-forest animate-pulse",
   jobTitle:
-    "text-3xl md:text-4xl lg:text-[1.75rem] xl:text-3xl font-black mb-6 text-foreground group-hover:text-forest transition-colors duration-300 tracking-tight leading-[1.05] lg:mb-2 lg-short:text-[1.4rem] lg-short:mb-1.5",
+    "text-[1.75rem] md:text-4xl lg:text-[1.6rem] xl:text-3xl font-black mb-6 text-foreground group-hover:text-forest transition-colors duration-300 tracking-tight leading-[1.05] lg:mb-2 lg-short:text-[1.4rem] lg-short:mb-1.5",
   jobDesc:
     "text-muted-foreground font-medium text-lg lg:text-sm leading-relaxed max-w-2xl relative z-10 group-hover:text-foreground/80 transition-colors duration-300 mb-8 lg:mb-3 lg-short:text-[13px] lg-short:leading-snug lg-short:mb-2.5",
   skillsWrapper:
@@ -119,7 +80,8 @@ const STYLES = {
   actionIcon: "group-hover:translate-x-1 transition-transform",
 };
 
-export default function OpenPositions() {
+/** @param {{ jobs: Record<string, any>[] }} props */
+export default function OpenPositions({ jobs }) {
   const [selectedJob, setSelectedJob] = useState(
     /** @type {Record<string, any> | null} */ (null)
   );
@@ -161,15 +123,23 @@ export default function OpenPositions() {
                     most robust data platforms on the Microsoft stack.
                   </p>
 
-                  <div className={STYLES.metricsWrapper}>
-                    <div className="text-foreground">
-                      <span className={STYLES.metricNumber}>{JOBS.length}</span>
+                  {jobs.length > 0 && (
+                    <div className={STYLES.metricsWrapper}>
+                      <div className="text-foreground">
+                        <span className={STYLES.metricNumber}>
+                          {jobs.length}
+                        </span>
+                      </div>
+                      <div
+                        className={STYLES.metricDivider}
+                        aria-hidden="true"
+                      />
+                      <p className={STYLES.metricLabel}>
+                        {jobs.length === 1 ? "Active Role" : "Active Roles"}{" "}
+                        <br aria-hidden="true" /> Available Now
+                      </p>
                     </div>
-                    <div className={STYLES.metricDivider} aria-hidden="true" />
-                    <p className={STYLES.metricLabel}>
-                      Active Roles <br aria-hidden="true" /> Available Now
-                    </p>
-                  </div>
+                  )}
                 </div>
               </div>
             </div>
@@ -182,8 +152,26 @@ export default function OpenPositions() {
                 </p>
               </div>
 
-              {JOBS.map((job) => (
-                <article key={job.title} className={STYLES.jobCard}>
+              {jobs.length === 0 && (
+                <div className="rounded-[2.5rem] border-2 border-dashed border-border bg-card/60 p-8 text-center md:p-12 lg:col-span-2">
+                  <h3 className="text-2xl font-black tracking-tight text-foreground">
+                    No open roles right now
+                  </h3>
+                  <p className="mx-auto mt-3 max-w-md text-lg font-medium text-muted-foreground">
+                    We still like meeting good data people. Send your resume to{" "}
+                    <a
+                      href="mailto:careers@grootanalytics.com"
+                      className="font-bold text-forest underline underline-offset-4"
+                    >
+                      careers@grootanalytics.com
+                    </a>
+                    .
+                  </p>
+                </div>
+              )}
+
+              {jobs.map((job) => (
+                <article key={job.id} className={STYLES.jobCard}>
                   <div className={STYLES.jobCardHoverBg} aria-hidden="true" />
 
                   <div className={STYLES.jobCardInner}>
@@ -223,7 +211,7 @@ export default function OpenPositions() {
                           className={STYLES.skillIcon}
                           aria-hidden="true"
                         />
-                        {job.skills.map((skill) => (
+                        {job.skills.map((/** @type {string} */ skill) => (
                           <span key={skill} className={STYLES.skillPill}>
                             {skill}
                           </span>

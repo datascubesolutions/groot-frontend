@@ -1,6 +1,7 @@
 // @ts-nocheck
 "use client";
 
+import { API_ENDPOINTS } from "@/lib/api/endpoints";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/Dialog";
 import { Input } from "@/components/ui/Input";
 import { Label } from "@/components/ui/Label";
@@ -73,33 +74,6 @@ async function uploadResume(file) {
 const GRAIN =
   "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")";
 
-const CAREER_APPLY_ENDPOINT =
-  "https://us-central1-datascube-2b74e.cloudfunctions.net/career_apply";
-
-const EXPERIENCE_LEVELS = {
-  1: "JUNIOR",
-  2: "MID_LEVEL",
-  3: "MID_LEVEL",
-  5: "SENIOR",
-};
-
-/** "3+ Years" → MID_LEVEL etc., matching the backend's ExperienceLevel enum. */
-function toExperienceLevel(experience = "") {
-  const years = parseInt(experience, 10);
-  if (!years) return "MID_LEVEL";
-  const key = Object.keys(EXPERIENCE_LEVELS)
-    .map(Number)
-    .filter((k) => k <= years)
-    .pop();
-  return EXPERIENCE_LEVELS[key] ?? "JUNIOR";
-}
-
-const slug = (s) =>
-  s
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/(^-|-$)/g, "");
-
 export default function ApplicationModal({ isOpen, onClose, job }) {
   const jobTitle = job?.title ?? "";
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -147,7 +121,7 @@ export default function ApplicationModal({ isOpen, onClose, job }) {
     setIsSubmitting(true);
     try {
       if (resumeMode === "upload") resumeUrl = await uploadResume(resumeFile);
-      const response = await fetch(CAREER_APPLY_ENDPOINT, {
+      const response = await fetch(API_ENDPOINTS.APPLICATIONS.APPLY, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -161,18 +135,21 @@ export default function ApplicationModal({ isOpen, onClose, job }) {
                 ? { linkedinUrl: profile }
                 : { portfolioUrl: profile })),
             resumeUrl,
-            coverLetter: get("whyGroot"),
-            screeningAnswers: {
-              whyGroot: get("whyGroot"),
-              dataProject: get("dataProject"),
-            },
-            jobId: slug(job.title),
+            // The backend doesn't store separate answers, so both go here.
+            coverLetter: [
+              ["Why Groot Analytics?", get("whyGroot")],
+              ["A data project I'm proud of", get("dataProject")],
+            ]
+              .filter(([, answer]) => answer)
+              .map((parts) => parts.join("\n"))
+              .join("\n\n"),
+            jobId: job.id,
             jobTitle: job.title,
-            department: "Data & Analytics",
-            employmentType: "FULL_TIME",
-            experienceLevel: toExperienceLevel(job.experience),
+            department: job.department,
+            employmentType: job.employmentType,
+            experienceLevel: job.experienceLevel,
             jobLocation: job.location,
-            isRemote: /remote/i.test(job.location),
+            isRemote: job.isRemote,
             referralSource: "website",
           },
         }),
@@ -249,6 +226,19 @@ export default function ApplicationModal({ isOpen, onClose, job }) {
                       {t}
                     </span>
                   ))}
+                </div>
+              )}
+
+              {!!job?.responsibilities?.length && (
+                <div className="mt-5">
+                  <h3 className="text-sm font-semibold text-white">
+                    What you&apos;ll do
+                  </h3>
+                  <ul className="mt-2 max-h-40 list-disc space-y-1 overflow-y-auto pl-4 text-[13px] leading-snug text-emerald-50/75">
+                    {job.responsibilities.map((r) => (
+                      <li key={r}>{r}</li>
+                    ))}
+                  </ul>
                 </div>
               )}
 
