@@ -124,7 +124,7 @@ export function ProblemSection({
                 {problem.outcome && (
                   <div className="-mx-6 -mb-6 flex items-start gap-2.5 border-t border-emerald-100 bg-emerald-50/60 px-6 py-4 lg:-mx-7 lg:-mb-7 lg:px-7 lg-short:-mx-5 lg-short:-mb-5 lg-short:px-5">
                     <CheckCircle2
-                      className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600"
+                      className="h-5 w-5 shrink-0 text-emerald-600"
                       strokeWidth={1.75}
                     />
                     <p className="text-[14px] font-semibold leading-snug text-emerald-900">

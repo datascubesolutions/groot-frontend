@@ -12,6 +12,10 @@ jest.mock("next/dynamic", () => () => {
   return Player;
 });
 
+// The idle warm-up imports the real player; jsdom has no canvas for it.
+jest.mock("lottie-react", () => ({}));
+jest.mock("@/components/ui/ClientLottie", () => ({}));
+
 let mockReducedMotion = false;
 jest.mock("framer-motion", () => ({
   useReducedMotion: () => mockReducedMotion,
@@ -54,14 +58,14 @@ describe("LazyLottie", () => {
     expect(box).toHaveAttribute("aria-hidden", "true");
     expect(global.fetch).not.toHaveBeenCalled();
     expect(screen.queryByTestId("lottie-player")).toBeNull();
-    expect(observers[0].options).toEqual({ rootMargin: "300px" });
+    expect(observers[0].options).toEqual({ rootMargin: "800px" });
   });
 
   it("fetches the JSON once it scrolls near and then renders the player", async () => {
     render(<LazyLottie src="/lottie/two.json" />);
     act(() => observers[0].cb([{ isIntersecting: true }]));
-    expect(global.fetch).toHaveBeenCalledWith("/lottie/two.json");
     expect(observers[0].disconnect).toHaveBeenCalled();
+    expect(global.fetch).toHaveBeenCalledWith("/lottie/two.json");
     await waitFor(() =>
       expect(screen.getByTestId("lottie-player")).toBeInTheDocument()
     );

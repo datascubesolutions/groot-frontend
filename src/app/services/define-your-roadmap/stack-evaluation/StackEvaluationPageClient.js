@@ -166,7 +166,7 @@ export default function StackEvaluationPageClient() {
               className="group relative flex min-h-[280px] flex-col overflow-hidden bg-card p-6 md:p-8 transition-colors duration-500 hover:bg-blue-50 lg:min-h-[400px]"
             >
               <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,hsl(var(--primary)/0.08),transparent_50%)]" />
-              <div className="relative z-10 mb-8 flex items-start justify-between">
+              <div className="relative z-10 mb-8 flex items-center justify-between">
                 <Cpu
                   className="h-10 w-10 text-blue-500 transition-colors duration-500 group-hover:text-blue-600 lg:h-12 lg:w-12"
                   strokeWidth={1.5}
@@ -226,7 +226,7 @@ export default function StackEvaluationPageClient() {
               variants={fadeIn}
               className="group relative flex min-h-[280px] flex-col overflow-hidden bg-card p-6 md:p-8 transition-colors duration-500 hover:bg-orange-50 lg:min-h-[400px]"
             >
-              <div className="relative z-10 mb-8 flex items-start justify-between">
+              <div className="relative z-10 mb-8 flex items-center justify-between">
                 <Braces
                   className="h-10 w-10 text-orange-500 transition-colors duration-500 group-hover:text-orange-600 lg:h-12 lg:w-12"
                   strokeWidth={1.5}
@@ -286,7 +286,7 @@ export default function StackEvaluationPageClient() {
               variants={fadeIn}
               className="group relative flex min-h-[280px] flex-col overflow-hidden bg-card p-6 md:p-8 transition-colors duration-500 hover:bg-cyan-50 lg:min-h-[400px]"
             >
-              <div className="relative z-10 mb-8 flex items-start justify-between">
+              <div className="relative z-10 mb-8 flex items-center justify-between">
                 <ServerCog
                   className="h-10 w-10 text-cyan-500 transition-colors duration-500 group-hover:text-cyan-600 lg:h-12 lg:w-12"
                   strokeWidth={1.5}

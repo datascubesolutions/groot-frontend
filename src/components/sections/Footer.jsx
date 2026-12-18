@@ -20,7 +20,7 @@ import {
 } from "lucide-react";
 import { XLogo } from "@/components/icons/XLogo";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 
 const FOOTER_ICONS = {
   "Define Your Roadmap": TrendingUp,

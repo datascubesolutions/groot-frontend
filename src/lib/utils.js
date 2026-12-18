@@ -18,6 +18,16 @@ export const formatDate = (dateValue) => {
   }
 };
 
+/** Date without the time, e.g. "18 Jan 2026". */
+export const formatDay = (value) =>
+  value
+    ? new Date(value).toLocaleDateString("en-GB", {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+      })
+    : "–";
+
 export const getStatusColor = (status) => {
   const s = status?.toUpperCase();
   switch (s) {

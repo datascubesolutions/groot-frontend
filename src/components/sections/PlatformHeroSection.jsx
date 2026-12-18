@@ -3,7 +3,7 @@
 import { NetworkVisualization } from "@/components/graphics/NetworkVisualization";
 import { m as motion } from "framer-motion";
 import { CheckCircle2, ChevronRight, Sparkles } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 
 export const PlatformHeroSection = () => {
   const platformBenefits = [

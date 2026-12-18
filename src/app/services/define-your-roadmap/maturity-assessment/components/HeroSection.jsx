@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/Button";
 import { m as motion } from "framer-motion";
 import { ArrowUpRight, BarChart, ChevronRight, Target } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 
 /** @type {import("framer-motion").Variants} */
 const fadeIn = {

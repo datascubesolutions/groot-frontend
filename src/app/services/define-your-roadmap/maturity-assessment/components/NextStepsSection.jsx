@@ -8,7 +8,7 @@ import {
   CircleHelp,
   HelpCircle,
 } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 
 const MaturityMockup = () => {
   return (
@@ -342,9 +342,12 @@ export default function NextStepsSection({
 
           {/* Right Column - Content Card */}
           <div className="relative w-full lg:w-[55%] rounded-[2.5rem] border border-white/80 bg-white/95 p-8 shadow-[0_16px_60px_rgba(0,0,0,0.04)] backdrop-blur-xl sm:p-10 md:p-12 lg:p-14">
-            <h2 className="mb-2 text-[2.5rem] font-bold leading-[1.05] tracking-tight text-[#0a3622] sm:text-5xl lg:text-[3.25rem]">
-              {headline}
-            </h2>
+            {/* Sized from the card's width so the headline stays on one line. */}
+            <div className="mb-3 [container-type:inline-size]">
+              <h2 className="text-[length:min(8.5cqi,3.25rem)] font-bold leading-[1.1] tracking-tight text-[#0a3622]">
+                {headline}
+              </h2>
+            </div>
             <h3 className="mb-6 text-[1.1rem] font-medium tracking-tight text-slate-800 sm:text-[1.25rem]">
               {subHeadline}
             </h3>

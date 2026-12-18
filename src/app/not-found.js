@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 import { ArrowRight } from "lucide-react";
 import { ROUTES } from "@/lib/routes";
 

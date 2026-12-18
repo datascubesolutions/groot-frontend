@@ -8,6 +8,7 @@ import { AlertCircle, CheckCircle2, Loader2, Send } from "lucide-react";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 
+import { normalizePhone, PHONE_ERROR } from "@/lib/phone";
 import { SERVICE_PRESETS } from "@/lib/servicePresets";
 import { leadContextSummary } from "@/components/sections/microsoft/leadContext";
 
@@ -233,12 +234,13 @@ export function ContactForm() {
 
   const validate = () => {
     const newErrors = {};
-    if (!formData.name.trim()) newErrors.name = "Name is required";
+    if (formData.name.trim().length < 2) newErrors.name = "Name is required";
     if (!formData.email.trim()) {
       newErrors.email = "Email is required";
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
       newErrors.email = "Invalid email format";
     }
+    if (!normalizePhone(formData.phone)) newErrors.phone = PHONE_ERROR;
     if (!formData.message.trim()) newErrors.message = "Message is required";
 
     setErrors(newErrors);
@@ -268,7 +270,7 @@ export function ContactForm() {
         data: {
           name: formData.name,
           email: formData.email,
-          phone: formData.phone,
+          phone: normalizePhone(formData.phone),
           company: formData.company,
           subject: formData.serviceInterest,
           message: formData.jobTitle.trim()
@@ -382,6 +384,18 @@ export function ContactForm() {
         />
       </div>
 
+      <InputGroup
+        label="Phone Number"
+        name="phone"
+        autoComplete="tel"
+        type="tel"
+        placeholder="+1 (555) 000-0000"
+        value={formData.phone}
+        onChange={handleChange}
+        error={errors.phone}
+        required
+      />
+
       <TextAreaGroup
         label="How can we help?"
         name="message"
@@ -396,20 +410,10 @@ export function ContactForm() {
         <summary className="flex cursor-pointer list-none items-center justify-between text-sm font-semibold text-foreground [&::-webkit-details-marker]:hidden">
           Add details (optional)
           <span className="text-xs font-normal text-muted-foreground group-open:hidden">
-            Phone, company, role, service
+            Company, role, service
           </span>
         </summary>
         <div className="mt-4 grid grid-cols-1 gap-5 md:grid-cols-2 lg:gap-4">
-          <InputGroup
-            label="Phone Number"
-            name="phone"
-            autoComplete="tel"
-            type="tel"
-            placeholder="+1 (555) 000-0000"
-            value={formData.phone}
-            onChange={handleChange}
-            error={errors.phone}
-          />
           <InputGroup
             label="Company Name"
             name="company"

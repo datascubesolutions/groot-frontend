@@ -20,7 +20,7 @@ import {
   Home,
   Layers,
 } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 import { useMemo, useState } from "react";
 import {
   Container,

@@ -2,7 +2,8 @@
 
 import Script from "next/script";
 import { usePathname, useSearchParams } from "next/navigation";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { afterScroll } from "@/lib/afterScroll";
 import { pageview } from "@/lib/analytics";
 
 /** @param {{ GA_MEASUREMENT_ID?: string }} props */
@@ -12,6 +13,30 @@ export default function GoogleAnalytics({ GA_MEASUREMENT_ID }) {
   // The inline gtag("config") below already records the landing page view;
   // only client-side navigations after that need an explicit page view.
   const isFirstView = useRef(true);
+  // Starting gtag.js is the longest single block of work on most pages, so it
+  // is downloaded first and started only in a pause in scrolling. Page views
+  // and events are queued in dataLayer until then, and sent when it starts.
+  const [loadTag, setLoadTag] = useState(false);
+  const tagUrl = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`;
+  useEffect(() => {
+    if (!GA_MEASUREMENT_ID) return;
+    let cancel = () => {};
+    const start = () => {
+      cancel = afterScroll(() => setLoadTag(true));
+    };
+    const link = document.createElement("link");
+    link.rel = "preload";
+    link.as = "script";
+    link.href = tagUrl;
+    link.onload = start;
+    link.onerror = start;
+    document.head.appendChild(link);
+    return () => {
+      link.onload = null;
+      link.onerror = null;
+      cancel();
+    };
+  }, [GA_MEASUREMENT_ID, tagUrl]);
 
   useEffect(() => {
     if (isFirstView.current) {
@@ -32,10 +57,7 @@ export default function GoogleAnalytics({ GA_MEASUREMENT_ID }) {
 
   return (
     <>
-      <Script
-        strategy="afterInteractive"
-        src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
-      />
+      {loadTag && <Script strategy="afterInteractive" src={tagUrl} />}
       <Script
         id="google-analytics"
         strategy="afterInteractive"

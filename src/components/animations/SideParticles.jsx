@@ -4,22 +4,25 @@
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import Particles, { initParticlesEngine } from "@tsparticles/react";
 import { loadSlim } from "@tsparticles/slim";
-import { memo, useEffect, useState } from "react";
+import { memo, useCallback, useEffect, useRef, useState } from "react";
 
 // ── Static config objects (hoisted outside component to avoid re-creation) ──
 
 const baseOptions = {
-  // Lower and lock frame budget for more consistent motion across devices/tabs.
-  fpsLimit: 24,
+  // Slow-moving dots look the same at 30 frames a second for half the work.
+  // `smooth` must stay off: it makes the engine ignore this limit.
+  fpsLimit: 30,
   detectRetina: false,
   fullScreen: {
     enable: false,
     zIndex: 0,
   },
-  smooth: true,
+  smooth: false,
   reduceDuplicates: true,
   pauseOnBlur: true,
-  pauseOnOutsideViewport: true,
+  // The engine's own off-screen pause watches its interactivity element, which
+  // is not our wrapper, so it never fired. SideParticlesInner does it instead.
+  pauseOnOutsideViewport: false,
   background: {
     color: { value: "transparent" },
   },
@@ -38,7 +41,7 @@ const chaoticOptions = {
     },
     move: {
       enable: true,
-      speed: 1.2,
+      speed: 3,
       direction: "none",
       random: true,
       straight: false,
@@ -82,7 +85,7 @@ const structuredOptions = {
     },
     move: {
       enable: true,
-      speed: 0.8,
+      speed: 2,
       direction: "top",
       random: false,
       straight: false,
@@ -122,6 +125,11 @@ const optionsMap = {
 
 function SideParticlesInner({ side = "left", variant = "chaotic" }) {
   const [init, setInit] = useState(false);
+  const wrapperRef = useRef(null);
+  const [container, setContainer] = useState(null);
+  const handleLoaded = useCallback(async (loaded) => {
+    setContainer(loaded ?? null);
+  }, []);
   const isDesktop = useMediaQuery("(min-width: 1024px)");
   // Respect the OS "reduce motion" setting; unchanged for everyone else.
   const prefersReducedMotion = useMediaQuery(
@@ -139,6 +147,23 @@ function SideParticlesInner({ side = "left", variant = "chaotic" }) {
     });
   }, [enabled]);
 
+  // Stop drawing while scrolled out of view, so the dots never compete with
+  // scrolling further down the page.
+  useEffect(() => {
+    const el = wrapperRef.current;
+    if (!container || !el || typeof IntersectionObserver === "undefined") {
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (container.destroyed) return;
+      if (!entry.isIntersecting) container.pause();
+      // play() on a running container would start a second draw loop.
+      else if (!container.animationStatus) container.play();
+    });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [container]);
+
   // Don't render anything on mobile/tablet or with reduced motion
   if (!enabled || !init) {
     return null;
@@ -148,6 +173,7 @@ function SideParticlesInner({ side = "left", variant = "chaotic" }) {
 
   return (
     <div
+      ref={wrapperRef}
       className={`pointer-events-none absolute top-0 z-[1] h-full ${
         side === "left" ? "left-0" : "right-0"
       }`}
@@ -170,6 +196,7 @@ function SideParticlesInner({ side = "left", variant = "chaotic" }) {
       <Particles
         id={`tsparticles-${side}`}
         options={options}
+        particlesLoaded={handleLoaded}
         className="h-full w-full"
       />
     </div>

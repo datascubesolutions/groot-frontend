@@ -1,8 +1,9 @@
 "use client";
 
+import { CapsulePattern } from "@/components/graphics/CapsulePattern";
 import { domAnimation, LazyMotion, m } from "framer-motion";
 import { ArrowRight, Bot, Database, GitMerge } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 import LazyLottie from "@/components/ui/LazyLottie";
 
 const painPoints = [
@@ -72,20 +73,20 @@ export function PainPointsSection({ content }) {
                   transition={{ duration: 0.5 }}
                   className="mb-10 md:mb-12"
                 >
-                  <div className="mb-6 flex items-start gap-4 md:mb-8">
+                  <div className="mb-6 flex items-center gap-3 md:mb-8 md:gap-4">
                     <LazyLottie
                       src="/lottie/question.json"
                       className="h-20 w-20 shrink-0 md:h-24 md:w-24"
                     />
                     <div>
-                      <h2 id="pain-points-heading" className="heading-section">
-                        <span className="bg-gradient-to-r from-forest to-forest/70 bg-clip-text text-transparent">
+                      <h2 id="pain-points-heading" className="home-heading">
+                        <span className="bg-gradient-to-r from-forest to-primary-text bg-clip-text text-transparent">
                           {heading}
                         </span>
                       </h2>
                     </div>
                   </div>
-                  <p className="text-xl font-medium leading-relaxed text-foreground/80 md:text-2xl md:text-muted-foreground">
+                  <p className="home-lead text-balance">
                     We&apos;ve seen all three. Let&apos;s figure out which one
                     you&apos;re facing.
                   </p>
@@ -109,17 +110,17 @@ export function PainPointsSection({ content }) {
                         href={point.href}
                         className="group -mx-4 flex items-start gap-4 rounded-xl border border-border/40 bg-muted/30 px-4 py-4 transition-colors hover:bg-card/80 md:-mx-5 md:border-0 md:bg-transparent md:px-5 md:py-5"
                       >
-                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-muted text-muted-foreground transition-colors group-hover:bg-primary/10 group-hover:text-primary">
+                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-forest text-white transition-colors group-hover:bg-primary-text">
                           <point.icon className="h-5 w-5" strokeWidth={2} />
                         </span>
                         <div className="min-w-0 flex-1 pt-0.5">
                           <span className="mb-1 block text-xs font-semibold uppercase tracking-wider text-forest/90">
                             {point.category}
                           </span>
-                          <p className="text-lg font-semibold leading-snug text-foreground md:text-xl">
+                          <p className="text-lg font-semibold leading-snug tracking-[-0.015em] text-foreground md:text-[1.375rem]">
                             &ldquo;{point.quote}&rdquo;
                           </p>
-                          <span className="mt-1.5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary-text">
+                          <span className="mt-1.5 inline-flex items-center gap-1.5 text-[15px] font-semibold text-primary">
                             {point.cta}
                             <ArrowRight
                               className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1"
@@ -134,27 +135,29 @@ export function PainPointsSection({ content }) {
               </div>
 
               {/* Right column: Project proof card */}
-              <div className="lg:col-span-6 lg:pt-8">
+              <div className="flex flex-col gap-6 lg:col-span-6 lg:self-stretch lg:pt-8">
                 <m.article
                   initial={{ opacity: 0, y: 24 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-50px" }}
                   transition={{ duration: 0.5, delay: 0.15 }}
-                  className="overflow-hidden rounded-2xl border border-border bg-card shadow-xl shadow-border/30"
+                  className="relative overflow-hidden rounded-3xl bg-forest shadow-xl shadow-forest/20"
                 >
+                  <CapsulePattern className="-bottom-6 -right-10 w-64 text-white/[0.07] md:w-80" />
+
                   {/* Card accent */}
-                  <div className="h-1 w-full bg-gradient-to-r from-primary via-primary to-forest" />
+                  <div className="h-1.5 w-full bg-gradient-to-r from-primary to-leaf" />
 
                   <div className="relative px-6 py-8 md:px-8 md:py-10 lg:px-10 lg:py-12">
                     {/* Content */}
-                    <p className="text-lg leading-relaxed text-muted-foreground md:text-xl">
+                    <p className="text-lg leading-relaxed text-forest-foreground/85 md:text-xl">
                       Currently migrating{" "}
-                      <span className="text-xl font-bold text-forest md:text-2xl">
+                      <span className="text-xl font-bold text-primary-bright md:text-2xl">
                         3 ERP systems
                       </span>{" "}
                       into one governed Fabric Lakehouse for a{" "}
-                      <span className="font-bold text-foreground">
-                        PE-backed company
+                      <span className="font-bold text-white">
+                        PE&#8209;backed company
                       </span>{" "}
                       — ERP extraction, Medallion architecture, Purview
                       governance, and executive dashboards.
@@ -162,17 +165,126 @@ export function PainPointsSection({ content }) {
 
                     {/* Target badge */}
                     <div className="mt-6 flex flex-wrap items-center gap-3 md:mt-8 md:gap-4">
-                      <span className="inline-flex items-center rounded-lg bg-forest px-5 py-3 text-base font-bold text-forest-foreground shadow-md">
+                      <span className="inline-flex items-center rounded-lg bg-white px-5 py-3 text-base font-bold text-forest shadow-md">
                         Target: unified reporting in 10 weeks
                       </span>
                     </div>
                   </div>
                 </m.article>
+
+                <m.div
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-50px" }}
+                  transition={{ duration: 0.5, delay: 0.25 }}
+                  className="flex flex-1 items-center justify-center rounded-3xl border border-border bg-card p-4 shadow-lg shadow-charcoal/5 md:p-6"
+                >
+                  <MigrationDiagram />
+                </m.div>
               </div>
             </div>
           </div>
         </div>
       </section>
     </LazyMotion>
+  );
+}
+
+/** The project in the card above: three ERPs into one lakehouse. */
+function MigrationDiagram() {
+  return (
+    <svg
+      viewBox="0 0 520 200"
+      className="w-full max-w-xl"
+      role="img"
+      aria-label="Three ERP systems feed one governed Fabric Lakehouse, which feeds executive dashboards"
+    >
+      <g
+        fill="none"
+        strokeWidth="2.5"
+        className="stroke-primary"
+        strokeLinecap="round"
+      >
+        <path d="M100 30 C155 30 145 100 200 100" />
+        <path d="M100 100 H200" />
+        <path d="M100 170 C155 170 145 100 200 100" />
+        <path d="M336 100 H396" />
+      </g>
+
+      {[30, 100, 170].map((y, i) => (
+        <g key={y}>
+          <rect
+            x="4"
+            y={y - 24}
+            width="96"
+            height="48"
+            rx="14"
+            className="fill-mint-light"
+          />
+          <text
+            x="52"
+            y={y + 7}
+            textAnchor="middle"
+            fontSize="19"
+            fontWeight="600"
+            className="fill-forest"
+          >
+            ERP {i + 1}
+          </text>
+        </g>
+      ))}
+
+      <rect
+        x="200"
+        y="46"
+        width="136"
+        height="108"
+        rx="24"
+        className="fill-forest"
+      />
+      <text
+        textAnchor="middle"
+        fontSize="20"
+        fontWeight="700"
+        className="fill-white"
+      >
+        <tspan x="268" y="95">
+          Fabric
+        </tspan>
+        <tspan x="268" y="120">
+          Lakehouse
+        </tspan>
+      </text>
+
+      <rect
+        x="396"
+        y="52"
+        width="120"
+        height="96"
+        rx="18"
+        className="fill-mint-light"
+      />
+      {[16, 28, 22, 40].map((height, i) => (
+        <rect
+          key={height}
+          x={424 + i * 17}
+          y={112 - height}
+          width="12"
+          height={height}
+          rx="4"
+          className="fill-primary-text"
+        />
+      ))}
+      <text
+        x="456"
+        y="136"
+        textAnchor="middle"
+        fontSize="17"
+        fontWeight="600"
+        className="fill-forest"
+      >
+        Dashboards
+      </text>
+    </svg>
   );
 }

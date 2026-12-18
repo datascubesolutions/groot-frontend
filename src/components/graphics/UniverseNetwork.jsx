@@ -2,9 +2,9 @@
 "use client";
 
 import { createMulberry32 } from "@/lib/prng";
-import { m as motion } from "framer-motion";
+import { m as motion, useInView } from "framer-motion";
 import { BarChart2, Briefcase, Database, FileText, Target } from "lucide-react";
-import { useMemo } from "react";
+import { useMemo, useRef } from "react";
 
 const centerNode = { icon: FileText, label: "Core", color: "primary" };
 
@@ -18,6 +18,8 @@ const orbitNodes = [
 ];
 
 export const UniverseNetwork = () => {
+  const ref = useRef(null);
+  const inView = useInView(ref);
   const radius = 140;
   const particles = useMemo(() => {
     const rand = createMulberry32(0xbb67ae85);
@@ -31,7 +33,10 @@ export const UniverseNetwork = () => {
   }, []);
 
   return (
-    <div className="relative mx-auto aspect-square w-full max-w-[400px]">
+    <div
+      ref={ref}
+      className="relative mx-auto aspect-square w-full max-w-[400px]"
+    >
       {/* Connection lines */}
       <svg className="absolute inset-0 h-full w-full" viewBox="0 0 400 400">
         {orbitNodes.map((node, index) => {
@@ -155,25 +160,26 @@ export const UniverseNetwork = () => {
       })}
 
       {/* Floating particles */}
-      {particles.map((p) => (
-        <motion.div
-          key={p.id}
-          className="absolute h-1.5 w-1.5 rounded-full bg-primary/30"
-          style={{
-            left: `${p.left}%`,
-            top: `${p.top}%`,
-          }}
-          animate={{
-            scale: [1, 1.5, 1],
-            opacity: [0.3, 0.7, 0.3],
-          }}
-          transition={{
-            duration: p.duration,
-            repeat: Infinity,
-            delay: p.delay,
-          }}
-        />
-      ))}
+      {inView &&
+        particles.map((p) => (
+          <motion.div
+            key={p.id}
+            className="absolute h-1.5 w-1.5 rounded-full bg-primary/30"
+            style={{
+              left: `${p.left}%`,
+              top: `${p.top}%`,
+            }}
+            animate={{
+              scale: [1, 1.5, 1],
+              opacity: [0.3, 0.7, 0.3],
+            }}
+            transition={{
+              duration: p.duration,
+              repeat: Infinity,
+              delay: p.delay,
+            }}
+          />
+        ))}
     </div>
   );
 };

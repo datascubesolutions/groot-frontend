@@ -1,7 +1,8 @@
 // @ts-nocheck
 // src/components/sections/microsoft/CapabilitiesSection.jsx
 "use client";
-import { m as motion, useReducedMotion } from "framer-motion";
+import { m as motion, useInView, useReducedMotion } from "framer-motion";
+import { useRef } from "react";
 import {
   Box,
   CheckCircle2,
@@ -84,8 +85,13 @@ function MedallionGraphic() {
 }
 
 function PipelineGraphic({ reduceMotion }) {
+  const ref = useRef(null);
+  const inView = useInView(ref);
   return (
-    <div className="flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5">
+    <div
+      ref={ref}
+      className="flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5"
+    >
       <div className="flex flex-col items-center gap-1">
         <span className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-300 bg-white">
           <Database className="h-4 w-4 text-slate-500" />
@@ -96,16 +102,18 @@ function PipelineGraphic({ reduceMotion }) {
       </div>
       <div className="flex flex-1 items-center px-3">
         <div className="relative flex h-0.5 w-full items-center justify-center bg-slate-300">
-          <motion.span
-            animate={reduceMotion ? undefined : { x: [-36, 36] }}
-            transition={{
-              repeat: Infinity,
-              duration: 1.6,
-              ease: "easeInOut",
-              repeatType: "reverse",
-            }}
-            className="h-2.5 w-2.5 rounded-full bg-[#0067B8]"
-          />
+          {(inView || reduceMotion) && (
+            <motion.span
+              animate={reduceMotion ? undefined : { x: [-36, 36] }}
+              transition={{
+                repeat: Infinity,
+                duration: 1.6,
+                ease: "easeInOut",
+                repeatType: "reverse",
+              }}
+              className="h-2.5 w-2.5 rounded-full bg-[#0067B8]"
+            />
+          )}
         </div>
       </div>
       <div className="flex flex-col items-center gap-1">

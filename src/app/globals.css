@@ -47,6 +47,15 @@
   h5,
   h6 {
     font-family: var(--font-heading);
+    /* Even line lengths: no single word left alone on the last line. */
+    text-wrap: balance;
+  }
+
+  p,
+  li,
+  dd,
+  blockquote {
+    text-wrap: pretty;
   }
 }
 
@@ -225,6 +234,19 @@
   /* Section titles – consistent size, weight, color */
   .heading-section {
     @apply text-3xl font-bold tracking-tight text-foreground md:text-4xl lg:text-5xl;
+  }
+
+  /* Home page type: the scale, weight and spacing of the Solutions page. */
+  .home-display {
+    @apply text-[2.375rem] font-semibold leading-[1.04] tracking-[-0.02em] text-foreground sm:text-[3.25rem] lg:text-[clamp(3.5rem,4.8vw,4.75rem)];
+  }
+
+  .home-heading {
+    @apply text-[min(2.3rem,8.6vw)] font-semibold leading-[1.05] tracking-[-0.02em] text-foreground sm:text-[2.8rem] lg:text-[clamp(2.6rem,3.6vw,3.5rem)];
+  }
+
+  .home-lead {
+    @apply text-[17px] font-normal leading-relaxed text-foreground/75 md:text-xl md:leading-relaxed;
   }
 
   .body-large {

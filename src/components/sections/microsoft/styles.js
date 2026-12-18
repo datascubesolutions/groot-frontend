@@ -20,7 +20,7 @@ export const EYEBROW =
   "mb-3 inline-flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.12em] text-[#005A9E] before:h-[2px] before:w-5 before:rounded-full before:bg-gradient-to-r before:from-[#0067B8] before:to-sky-400 before:content-[''] lg-short:mb-2";
 
 export const H2 =
-  "text-3xl font-bold leading-[1.12] tracking-tight text-slate-900 sm:text-4xl lg:text-[2.5rem] lg-short:text-[2.1rem]";
+  "text-[1.625rem] font-bold leading-[1.12] tracking-tight text-slate-900 sm:text-4xl lg:text-[2.5rem] lg-short:text-[2.1rem]";
 
 export const LEAD =
   "mt-4 text-[17px] leading-[1.6] text-slate-700 lg:text-xl lg-short:mt-2 lg-short:text-[1.05rem]";
@@ -39,10 +39,10 @@ export const CARD_HOVER =
   "transition-[transform,box-shadow,border-color] duration-300 ease-out hover:-translate-y-1 hover:border-[#0067B8]/25 hover:shadow-[0_2px_4px_rgba(15,23,42,0.04),0_22px_44px_-18px_rgba(0,103,184,0.28)] motion-reduce:transform-none";
 
 export const BTN_PRIMARY =
-  "group/btn inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-gradient-to-b from-[#0F6CBD] to-[#005A9E] px-6 text-[15px] font-semibold text-white shadow-[0_1px_0_rgba(255,255,255,0.25)_inset,0_8px_20px_-8px_rgba(0,103,184,0.65)] transition-[transform,box-shadow,filter] duration-200 hover:-translate-y-0.5 hover:shadow-[0_1px_0_rgba(255,255,255,0.25)_inset,0_14px_28px_-10px_rgba(0,103,184,0.75)] hover:brightness-105 active:translate-y-0 motion-reduce:transform-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0067B8] focus-visible:ring-offset-2";
+  "group/btn inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-gradient-to-b from-[#0F6CBD] to-[#005A9E] px-4 py-2 text-center text-sm leading-snug sm:px-6 sm:text-[15px] font-semibold text-white shadow-[0_1px_0_rgba(255,255,255,0.25)_inset,0_8px_20px_-8px_rgba(0,103,184,0.65)] transition-[transform,box-shadow,filter] duration-200 hover:-translate-y-0.5 hover:shadow-[0_1px_0_rgba(255,255,255,0.25)_inset,0_14px_28px_-10px_rgba(0,103,184,0.75)] hover:brightness-105 active:translate-y-0 motion-reduce:transform-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0067B8] focus-visible:ring-offset-2";
 
 export const BTN_SECONDARY =
-  "group/btn inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-6 text-[15px] font-semibold text-slate-800 shadow-sm transition-[transform,border-color,color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-[#0067B8]/50 hover:text-[#0067B8] hover:shadow-md active:translate-y-0 motion-reduce:transform-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0067B8] focus-visible:ring-offset-2";
+  "group/btn inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2 text-center text-sm leading-snug sm:px-6 sm:text-[15px] font-semibold text-slate-800 shadow-sm transition-[transform,border-color,color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-[#0067B8]/50 hover:text-[#0067B8] hover:shadow-md active:translate-y-0 motion-reduce:transform-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0067B8] focus-visible:ring-offset-2";
 
 /** Hero buttons (shared by every Microsoft hero). */
 export const HERO_BTN_PRIMARY =

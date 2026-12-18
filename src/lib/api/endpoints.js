@@ -66,6 +66,27 @@ export const API_ENDPOINTS = {
       "https://us-central1-datascube-2b74e.cloudfunctions.net/blog_delete",
   },
 
+  // Job postings
+  JOBS: {
+    CREATE: "https://us-central1-datascube-2b74e.cloudfunctions.net/job_create",
+    LIST: "https://us-central1-datascube-2b74e.cloudfunctions.net/job_list",
+    GET: "https://us-central1-datascube-2b74e.cloudfunctions.net/job_get",
+    UPDATE: "https://us-central1-datascube-2b74e.cloudfunctions.net/job_update",
+    DELETE: "https://us-central1-datascube-2b74e.cloudfunctions.net/job_delete",
+  },
+
+  // Job applications
+  APPLICATIONS: {
+    APPLY:
+      "https://us-central1-datascube-2b74e.cloudfunctions.net/career_apply",
+    LIST: "https://us-central1-datascube-2b74e.cloudfunctions.net/career_list",
+    GET: "https://us-central1-datascube-2b74e.cloudfunctions.net/career_get",
+    UPDATE:
+      "https://us-central1-datascube-2b74e.cloudfunctions.net/career_update",
+    DELETE:
+      "https://us-central1-datascube-2b74e.cloudfunctions.net/career_delete",
+  },
+
   // Homepage
   HOMEPAGE: {
     GET: "https://us-central1-datascube-2b74e.cloudfunctions.net/homepage_get",

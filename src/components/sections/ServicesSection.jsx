@@ -4,7 +4,7 @@
 import { domAnimation, LazyMotion, m } from "framer-motion";
 import { Bot, Cpu, Database, TrendingUp } from "lucide-react";
 import { HOME_SERVICE_KEYS, mergeCmsItems } from "@/lib/homepageCms";
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 import React from "react";
 
 const defaultCards = [
@@ -58,7 +58,11 @@ export function ServicesSection({ content }) {
 
   return (
     <LazyMotion features={domAnimation} strict>
-      <section className="section-padding relative overflow-hidden bg-background">
+      <section
+        className="section-padding relative overflow-hidden bg-background"
+        // These cards keep their soft off-white; --card is pure white elsewhere.
+        style={{ "--card": "150 20% 98%" }}
+      >
         {/* Background Decor */}
         <div className="pointer-events-none absolute left-0 top-0 h-full w-full overflow-hidden opacity-30">
           <div className="absolute right-0 top-0 h-[500px] w-[500px] rounded-full bg-primary/10 blur-[120px]" />
@@ -68,7 +72,7 @@ export function ServicesSection({ content }) {
         <div className="container-padding container relative z-10 mx-auto">
           {/* Section Header */}
           <div className="mx-auto mb-10 max-w-3xl space-y-4 text-center md:mb-12">
-            <h2 className="heading-section">
+            <h2 className="home-heading">
               <span className="text-foreground">{sectionTitle}</span>
             </h2>
           </div>

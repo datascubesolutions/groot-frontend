@@ -60,7 +60,7 @@ import {
   Warehouse,
   Workflow,
 } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 import { useState } from "react";
 import { RichLead } from "@/components/shared/RichLead";
 import { IndustryVisual } from "./IndustryVisuals";
@@ -159,7 +159,7 @@ export function Eyebrow({ children, color }) {
 export function Heading({ children, className = "" }) {
   return (
     <h2
-      className={`text-[2rem] font-bold leading-[1.06] tracking-[-0.03em] text-slate-900 sm:text-[2.5rem] lg:text-[clamp(2.25rem,3.3vw,3.15rem)] lg-short:text-[2.15rem] ${className}`}
+      className={`text-[1.75rem] font-bold leading-[1.06] tracking-[-0.03em] text-slate-900 sm:text-[2.5rem] lg:text-[clamp(2.15rem,3.1vw,2.95rem)] lg-short:text-[2.15rem] ${className}`}
     >
       {children}
     </h2>
@@ -575,7 +575,7 @@ export function ResultCard({ result, showIndustry = false }) {
         >
           {result.impact}
         </span>
-        <ArrowUpRight className="mt-1 h-4 w-4 shrink-0 text-slate-300 transition-colors group-hover:text-slate-900" />
+        <ArrowUpRight className="mt-2.5 h-4 w-4 shrink-0 text-slate-300 transition-colors group-hover:text-slate-900" />
       </div>
       <h3 className="mb-2 text-base font-bold leading-snug text-slate-900">
         {result.title}
@@ -686,7 +686,7 @@ function NextSteps({ industry }) {
               </p>
               <Link
                 href="/industries"
-                className="text-xs font-semibold text-slate-600 hover:text-slate-900"
+                className="inline-flex items-center text-xs font-semibold text-slate-600 hover:text-slate-900"
               >
                 View all →
               </Link>
