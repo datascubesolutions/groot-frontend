@@ -37,6 +37,9 @@ const loop = (duration, repeatDelay = 1.4, extra = {}) => ({
   ...extra,
 });
 
+/** Off screen: settle once. With loop() here the icons never stopped. */
+const REST = { duration: 0.2 };
+
 function Svg({ children, svgRef, className = "h-7 w-7" }) {
   return (
     <svg
@@ -61,7 +64,7 @@ export function ShieldAlertAnim({ className }) {
       <path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z" />
       <motion.g
         animate={on ? { scale: [1, 1.18, 1], opacity: [1, 0.55, 1] } : {}}
-        transition={loop(1.1, 0.9)}
+        transition={on ? loop(1.1, 0.9) : REST}
         style={{ transformOrigin: "12px 12px" }}
       >
         <path d="M12 8v4.5" />
@@ -79,7 +82,7 @@ export function HallucinationAnim({ className }) {
       <path d="M4 5h16v11H9l-4 3.5V16H4z" />
       <motion.g
         animate={on ? { rotate: [0, -14, 12, -6, 0] } : {}}
-        transition={loop(1.2, 1.2)}
+        transition={on ? loop(1.2, 1.2) : REST}
         style={{ transformOrigin: "12px 10.5px" }}
       >
         <path d="M10 8.6a2 2 0 1 1 2.8 1.8c-.6.3-.8.6-.8 1.2" />
@@ -100,7 +103,7 @@ export function UnpluggedAnim({ className }) {
       {/* plug */}
       <motion.g
         animate={on ? { x: [0, -3, -3, 0] } : {}}
-        transition={loop(1.8, 0.8, { times: [0, 0.3, 0.7, 1] })}
+        transition={on ? loop(1.8, 0.8, { times: [0, 0.3, 0.7, 1] }) : REST}
       >
         <path d="M11 8H8a3 3 0 0 0 0 6h3z" />
         <path d="M11 9.5h2M11 12.5h2" />
@@ -110,7 +113,7 @@ export function UnpluggedAnim({ className }) {
       <motion.path
         d="M12.4 4.5l.6 1.5M12.4 17.5l.6-1.5"
         animate={on ? { opacity: [0, 0, 1, 0] } : { opacity: 0 }}
-        transition={loop(1.8, 0.8, { times: [0, 0.3, 0.5, 0.7] })}
+        transition={on ? loop(1.8, 0.8, { times: [0, 0.3, 0.5, 0.7] }) : REST}
       />
     </Svg>
   );
@@ -129,7 +132,7 @@ export function DocSearchAnim({ className }) {
       <path d="M9 9h5M9 12h3" />
       <motion.g
         animate={on ? { x: [0, -4, 0], y: [0, -3, 0] } : {}}
-        transition={loop(2.2, 0.6)}
+        transition={on ? loop(2.2, 0.6) : REST}
       >
         <circle cx="16.5" cy="17" r="3" />
         <path d="M18.7 19.2L21 21.5" />
@@ -147,7 +150,7 @@ export function LockAnim({ className }) {
       <motion.path
         d="M8 11V8a4 4 0 0 1 8 0v3"
         animate={on ? { y: [-3, -3, 0, 0] } : { y: 0 }}
-        transition={loop(1.6, 1, { times: [0, 0.35, 0.55, 1] })}
+        transition={on ? loop(1.6, 1, { times: [0, 0.35, 0.55, 1] }) : REST}
       />
       <motion.circle
         cx="12"
@@ -155,7 +158,7 @@ export function LockAnim({ className }) {
         r="1.1"
         fill="currentColor"
         animate={on ? { scale: [1, 1, 1.6, 1] } : {}}
-        transition={loop(1.6, 1, { times: [0, 0.5, 0.65, 0.85] })}
+        transition={on ? loop(1.6, 1, { times: [0, 0.5, 0.65, 0.85] }) : REST}
         style={{ transformOrigin: "12px 16px" }}
       />
     </Svg>
@@ -177,7 +180,7 @@ export function ServerAnim({ className }) {
             r="0.9"
             fill="currentColor"
             animate={on ? { opacity: [0.25, 1, 0.25] } : { opacity: 1 }}
-            transition={loop(0.9, 0.3, { delay: i * 0.3 })}
+            transition={on ? loop(0.9, 0.3, { delay: i * 0.3 }) : REST}
           />
         </g>
       ))}
@@ -196,7 +199,7 @@ export function BulbAnim({ className }) {
         animate={
           on ? { opacity: [0, 1, 0], scale: [0.8, 1, 0.8] } : { opacity: 0 }
         }
-        transition={loop(1.6, 0.8)}
+        transition={on ? loop(1.6, 0.8) : REST}
         style={{ transformOrigin: "12px 9px" }}
       >
         <path d="M12 1v1.2M4.6 3.9l.9.9M19.4 3.9l-.9.9M2 10h1.2M22 10h-1.2" />
@@ -221,13 +224,13 @@ export function ShieldCheckAnim({ className }) {
       <motion.path
         d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"
         {...draw}
-        transition={loop(2.4, 1, { times: [0, 0.5, 1] })}
+        transition={on ? loop(2.4, 1, { times: [0, 0.5, 1] }) : REST}
       />
       <motion.path
         d="M8.8 12.2l2.2 2.2 4.2-4.4"
         initial={reduce ? undefined : { pathLength: 0 }}
         animate={on ? { pathLength: [0, 0, 1, 1] } : { pathLength: 1 }}
-        transition={loop(2.4, 1, { times: [0, 0.5, 0.7, 1] })}
+        transition={on ? loop(2.4, 1, { times: [0, 0.5, 0.7, 1] }) : REST}
       />
     </Svg>
   );
@@ -248,7 +251,7 @@ export function DatabaseFlowAnim({ className }) {
         animate={
           on ? { cy: [-1, 7], opacity: [0, 1, 0] } : { cy: 3, opacity: 0 }
         }
-        transition={loop(1, 0.4)}
+        transition={on ? loop(1, 0.4) : REST}
       />
     </Svg>
   );
@@ -261,7 +264,7 @@ export function RocketAnim({ className }) {
     <Svg svgRef={ref} className={className}>
       <motion.g
         animate={on ? { y: [0, -1.5, 0] } : {}}
-        transition={loop(1.4, 0.2)}
+        transition={on ? loop(1.4, 0.2) : REST}
       >
         <path d="M12 2.5c3 2 4.5 5.2 4.5 9V16h-9v-4.5c0-3.8 1.5-7 4.5-9z" />
         <circle cx="12" cy="9.5" r="1.7" />
@@ -270,7 +273,7 @@ export function RocketAnim({ className }) {
       <motion.path
         d="M10.5 18.5L12 22l1.5-3.5"
         animate={on ? { opacity: [1, 0.3, 1], scaleY: [1, 0.6, 1] } : {}}
-        transition={loop(0.35, 0)}
+        transition={on ? loop(0.35, 0) : REST}
         style={{ transformOrigin: "12px 18.5px" }}
       />
     </Svg>

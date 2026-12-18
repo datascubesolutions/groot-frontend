@@ -16,7 +16,7 @@
 import { m as motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, CheckCircle2, ChevronRight, Home } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 import { ExecDashboardVisual } from "./ServiceVisuals";
 
 const fadeIn = {
@@ -41,19 +41,21 @@ const SECONDARY_BTN =
 
 /* ─── Hero visuals ─────────────────────────────────────────────────────── */
 
+/**
+ * Build-your-foundation: the Fabric stack as a rendered object. Sources feed
+ * OneLake; the medallion lakehouse, Purview and Power BI sit on top.
+ */
 function BlueprintVisual() {
   return (
-    <div className="rounded-2xl relative aspect-square w-full max-w-[min(360px,calc(var(--fit-vh)-300px))] border border-border bg-card shadow-[0_18px_40px_-24px_rgba(15,23,42,0.28)]">
+    <div className="relative aspect-[960/680] w-full max-w-[560px] lg:-mx-5 lg:w-[calc(100%+2.5rem)] lg:shrink-0">
       <Image
-        src="/fabric_foundation_blueprint.png"
-        alt=""
+        src="/images/services/fabric-foundation-stack.webp"
+        alt="Data sources feeding a layered Microsoft Fabric foundation: OneLake at the base, then the lakehouse, Purview governance and Power BI on top"
         fill
-        sizes="360px"
-        className="object-cover p-3 contrast-110"
+        sizes="(min-width: 1024px) 520px, 560px"
+        className="object-contain"
         priority
       />
-      <div className="pointer-events-none absolute bottom-0 left-5 top-0 border-l border-dashed border-foreground/30" />
-      <div className="pointer-events-none absolute left-0 right-0 top-5 border-t border-dashed border-foreground/30" />
     </div>
   );
 }
@@ -719,7 +721,7 @@ function CTA({ hub }) {
   return (
     <section className="border-t-[6px] border-emerald-600 bg-[#1b2b36] py-20 text-white lg:py-24 lg-short:py-14">
       <div className="container mx-auto max-w-4xl px-6 text-center">
-        <h2 className="mb-5 text-[2.25rem] font-bold leading-[1.1] tracking-tight sm:text-[3rem] lg:text-[3.5rem]">
+        <h2 className="mb-5 text-[2.25rem] font-bold leading-[1.1] tracking-tight sm:text-[3rem] lg:text-[3.25rem]">
           {hub.cta.title}
         </h2>
         <p className="mx-auto mb-9 max-w-2xl text-lg font-semibold leading-relaxed text-white/75">

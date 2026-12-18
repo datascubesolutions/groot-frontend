@@ -2,7 +2,7 @@
 // src/components/sections/microsoft/ExampleSection.jsx
 "use client";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 import {
   BG_MINT,
   BTN_PRIMARY,
@@ -83,7 +83,7 @@ export function ExampleSection({
                         {metricBefore}
                       </span>
                       <ArrowRight
-                        className="h-6 w-6 self-center text-slate-300"
+                        className="h-6 w-6 text-slate-300 lg:-translate-y-1"
                         aria-hidden="true"
                       />
                     </>

@@ -18,6 +18,8 @@ export default function ScrollTracker() {
   useEffect(() => {
     scrollRef.current = { 25: false, 50: false, 75: false, 100: false };
     const handleScroll = () => {
+      // Every depth is logged: skip measuring the page on further scrolls.
+      if (scrollRef.current[100]) return;
       const windowHeight = window.innerHeight;
       const documentHeight = document.documentElement.scrollHeight;
       const scrollTop = window.scrollY;

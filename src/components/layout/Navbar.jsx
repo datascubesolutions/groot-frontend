@@ -25,7 +25,7 @@ import {
   Globe,
 } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 import { useEffect, useState } from "react";
 import { MegaMenu } from "./MegaMenu";
 

@@ -5,7 +5,7 @@ import { QuizFlow } from "@/components/sections/QuizFlow";
 import { Button } from "@/components/ui/Button";
 import { ArrowLeft } from "lucide-react";
 import { cn } from "@/lib/utils";
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 import { useState } from "react";
 
 export default function AssessmentPage() {
@@ -36,7 +36,7 @@ export default function AssessmentPage() {
           </div>
 
           {/* Quiz Container */}
-          <div className="relative">
+          <div className="relative [overflow-x:clip]">
             <QuizFlow layout="page" onStepChange={setStep} />
           </div>
 

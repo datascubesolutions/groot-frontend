@@ -2,7 +2,7 @@
 
 import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 import { useState } from "react";
 
 // Hosts allowed in next.config.mjs `images.remotePatterns`. Images from these

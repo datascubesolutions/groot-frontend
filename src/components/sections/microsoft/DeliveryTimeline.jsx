@@ -61,7 +61,7 @@ export function DeliveryTimeline({
             <p className="mb-3 inline-flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.12em] text-sky-300 before:h-[2px] before:w-5 before:rounded-full before:bg-gradient-to-r before:from-sky-300 before:to-emerald-300 before:content-[''] lg-short:mb-2">
               Roadmap
             </p>
-            <h2 className="text-3xl font-bold leading-[1.12] tracking-tight text-white sm:text-4xl lg:text-[2.5rem] lg-short:text-[2.1rem]">
+            <h2 className="text-[1.625rem] font-bold leading-[1.12] tracking-tight text-white sm:text-4xl lg:text-[2.5rem] lg-short:text-[2.1rem]">
               <RichTitle dark>{title}</RichTitle>
             </h2>
             <p className="mt-4 text-[17px] leading-[1.6] text-slate-200 lg:text-xl lg-short:mt-2 lg-short:text-[1.05rem]">

@@ -1,6 +1,7 @@
 "use client";
 
-import { m as motion } from "framer-motion";
+import { m as motion, useInView } from "framer-motion";
+import { useRef } from "react";
 import Image from "next/image";
 
 // Asset Mapping – original positions, larger sizing for viewport
@@ -43,24 +44,30 @@ const tools = [
 ];
 
 export function ToolsSection() {
+  const ref = useRef(null);
+  const inView = useInView(ref);
   return (
-    <section className="section-padding relative flex min-h-[680px] items-center justify-center overflow-x-clip bg-background font-sans md:min-h-[760px]">
+    <section
+      ref={ref}
+      className="section-padding relative flex min-h-[680px] items-center justify-center overflow-x-clip bg-background font-sans md:min-h-[760px]"
+    >
       {/* Ripple background – larger viewport */}
       <div className="pointer-events-none absolute left-1/2 top-1/2 z-0 flex h-[720px] w-[720px] -translate-x-1/2 -translate-y-1/2 items-center justify-center md:h-[800px] md:w-[800px] lg:h-[880px] lg:w-[880px]">
-        {[0, 1, 2].map((index) => (
-          <motion.div
-            key={index}
-            className="absolute rounded-full border-2 border-mint/35"
-            initial={{ width: "320px", height: "320px", opacity: 1 }}
-            animate={{ width: "580px", height: "580px", opacity: 0 }}
-            transition={{
-              duration: 3.5,
-              repeat: Infinity,
-              delay: index * 1.2,
-              ease: "easeOut",
-            }}
-          />
-        ))}
+        {inView &&
+          [0, 1, 2].map((index) => (
+            <motion.div
+              key={index}
+              className="absolute h-[580px] w-[580px] rounded-full border-2 border-mint/35"
+              initial={{ scale: 0.55, opacity: 1 }}
+              animate={{ scale: 1, opacity: 0 }}
+              transition={{
+                duration: 3.5,
+                repeat: Infinity,
+                delay: index * 1.2,
+                ease: "easeOut",
+              }}
+            />
+          ))}
         <div className="absolute h-[320px] w-[320px] rounded-full border border-mint/10 md:h-[360px] md:w-[360px]" />
         <div className="absolute h-[520px] w-[520px] rounded-full border border-mint/5 md:h-[600px] md:w-[600px] lg:h-[680px] lg:w-[680px]" />
       </div>
@@ -99,9 +106,7 @@ export function ToolsSection() {
             </svg>
           </span>
           <br />
-          <span className="font-normal text-muted-foreground">
-            every day
-          </span>
+          <span className="font-normal text-muted-foreground">every day</span>
         </h2>
       </div>
 

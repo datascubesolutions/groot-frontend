@@ -13,7 +13,7 @@ import {
   ShieldCheck,
   TrendingUp,
 } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 
 export function DataReadinessSection({ content }) {
   const heading = content?.heading || "Not sure where to start?";

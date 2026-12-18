@@ -3,7 +3,7 @@
 import { CapsulePattern } from "@/components/graphics/CapsulePattern";
 import { domAnimation, LazyMotion, m } from "framer-motion";
 import { ArrowRight, Bot, Database, GitMerge } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 import LazyLottie from "@/components/ui/LazyLottie";
 
 const painPoints = [
@@ -73,7 +73,7 @@ export function PainPointsSection({ content }) {
                   transition={{ duration: 0.5 }}
                   className="mb-10 md:mb-12"
                 >
-                  <div className="mb-6 flex items-center gap-4 md:mb-8">
+                  <div className="mb-6 flex items-center gap-3 md:mb-8 md:gap-4">
                     <LazyLottie
                       src="/lottie/question.json"
                       className="h-20 w-20 shrink-0 md:h-24 md:w-24"

@@ -8,7 +8,7 @@ import {
   Users,
 } from "lucide-react";
 import LazyLottie from "@/components/ui/LazyLottie";
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 
 const CultureSection = () => {
   return (

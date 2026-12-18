@@ -22,7 +22,7 @@ import {
   Home,
   XCircle,
 } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 import { useRef, useState } from "react";
 import {
   DatasetCatalogVisual,
@@ -638,7 +638,7 @@ function CTA({ hub }) {
       style={{ background: NAVY }}
     >
       <div className="container mx-auto max-w-4xl px-6 text-center">
-        <h2 className="mb-5 text-[2.25rem] font-bold leading-[1.1] tracking-tight sm:text-[3rem] lg:text-[3.5rem]">
+        <h2 className="mb-5 text-[2.25rem] font-bold leading-[1.1] tracking-tight sm:text-[3rem] lg:text-[3.25rem]">
           {hub.cta.title}
         </h2>
         <p className="mx-auto mb-9 max-w-2xl text-lg font-semibold leading-relaxed text-white/75">

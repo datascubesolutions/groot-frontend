@@ -3,7 +3,7 @@
 import { Button } from "@/components/ui/Button";
 import { m as motion } from "framer-motion";
 import { ChevronRight } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 import {
   CaseStudiesSection,
   CtaSection,

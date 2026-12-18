@@ -8,7 +8,7 @@ import {
   ShieldCheck,
   TrendingUp,
 } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 
 /*
  * Case-study "bento" used by the Define-Your-Roadmap service pages.

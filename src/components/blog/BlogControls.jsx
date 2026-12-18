@@ -144,7 +144,7 @@ export function BlogControls({
                 >
                   <button
                     onClick={() => scrollDesktop("left")}
-                    className="pointer-events-auto ml-1 rounded-full border border-border/50 bg-background p-1.5 text-foreground/80 shadow-md transition-all hover:bg-muted hover:text-foreground hover:shadow-lg"
+                    className="pointer-events-auto ml-1 flex items-center justify-center rounded-full border border-border/50 bg-background p-1.5 text-foreground/80 shadow-md transition-all hover:bg-muted hover:text-foreground hover:shadow-lg"
                     aria-label="Scroll left"
                   >
                     <ChevronLeft className="h-4 w-4" />
@@ -225,7 +225,7 @@ export function BlogControls({
                 >
                   <button
                     onClick={() => scrollDesktop("right")}
-                    className="pointer-events-auto mr-1 rounded-full border border-border/50 bg-background p-1.5 text-foreground/80 shadow-md transition-all hover:bg-muted hover:text-foreground hover:shadow-lg"
+                    className="pointer-events-auto mr-1 flex items-center justify-center rounded-full border border-border/50 bg-background p-1.5 text-foreground/80 shadow-md transition-all hover:bg-muted hover:text-foreground hover:shadow-lg"
                     aria-label="Scroll right"
                   >
                     <ChevronRight className="h-4 w-4" />
@@ -248,7 +248,7 @@ export function BlogControls({
                 >
                   <button
                     onClick={() => scrollMobile("left")}
-                    className="pointer-events-auto ml-1 rounded-full border border-border/50 bg-background p-1.5 text-foreground/80 shadow-sm transition-colors hover:bg-muted hover:text-foreground"
+                    className="pointer-events-auto ml-1 flex items-center justify-center rounded-full border border-border/50 bg-background p-1.5 text-foreground/80 shadow-sm transition-colors hover:bg-muted hover:text-foreground"
                     aria-label="Scroll left"
                   >
                     <ChevronLeft className="h-4 w-4" />
@@ -305,7 +305,7 @@ export function BlogControls({
                 >
                   <button
                     onClick={() => scrollMobile("right")}
-                    className="pointer-events-auto mr-1 rounded-full border border-border/50 bg-background p-1.5 text-foreground/80 shadow-sm transition-colors hover:bg-muted hover:text-foreground"
+                    className="pointer-events-auto mr-1 flex items-center justify-center rounded-full border border-border/50 bg-background p-1.5 text-foreground/80 shadow-sm transition-colors hover:bg-muted hover:text-foreground"
                     aria-label="Scroll right"
                   >
                     <ChevronRight className="h-4 w-4" />

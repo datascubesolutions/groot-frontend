@@ -9,14 +9,15 @@ import { memo, useCallback, useEffect, useRef, useState } from "react";
 // ── Static config objects (hoisted outside component to avoid re-creation) ──
 
 const baseOptions = {
-  // Lower and lock frame budget for more consistent motion across devices/tabs.
-  fpsLimit: 24,
+  // Slow-moving dots look the same at 30 frames a second for half the work.
+  // `smooth` must stay off: it makes the engine ignore this limit.
+  fpsLimit: 30,
   detectRetina: false,
   fullScreen: {
     enable: false,
     zIndex: 0,
   },
-  smooth: true,
+  smooth: false,
   reduceDuplicates: true,
   pauseOnBlur: true,
   // The engine's own off-screen pause watches its interactivity element, which
@@ -40,7 +41,7 @@ const chaoticOptions = {
     },
     move: {
       enable: true,
-      speed: 1.2,
+      speed: 3,
       direction: "none",
       random: true,
       straight: false,
@@ -84,7 +85,7 @@ const structuredOptions = {
     },
     move: {
       enable: true,
-      speed: 0.8,
+      speed: 2,
       direction: "top",
       random: false,
       straight: false,

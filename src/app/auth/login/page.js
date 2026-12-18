@@ -15,7 +15,7 @@ import {
   Mail,
 } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";

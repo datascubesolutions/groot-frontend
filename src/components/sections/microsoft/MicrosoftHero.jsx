@@ -5,7 +5,7 @@ import { LazySideParticles as SideParticles } from "@/components/animations/Lazy
 import { Button } from "@/components/ui/Button";
 import { domAnimation, LazyMotion, m } from "framer-motion";
 import { ArrowRight } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 
 export function MicrosoftHero({
   title,

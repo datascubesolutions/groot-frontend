@@ -1,7 +1,7 @@
 // @ts-nocheck
 // src/components/sections/microsoft/RelatedMicrosoft.jsx
 import { ArrowRight } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 import { LOGOS } from "./logos";
 import { CARD, CARD_HOVER, CONTAINER, EYEBROW } from "./styles";
 
@@ -66,7 +66,7 @@ export function RelatedMicrosoft({ current }) {
     <section className="w-full bg-gradient-to-b from-[#EEF3FB] to-[#E7EFF9] pt-16 font-sans md:pt-20 lg:pt-24 lg-short:pt-14">
       <div className={CONTAINER}>
         <p className={EYEBROW}>Works well with</p>
-        <h2 className="mb-6 text-2xl font-semibold tracking-tight text-slate-900 sm:text-[1.75rem]">
+        <h2 className="mb-6 text-xl font-semibold tracking-tight text-slate-900 sm:text-[1.75rem]">
           The rest of your Microsoft data stack
         </h2>
         <ul className="grid grid-cols-1 gap-4 md:grid-cols-3">

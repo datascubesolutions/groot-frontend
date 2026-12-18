@@ -5,7 +5,7 @@ import { trackConversion } from "@/lib/analytics";
 import { normalizePhone, PHONE_ERROR } from "@/lib/phone";
 import { SERVICE_PRESETS } from "@/lib/servicePresets";
 import { ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 import { useEffect, useId, useRef, useState } from "react";
 import { leadContextSummary } from "./leadContext";
 
@@ -201,7 +201,7 @@ export function InlineLeadForm({ service, submitLabel = "Contact Us" }) {
         <button
           type="submit"
           disabled={status === "sending"}
-          className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-white px-6 text-[15px] font-semibold text-[#0067B8] shadow-[0_10px_24px_-10px_rgba(0,0,0,0.45)] transition-[transform,box-shadow,background-color] duration-200 hover:-translate-y-0.5 hover:bg-blue-50 disabled:cursor-wait disabled:opacity-80 motion-reduce:transform-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0067B8]"
+          className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-white px-4 py-2 text-center text-sm leading-snug sm:px-6 sm:text-[15px] font-semibold text-[#0067B8] shadow-[0_10px_24px_-10px_rgba(0,0,0,0.45)] transition-[transform,box-shadow,background-color] duration-200 hover:-translate-y-0.5 hover:bg-blue-50 disabled:cursor-wait disabled:opacity-80 motion-reduce:transform-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0067B8]"
         >
           {status === "sending" ? (
             <>

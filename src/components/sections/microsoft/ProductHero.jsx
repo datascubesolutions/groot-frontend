@@ -15,7 +15,7 @@
 import { Button } from "@/components/ui/Button";
 import { m as motion } from "framer-motion";
 import { ArrowRight, Check, Circle, Clock } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 import { HERO_BTN_PRIMARY, HERO_BTN_SECONDARY } from "./styles";
 import { HeroStack } from "./TechStackStrip";
 import { RichLead } from "@/components/shared/RichLead";
@@ -114,11 +114,11 @@ export function ProductHero({
               className="mt-10 grid max-w-2xl grid-cols-1 gap-5 border-t border-slate-200 pt-7 sm:grid-cols-3 lg-short:mt-7 lg-short:pt-5"
             >
               {trust.map(([Icon, text]) => (
-                <li key={text} className="flex items-start gap-3">
+                <li key={text} className="flex items-center gap-3">
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-[#0067B8]">
                     <Icon className="h-5 w-5" strokeWidth={1.75} />
                   </span>
-                  <span className="pt-0.5 text-[13px] font-semibold leading-snug text-slate-700">
+                  <span className="text-[13px] font-semibold leading-snug text-slate-700">
                     {text}
                   </span>
                 </li>

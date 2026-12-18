@@ -3,7 +3,7 @@
 "use client";
 import { AnimatePresence, m as motion } from "framer-motion";
 import { ArrowRight, Download, FileText, Minus, Plus } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 import { trackEvent } from "@/lib/analytics";
 import { useId, useState } from "react";
 import { BG_INDIGO, CONTAINER, EYEBROW, H2, LEAD, SECTION } from "./styles";

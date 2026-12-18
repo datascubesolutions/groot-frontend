@@ -7,7 +7,7 @@ import { createMulberry32 } from "@/lib/prng";
 import { domAnimation, LazyMotion, m } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { logoPaths } from "./logoData";
 

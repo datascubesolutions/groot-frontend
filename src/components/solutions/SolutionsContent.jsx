@@ -23,7 +23,7 @@ import {
   Minus,
   Plus,
 } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 import { useId, useState } from "react";
 
 /* Palette — unique to this page */
@@ -564,7 +564,7 @@ function Industries() {
                 ) : (
                   <span className={`text-[13px] ${MUTED}`}>Explore</span>
                 )}
-                <ArrowUpRight className="h-4 w-4 shrink-0 self-center text-[#B4400E] opacity-0 transition-opacity group-hover:opacity-100" />
+                <ArrowUpRight className="h-4 w-4 shrink-0 translate-y-1 text-[#B4400E] opacity-0 transition-opacity group-hover:opacity-100" />
               </Link>
             </li>
           ))}

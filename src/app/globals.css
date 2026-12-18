@@ -47,6 +47,15 @@
   h5,
   h6 {
     font-family: var(--font-heading);
+    /* Even line lengths: no single word left alone on the last line. */
+    text-wrap: balance;
+  }
+
+  p,
+  li,
+  dd,
+  blockquote {
+    text-wrap: pretty;
   }
 }
 
@@ -233,7 +242,7 @@
   }
 
   .home-heading {
-    @apply text-[2.3rem] font-semibold leading-[1.05] tracking-[-0.02em] text-foreground sm:text-[2.8rem] lg:text-[clamp(2.6rem,3.6vw,3.5rem)];
+    @apply text-[min(2.3rem,8.6vw)] font-semibold leading-[1.05] tracking-[-0.02em] text-foreground sm:text-[2.8rem] lg:text-[clamp(2.6rem,3.6vw,3.5rem)];
   }
 
   .home-lead {

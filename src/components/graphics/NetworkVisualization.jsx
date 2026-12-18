@@ -1,6 +1,6 @@
 "use client";
 
-import { m as motion } from "framer-motion";
+import { m as motion, useInView } from "framer-motion";
 import {
   BarChart3,
   Brain,
@@ -10,7 +10,7 @@ import {
   Workflow,
 } from "lucide-react";
 import { createMulberry32 } from "@/lib/prng";
-import { useMemo } from "react";
+import { useMemo, useRef } from "react";
 
 // Nodes positioned in a perfect hexagonal geometry where each node
 // sits at the exact junction point of 3 connection lines
@@ -54,6 +54,8 @@ const getNodePosition = (id) => {
 };
 
 export const NetworkVisualization = () => {
+  const ref = useRef(null);
+  const inView = useInView(ref);
   const floatingParticles = useMemo(() => {
     const rand = createMulberry32(0x6a09e667);
     return Array.from({ length: 8 }, (_, i) => ({
@@ -66,7 +68,10 @@ export const NetworkVisualization = () => {
   }, []);
 
   return (
-    <div className="relative mx-auto aspect-square w-full max-w-[600px]">
+    <div
+      ref={ref}
+      className="relative mx-auto aspect-square w-full max-w-[600px]"
+    >
       {/* Central glow */}
       <div className="absolute inset-0 flex items-center justify-center">
         <div className="h-48 w-48 animate-pulse-slow rounded-full bg-teal/5 blur-3xl" />
@@ -132,27 +137,29 @@ export const NetworkVisualization = () => {
               />
 
               {/* Animated dot flowing along the line */}
-              <motion.circle
-                r="0.8"
-                fill="url(#dotGradient)"
-                initial={{
-                  cx: from.x,
-                  cy: from.y,
-                  opacity: 0,
-                }}
-                animate={{
-                  cx: [from.x, to.x, from.x],
-                  cy: [from.y, to.y, from.y],
-                  opacity: [0, 0.9, 0.9, 0],
-                }}
-                transition={{
-                  duration: 3 + (index % 3) * 0.5,
-                  repeat: Infinity,
-                  delay: 1 + index * 0.15,
-                  ease: "linear",
-                  times: [0, 0.05, 0.95, 1],
-                }}
-              />
+              {inView && (
+                <motion.circle
+                  r="0.8"
+                  fill="url(#dotGradient)"
+                  initial={{
+                    cx: from.x,
+                    cy: from.y,
+                    opacity: 0,
+                  }}
+                  animate={{
+                    cx: [from.x, to.x, from.x],
+                    cy: [from.y, to.y, from.y],
+                    opacity: [0, 0.9, 0.9, 0],
+                  }}
+                  transition={{
+                    duration: 3 + (index % 3) * 0.5,
+                    repeat: Infinity,
+                    delay: 1 + index * 0.15,
+                    ease: "linear",
+                    times: [0, 0.05, 0.95, 1],
+                  }}
+                />
+              )}
             </g>
           );
         })}
@@ -190,21 +197,23 @@ export const NetworkVisualization = () => {
           >
             <div className="group relative cursor-pointer">
               {/* Subtle animated glow ring */}
-              <motion.div
-                className={`absolute inset-0 h-20 w-20 rounded-full ${
-                  node.color === "teal" ? "bg-teal/10" : "bg-burgundy-dark/10"
-                }`}
-                animate={{
-                  scale: [1, 1.15, 1],
-                  opacity: [0.2, 0.05, 0.2],
-                }}
-                transition={{
-                  duration: 4,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                  delay: index * 0.3,
-                }}
-              />
+              {inView && (
+                <motion.div
+                  className={`absolute inset-0 h-20 w-20 rounded-full ${
+                    node.color === "teal" ? "bg-teal/10" : "bg-burgundy-dark/10"
+                  }`}
+                  animate={{
+                    scale: [1, 1.15, 1],
+                    opacity: [0.2, 0.05, 0.2],
+                  }}
+                  transition={{
+                    duration: 4,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                    delay: index * 0.3,
+                  }}
+                />
+              )}
 
               {/* Outer ring */}
               <div
@@ -229,25 +238,26 @@ export const NetworkVisualization = () => {
       })}
 
       {/* Floating particles */}
-      {floatingParticles.map((particle) => (
-        <motion.div
-          key={particle.id}
-          className="absolute h-1.5 w-1.5 rounded-full bg-teal/20"
-          style={{
-            left: `${particle.left}%`,
-            top: `${particle.top}%`,
-          }}
-          animate={{
-            y: [0, -20, 0],
-            opacity: [0.3, 0.6, 0.3],
-          }}
-          transition={{
-            duration: particle.duration,
-            repeat: Infinity,
-            delay: particle.delay,
-          }}
-        />
-      ))}
+      {inView &&
+        floatingParticles.map((particle) => (
+          <motion.div
+            key={particle.id}
+            className="absolute h-1.5 w-1.5 rounded-full bg-teal/20"
+            style={{
+              left: `${particle.left}%`,
+              top: `${particle.top}%`,
+            }}
+            animate={{
+              y: [0, -20, 0],
+              opacity: [0.3, 0.6, 0.3],
+            }}
+            transition={{
+              duration: particle.duration,
+              repeat: Infinity,
+              delay: particle.delay,
+            }}
+          />
+        ))}
     </div>
   );
 };

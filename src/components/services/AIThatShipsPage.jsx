@@ -22,9 +22,10 @@ import {
   LockClosedIcon,
   WrenchScrewdriverIcon,
 } from "@heroicons/react/24/solid";
-import { m as motion, useReducedMotion } from "framer-motion";
+import { m as motion, useInView, useReducedMotion } from "framer-motion";
+import { useRef } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 import {
   BulbAnim,
   DatabaseFlowAnim,
@@ -460,8 +461,11 @@ const FLOW = [
 
 function ShipFlowVisual() {
   const reduce = useReducedMotion();
+  const ref = useRef(null);
+  const inView = useInView(ref);
   return (
     <div
+      ref={ref}
       aria-hidden="true"
       className="relative flex h-full flex-col justify-between overflow-hidden bg-[#e6f0eb] p-6 lg:p-7"
     >
@@ -475,7 +479,7 @@ function ShipFlowVisual() {
       <ol className="relative flex flex-1 flex-col justify-between gap-3">
         {/* connector */}
         <span className="absolute bottom-6 left-[22px] top-6 w-[3px] bg-[#1b2b36]" />
-        {!reduce && (
+        {!reduce && inView && (
           <motion.span
             className="absolute left-[18px] h-[11px] w-[11px] rounded-full bg-emerald-400 ring-2 ring-[#1b2b36]"
             initial={{ top: "6%" }}

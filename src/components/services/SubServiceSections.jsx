@@ -19,13 +19,13 @@ import {
 } from "@/components/ui/accordion";
 import { AnimatePresence, m as motion } from "framer-motion";
 import { ArrowRight, Check, ChevronRight } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 import { useId, useState } from "react";
 
 const SECTION = "relative flex flex-col justify-center py-16 md:py-20 lg:py-24";
 const CONTAINER = "container relative z-10 mx-auto w-full max-w-[1400px] px-6";
 const H2 =
-  "text-[2.25rem] font-bold leading-[1.1] tracking-tight md:text-[3rem] lg:text-[clamp(2.5rem,3.4vw,3.25rem)] lg-short:text-[2.4rem]";
+  "text-[2rem] font-bold leading-[1.1] tracking-tight md:text-[3rem] lg:text-[clamp(2.5rem,3.4vw,3.25rem)] lg-short:text-[2.4rem]";
 
 const TONES = {
   rose: { bar: "bg-rose-500", text: "text-rose-700" },
@@ -100,7 +100,7 @@ export function ProblemSection({ title, intro, problems }) {
               >
                 <div className={`h-1.5 ${tone.bar}`} aria-hidden="true" />
                 <div className="flex flex-1 flex-col p-6 lg-short:p-5">
-                  <div className="mb-4 flex items-start justify-between lg-short:mb-3">
+                  <div className="mb-4 flex items-center justify-between lg-short:mb-3">
                     <p.icon
                       className={`h-7 w-7 ${tone.text}`}
                       aria-hidden="true"

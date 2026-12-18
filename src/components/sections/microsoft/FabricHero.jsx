@@ -26,7 +26,7 @@ import {
   ShieldCheck,
   TrendingUp,
 } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ui/AppLink";
 import { HERO_BTN_PRIMARY, HERO_BTN_SECONDARY } from "./styles";
 import { HeroStack } from "./TechStackStrip";
 

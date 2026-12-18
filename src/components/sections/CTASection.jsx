@@ -2,12 +2,14 @@
 
 import { Button } from "@/components/ui/Button";
 import { createMulberry32 } from "@/lib/prng";
-import { m as motion } from "framer-motion";
+import { m as motion, useInView } from "framer-motion";
 import { ArrowRight, Calendar, Mail } from "lucide-react";
-import Link from "next/link";
-import { useMemo } from "react";
+import Link from "@/components/ui/AppLink";
+import { useMemo, useRef } from "react";
 
 export function CTASection() {
+  const ref = useRef(null);
+  const inView = useInView(ref);
   const animatedDots = useMemo(() => {
     const rand = createMulberry32(0x9e3779b9);
     return Array.from({ length: 30 }, (_, i) => ({
@@ -20,31 +22,32 @@ export function CTASection() {
   }, []);
 
   return (
-    <section className="relative overflow-hidden py-24">
+    <section ref={ref} className="relative overflow-hidden py-24">
       {/* Background */}
       <div className="absolute inset-0 bg-secondary" />
 
       {/* Animated dots */}
       <div className="absolute inset-0 overflow-hidden">
-        {animatedDots.map((dot) => (
-          <motion.div
-            key={dot.id}
-            className="absolute h-2 w-2 rounded-full bg-primary/20"
-            style={{
-              left: `${dot.left}%`,
-              top: `${dot.top}%`,
-            }}
-            animate={{
-              scale: [1, 1.5, 1],
-              opacity: [0.2, 0.5, 0.2],
-            }}
-            transition={{
-              duration: dot.duration,
-              repeat: Infinity,
-              delay: dot.delay,
-            }}
-          />
-        ))}
+        {inView &&
+          animatedDots.map((dot) => (
+            <motion.div
+              key={dot.id}
+              className="absolute h-2 w-2 rounded-full bg-primary/20"
+              style={{
+                left: `${dot.left}%`,
+                top: `${dot.top}%`,
+              }}
+              animate={{
+                scale: [1, 1.5, 1],
+                opacity: [0.2, 0.5, 0.2],
+              }}
+              transition={{
+                duration: dot.duration,
+                repeat: Infinity,
+                delay: dot.delay,
+              }}
+            />
+          ))}
       </div>
 
       <div className="container relative z-10 mx-auto px-6">
