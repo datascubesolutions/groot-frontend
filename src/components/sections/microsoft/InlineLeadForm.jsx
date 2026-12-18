@@ -2,6 +2,7 @@
 // src/components/sections/microsoft/InlineLeadForm.jsx
 "use client";
 import { trackConversion } from "@/lib/analytics";
+import { normalizePhone, PHONE_ERROR } from "@/lib/phone";
 import { SERVICE_PRESETS } from "@/lib/servicePresets";
 import { ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
 import Link from "next/link";
@@ -57,8 +58,7 @@ export function InlineLeadForm({ service, submitLabel = "Contact Us" }) {
     if (form.name.trim().length < 2) e.name = "Please enter your name";
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim()))
       e.email = "Please enter a valid email";
-    if (form.phone.replace(/\D/g, "").length < 10)
-      e.phone = "Please enter a phone number (10+ digits)";
+    if (!normalizePhone(form.phone)) e.phone = PHONE_ERROR;
     setErrors(e);
     return Object.keys(e).length === 0;
   };
@@ -75,7 +75,7 @@ export function InlineLeadForm({ service, submitLabel = "Contact Us" }) {
           data: {
             name: form.name.trim(),
             email: form.email.trim(),
-            phone: form.phone.trim(),
+            phone: normalizePhone(form.phone),
             company: "",
             subject: preset ? preset[0] : "Other",
             message: `Sent from ${window.location.pathname}\n\n${form.message.trim()}`,

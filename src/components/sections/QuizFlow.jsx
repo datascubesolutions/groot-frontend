@@ -4,6 +4,7 @@
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/RadioGroup";
+import { normalizePhone, PHONE_ERROR } from "@/lib/phone";
 import { cn } from "@/lib/utils";
 import { Label } from "@radix-ui/react-label";
 import {
@@ -317,7 +318,8 @@ export function QuizFlow({ onComplete, layout = "modal", onStepChange }) {
   const [currentQIndex, setCurrentQIndex] = useState(0);
   const [answers, setAnswers] = useState({});
   const [email, setEmail] = useState("");
-  const [reportStatus, setReportStatus] = useState("idle"); // idle, sent, error
+  const [phone, setPhone] = useState("");
+  const [reportStatus, setReportStatus] = useState("idle"); // idle, sent, error, invalid-phone
   const [score, setScore] = useState(0);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showNextStep, setShowNextStep] = useState(false);
@@ -410,6 +412,14 @@ export function QuizFlow({ onComplete, layout = "modal", onStepChange }) {
   const handleReportRequest = async (e) => {
     e.preventDefault();
     if (isSubmitting) return;
+    // The backend rejects leads without a valid phone number.
+    const normalizedPhone = normalizePhone(phone);
+    if (!normalizedPhone) {
+      setReportStatus("invalid-phone");
+      document.getElementById("quiz-phone")?.focus();
+      return;
+    }
+    const mailbox = email.split("@")[0];
     setIsSubmitting(true);
     const rec = getRecommendation(score);
     const answerLines = QUIZ_DATA.map((q) => {
@@ -424,9 +434,10 @@ export function QuizFlow({ onComplete, layout = "modal", onStepChange }) {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             data: {
-              name: email.split("@")[0],
+              // The backend needs a name of at least 2 characters.
+              name: mailbox.length >= 2 ? mailbox : email,
               email,
-              phone: "",
+              phone: normalizedPhone,
               company: "",
               subject: "Data Readiness Assessment",
               message: `Requested the full Data Readiness report.\nScore: ${score}/100 (${rec.stage})\nRecommended: ${rec.bucket}\n\n${answerLines}`,
@@ -814,15 +825,32 @@ export function QuizFlow({ onComplete, layout = "modal", onStepChange }) {
               >
                 Email me the full report
               </Label>
+              <Input
+                id="quiz-email"
+                type="email"
+                autoComplete="email"
+                placeholder="name@company.com"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="mb-2 h-11 w-full rounded-xl"
+              />
               <div className="flex gap-2">
                 <Input
-                  id="quiz-email"
-                  type="email"
-                  autoComplete="email"
-                  placeholder="name@company.com"
+                  id="quiz-phone"
+                  type="tel"
+                  autoComplete="tel"
+                  aria-label="Phone number"
+                  placeholder="Phone number"
                   required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
+                  aria-invalid={reportStatus === "invalid-phone"}
+                  aria-describedby="quiz-report-hint"
+                  value={phone}
+                  onChange={(e) => {
+                    setPhone(e.target.value);
+                    if (reportStatus === "invalid-phone")
+                      setReportStatus("idle");
+                  }}
                   className="h-11 min-w-0 flex-1 rounded-xl"
                 />
                 <Button
@@ -839,17 +867,20 @@ export function QuizFlow({ onComplete, layout = "modal", onStepChange }) {
                 </Button>
               </div>
               <p
+                id="quiz-report-hint"
                 className={cn(
                   "mt-1.5 text-xs",
-                  reportStatus === "error"
+                  reportStatus !== "idle"
                     ? "text-destructive"
                     : "text-muted-foreground"
                 )}
-                role={reportStatus === "error" ? "alert" : undefined}
+                role={reportStatus !== "idle" ? "alert" : undefined}
               >
                 {reportStatus === "error"
                   ? "Couldn't send right now. Please try again."
-                  : "Optional. One email with your results, no spam."}
+                  : reportStatus === "invalid-phone"
+                    ? PHONE_ERROR
+                    : "Optional. One email with your results, no spam."}
               </p>
             </form>
           )}
