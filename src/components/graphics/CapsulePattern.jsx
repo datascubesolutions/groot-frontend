@@ -1,5 +1,8 @@
-// Rows of capsules, the shape the Groot wordmark is built from.
-// Each entry is [x, row, width].
+/**
+ * Rows of capsules, the shape the Groot wordmark is built from.
+ * Each entry is [x, row, width].
+ * @type {Array<[number, number, number]>}
+ */
 const CAPSULES = [
   [60, 0, 64],
   [136, 0, 28],

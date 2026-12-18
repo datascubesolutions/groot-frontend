@@ -1,7 +1,3 @@
-import { HOME_STEP_KEYS } from "@/lib/homepageCms";
-
-const [DISCOVER, BUILD, ENABLE, PROTECT] = HOME_STEP_KEYS;
-
 /** Systems being found and mapped. */
 function DiscoverVisual() {
   return (
@@ -203,14 +199,21 @@ function ProtectVisual() {
   );
 }
 
+/**
+ * Keys match HOME_STEP_KEYS in lib/homepageCms.js.
+ * @type {Record<string, () => import("react").ReactElement>}
+ */
 const VISUALS = {
-  [DISCOVER]: DiscoverVisual,
-  [BUILD]: BuildVisual,
-  [ENABLE]: EnableVisual,
-  [PROTECT]: ProtectVisual,
+  discover: DiscoverVisual,
+  build: BuildVisual,
+  enable: EnableVisual,
+  protect: ProtectVisual,
 };
 
-/** Small decorative illustration for a "How we work" step, by step key. */
+/**
+ * Small decorative illustration for a "How we work" step, by step key.
+ * @param {{ stepKey: string, className?: string }} props
+ */
 export function ProcessStepVisual({ stepKey, className = "" }) {
   const Visual = VISUALS[stepKey];
   if (!Visual) return null;
