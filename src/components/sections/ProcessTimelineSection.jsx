@@ -5,7 +5,6 @@ import {
   domAnimation,
   LazyMotion,
   m,
-  useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
@@ -17,6 +16,9 @@ import {
   ShieldCheck,
   TrendingUp,
 } from "lucide-react";
+import { CapsulePattern } from "@/components/graphics/CapsulePattern";
+import { ProcessStepVisual } from "@/components/graphics/ProcessStepVisuals";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { HOME_STEP_KEYS, mergeCmsItems } from "@/lib/homepageCms";
 import { useRef } from "react";
 
@@ -56,7 +58,7 @@ const defaultSteps = [
       "Establish your governance & security framework",
       "Stand up first production pipelines",
     ],
-    colorVar: "--emerald",
+    colorVar: "--primary-text",
   },
   {
     key: HOME_STEP_KEYS[2],
@@ -70,7 +72,7 @@ const defaultSteps = [
       "Azure AI Foundry & Copilot integration",
       "Hands-on user training & enablement",
     ],
-    colorVar: "--primary",
+    colorVar: "--teal-deep",
   },
   {
     key: HOME_STEP_KEYS[3],
@@ -84,7 +86,7 @@ const defaultSteps = [
       "Data quality & lineage tracking",
       "Expansion into new use cases",
     ],
-    colorVar: "--leaf",
+    colorVar: "--leaf-deep",
   },
 ];
 
@@ -124,15 +126,10 @@ export const ProcessTimelineSection = ({ content }) => {
     <LazyMotion features={domAnimation} strict>
       <section
         aria-labelledby="how-we-work-heading"
-        className="relative overflow-hidden bg-background py-12 md:py-16"
+        className="relative overflow-hidden rounded-[2.5rem] bg-mint-light/50 py-14 md:rounded-[4rem] md:py-20"
       >
-        {/* Subtle gradient overlay - matches PainPointsSection for consistent depth */}
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-background via-muted/25 to-background" />
-        <div className="pointer-events-none absolute inset-0 h-full w-full">
-          <div className="absolute left-1/4 top-0 h-[300px] w-[300px] rounded-full bg-primary/10 blur-[80px]" />
-          <div className="absolute bottom-0 right-1/4 h-[300px] w-[300px] rounded-full bg-forest/10 blur-[80px]" />
-        </div>
-
+        <CapsulePattern className="-left-16 top-10 hidden w-64 text-forest/[0.07] xl:block 2xl:w-96" />
+        <CapsulePattern className="-right-16 bottom-10 hidden w-64 rotate-180 text-forest/[0.07] xl:block 2xl:w-96" />
         <div className="container-padding container relative z-10 mx-auto">
           {/* Header */}
           <div className="mx-auto mb-12 max-w-4xl text-center md:mb-16">
@@ -142,10 +139,10 @@ export const ProcessTimelineSection = ({ content }) => {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
-              className="heading-section mb-4 md:mb-6"
+              className="home-heading mb-4 md:mb-5"
             >
               How we{" "}
-              <span className="bg-gradient-to-r from-forest to-forest/70 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-forest to-primary-text bg-clip-text text-transparent">
                 work
               </span>
             </m.h2>
@@ -154,7 +151,7 @@ export const ProcessTimelineSection = ({ content }) => {
               whileInView={{ opacity: 1 }}
               viewport={{ once: true }}
               transition={{ delay: 0.2 }}
-              className="mx-auto max-w-2xl text-lg font-medium leading-relaxed text-foreground/90 md:text-foreground/85"
+              className="mx-auto home-lead max-w-2xl text-balance"
             >
               Whether you&apos;re starting from zero or getting ready for AI, we
               follow the same proven path — from first assessment to lasting
@@ -167,14 +164,14 @@ export const ProcessTimelineSection = ({ content }) => {
             {/* Rail: muted track + scroll-driven fill. Left on mobile, centred on desktop. */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute bottom-6 left-5 top-6 w-0.5 -translate-x-1/2 overflow-hidden rounded-full bg-border lg:left-1/2"
+              className="pointer-events-none absolute bottom-6 left-5 top-6 w-0.5 -translate-x-1/2 overflow-hidden rounded-full bg-forest/15 lg:left-1/2"
             >
               <m.div
                 className="absolute inset-0 origin-top rounded-full"
                 style={{
                   scaleY: railProgress,
                   background:
-                    "linear-gradient(to bottom, hsl(var(--forest)), hsl(var(--emerald)), hsl(var(--primary)), hsl(var(--leaf)))",
+                    "linear-gradient(to bottom, hsl(var(--forest)), hsl(var(--primary-text)), hsl(var(--teal-deep)), hsl(var(--leaf-deep)))",
                 }}
               />
             </div>
@@ -194,7 +191,9 @@ export const ProcessTimelineSection = ({ content }) => {
 const StepCard = ({ step, index }) => {
   const isLeft = index % 2 === 0;
   const cardRef = useRef(null);
-  const reduceMotion = useReducedMotion();
+  // Not framer's useReducedMotion: it differs between server and first client
+  // render, which left these cards stuck at the server's opacity: 0.
+  const reduceMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
 
   // Scroll-linked reveal: the card fades/slides in as its top travels from
   // the bottom of the viewport to ~85% height (early enough that the last
@@ -230,30 +229,39 @@ const StepCard = ({ step, index }) => {
         />
       </span>
 
-      {/* Timing label on the opposite side of the rail (desktop) */}
-      <m.p
+      {/* Timing label and illustration on the opposite side of the rail
+          (desktop). The label stays next to the rail, level with the node. */}
+      <m.div
         aria-hidden="true"
-        style={reduceMotion ? undefined : { opacity }}
-        className={`row-start-1 hidden text-2xl font-bold tracking-tight lg:block ${
+        style={{ opacity: reduceMotion ? 1 : opacity }}
+        className={`row-start-1 hidden w-full items-center justify-between gap-6 lg:flex lg:max-w-md ${
           isLeft
             ? "col-start-3 justify-self-start"
-            : "col-start-1 justify-self-end"
+            : "col-start-1 flex-row-reverse justify-self-end"
         }`}
       >
-        <span style={{ color: accent(step.colorVar) }}>{step.subtitle}</span>
-      </m.p>
+        <p
+          className="shrink-0 text-[1.625rem] font-semibold tracking-[-0.02em]"
+          style={{ color: accent(step.colorVar) }}
+        >
+          {step.subtitle}
+        </p>
+        <div className="w-60 min-w-0 rounded-3xl border border-white bg-white/60 p-4">
+          <ProcessStepVisual stepKey={step.key} className="h-auto w-full" />
+        </div>
+      </m.div>
 
       <m.div
-        style={reduceMotion ? undefined : { opacity, y }}
+        style={reduceMotion ? { opacity: 1, y: 0 } : { opacity, y }}
         className={`row-start-1 w-full lg:max-w-md ${
           isLeft
             ? "lg:col-start-1 lg:justify-self-end"
             : "lg:col-start-3 lg:justify-self-start"
         }`}
       >
-        <article className="group relative rounded-2xl border border-border bg-card p-6 shadow-lg shadow-charcoal/5 transition-all duration-300 hover:border-primary/30 hover:shadow-xl hover:shadow-primary/5">
+        <article className="group relative rounded-3xl border border-border bg-card p-6 shadow-lg shadow-charcoal/5 transition-all duration-300 hover:border-primary/30 hover:shadow-xl hover:shadow-primary/5">
           <div
-            className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+            className="pointer-events-none absolute inset-0 rounded-3xl opacity-0 transition-opacity duration-500 group-hover:opacity-100"
             style={{
               background: `radial-gradient(circle at center, ${withAlpha(step.colorVar, 0.08)}, transparent 70%)`,
             }}
@@ -263,20 +271,18 @@ const StepCard = ({ step, index }) => {
             <div
               className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl transition-transform duration-300 group-hover:scale-105"
               style={{
-                background: `linear-gradient(135deg, ${withAlpha(step.colorVar, 0.125)}, ${withAlpha(step.colorVar, 0.06)})`,
-                border: `1px solid ${withAlpha(step.colorVar, 0.19)}`,
+                background: accent(step.colorVar),
               }}
             >
-              <step.icon
-                aria-hidden="true"
-                className="h-6 w-6"
-                style={{ color: accent(step.colorVar) }}
-              />
+              <step.icon aria-hidden="true" className="h-6 w-6 text-white" />
             </div>
 
             <div className="min-w-0 flex-1">
               <div className="mb-1.5 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                <span className="text-3xl font-bold tabular-nums tracking-tight text-foreground/60">
+                <span
+                  className="text-3xl font-semibold tabular-nums tracking-[-0.02em]"
+                  style={{ color: accent(step.colorVar) }}
+                >
                   {step.id}
                 </span>
                 {/* Desktop shows the timing beside the rail instead. */}
@@ -284,21 +290,21 @@ const StepCard = ({ step, index }) => {
                   {step.subtitle}
                 </span>
               </div>
-              <h3 className="mb-2 text-xl font-bold text-foreground md:text-2xl">
+              <h3 className="mb-1.5 text-xl font-semibold leading-tight tracking-[-0.02em] text-foreground md:text-2xl">
                 {step.title}
               </h3>
-              <p className="mb-4 text-sm font-medium text-foreground/70">
+              <p className="mb-4 text-[15px] text-foreground/70">
                 {step.tagline}
               </p>
               <ul className="space-y-2">
                 {step.activities.map((activity, i) => (
                   <li
                     key={i}
-                    className="flex items-start gap-2 text-sm leading-relaxed text-foreground/90"
+                    className="flex items-start gap-2 text-[15px] leading-relaxed text-foreground/85"
                   >
                     <ArrowRight
                       aria-hidden="true"
-                      className="mt-1 h-3.5 w-3.5 shrink-0 opacity-70"
+                      className="mt-1 h-3.5 w-3.5 shrink-0"
                       style={{ color: accent(step.colorVar) }}
                     />
                     <span>{activity}</span>

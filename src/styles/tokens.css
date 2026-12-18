@@ -8,7 +8,7 @@
   --background: 150 14% 97.5%; /* Neutral off-white (#f8faf9) — matches slate-50 sections */
   --foreground: 200 28% 16%; /* Charcoal Bark #1F2933 */
 
-  --card: 150 20% 98%;
+  --card: 0 0% 100%; /* white, so cards lift off --background */
   --card-foreground: 200 28% 16%;
 
   --popover: 0 0% 100%;
@@ -48,6 +48,9 @@
   --mint-light: 168 64% 90%;
   --leaf: 142 71% 45%;
   --emerald: 160 84% 39%;
+  /* Deep versions of teal and leaf: readable as text on light surfaces (≥4.5:1) */
+  --teal-deep: 175 77% 26%;
+  --leaf-deep: 142 72% 29%;
   --charcoal: 200 28% 16%;
   --birch: 150 20% 98%;
   --teal: 168 64% 51%;
@@ -125,6 +128,7 @@
     system-ui,
     sans-serif
   );
+  --font-heading: var(--font-sans);
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   /* Spacing – 8px grid (industry standard), tighter section gaps */

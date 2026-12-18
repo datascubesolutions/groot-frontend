@@ -67,11 +67,11 @@ const STYLES = {
     "text-4xl md:text-5xl lg:text-[clamp(2.75rem,4vw,3.75rem)] font-black tracking-tighter mb-6 text-foreground lg:mb-3 lg-short:text-[2.6rem]",
   subheading: "text-xl text-muted-foreground font-medium lg:text-lg",
   grid: "grid md:grid-cols-2 xl:grid-cols-4 gap-8 lg:gap-6 xl:gap-5 max-w-6xl xl:max-w-none mx-auto",
-  card: "p-8 lg:p-10 xl:p-7 lg-short:p-6 rounded-[2.5rem] bg-card border border-border shadow-sm hover:shadow-xl hover:-translate-y-2 hover:border-primary/30 transition-all duration-500 flex flex-col group relative overflow-hidden text-left",
+  card: "p-8 lg:p-10 xl:p-7 lg-short:p-6 rounded-[2.5rem] bg-card border border-border shadow-sm hover:shadow-xl hover:-translate-y-2 hover:border-primary/30 transition-all duration-500 flex flex-col group relative overflow-hidden text-center",
   cardHoverBg:
     "absolute top-0 right-0 w-64 h-64 bg-gradient-to-bl from-primary/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none",
   cardHeader:
-    "flex flex-col md:flex-row md:items-center xl:flex-col xl:items-start gap-6 mb-8 xl:gap-4 xl:mb-4",
+    "flex flex-col items-center gap-6 mb-8 xl:gap-4 xl:mb-4",
   iconWrapper:
     "w-16 h-16 xl:w-12 xl:h-12 shrink-0 rounded-2xl bg-background border border-border/80 flex items-center justify-center text-primary shadow-sm group-hover:scale-110 group-hover:bg-primary group-hover:text-primary-foreground group-hover:border-primary transition-all duration-500 z-10 relative",
   cardTitle:
@@ -79,7 +79,8 @@ const STYLES = {
   cardDesc:
     "text-muted-foreground font-medium leading-relaxed text-lg mb-8 relative z-10 flex-grow xl:text-[15px] xl:mb-4 lg-short:text-sm",
   perksList:
-    "space-y-4 relative z-10 mt-auto pt-8 border-t border-border/50 xl:space-y-2 xl:pt-4",
+    "relative z-10 mt-auto pt-8 border-t border-border/50 xl:pt-4",
+  perksInner: "mx-auto w-fit space-y-4 text-left xl:space-y-2",
   perkItem: "flex items-start gap-3 text-foreground/80 font-medium xl:text-sm",
   perkIcon: "w-5 h-5 text-forest shrink-0 mt-0.5",
 };
@@ -129,12 +130,14 @@ export default function BenefitsSection() {
               <p className={STYLES.cardDesc}>{benefit.desc}</p>
 
               <div className={STYLES.perksList}>
-                {benefit.perks.map((perk, i) => (
-                  <div key={i} className={STYLES.perkItem}>
-                    <CheckCircle2 className={STYLES.perkIcon} />
-                    <span>{perk}</span>
-                  </div>
-                ))}
+                <div className={STYLES.perksInner}>
+                  {benefit.perks.map((perk, i) => (
+                    <div key={i} className={STYLES.perkItem}>
+                      <CheckCircle2 className={STYLES.perkIcon} />
+                      <span>{perk}</span>
+                    </div>
+                  ))}
+                </div>
               </div>
             </m.div>
           ))}

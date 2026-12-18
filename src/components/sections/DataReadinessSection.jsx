@@ -2,6 +2,7 @@
 "use client";
 
 import { Button } from "@/components/ui/Button";
+import { CapsulePattern } from "@/components/graphics/CapsulePattern";
 import { domAnimation, LazyMotion, m } from "framer-motion";
 import {
   ArrowRight,
@@ -30,9 +31,11 @@ export function DataReadinessSection({ content }) {
             <div className="grid items-center gap-8 md:gap-10 lg:grid-cols-2">
               {/* Left - Content */}
               <div className="lg:pr-12">
-                <h2 className="heading-section mb-6 md:mb-8">{heading}</h2>
+                <h2 className="home-heading mb-5 text-balance md:mb-6">
+                  {heading}
+                </h2>
 
-                <p className="mb-8 max-w-2xl text-xl font-medium leading-relaxed text-foreground/85 md:mb-10 md:font-normal md:text-muted-foreground">
+                <p className="mb-8 home-lead max-w-2xl md:mb-10">
                   Take our 2-minute{" "}
                   <span className="font-semibold text-secondary">
                     Data Readiness Assessment
@@ -46,7 +49,7 @@ export function DataReadinessSection({ content }) {
                     asChild
                     variant="hero"
                     size="xl"
-                    className="group h-auto min-h-[4rem] w-full cursor-pointer px-6 py-4 text-center text-base font-bold leading-tight tracking-wide shadow-xl shadow-forest/20 md:text-lg"
+                    className="group h-auto min-h-[4rem] w-full cursor-pointer px-6 py-4 text-center text-base font-bold leading-tight shadow-lg shadow-forest/20"
                   >
                     <Link href="/assessment">
                       <span className="flex items-center justify-center gap-3">
@@ -60,7 +63,7 @@ export function DataReadinessSection({ content }) {
                     asChild
                     variant="hero-outline"
                     size="xl"
-                    className="h-auto min-h-[4rem] w-full border-2 bg-card px-6 py-4 text-center text-base font-bold leading-tight text-forest shadow-sm transition-all duration-300 hover:bg-secondary/5 hover:text-forest md:text-lg"
+                    className="h-auto min-h-[4rem] w-full border-2 bg-card px-4 py-4 text-center text-base font-bold leading-tight text-forest shadow-sm transition-all duration-300 hover:bg-secondary/5 hover:text-forest"
                   >
                     <a
                       href="/ai-roadmap.pdf"
@@ -99,12 +102,12 @@ export function DataReadinessSection({ content }) {
                   whileInView={{ y: 0, rotateX: 0, opacity: 1 }}
                   transition={{ duration: 0.8 }}
                   viewport={{ once: true }}
-                  className="relative mx-auto w-full max-w-md overflow-hidden rounded-2xl border border-border bg-card shadow-2xl lg:mx-0"
+                  className="relative mx-auto w-full max-w-md overflow-hidden rounded-3xl border border-border bg-card shadow-2xl lg:mx-0"
                 >
                   {/* Card Header */}
-                  <div className="flex items-center justify-between bg-charcoal px-6 py-4">
+                  <div className="flex items-center justify-between bg-forest px-6 py-4">
                     <div className="flex items-center gap-3">
-                      <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/20">
+                      <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/15">
                         <BarChart className="h-4 w-4 text-primary-bright" />
                       </div>
                       <div>
@@ -116,7 +119,7 @@ export function DataReadinessSection({ content }) {
                         </div>
                       </div>
                     </div>
-                    <span className="rounded border border-primary/20 bg-primary/10 px-2 py-0.5 font-mono text-xs uppercase text-primary-bright">
+                    <span className="rounded border border-primary/20 bg-white/10 px-2 py-0.5 text-xs font-medium text-white">
                       Unified
                     </span>
                   </div>
@@ -125,17 +128,17 @@ export function DataReadinessSection({ content }) {
                   <div className="p-6 md:p-8">
                     <div className="mb-6 flex items-center justify-between md:mb-8">
                       <div>
-                        <div className="text-5xl font-bold tracking-tight text-foreground">
-                          87
+                        <div className="text-6xl font-semibold tabular-nums tracking-[-0.03em] text-foreground">
+                          78
                           <span className="text-2xl font-medium text-muted-foreground">
                             /100
                           </span>
                         </div>
                         <div className="mt-1 font-bold text-primary">
-                          Advanced Architecture
+                          AI Ready
                         </div>
                       </div>
-                      <div className="flex h-16 w-16 items-center justify-center rounded-full border-4 border-primary/20 border-t-primary">
+                      <div className="flex h-16 w-16 items-center justify-center rounded-full border-4 border-forest/10 border-t-primary-text">
                         <TrendingUp className="h-6 w-6 text-primary" />
                       </div>
                     </div>
@@ -146,39 +149,39 @@ export function DataReadinessSection({ content }) {
                         icon={Database}
                         label="Data Integration"
                         score="92%"
-                        color="bg-primary"
+                        color="bg-primary-text"
                         width="w-[92%]"
                       />
                       <MetricRow
                         icon={ShieldCheck}
                         label="Governance"
                         score="65%"
-                        color="bg-forest/60"
+                        color="bg-forest"
                         width="w-[65%]"
                       />
                       <MetricRow
                         icon={ArrowRight}
                         label="AI Readiness"
                         score="78%"
-                        color="bg-primary"
+                        color="bg-primary-text"
                         width="w-[78%]"
                       />
                     </div>
 
-                    <div className="mt-6 flex items-center justify-between border-t border-border pt-6 text-xs text-foreground/80 md:mt-8">
+                    <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-6 text-xs text-foreground/80 md:mt-8">
                       <span>Analysis completed in 1.4s</span>
                       <Link
                         href="/assessment"
                         className="flex items-center gap-1.5 rounded-full bg-forest px-4 py-1.5 text-xs font-semibold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-forest/90 hover:shadow-md"
                       >
-                        View Full Report <ArrowRight className="h-3.5 w-3.5" />
+                        Get My Score <ArrowRight className="h-3.5 w-3.5" />
                       </Link>
                     </div>
                   </div>
                 </m.div>
 
-                {/* Decorative Backdrop Blobs */}
-                <div className="absolute -right-10 top-10 -z-10 h-64 w-64 rounded-full bg-primary/20 blur-3xl" />
+                {/* Decorative backdrop */}
+                <CapsulePattern className="-right-16 -top-6 -z-10 hidden w-80 lg:block text-forest/10" />
                 <div className="absolute -bottom-10 left-0 -z-10 h-64 w-64 rounded-full bg-primary/20 blur-3xl" />
               </div>
             </div>
@@ -192,7 +195,7 @@ export function DataReadinessSection({ content }) {
 function MetricRow({ icon: Icon, label, score, color, width }) {
   return (
     <div className="flex items-center gap-4">
-      <div className="rounded-lg bg-muted p-2 text-muted-foreground">
+      <div className="rounded-lg bg-forest p-2 text-white">
         <Icon className="h-4 w-4" />
       </div>
       <div className="flex-1">
@@ -200,7 +203,7 @@ function MetricRow({ icon: Icon, label, score, color, width }) {
           <span className="font-semibold text-foreground">{label}</span>
           <span className="text-muted-foreground">{score}</span>
         </div>
-        <div className="h-2 w-full overflow-hidden rounded-full bg-muted">
+        <div className="h-2 w-full overflow-hidden rounded-full bg-forest/10">
           <div className={`h-full ${width} ${color} rounded-full`} />
         </div>
       </div>

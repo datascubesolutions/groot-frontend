@@ -1,12 +1,7 @@
 // @ts-nocheck
 "use client";
 
-import {
-  m as motion,
-  useReducedMotion,
-  useScroll,
-  useTransform,
-} from "framer-motion";
+import { m as motion, useScroll, useTransform } from "framer-motion";
 import { useEffect, useRef } from "react";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 
@@ -49,7 +44,9 @@ export default function VideoScrollSection({ content }) {
   );
   // Reduced-motion users get a still frame at full size instead of an
   // autoplaying, scroll-zooming video (WCAG 2.2.2 Pause, Stop, Hide).
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = useMediaQuery(
+    "(prefers-reduced-motion: reduce)"
+  );
   const scale = prefersReducedMotion ? 1 : scrollScale;
 
   // IntersectionObserver: play/pause video when visible
@@ -89,6 +86,9 @@ export default function VideoScrollSection({ content }) {
         <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-[linear-gradient(to_right,hsl(var(--border)/0.08)_1px,transparent_1px),linear-gradient(to_bottom,hsl(var(--border)/0.08)_1px,transparent_1px)] bg-[size:24px_24px] [mask-image:linear-gradient(to_bottom,black,transparent)]" />
 
         <motion.div
+          // Remount when the preference is known, so the frame drops the scroll
+          // scale it was first rendered with.
+          key={prefersReducedMotion ? "still" : "zoom"}
           className="relative z-10 aspect-video transform-gpu rounded-3xl border border-border/50 bg-background p-2 shadow-xl will-change-transform sm:p-3 md:aspect-auto md:h-[calc(var(--fit-vh)*0.8)] md:rounded-[2rem] md:p-4"
           style={{
             scale,

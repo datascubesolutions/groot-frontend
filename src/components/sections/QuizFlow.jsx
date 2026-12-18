@@ -154,126 +154,159 @@ const QUIZ_DATA = [
   },
 ];
 
+// Gauge geometry (SVG user units). The arc runs from 0 (left) to 100 (right)
+// over the top half of a circle; labels sit outside it so nothing is clipped.
+const GAUGE = { cx: 130, cy: 132, r: 92, stroke: 16 };
+// Same bands as getRecommendation(): ≤35 Foundation Gap, ≤65 Decision Gap, else AI Ready.
+const GAUGE_BANDS = [
+  { to: 35, color: "#f43f5e" }, // rose-500
+  { to: 65, color: "#f59e0b" }, // amber-500
+  { to: 100, color: "hsl(var(--forest))" },
+];
+
+const bandColor = (value) =>
+  (GAUGE_BANDS.find((b) => value <= b.to) ?? GAUGE_BANDS[2]).color;
+
+/** Point on the gauge arc for a 0–100 value, at radius `radius`. */
+const gaugePoint = (value, radius) => {
+  const angle = Math.PI * (1 - value / 100); // 180° → 0°
+  return [
+    GAUGE.cx + radius * Math.cos(angle),
+    GAUGE.cy - radius * Math.sin(angle),
+  ];
+};
+
+const arcPath = (from, to, radius = GAUGE.r) => {
+  const [x1, y1] = gaugePoint(from, radius);
+  const [x2, y2] = gaugePoint(to, radius);
+  return `M ${x1} ${y1} A ${radius} ${radius} 0 0 1 ${x2} ${y2}`;
+};
+
 const ScoreGauge = ({ score }) => {
+  const value = Math.max(0, Math.min(100, Number(score) || 0));
   const count = useMotionValue(0);
   const rounded = useTransform(count, Math.round);
+  // One motion value drives the number, the arc and the needle so they stay in step.
+  const arcLength = useTransform(count, (v) => v / 100);
+  const needleAngle = useTransform(count, (v) => (v / 100) * 180 - 90);
+  const color = bandColor(value);
 
   useEffect(() => {
-    const animation = animate(count, score, { duration: 2, ease: "circOut" });
+    const animation = animate(count, value, {
+      duration: 1.6,
+      ease: "circOut",
+      delay: 0.2,
+    });
     return animation.stop;
-    // `count` is a stable Framer Motion value; only `score` should restart the animation.
+    // `count` is a stable Framer Motion value; only `value` should restart the animation.
     // eslint-disable-next-line react-hooks/exhaustive-deps -- count is stable motion value
-  }, [score]);
+  }, [value]);
 
-  const needleRotation = (score / 100) * 180 - 90; // -90 to 90 degrees
+  const { cx, cy, r, stroke } = GAUGE;
+  const ticks = Array.from({ length: 21 }, (_, i) => i * 5);
+  const labels = [0, 25, 50, 75, 100];
 
   return (
-    <div className="mx-auto flex w-full max-w-[360px] flex-col items-center gap-6">
-      <div className="relative aspect-[2/1] w-full overflow-hidden rounded-2xl border border-border bg-card shadow-[0_18px_40px_-24px_rgba(15,23,42,0.28)]">
-        {/* Glow Effect */}
-        <div className="pointer-events-none absolute inset-x-6 bottom-0 h-32 bg-forest/5 blur-3xl" />
-
-        {/* SVG Arc */}
-        <div className="absolute inset-x-6 bottom-4 top-4">
-          <svg viewBox="0 0 200 110" className="h-full w-full overflow-visible">
-            <defs>
-              <linearGradient
-                id="gaugeGradient"
-                x1="0%"
-                y1="0%"
-                x2="100%"
-                y2="0%"
-              >
-                <stop offset="0%" stopColor="#ef4444" /> {/* Red */}
-                <stop offset="25%" stopColor="#f97316" /> {/* Orange */}
-                <stop offset="50%" stopColor="#eab308" /> {/* Yellow */}
-                <stop offset="75%" stopColor="#84cc16" /> {/* Lime */}
-                <stop offset="100%" stopColor="#10b981" /> {/* Emerald */}
-              </linearGradient>
-
-              <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
-                <feGaussianBlur stdDeviation="3" result="coloredBlur" />
-                <feMerge>
-                  <feMergeNode in="coloredBlur" />
-                  <feMergeNode in="SourceGraphic" />
-                </feMerge>
-              </filter>
-            </defs>
-
-            {/* Background Track */}
-            <path
-              d="M 20 100 A 80 80 0 0 1 180 100"
-              fill="none"
-              stroke="#e2e8f0"
-              strokeWidth="18"
-              strokeLinecap="round"
-            />
-
-            {/* Colored Arc */}
-            <motion.path
-              d="M 20 100 A 80 80 0 0 1 180 100"
-              fill="none"
-              stroke="url(#gaugeGradient)"
-              strokeWidth="18"
-              strokeLinecap="round"
-              filter="url(#glow)"
-              initial={{ pathLength: 0 }}
-              animate={{ pathLength: 1 }}
-              transition={{ duration: 1.5, ease: "circOut", delay: 0.1 }}
-            />
-
-            {/* Ticks/Decorations */}
-            <g className="fill-slate-400 text-xs font-semibold opacity-70">
-              <text x="20" y="118" textAnchor="middle">
-                0
-              </text>
-              <text x="100" y="20" textAnchor="middle">
-                50
-              </text>
-              <text x="180" y="118" textAnchor="middle">
-                100
-              </text>
-            </g>
-          </svg>
-
-          {/* Needle */}
-          <motion.div
-            className="absolute bottom-[6%] left-1/2 z-20 h-[48%] w-1.5 origin-bottom rounded-full bg-slate-900 shadow-lg shadow-foreground/20"
-            style={{ translateX: "-50%" }}
-            initial={{ rotate: -90 }}
-            animate={{ rotate: needleRotation }}
-            transition={{
-              type: "spring",
-              stiffness: 55,
-              damping: 14,
-              delay: 0.3,
-            }}
-          >
-            <div className="absolute left-1/2 top-0 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border border-card bg-slate-900 shadow-sm" />
-            <div className="absolute bottom-0 left-1/2 z-10 h-9 w-9 -translate-x-1/2 translate-y-1/2 rounded-full border border-slate-700/60 bg-slate-900 shadow-md" />
-          </motion.div>
-        </div>
-      </div>
-
-      {/* Score Text */}
-      <motion.div
-        className="text-center"
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.6 }}
+    <div className="mx-auto w-full max-w-[360px] rounded-2xl border border-border bg-card px-4 pb-5 pt-4 shadow-[0_18px_40px_-24px_rgba(15,23,42,0.28)]">
+      <svg
+        viewBox="0 0 260 158"
+        className="block h-auto w-full"
+        role="img"
+        aria-label={`Readiness score ${value} out of 100`}
       >
-        <span className="mb-1 block text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground sm:text-xs">
+        {/* Faint band zones so the reader can see where the score falls */}
+        {GAUGE_BANDS.map((band, i) => (
+          <path
+            key={band.to}
+            d={arcPath(i === 0 ? 0 : GAUGE_BANDS[i - 1].to, band.to)}
+            fill="none"
+            stroke={band.color}
+            strokeOpacity="0.14"
+            strokeWidth={stroke}
+          />
+        ))}
+
+        {/* Progress arc, coloured by the band the score lands in */}
+        <motion.path
+          d={arcPath(0, 100)}
+          fill="none"
+          stroke={color}
+          strokeWidth={stroke}
+          strokeLinecap="round"
+          style={{ pathLength: arcLength }}
+        />
+
+        {/* Tick marks just outside the arc */}
+        {ticks.map((t) => {
+          const major = t % 25 === 0;
+          const [x1, y1] = gaugePoint(t, r + stroke / 2 + 3);
+          const [x2, y2] = gaugePoint(t, r + stroke / 2 + (major ? 9 : 6));
+          return (
+            <line
+              key={t}
+              x1={x1}
+              y1={y1}
+              x2={x2}
+              y2={y2}
+              stroke="#94a3b8"
+              strokeWidth={major ? 1.5 : 1}
+              strokeLinecap="round"
+            />
+          );
+        })}
+
+        {/* Scale labels */}
+        {labels.map((t) => {
+          // 0 and 100 sit under the arc ends; the rest just outside the ticks.
+          const [x, y] =
+            t === 0 || t === 100
+              ? [gaugePoint(t, r)[0], cy + stroke / 2 + 10]
+              : gaugePoint(t, r + stroke / 2 + 19);
+          return (
+            <text
+              key={t}
+              x={x}
+              y={y}
+              textAnchor="middle"
+              dominantBaseline="middle"
+              className="fill-slate-500 text-[11px] font-semibold tabular-nums"
+            >
+              {t}
+            </text>
+          );
+        })}
+
+        {/* Needle */}
+        {/* The transparent circle centres the group's box on the hub, so
+            Framer's default centre origin rotates the needle about the hub. */}
+        <motion.g style={{ rotate: needleAngle }}>
+          <circle cx={cx} cy={cy} r={r - stroke - 6} fill="none" />
+          <path
+            d={`M ${cx - 4} ${cy} L ${cx} ${cy - (r - stroke - 6)} L ${cx + 4} ${cy} Z`}
+            className="fill-slate-800"
+          />
+        </motion.g>
+        <circle cx={cx} cy={cy} r="9" className="fill-slate-800" />
+        <circle cx={cx} cy={cy} r="3.5" className="fill-white" />
+      </svg>
+
+      {/* Score */}
+      <div className="mt-3 text-center">
+        <span className="block text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
           Your Readiness Score
         </span>
-        <div className="flex items-baseline justify-center gap-1.5">
-          <motion.span className="text-5xl font-bold tabular-nums leading-none text-foreground sm:text-6xl">
+        <div className="mt-1 flex items-baseline justify-center gap-1">
+          <motion.span
+            className="text-5xl font-bold tabular-nums leading-none sm:text-6xl"
+            style={{ color }}
+          >
             {rounded}
           </motion.span>
-          <span className="text-xl font-semibold text-muted-foreground/70">
+          <span className="text-lg font-semibold text-muted-foreground">
             /100
           </span>
         </div>
-      </motion.div>
+      </div>
     </div>
   );
 };

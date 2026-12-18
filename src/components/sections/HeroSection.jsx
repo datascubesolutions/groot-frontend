@@ -115,7 +115,9 @@ export function HeroSection({ content }) {
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, delay: 0.4 }}
-            className="relative flex w-full max-w-5xl items-center justify-center"
+            // Short laptops: use the empty space above the logo so the button
+            // stays above the fold.
+            className="relative flex w-full max-w-5xl items-center justify-center [@media(min-width:1024px)_and_(max-height:800px)]:-mt-16"
           >
             <m.div
               className="relative aspect-[12/7] w-full md:h-72 lg:h-[24rem]"
@@ -256,7 +258,7 @@ export function HeroSection({ content }) {
                   style={{ animationDelay: "1s" }}
                 />
 
-                <div className="relative rounded-3xl px-6 pb-3 pt-0 sm:px-8 md:px-10">
+                <div className="relative rounded-3xl pb-3 pt-0 sm:px-8 md:px-10">
                   <m.div
                     initial={{ opacity: 0, y: 15 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -267,12 +269,12 @@ export function HeroSection({ content }) {
                     <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/80 to-transparent transition-transform duration-[1.5s] ease-in-out group-hover:translate-x-full" />
 
                     {/* Pure Typography */}
-                    <span className="relative whitespace-nowrap bg-gradient-to-r from-forest to-forest/80 bg-clip-text text-[8.5px] font-extrabold uppercase tracking-[0.1em] text-transparent drop-shadow-sm xs:text-[9px] xs:tracking-[0.15em] sm:text-[10px] sm:tracking-[0.2em] md:text-xs md:tracking-[0.25em]">
+                    <span className="relative whitespace-nowrap bg-gradient-to-r from-forest to-forest/80 bg-clip-text text-[11px] font-bold text-transparent drop-shadow-sm xs:text-[13px] sm:text-xs sm:font-extrabold sm:uppercase sm:tracking-[0.2em] md:tracking-[0.25em]">
                       {heroContent.badgeText}
                     </span>
                   </m.div>
 
-                  <h1 className="mb-2 text-3xl font-bold leading-tight tracking-tight text-foreground md:mb-3 md:text-5xl lg:text-6xl">
+                  <h1 className="home-display mb-3 text-balance md:mb-4">
                     {heroContent.headlineLine1}
                     <br />
                     <span className="whitespace-nowrap bg-gradient-to-r from-[hsl(var(--groot-dark-forest))] to-[hsl(var(--groot-dark-primary))] bg-clip-text text-transparent">
@@ -280,7 +282,7 @@ export function HeroSection({ content }) {
                     </span>
                   </h1>
 
-                  <p className="mx-auto mb-3 max-w-3xl text-lg font-medium leading-relaxed text-foreground/80 md:mb-4 md:text-xl md:font-normal md:text-muted-foreground">
+                  <p className="mx-auto home-lead mb-3 max-w-2xl text-balance md:mb-4">
                     {heroContent.subtitle}
                   </p>
 
@@ -303,7 +305,7 @@ export function HeroSection({ content }) {
                     </Button>
 
                     {/* Tech Strip - Logos + Text (fixed wrapping for mobile) */}
-                    <div className="mx-auto mt-4 inline-flex w-full max-w-sm flex-wrap items-center justify-center gap-x-5 gap-y-3 rounded-2xl border border-border/60 bg-muted/50 px-4 py-4 text-sm font-medium text-foreground/75 md:max-w-none md:gap-8 md:rounded-full md:px-6 md:py-3 md:text-base">
+                    <div className="mx-auto mt-4 inline-flex w-full max-w-sm flex-wrap items-center justify-center gap-x-5 gap-y-3 rounded-2xl border border-border bg-white/80 px-4 py-4 text-sm font-medium text-foreground/75 md:max-w-none md:gap-8 md:rounded-full md:px-6 md:py-3 md:text-base">
                       <div className="flex items-center gap-2">
                         <Image
                           src="/svg/azure-2.svg"
