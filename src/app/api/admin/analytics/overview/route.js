@@ -8,7 +8,6 @@ function getMissingGaEnvVars() {
   if (!process.env.GA_PROPERTY_ID?.trim()) missing.push("GA_PROPERTY_ID");
   if (!process.env.GA_CLIENT_EMAIL?.trim()) missing.push("GA_CLIENT_EMAIL");
   if (!process.env.GA_PRIVATE_KEY?.trim()) missing.push("GA_PRIVATE_KEY");
-  if (!process.env.GA_PROJECT_ID?.trim()) missing.push("GA_PROJECT_ID");
   return missing;
 }
 
@@ -20,7 +19,8 @@ function getAnalyticsClient() {
         client_email: process.env.GA_CLIENT_EMAIL,
         private_key: process.env.GA_PRIVATE_KEY.replace(/\\n/g, "\n"),
       },
-      projectId: process.env.GA_PROJECT_ID,
+      // Optional: reports are looked up by property, not by project.
+      projectId: process.env.GA_PROJECT_ID || undefined,
     });
   }
   return cachedAnalyticsClient;
